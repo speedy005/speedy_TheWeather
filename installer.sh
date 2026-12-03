@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.1.9
+# Version: 2.2.0
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.1.9"
+VERSION="2.2.0"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,9 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+• Native WQHD support (2560 × 1440) with corrected scaling of fonts, icons, positions and weather cards.
+• Fixed weather backgrounds, color buttons, temperature readability and hourly forecast layout.
+• Improved settings and favorites screens, webcam display, country and webcam selection, and country flags.
 • Added worldwide webcams with country flags, favorites and HLS/MP4 video support.
 • Added configurable plugin layout resolution: Auto, HD, FHD and WQHD, with automatic scaling to the receiver display resolution.
 • Fixed automatic weather background selection so it better matches the current weather description, including changeable conditions with possible fog.
@@ -99,6 +102,9 @@ changelog_EN='
 '
 
 changelog_DE='
+• Native WQHD-Unterstützung (2560 × 1440) mit korrigierter Skalierung von Schriften, Symbolen, Positionen und Wetterkarten.
+• Wetterhintergründe, Farbtasten, Lesbarkeit der Temperaturen und Darstellung der Stundenprognose korrigiert.
+• Einstellungs- und Favoritenfenster, Webcam-Anzeige, Länder- und Webcam-Auswahl sowie Länderflaggen verbessert.
 • Weltweite Webcams mit Länderflaggen, Favoriten und HLS-/MP4-Videounterstützung hinzugefügt.
 • Einstellbare Plugin-Auflösung hinzugefügt: Auto, HD, FHD und WQHD mit automatischer Skalierung auf die Bildschirmauflösung des Receivers.
 • Automatische Wetterhintergrund-Auswahl korrigiert, damit sie besser zur aktuellen Wetterbeschreibung passt, insbesondere bei wechselhaftem Wetter mit möglichem Nebel.
@@ -126,6 +132,9 @@ changelog_DE='
 '
 
 changelog_AR='
+• دعم أصلي لدقة WQHD ‏(2560 × 1440) مع تصحيح تحجيم الخطوط والأيقونات والمواضع وبطاقات الطقس.
+• تم تصحيح خلفيات الطقس والأزرار الملونة ووضوح درجات الحرارة وتنسيق توقعات الطقس بالساعة.
+• تم تحسين نوافذ الإعدادات والمفضلة وعرض كاميرات الويب واختيار الدول والكاميرات وأعلام الدول.
 • تمت إضافة كاميرات ويب عالمية مع أعلام الدول والمفضلة ودعم فيديو HLS/MP4.
 • تمت إضافة إمكانية ضبط دقة عرض الإضافة: Auto وHD وFHD وWQHD، مع تحجيم تلقائي ليتناسب مع دقة شاشة جهاز الاستقبال.
 • تم إصلاح اختيار خلفية الطقس التلقائية لتتوافق بشكل أفضل مع وصف الطقس الحالي، بما في ذلك الطقس المتقلب مع احتمال وجود ضباب.
@@ -153,6 +162,9 @@ changelog_AR='
 '
 
 changelog_CS='
+• Nativní podpora WQHD (2560 × 1440) s opraveným škálováním písem, ikon, pozic a karet počasí.
+• Opravena pozadí počasí, barevná tlačítka, čitelnost teplot a rozložení hodinové předpovědi.
+• Vylepšena okna nastavení a oblíbených položek, zobrazení webkamer, výběr zemí a webkamer a vlajky zemí.
 • Přidány světové webkamery s vlajkami zemí, oblíbenými položkami a podporou videa HLS/MP4.
 • Přidána možnost nastavení rozlišení zobrazení pluginu: Auto, HD, FHD a WQHD s automatickým přizpůsobením rozlišení obrazovky přijímače.
 • Opravena volba automatického pozadí počasí, aby lépe odpovídalo aktuálnímu popisu počasí, zejména při proměnlivém počasí s možnou mlhou.
@@ -180,6 +192,9 @@ changelog_CS='
 '
 
 changelog_EL='
+• Εγγενής υποστήριξη WQHD (2560 × 1440) με διορθωμένη κλιμάκωση γραμματοσειρών, εικονιδίων, θέσεων και καρτών καιρού.
+• Διορθώθηκαν τα φόντα καιρού, τα χρωματιστά πλήκτρα, η αναγνωσιμότητα των θερμοκρασιών και η διάταξη της ωριαίας πρόγνωσης.
+• Βελτιώθηκαν τα παράθυρα ρυθμίσεων και αγαπημένων, η προβολή καμερών, η επιλογή χωρών και καμερών και οι σημαίες χωρών.
 • Προστέθηκαν παγκόσμιες κάμερες με σημαίες χωρών, αγαπημένα και υποστήριξη βίντεο HLS/MP4.
 • Προστέθηκε δυνατότητα ρύθμισης της ανάλυσης εμφάνισης του plugin: Auto, HD, FHD και WQHD, με αυτόματη προσαρμογή στην ανάλυση της οθόνης του δέκτη.
 • Διορθώθηκε η αυτόματη επιλογή φόντου καιρού ώστε να ταιριάζει καλύτερα με την τρέχουσα περιγραφή του καιρού, ειδικά σε άστατο καιρό με πιθανή ομίχλη.
@@ -207,6 +222,9 @@ changelog_EL='
 '
 
 changelog_FI='
+• Natiivi WQHD-tuki (2560 × 1440) sekä korjattu fonttien, kuvakkeiden, sijaintien ja sääkorttien skaalaus.
+• Korjattu säätaustat, väripainikkeet, lämpötilojen luettavuus ja tuntiennusteen asettelu.
+• Parannettu asetus- ja suosikki-ikkunoita, webkameranäkymää, maiden ja webkameroiden valintaa sekä maiden lippuja.
 • Lisätty maailmanlaajuiset webkamerat, maiden liput, suosikit ja HLS/MP4-videotuki.
 • Lisätty laajennuksen näytön tarkkuuden asetus: Auto, HD, FHD ja WQHD sekä automaattinen skaalaus vastaanottimen näytön tarkkuuteen.
 • Korjattu automaattisen säätaustan valintaa, jotta se vastaa paremmin nykyistä sääkuvausta, erityisesti vaihtelevassa säässä, jossa voi esiintyä sumua.
@@ -234,6 +252,9 @@ changelog_FI='
 '
 
 changelog_FR='
+• Prise en charge native du WQHD (2560 × 1440) avec correction de la mise à l’échelle des polices, icônes, positions et cartes météo.
+• Correction des arrière-plans météo, des touches de couleur, de la lisibilité des températures et de la disposition des prévisions horaires.
+• Amélioration des fenêtres de paramètres et de favoris, de l’affichage des webcams, de la sélection des pays et des webcams ainsi que des drapeaux.
 • Ajout de webcams du monde entier avec drapeaux, favoris et prise en charge vidéo HLS/MP4.
 • Ajout du réglage de la résolution d’affichage du plugin : Auto, HD, FHD et WQHD, avec mise à l’échelle automatique selon la résolution de l’écran du récepteur.
 • Correction de la sélection automatique de l’arrière-plan météo afin qu’elle corresponde mieux à la description météo actuelle, notamment par temps variable avec un risque de brouillard.
@@ -261,6 +282,9 @@ changelog_FR='
 '
 
 changelog_HU='
+• Natív WQHD-támogatás (2560 × 1440), a betűtípusok, ikonok, pozíciók és időjáráskártyák javított méretezésével.
+• Javítva az időjárási hátterek, a színes gombok, a hőmérsékletek olvashatósága és az óránkénti előrejelzés elrendezése.
+• Továbbfejlesztett beállítási és kedvencek ablakok, webkamera-megjelenítés, ország- és webkamera-választás, valamint országzászlók.
 • Világszerte elérhető webkamerák országzászlókkal, kedvencekkel és HLS/MP4 videótámogatással.
 • Hozzáadva a plugin megjelenítési felbontásának beállítása: Auto, HD, FHD és WQHD, automatikus méretezéssel a vevő képernyőfelbontásához.
 • Javítva az automatikus időjárási háttér kiválasztása, hogy jobban megfeleljen az aktuális időjárás-leírásnak, különösen változékony, esetleg ködös idő esetén.
@@ -288,6 +312,9 @@ changelog_HU='
 '
 
 changelog_IT='
+• Supporto nativo WQHD (2560 × 1440) con ridimensionamento corretto di caratteri, icone, posizioni e schede meteo.
+• Corretti gli sfondi meteo, i tasti colorati, la leggibilità delle temperature e la disposizione delle previsioni orarie.
+• Migliorate le finestre delle impostazioni e dei preferiti, la visualizzazione delle webcam, la selezione di paesi e webcam e le bandiere nazionali.
 • Aggiunte webcam da tutto il mondo con bandiere, preferiti e supporto video HLS/MP4.
 • Aggiunta la possibilità di configurare la risoluzione di visualizzazione del plugin: Auto, HD, FHD e WQHD, con ridimensionamento automatico in base alla risoluzione dello schermo del ricevitore.
 • Corretta la selezione automatica dello sfondo meteo affinché corrisponda meglio alla descrizione meteo attuale, soprattutto in condizioni variabili con possibile nebbia.
@@ -315,6 +342,9 @@ changelog_IT='
 '
 
 changelog_NL='
+• Native WQHD-ondersteuning (2560 × 1440) met gecorrigeerde schaling van lettertypen, pictogrammen, posities en weerkaarten.
+• Weerachtergronden, kleurtoetsen, leesbaarheid van temperaturen en indeling van de uurvoorspelling gecorrigeerd.
+• Instellingen- en favorietenvensters, webcamweergave, landen- en webcamselectie en landvlaggen verbeterd.
 • Wereldwijde webcams met landvlaggen, favorieten en HLS/MP4-video toegevoegd.
 • Instelbare weergaveresolutie voor de plugin toegevoegd: Auto, HD, FHD en WQHD, met automatische schaling naar de schermresolutie van de ontvanger.
 • De automatische weerachtergrondselectie is gecorrigeerd zodat deze beter aansluit bij de actuele weersbeschrijving, vooral bij wisselvallig weer met mogelijke mist.
@@ -342,6 +372,9 @@ changelog_NL='
 '
 
 changelog_PL='
+• Natywna obsługa WQHD (2560 × 1440) z poprawionym skalowaniem czcionek, ikon, pozycji i kart pogodowych.
+• Poprawiono tła pogodowe, kolorowe przyciski, czytelność temperatur i układ prognozy godzinowej.
+• Ulepszono okna ustawień i ulubionych, wyświetlanie kamer, wybór krajów i kamer oraz flagi krajów.
 • Dodano kamery internetowe z całego świata z flagami krajów, ulubionymi i obsługą wideo HLS/MP4.
 • Dodano możliwość ustawienia rozdzielczości wyświetlania wtyczki: Auto, HD, FHD i WQHD, z automatycznym skalowaniem do rozdzielczości ekranu odbiornika.
 • Poprawiono automatyczny wybór tła pogodowego, aby lepiej odpowiadał aktualnemu opisowi pogody, szczególnie przy zmiennej pogodzie z możliwością wystąpienia mgły.
@@ -369,6 +402,9 @@ changelog_PL='
 '
 
 changelog_RU='
+• Нативная поддержка WQHD (2560 × 1440) с исправленным масштабированием шрифтов, значков, позиций и карточек погоды.
+• Исправлены погодные фоны, цветные кнопки, читаемость температур и расположение элементов почасового прогноза.
+• Улучшены окна настроек и избранного, отображение веб-камер, выбор стран и камер, а также флаги стран.
 • Добавлены веб-камеры со всего мира с флагами стран, избранным и поддержкой видео HLS/MP4.
 • Добавлена настройка разрешения отображения плагина: Auto, HD, FHD и WQHD с автоматическим масштабированием под разрешение экрана ресивера.
 • Исправлен автоматический выбор погодного фона, чтобы он лучше соответствовал текущему описанию погоды, особенно при переменчивой погоде с возможным туманом.
@@ -396,6 +432,9 @@ changelog_RU='
 '
 
 changelog_SK='
+• Natívna podpora WQHD (2560 × 1440) s opraveným škálovaním písiem, ikon, pozícií a kariet počasia.
+• Opravené pozadia počasia, farebné tlačidlá, čitateľnosť teplôt a rozloženie hodinovej predpovede.
+• Vylepšené okná nastavení a obľúbených položiek, zobrazenie webkamier, výber krajín a webkamier a vlajky krajín.
 • Pridané svetové webkamery s vlajkami krajín, obľúbenými položkami a podporou videa HLS/MP4.
 • Pridaná možnosť nastavenia rozlíšenia zobrazenia pluginu: Auto, HD, FHD a WQHD s automatickým prispôsobením rozlíšeniu obrazovky prijímača.
 • Opravený automatický výber pozadia počasia, aby lepšie zodpovedal aktuálnemu opisu počasia, najmä pri premenlivom počasí s možnou hmlou.
@@ -423,6 +462,9 @@ changelog_SK='
 '
 
 changelog_UA='
+• Нативна підтримка WQHD (2560 × 1440) з виправленим масштабуванням шрифтів, піктограм, позицій і карток погоди.
+• Виправлено погодні фони, кольорові кнопки, читабельність температур і розташування елементів погодинного прогнозу.
+• Покращено вікна налаштувань і обраного, відображення вебкамер, вибір країн і вебкамер, а також прапори країн.
 • Додано вебкамери з усього світу з прапорами країн, обраним і підтримкою відео HLS/MP4.
 • Додано налаштування роздільної здатності відображення плагіна: Auto, HD, FHD та WQHD з автоматичним масштабуванням відповідно до роздільної здатності екрана приймача.
 • Виправлено автоматичний вибір погодного фону, щоб він краще відповідав поточному опису погоди, особливо за мінливої погоди з можливою імлою.
@@ -450,6 +492,9 @@ changelog_UA='
 '
 
 changelog_ZH='
+• 原生支持 WQHD（2560 × 1440），修正字体、图标、位置和天气卡片的缩放。
+• 修正天气背景、彩色按键、温度显示的可读性及逐小时天气预报布局。
+• 改进设置和收藏夹窗口、网络摄像头显示、国家和摄像头选择以及国家旗帜。
 • 添加全球网络摄像头、国家旗帜、收藏夹及 HLS/MP4 视频支持。
 • 添加插件显示分辨率设置：Auto、HD、FHD 和 WQHD，并根据接收机屏幕分辨率自动缩放。
 • 修复自动天气背景选择，使其更符合当前天气描述，尤其是天气多变且可能有雾的情况。
