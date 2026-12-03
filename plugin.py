@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# v.2.1.6
+# v.2.1.7
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -1432,7 +1432,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.1.6"
+__version__ = "2.1.7"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1504,7 +1504,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.1.0'
+version = '2.1.7'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -1582,19 +1582,19 @@ _AUTO_BG_ALIASES = {
     "sunny": ("sunny",),
     "clear": ("clear", "sunny"),
     "cloudy": ("cloudy",),
-    "cloudy_night": ("cloudy_night", "cloudy"),
-    "clear_night": ("clear_night", "sunny"),
+    "cloudy_night": ("cloudy_night",),
+    "clear_night": ("clear_night",),
     "sunrise": ("sunrise", "dawn", "morning"),
     "sunset": ("sunset", "dusk", "evening"),
     "mist": ("mist",),
-    "mist_night": ("mist_night", "mist"),
+    "mist_night": ("mist_night",),
     "rain": ("rain",),
-    "rain_night": ("rain_night", "rain"),
+    "rain_night": ("rain_night",),
     "thunder": ("thunder",),
-    "thunder_night": ("thunder_night", "thunder"),
+    "thunder_night": ("thunder_night",),
     "storm": ("thunder",),
     "snow": ("snow",),
-    "snow_night": ("snow_night", "snow"),
+    "snow_night": ("snow_night",),
     "halloween": ("halloween",),
     "christmas": ("kerst", "christmas", "weihnachten", "xmas"),
     "newyear": ("newyear", "new_year", "neujahr", "silvester"),
@@ -1729,6 +1729,33 @@ def ensureAutoBackgrounds():
             "halloween.jpg",
             "kerst.jpg",
             "newyear.jpg",
+
+            "clear_night.jpg",
+            "sunrise.jpg",
+            "sunset.jpg",
+            "sunny_morning.jpg",
+            "sunny_afternoon.jpg",
+            "sunny_evening.jpg",
+            "cloudy_morning.jpg",
+            "cloudy_afternoon.jpg",
+            "cloudy_evening.jpg",
+            "cloudy_night.jpg",
+            "mist_morning.jpg",
+            "mist_afternoon.jpg",
+            "mist_evening.jpg",
+            "mist_night.jpg",
+            "rain_morning.jpg",
+            "rain_afternoon.jpg",
+            "rain_evening.jpg",
+            "rain_night.jpg",
+            "thunder_morning.jpg",
+            "thunder_afternoon.jpg",
+            "thunder_evening.jpg",
+            "thunder_night.jpg",
+            "snow_morning.jpg",
+            "snow_afternoon.jpg",
+            "snow_evening.jpg",
+            "snow_night.jpg",
 
             # Gesetzliche Feiertage NRW
             "goodfriday.jpg",
@@ -2512,39 +2539,32 @@ def getHolidayBgCategory():
 
     return None
 
-def getTimeOfDayBackgroundCategory(day):
-    """Return sunrise/sunset during a 45-minute twilight window, else None.
-
-    Times are normalized with the same receiver-local parser used by the
-    hourly forecast. The special background is optional and falls back to
-    the normal weather category when no matching image is installed.
-    """
-    try:
-        if not config.plugins.speedy_TheWeather.twilightBackgrounds.value:
-            return None
-        if not isinstance(day, dict):
-            return None
-
-        now = time.localtime()
-        today = (now.tm_year, now.tm_mon, now.tm_mday)
-        now_minutes = now.tm_hour * 60 + now.tm_min
-
-        sunrise = _autoWeatherLocalTime(day.get("sunrise", ""))
-        sunset = _autoWeatherLocalTime(day.get("sunset", ""))
-        window = 45
-
-        if sunrise and sunrise[0] in (None, today):
-            sunrise_minutes = sunrise[1] * 60 + sunrise[2]
-            if abs(now_minutes - sunrise_minutes) <= window:
-                return "sunrise"
-
-        if sunset and sunset[0] in (None, today):
-            sunset_minutes = sunset[1] * 60 + sunset[2]
-            if abs(now_minutes - sunset_minutes) <= window:
-                return "sunset"
-    except Exception as e:
-        print("[speedy_TheWeather] twilight background check error: %s" % e)
-    return None
+def weatherDayPhase(day, now=None):
+    now = now or time.localtime()
+    today = (now.tm_year, now.tm_mon, now.tm_mday)
+    minute = now.tm_hour * 60 + now.tm_min
+    rise, setting = 360, 1080
+    if isinstance(day, dict):
+        r = _autoWeatherLocalTime(day.get("sunrise", ""))
+        t = _autoWeatherLocalTime(day.get("sunset", ""))
+        if r and t and r[0] in (None, today) and t[0] in (None, today):
+            rr, tt = r[1]*60+r[2], t[1]*60+t[2]
+            if rr < tt:
+                rise, setting = rr, tt
+    twilight = 45 if config.plugins.speedy_TheWeather.twilightBackgrounds.value else 0
+    length = setting - rise
+    morning_end = rise + length * .30
+    evening_start = setting - min(twilight, length * .15)
+    afternoon_start = min(rise + length * .65, evening_start)
+    if minute < rise - twilight or minute >= setting + twilight:
+        return "night"
+    if minute < morning_end:
+        return "morning"
+    if minute < afternoon_start:
+        return "day"
+    if minute < evening_start:
+        return "afternoon"
+    return "evening"
 
 
 def getAutoWeatherBackground():
@@ -2605,22 +2625,6 @@ def getAutoWeatherBackground():
             "AUTO holiday: kein Bild fuer %s"
             % holidayCat
         )
-
-    # -------------------------------------------------
-    # TAGESZEIT: SONNENAUFGANG / SONNENUNTERGANG
-    # -------------------------------------------------
-    try:
-        twilight_category = None
-        days_for_twilight = weatherData.get("days", []) if isinstance(weatherData, dict) else []
-        if days_for_twilight and isinstance(days_for_twilight[0], dict):
-            twilight_category = getTimeOfDayBackgroundCategory(days_for_twilight[0])
-        if twilight_category:
-            twilight_bg = findAutoBgFile(twilight_category)
-            if twilight_bg and os.path.isfile(twilight_bg):
-                print("[speedy_TheWeather] AUTO twilight: %s -> %s" % (twilight_category, twilight_bg))
-                return twilight_bg
-    except Exception as e:
-        print("[speedy_TheWeather] AUTO twilight background error: %s" % e)
 
     # -------------------------------------------------
     # WETTERDATEN
@@ -2820,107 +2824,20 @@ def getAutoWeatherBackground():
         return defaultBg
 
     # -------------------------------------------------
-    # NACHT-HINTERGRUND
-    # -------------------------------------------------
-
-    try:
-
-        if isNightTime():
-
-            nightCategory = (
-                "clear"
-                if category == "sunny"
-                else category
-            )
-
-            nightBg = findAutoBgFile(
-                nightCategory + "_night"
-            )
-
-            if (
-                nightBg
-                and os.path.isfile(nightBg)
-            ):
-
-                print(
-                    "[speedy_TheWeather] "
-                    "AUTO night: %s -> %s"
-                    % (
-                        nightCategory,
-                        nightBg
-                    )
-                )
-
-                return nightBg
-
-            print(
-                "[speedy_TheWeather] "
-                "AUTO night: kein Bild fuer %s"
-                % (
-                    nightCategory + "_night"
-                )
-            )
-
-    except Exception as e:
-
-        print(
-            "[speedy_TheWeather] "
-            "AUTO: Nacht-Hintergrund Fehler: %s"
-            % str(e)
-        )
-
-    # -------------------------------------------------
-    # NORMALES WETTERBILD
-    # -------------------------------------------------
-
-    try:
-
-        bgfile = findAutoBgFile(
-            category
-        )
-
-    except Exception as e:
-
-        print(
-            "[speedy_TheWeather] "
-            "AUTO: findAutoBgFile Fehler: %s"
-            % str(e)
-        )
-
-        return defaultBg
-
-    if (
-        bgfile
-        and os.path.isfile(bgfile)
-    ):
-
-        print(
-            "[speedy_TheWeather] "
-            "AUTO weather: %s -> %s"
-            % (
-                category,
-                bgfile
-            )
-        )
-
-        return bgfile
-
-    # -------------------------------------------------
-    # KEIN BILD GEFUNDEN
-    # -------------------------------------------------
-
-    print(
-        "[speedy_TheWeather] "
-        "AUTO: kein Bild fuer Kategorie %s"
-        % category
-    )
-
-    print(
-        "[speedy_TheWeather] "
-        "AUTO: fallback -> %s"
-        % defaultBg
-    )
-
+    # Wetterlage bleibt auch in der Daemmerung erhalten.
+    phase = weatherDayPhase(day, now)
+    category = "sunny" if category == "clear" else category
+    if phase == "night":
+        key = "clear_night" if category == "sunny" else category + "_night"
+        candidates = (key, "clear_night")
+    elif phase == "day":
+        candidates = (category,)
+    else:
+        candidates = (category + "_" + phase, category)
+    for key in candidates:
+        bgfile = findAutoBgFile(key)
+        if bgfile:
+            return bgfile
     return defaultBg
 
 # ============================================================================
@@ -7500,6 +7417,9 @@ class sevendays(Screen):
                 self.refreshWeatherBackground
             )
             self.backgroundRefreshTimer.start(int(config.plugins.speedy_TheWeather.refreshInterval.value) * 60 * 1000, True)
+            self.backgroundPhaseTimer = eTimer()
+            self._backgroundPhaseTimer_conn = safeTimerCallback(self.backgroundPhaseTimer, self.loadBackground)
+            self.backgroundPhaseTimer.start(60000, False)
             self.onClose.append(self._stopBackgroundRefreshTimer)
 
         except Exception as e:
@@ -7799,8 +7719,25 @@ class sevendays(Screen):
         except Exception:
             pass
 
+    def _fitWeatherAlert(self):
+        label = self["weatheralert1"].instance
+        if label is None:
+            return
+        try:
+            size = label.size()
+            maximum = max(10, int(size.height() * .5))
+            for points in range(maximum, 7, -1):
+                label.setFont(gFont("Regular", points))
+                measured = label.calculateSize()
+                if measured.width() <= size.width() - 8 and measured.height() <= size.height() - 4:
+                    break
+        except Exception as e:
+            print("[speedy_TheWeather] alert font fit: %s" % e)
+
     def _stopBackgroundRefreshTimer(self):
         try:
+            if hasattr(self, "backgroundPhaseTimer"):
+                self.backgroundPhaseTimer.stop()
             if hasattr(self, "backgroundRefreshTimer"):
                 self.backgroundRefreshTimer.stop()
         except Exception:
@@ -9358,19 +9295,19 @@ class sevendays(Screen):
                     alphatest="on"/>
 
                 <widget name="weatheralerticon1"
-                    position="1425,244"
+                    position="1305,244"
                     size="64,64"
                     zPosition="4"
                     alphatest="blend"
                     transparent="1"/>
 
                 <widget name="weatheralert1"
-                    position="1490,244"
-                    size="576,64"
+                    position="1380,244"
+                    size="490,64"
                     zPosition="3"
                     valign="center"
                     halign="left"
-                    font="Regular;48"
+                    font="Regular;32"
                     foregroundColor="{alert_color}"
                     backgroundColor="#00202020"
                     transparent="1"
@@ -9463,12 +9400,12 @@ class sevendays(Screen):
                 transparent="1"/>
 
             <widget name="weatheralert1"
-                position="955,165"
-                size="320,42"
+                position="935,165"
+                size="310,42"
                 zPosition="3"
                 valign="center"
                 halign="left"
-                font="Regular;30"
+                font="Regular;21"
                 foregroundColor="{alert_color}"
                 backgroundColor="#00202020"
                 transparent="1"
@@ -10905,6 +10842,8 @@ class sevendays(Screen):
                 alertTekst
             )
 
+            self._fitWeatherAlert()
+
             try:
 
                 if (
@@ -11653,6 +11592,8 @@ class sevendays(Screen):
 
             return
 
+        if getattr(self, "_decodedBackground", None) == bgfile:
+            return
         currentWeatherBackground = bgfile
 
         print(
@@ -11695,9 +11636,9 @@ class sevendays(Screen):
                     ]
                 )
 
-            self.picload.startDecode(
-                bgfile
-            )
+            result = self.picload.startDecode(bgfile)
+            if result in (0, None):
+                self._decodedBackground = bgfile
 
         except Exception as e:
 
