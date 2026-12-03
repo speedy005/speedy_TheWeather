@@ -18,8 +18,18 @@ from Components.Pixmap import Pixmap
 from enigma import eTimer, ePicLoad, getDesktop, gFont, eListboxPythonMultiContent, RT_HALIGN_LEFT
 
 def countries(tr):
-    # Literal gettext keys for extraction; unused countries remain hidden.
-    return {'Germany': tr('Germany'), 'Italy': tr('Italy'), 'Austria': tr('Austria'), 'Poland': tr('Poland'), 'Turkey': tr('Turkey'), 'Test': tr('Live stream test')}
+    from Components.Language import language
+    lang = language.getLanguage()[:2]
+    lang = 'uk' if lang == 'ua' else lang
+    names = _COUNTRY_NAMES.get(lang, _COUNTRY_NAMES['en'])
+    result = {key: tr(key) for key in names}
+    for key in names:
+        if result[key] == key:
+            result[key] = names[key]
+    result['Test'] = tr('Live stream test')
+    return result
+
+_COUNTRY_NAMES = {'en': {'Germany': 'Germany', 'Italy': 'Italy', 'Austria': 'Austria', 'Poland': 'Poland', 'Turkey': 'Türkiye', 'Indonesia': 'Indonesia', 'Norway': 'Norway', 'Thailand': 'Thailand', 'United States': 'United States'}, 'de': {'Germany': 'Deutschland', 'Italy': 'Italien', 'Austria': 'Österreich', 'Poland': 'Polen', 'Turkey': 'Türkei', 'Indonesia': 'Indonesien', 'Norway': 'Norwegen', 'Thailand': 'Thailand', 'United States': 'Vereinigte Staaten'}, 'ar': {'Germany': 'ألمانيا', 'Italy': 'إيطاليا', 'Austria': 'النمسا', 'Poland': 'بولندا', 'Turkey': 'تركيا', 'Indonesia': 'إندونيسيا', 'Norway': 'النرويج', 'Thailand': 'تايلاند', 'United States': 'الولايات المتحدة'}, 'cs': {'Germany': 'Německo', 'Italy': 'Itálie', 'Austria': 'Rakousko', 'Poland': 'Polsko', 'Turkey': 'Turecko', 'Indonesia': 'Indonésie', 'Norway': 'Norsko', 'Thailand': 'Thajsko', 'United States': 'Spojené státy'}, 'el': {'Germany': 'Γερμανία', 'Italy': 'Ιταλία', 'Austria': 'Αυστρία', 'Poland': 'Πολωνία', 'Turkey': 'Τουρκία', 'Indonesia': 'Ινδονησία', 'Norway': 'Νορβηγία', 'Thailand': 'Ταϊλάνδη', 'United States': 'Ηνωμένες Πολιτείες'}, 'fi': {'Germany': 'Saksa', 'Italy': 'Italia', 'Austria': 'Itävalta', 'Poland': 'Puola', 'Turkey': 'Turkki', 'Indonesia': 'Indonesia', 'Norway': 'Norja', 'Thailand': 'Thaimaa', 'United States': 'Yhdysvallat'}, 'fr': {'Germany': 'Allemagne', 'Italy': 'Italie', 'Austria': 'Autriche', 'Poland': 'Pologne', 'Turkey': 'Turquie', 'Indonesia': 'Indonésie', 'Norway': 'Norvège', 'Thailand': 'Thaïlande', 'United States': 'États-Unis'}, 'hu': {'Germany': 'Németország', 'Italy': 'Olaszország', 'Austria': 'Ausztria', 'Poland': 'Lengyelország', 'Turkey': 'Törökország', 'Indonesia': 'Indonézia', 'Norway': 'Norvégia', 'Thailand': 'Thaiföld', 'United States': 'Egyesült Államok'}, 'it': {'Germany': 'Germania', 'Italy': 'Italia', 'Austria': 'Austria', 'Poland': 'Polonia', 'Turkey': 'Turchia', 'Indonesia': 'Indonesia', 'Norway': 'Norvegia', 'Thailand': 'Thailandia', 'United States': 'Stati Uniti'}, 'nl': {'Germany': 'Duitsland', 'Italy': 'Italië', 'Austria': 'Oostenrijk', 'Poland': 'Polen', 'Turkey': 'Turkije', 'Indonesia': 'Indonesië', 'Norway': 'Noorwegen', 'Thailand': 'Thailand', 'United States': 'Verenigde Staten'}, 'pl': {'Germany': 'Niemcy', 'Italy': 'Włochy', 'Austria': 'Austria', 'Poland': 'Polska', 'Turkey': 'Turcja', 'Indonesia': 'Indonezja', 'Norway': 'Norwegia', 'Thailand': 'Tajlandia', 'United States': 'Stany Zjednoczone'}, 'ru': {'Germany': 'Германия', 'Italy': 'Италия', 'Austria': 'Австрия', 'Poland': 'Польша', 'Turkey': 'Турция', 'Indonesia': 'Индонезия', 'Norway': 'Норвегия', 'Thailand': 'Таиланд', 'United States': 'Соединенные Штаты'}, 'sk': {'Germany': 'Nemecko', 'Italy': 'Taliansko', 'Austria': 'Rakúsko', 'Poland': 'Poľsko', 'Turkey': 'Turecko', 'Indonesia': 'Indonézia', 'Norway': 'Nórsko', 'Thailand': 'Thajsko', 'United States': 'Spojené štáty'}, 'uk': {'Germany': 'Німеччина', 'Italy': 'Італія', 'Austria': 'Австрія', 'Poland': 'Польща', 'Turkey': 'Туреччина', 'Indonesia': 'Індонезія', 'Norway': 'Норвегія', 'Thailand': 'Таїланд', 'United States': 'Сполучені Штати'}, 'zh': {'Germany': '德国', 'Italy': '意大利', 'Austria': '奥地利', 'Poland': '波兰', 'Turkey': '土耳其', 'Indonesia': '印度尼西亚', 'Norway': '挪威', 'Thailand': '泰国', 'United States': '美国'}}
 
 class WebcamPreferences(object):
     def __init__(self):
@@ -56,17 +66,21 @@ class WebcamSelection(Screen):
     def __init__(self, session, title, entries, callback, show_flags=False, extra_actions=None, help_items=None):
         d = getDesktop(0).size()
         scale = min(d.width()/1920.0, d.height()/1080.0)
+        wqhd = d.width() >= 2560 and d.height() >= 1440
         w = int(1500*scale)
         h = int(850*scale)
         margin = max(10, int(35*scale))
-        self._menu_font = max(10, int(24*scale))
-        self._menu_row = max(20, int(39*scale))
-        footer = max(30, int(40*scale)) if help_items else 0
-        self.skin = ('<screen name="SpeedyWebcamSelection" position="center,center" size="%d,%d">'
-                     '<widget name="list" position="%d,%d" size="%d,%d" scrollbarMode="showOnDemand"/>'
-                     '%s</screen>') % (w,h,margin,margin,w-2*margin,h-2*margin-footer, color_footer(help_items, margin, h-margin-footer, w-2*margin, footer, self._menu_font) if help_items else '')
+        self._menu_font = max(10, int((32 if wqhd else 24)*scale))
+        self._menu_row = max(20, int((50 if wqhd else 39)*scale))
+        footer = max(30, int((52 if wqhd else 40)*scale)) if help_items else 0
+        title_h = max(40, int(56*scale))
+        self.skin = ('<screen name="SpeedyWebcamSelection" position="center,center" size="%d,%d" flags="wfNoBorder" backgroundColor="#00151515">'
+                     '<widget name="heading" position="%d,0" size="%d,%d" font="Regular;%d" foregroundColor="#00ffffff" backgroundColor="#00101010" transparent="0" valign="center"/>' 
+                     '<widget name="list" position="%d,%d" size="%d,%d" scrollbarMode="showOnDemand" backgroundColor="#00151515" transparent="0"/>'
+                     '%s</screen>') % (w,h,margin,w-2*margin,title_h,max(20,int(32*scale)),margin,title_h+margin//2,w-2*margin,h-title_h-margin//2-margin-footer, color_footer(help_items, margin, h-margin-footer, w-2*margin, footer, self._menu_font) if help_items else '')
         Screen.__init__(self, session)
         self.setTitle(title)
+        self['heading'] = Label(title)
         self._webcam_select_callback = callback
         self.entries = entries
         rows = []
@@ -74,7 +88,7 @@ class WebcamSelection(Screen):
             row = [entry[0]]
             x = 10
             if show_flags:
-                x = max(10, int(62*scale))
+                x = max(10, int(70*scale))
                 try:
                     from Components.MultiContent import MultiContentEntryPixmapAlphaTest
                     from Tools.LoadPixmap import LoadPixmap
@@ -82,8 +96,8 @@ class WebcamSelection(Screen):
                     if os.path.isfile(path):
                         pix = LoadPixmap(path=path)
                         if pix is not None:
-                            fw = max(12, int(36*scale))
-                            fh = max(8, int(24*scale))
+                            fw = max(12, int((50 if wqhd else 36)*scale))
+                            fh = max(8, int((33 if wqhd else 24)*scale))
                             row.append(MultiContentEntryPixmapAlphaTest(pos=(10, (self._menu_row-fh)//2), size=(fw, fh), png=pix, flags=1))
                 except Exception:
                     pass
@@ -91,6 +105,7 @@ class WebcamSelection(Screen):
             rows.append(row)
         self['list'] = MenuList(rows, True, eListboxPythonMultiContent)
         self.apply_menu_font()
+        self.onLayoutFinish.append(self.apply_menu_font)
         actions = {'ok': self.choose, 'green': self.choose, 'cancel': self.close, 'red': self.close}
         if extra_actions: actions.update(extra_actions)
         if help_items:
@@ -163,12 +178,12 @@ class WebcamViewer(Screen):
         iw = min(w-2*margin, (h-top-3*line-margin)*16//9)
         iw -= iw%16; ih = iw*9//16
         help_items = [('red', tr('Favorite')), ('green', tr('Refresh')), ('yellow', tr('Slideshow')), ('blue', tr('Interval'))]
-        self.skin = ('<screen name="SpeedyWebcam" position="center,center" size="%d,%d" flags="wfNoBorder" backgroundColor="#000000">'
+        self.skin = ('<screen name="SpeedyWebcam" position="0,0" size="%d,%d" flags="wfNoBorder" backgroundColor="#00000000">'
                      '<widget name="picture" position="%d,%d" size="%d,%d"/>'
-                     '<widget name="heading" position="%d,5" size="%d,%d" font="Bold;%d"/>'
-                     '<widget name="status" position="%d,%d" size="%d,%d" font="Bold;%d"/>'
-                     '<widget name="source" position="%d,%d" size="%d,%d" font="Bold;%d"/>%s</screen>') % (
-                         w,h,(w-iw)//2,top,iw,ih,margin,w-2*margin,top-5,max(24,int(48*scale)),
+                     '<widget name="heading" position="%d,0" size="%d,%d" font="Bold;%d" backgroundColor="#00000000" foregroundColor="#00ffffff" transparent="0" valign="center"/>'
+                     '<widget name="status" position="%d,%d" size="%d,%d" font="Bold;%d" backgroundColor="#00000000" foregroundColor="#00ffffff" transparent="0" valign="center"/>'
+                     '<widget name="source" position="%d,%d" size="%d,%d" font="Bold;%d" backgroundColor="#00000000" foregroundColor="#00ffffff" transparent="0" valign="center"/>%s</screen>') % (
+                         w,h,(w-iw)//2,top,iw,ih,margin,w-2*margin,top,max(24,int(48*scale)),
                          margin,top+ih,w-2*margin,line,max(18,int(34*scale)),
                          margin,top+ih+line,w-2*margin,line,max(16,int(30*scale)), color_footer(help_items, margin, top+ih+2*line, w-2*margin, line, max(14,int(24*scale))))
         Screen.__init__(self,session)
@@ -225,7 +240,7 @@ class WebcamViewer(Screen):
         t=threading.Thread(target=self.worker); t.daemon=True; t.start()
     def worker(self):
         try:
-            response=urlopen(Request(self.cam['url'],headers={'User-Agent':'speedy_TheWeather/2.1.8'}),timeout=12)
+            response=urlopen(Request(self.cam['url'],headers={'User-Agent':'speedy_TheWeather/2.2.0'}),timeout=12)
             try: data=response.read(2*1024*1024+1)
             finally: response.close()
             if len(data)>2*1024*1024 or not data.startswith(b'\xff\xd8'): raise ValueError('JPEG')
