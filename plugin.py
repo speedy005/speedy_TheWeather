@@ -1504,7 +1504,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.1.7'
+version = '2.2.0'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
