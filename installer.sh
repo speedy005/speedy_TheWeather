@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.1.7
+# Version: 2.1.9
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.1.7"
+VERSION="2.1.9"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,7 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+• Added worldwide webcams with country flags, favorites and HLS/MP4 video support.
 • Added configurable plugin layout resolution: Auto, HD, FHD and WQHD, with automatic scaling to the receiver display resolution.
 • Fixed automatic weather background selection so it better matches the current weather description, including changeable conditions with possible fog.
 • Fixed language files and PO/MO file names.
@@ -98,6 +99,7 @@ changelog_EN='
 '
 
 changelog_DE='
+• Weltweite Webcams mit Länderflaggen, Favoriten und HLS-/MP4-Videounterstützung hinzugefügt.
 • Einstellbare Plugin-Auflösung hinzugefügt: Auto, HD, FHD und WQHD mit automatischer Skalierung auf die Bildschirmauflösung des Receivers.
 • Automatische Wetterhintergrund-Auswahl korrigiert, damit sie besser zur aktuellen Wetterbeschreibung passt, insbesondere bei wechselhaftem Wetter mit möglichem Nebel.
 • Sprachdateien sowie PO-/MO-Dateinamen korrigiert.
@@ -124,6 +126,7 @@ changelog_DE='
 '
 
 changelog_AR='
+• تمت إضافة كاميرات ويب عالمية مع أعلام الدول والمفضلة ودعم فيديو HLS/MP4.
 • تمت إضافة إمكانية ضبط دقة عرض الإضافة: Auto وHD وFHD وWQHD، مع تحجيم تلقائي ليتناسب مع دقة شاشة جهاز الاستقبال.
 • تم إصلاح اختيار خلفية الطقس التلقائية لتتوافق بشكل أفضل مع وصف الطقس الحالي، بما في ذلك الطقس المتقلب مع احتمال وجود ضباب.
 • تم إصلاح ملفات اللغات وأسماء ملفات PO/MO.
@@ -150,6 +153,7 @@ changelog_AR='
 '
 
 changelog_CS='
+• Přidány světové webkamery s vlajkami zemí, oblíbenými položkami a podporou videa HLS/MP4.
 • Přidána možnost nastavení rozlišení zobrazení pluginu: Auto, HD, FHD a WQHD s automatickým přizpůsobením rozlišení obrazovky přijímače.
 • Opravena volba automatického pozadí počasí, aby lépe odpovídalo aktuálnímu popisu počasí, zejména při proměnlivém počasí s možnou mlhou.
 • Opraveny jazykové soubory a názvy souborů PO/MO.
@@ -176,6 +180,7 @@ changelog_CS='
 '
 
 changelog_EL='
+• Προστέθηκαν παγκόσμιες κάμερες με σημαίες χωρών, αγαπημένα και υποστήριξη βίντεο HLS/MP4.
 • Προστέθηκε δυνατότητα ρύθμισης της ανάλυσης εμφάνισης του plugin: Auto, HD, FHD και WQHD, με αυτόματη προσαρμογή στην ανάλυση της οθόνης του δέκτη.
 • Διορθώθηκε η αυτόματη επιλογή φόντου καιρού ώστε να ταιριάζει καλύτερα με την τρέχουσα περιγραφή του καιρού, ειδικά σε άστατο καιρό με πιθανή ομίχλη.
 • Διορθώθηκαν τα αρχεία γλώσσας και τα ονόματα των αρχείων PO/MO.
@@ -202,6 +207,7 @@ changelog_EL='
 '
 
 changelog_FI='
+• Lisätty maailmanlaajuiset webkamerat, maiden liput, suosikit ja HLS/MP4-videotuki.
 • Lisätty laajennuksen näytön tarkkuuden asetus: Auto, HD, FHD ja WQHD sekä automaattinen skaalaus vastaanottimen näytön tarkkuuteen.
 • Korjattu automaattisen säätaustan valintaa, jotta se vastaa paremmin nykyistä sääkuvausta, erityisesti vaihtelevassa säässä, jossa voi esiintyä sumua.
 • Kielitiedostot sekä PO/MO-tiedostojen nimet korjattu.
@@ -228,6 +234,7 @@ changelog_FI='
 '
 
 changelog_FR='
+• Ajout de webcams du monde entier avec drapeaux, favoris et prise en charge vidéo HLS/MP4.
 • Ajout du réglage de la résolution d’affichage du plugin : Auto, HD, FHD et WQHD, avec mise à l’échelle automatique selon la résolution de l’écran du récepteur.
 • Correction de la sélection automatique de l’arrière-plan météo afin qu’elle corresponde mieux à la description météo actuelle, notamment par temps variable avec un risque de brouillard.
 • Correction des fichiers de langue et des noms de fichiers PO/MO.
@@ -254,6 +261,7 @@ changelog_FR='
 '
 
 changelog_HU='
+• Világszerte elérhető webkamerák országzászlókkal, kedvencekkel és HLS/MP4 videótámogatással.
 • Hozzáadva a plugin megjelenítési felbontásának beállítása: Auto, HD, FHD és WQHD, automatikus méretezéssel a vevő képernyőfelbontásához.
 • Javítva az automatikus időjárási háttér kiválasztása, hogy jobban megfeleljen az aktuális időjárás-leírásnak, különösen változékony, esetleg ködös idő esetén.
 • Javítva a nyelvi fájlok és a PO/MO fájlnevek kezelése.
@@ -280,6 +288,7 @@ changelog_HU='
 '
 
 changelog_IT='
+• Aggiunte webcam da tutto il mondo con bandiere, preferiti e supporto video HLS/MP4.
 • Aggiunta la possibilità di configurare la risoluzione di visualizzazione del plugin: Auto, HD, FHD e WQHD, con ridimensionamento automatico in base alla risoluzione dello schermo del ricevitore.
 • Corretta la selezione automatica dello sfondo meteo affinché corrisponda meglio alla descrizione meteo attuale, soprattutto in condizioni variabili con possibile nebbia.
 • Corretti i file delle lingue e i nomi dei file PO/MO.
@@ -306,6 +315,7 @@ changelog_IT='
 '
 
 changelog_NL='
+• Wereldwijde webcams met landvlaggen, favorieten en HLS/MP4-video toegevoegd.
 • Instelbare weergaveresolutie voor de plugin toegevoegd: Auto, HD, FHD en WQHD, met automatische schaling naar de schermresolutie van de ontvanger.
 • De automatische weerachtergrondselectie is gecorrigeerd zodat deze beter aansluit bij de actuele weersbeschrijving, vooral bij wisselvallig weer met mogelijke mist.
 • Taalbestanden en PO/MO-bestandsnamen gecorrigeerd.
@@ -332,6 +342,7 @@ changelog_NL='
 '
 
 changelog_PL='
+• Dodano kamery internetowe z całego świata z flagami krajów, ulubionymi i obsługą wideo HLS/MP4.
 • Dodano możliwość ustawienia rozdzielczości wyświetlania wtyczki: Auto, HD, FHD i WQHD, z automatycznym skalowaniem do rozdzielczości ekranu odbiornika.
 • Poprawiono automatyczny wybór tła pogodowego, aby lepiej odpowiadał aktualnemu opisowi pogody, szczególnie przy zmiennej pogodzie z możliwością wystąpienia mgły.
 • Naprawiono pliki językowe oraz nazwy plików PO/MO.
@@ -358,6 +369,7 @@ changelog_PL='
 '
 
 changelog_RU='
+• Добавлены веб-камеры со всего мира с флагами стран, избранным и поддержкой видео HLS/MP4.
 • Добавлена настройка разрешения отображения плагина: Auto, HD, FHD и WQHD с автоматическим масштабированием под разрешение экрана ресивера.
 • Исправлен автоматический выбор погодного фона, чтобы он лучше соответствовал текущему описанию погоды, особенно при переменчивой погоде с возможным туманом.
 • Исправлены языковые файлы и имена файлов PO/MO.
@@ -384,6 +396,7 @@ changelog_RU='
 '
 
 changelog_SK='
+• Pridané svetové webkamery s vlajkami krajín, obľúbenými položkami a podporou videa HLS/MP4.
 • Pridaná možnosť nastavenia rozlíšenia zobrazenia pluginu: Auto, HD, FHD a WQHD s automatickým prispôsobením rozlíšeniu obrazovky prijímača.
 • Opravený automatický výber pozadia počasia, aby lepšie zodpovedal aktuálnemu opisu počasia, najmä pri premenlivom počasí s možnou hmlou.
 • Opravené jazykové súbory a názvy súborov PO/MO.
@@ -410,6 +423,7 @@ changelog_SK='
 '
 
 changelog_UA='
+• Додано вебкамери з усього світу з прапорами країн, обраним і підтримкою відео HLS/MP4.
 • Додано налаштування роздільної здатності відображення плагіна: Auto, HD, FHD та WQHD з автоматичним масштабуванням відповідно до роздільної здатності екрана приймача.
 • Виправлено автоматичний вибір погодного фону, щоб він краще відповідав поточному опису погоди, особливо за мінливої погоди з можливою імлою.
 • Виправлено мовні файли та назви файлів PO/MO.
@@ -436,6 +450,7 @@ changelog_UA='
 '
 
 changelog_ZH='
+• 添加全球网络摄像头、国家旗帜、收藏夹及 HLS/MP4 视频支持。
 • 添加插件显示分辨率设置：Auto、HD、FHD 和 WQHD，并根据接收机屏幕分辨率自动缩放。
 • 修复自动天气背景选择，使其更符合当前天气描述，尤其是天气多变且可能有雾的情况。
 • 修复语言文件以及 PO/MO 文件名。
@@ -900,8 +915,7 @@ remove_repository_files()
     find "$SOURCE_PATH" \
         -type f \
         \( \
-            -name "*.svg" \
-            -o -name "*backgrounds_auto.zip" \
+            -name "*backgrounds_auto.zip" \
         \) \
         -delete \
         2>/dev/null || true
@@ -916,6 +930,26 @@ remove_repository_files()
 ###############################################################################
 # Source validation
 ###############################################################################
+
+validate_webcam_files()
+{
+    local ROOT="$1"
+    local FILE
+    for FILE in webcams.py webcams.json; do
+        if [ ! -s "$ROOT/$FILE" ]; then
+            echo "Missing or empty webcam file: $FILE"
+            return 1
+        fi
+    done
+    if [ ! -d "$ROOT/webcam_flags" ] || ! find "$ROOT/webcam_flags" -type f -name '*.png' | grep -q .; then
+        echo "Missing webcam flags (PNG)."
+        return 1
+    fi
+    if [ -n "$PYTHON_BIN" ]; then
+        "$PYTHON_BIN" -c 'import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d,list) and d and all(isinstance(x,dict) and all(x.get(k) for k in ("country","name","url")) for x in d)' "$ROOT/webcams.json" || return 1
+    fi
+    return 0
+}
 
 validate_source()
 {
@@ -940,6 +974,8 @@ validate_source()
     if [ -d "$SOURCE_PATH/renderer" ]; then
         die "Repository renderer directory was not removed."
     fi
+
+    validate_webcam_files "$SOURCE_PATH" || die "Invalid or incomplete webcam source files."
 
     echo "Source validation successful."
 }
@@ -1048,7 +1084,7 @@ restore_auto_backgrounds()
         rm -rf "$AUTO_BACKGROUNDS_DIR"
 
         cp -a "$AUTO_BACKGROUNDS_BACKUP" "$AUTO_BACKGROUNDS_DIR" || \
-            die "Could not restore automatic backgrounds."
+            { restore_plugin; die "Could not restore automatic backgrounds."; }
 
         echo "Automatic backgrounds restored."
 
@@ -1178,6 +1214,13 @@ validate_installation()
         die "renderer directory was accidentally installed."
     fi
 
+    if ! validate_webcam_files "$PLUGINPATH"; then
+        restore_plugin
+        restore_config
+        restore_auto_backgrounds
+        die "Invalid or incomplete installed webcam files."
+    fi
+
     echo "Installation validation successful."
 }
 
@@ -1238,8 +1281,7 @@ main()
 
     validate_installation
 
-    restore_config
-
+    # Configuration is outside the plugin directory and remains untouched.
     restore_auto_backgrounds
 
     cleanup_backups
