@@ -491,10 +491,7 @@ msgid ""
 "The plugin is already up to date.\n"
 "\n"
 "Version: %s"
-msgstr ""
-"Плагін вже оновлено до останньої версії.\n"
-"\n"
-"Версія: %s"
+msgstr "Плагін вже оновлено до останньої версії.\n\nВерсія: %s"
 
 msgid "Update check failed."
 msgstr "Не вдалося перевірити наявність оновлень."
@@ -527,19 +524,13 @@ msgid ""
 "The update is being installed.\n"
 "\n"
 "Please wait."
-msgstr ""
-"Встановлюється оновлення.\n"
-"\n"
-"Будь ласка, зачекайте."
+msgstr "Встановлюється оновлення.\n\nБудь ласка, зачекайте."
 
 msgid ""
 "The update could not be installed.\n"
 "\n"
 "Please check the Internet connection and try again."
-msgstr ""
-"Не вдалося встановити оновлення.\n"
-"\n"
-"Перевірте підключення до інтернету та спробуйте знову."
+msgstr "Не вдалося встановити оновлення.\n\nПеревірте підключення до інтернету та спробуйте знову."
 
 msgid "Updating..."
 msgstr "Оновлення..."
@@ -548,10 +539,7 @@ msgid ""
 "The update has been installed successfully.\n"
 "\n"
 "Would you like to restart the Enigma2 GUI now?"
-msgstr ""
-"Оновлення успішно встановлено.\n"
-"\n"
-"Бажаєте перезапустити графічний інтерфейс Enigma2 зараз?"
+msgstr "Оновлення успішно встановлено.\n\nБажаєте перезапустити графічний інтерфейс Enigma2 зараз?"
 
 msgid "Hours"
 msgstr "Години"
@@ -1038,3 +1026,315 @@ msgstr "Оновлено: "
 
 msgid "Updated: --:--"
 msgstr "Оновлено: --:--"
+
+msgid "Install update"
+msgstr "Встановити оновлення"
+
+msgid "Federal state for holiday backgrounds:"
+msgstr "Федеральна земля для святкових фонів:"
+
+msgid "No federal state"
+msgstr "Без федеральної землі"
+
+msgid "Baden-Württemberg"
+msgstr "Баден-Вюртемберг"
+
+msgid "Bavaria"
+msgstr "Баварія"
+
+msgid "Berlin"
+msgstr "Берлін"
+
+msgid "Brandenburg"
+msgstr "Бранденбург"
+
+msgid "Bremen"
+msgstr "Бремен"
+
+msgid "Hamburg"
+msgstr "Гамбург"
+
+msgid "Hesse"
+msgstr "Гессен"
+
+msgid "Mecklenburg-Western Pomerania"
+msgstr "Мекленбург-Передня Померанія"
+
+msgid "Lower Saxony"
+msgstr "Нижня Саксонія"
+
+msgid "North Rhine-Westphalia"
+msgstr "Північний Рейн-Вестфалія"
+
+msgid "Rhineland-Palatinate"
+msgstr "Рейнланд-Пфальц"
+
+msgid "Saarland"
+msgstr "Саарланд"
+
+msgid "Saxony"
+msgstr "Саксонія"
+
+msgid "Saxony-Anhalt"
+msgstr "Саксонія-Ангальт"
+
+msgid "Schleswig-Holstein"
+msgstr "Шлезвіг-Гольштейн"
+
+msgid "Thuringia"
+msgstr "Тюрингія"
+
+# ============================================================
+# Sun and Moon times screens
+# ============================================================
+
+msgid "EXIT: Close"
+msgstr "EXIT: Закрити"
+
+msgid "Sun times"
+msgstr "Час сходу та заходу Сонця"
+
+msgid "SUN PATH"
+msgstr "ТРАЄКТОРІЯ СОНЦЯ"
+
+msgid "Selected location: %s"
+msgstr "Вибране місце: %s"
+
+msgid "Sunrise: %s"
+msgstr "Схід Сонця: %s"
+
+msgid "Sunset: %s"
+msgstr "Захід Сонця: %s"
+
+msgid "Sunset has passed"
+msgstr "Сонце вже зайшло"
+
+msgid "Day length: %s"
+msgstr "Тривалість дня: %s"
+
+msgid "Time until sunset: %s"
+msgstr "Час до заходу Сонця: %s"
+
+msgid "%d h %02d min"
+msgstr "%d год %02d хв"
+
+msgid "No solar data available for the selected location."
+msgstr "Для вибраного місця немає даних про Сонце."
+
+msgid "Moon times"
+msgstr "Час сходу та заходу Місяця"
+
+msgid "Moonrise: %s"
+msgstr "Схід Місяця: %s"
+
+msgid "Moonset: %s"
+msgstr "Захід Місяця: %s"
+
+msgid "Illumination: %d%%"
+msgstr "Освітленість: %d%%"
+
+msgid "New moon"
+msgstr "Молодик"
+
+msgid "Waxing crescent"
+msgstr "Зростаючий серп"
+
+msgid "First quarter"
+msgstr "Перша чверть"
+
+msgid "Waxing gibbous"
+msgstr "Зростаючий опуклий Місяць"
+
+msgid "Full moon"
+msgstr "Повня"
+
+msgid "Waning gibbous"
+msgstr "Спадний опуклий Місяць"
+
+msgid "Last quarter"
+msgstr "Остання чверть"
+
+msgid "Waning crescent"
+msgstr "Спадний серп"
+
+# ============================================================
+# Settings: Sun/Moon, performance and weather alerts
+# ============================================================
+
+msgid "Auto"
+msgstr "Автоматично"
+
+msgid "Ultra Low-End"
+msgstr "Дуже малопотужні пристрої"
+
+msgid "Low-End"
+msgstr "Малопотужні пристрої"
+
+msgid "15 minutes"
+msgstr "15 хвилин"
+
+msgid "30 minutes"
+msgstr "30 хвилин"
+
+msgid "60 minutes"
+msgstr "60 хвилин"
+
+msgid "120 minutes"
+msgstr "120 хвилин"
+
+msgid "Sun times (sunrise / sunset)"
+msgstr "Сонце (схід / захід)"
+
+msgid "Moon times (moonrise / moonset)"
+msgstr "Місяць (схід / захід)"
+
+msgid "Performance:"
+msgstr "Продуктивність:"
+
+msgid "Weather refresh interval:"
+msgstr "Інтервал оновлення погоди:"
+
+msgid "Weather warnings:"
+msgstr "Попередження про погоду:"
+
+msgid "Rain warning from probability:"
+msgstr "Попередження про дощ від імовірності опадів:"
+
+msgid "Sunrise / sunset backgrounds:"
+msgstr "Фони сходу та заходу Сонця:"
+
+msgid "Could not open the sun/moon color settings."
+msgstr "Не вдалося відкрити налаштування кольорів Сонця та Місяця."
+
+msgid "Sonne / Mond Farben einstellen:"
+msgstr "Налаштувати кольори Сонця / Місяця:"
+
+msgid "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."
+msgstr "Відкриває спільні налаштування кольорів для часу сходу та заходу Сонця й Місяця."
+
+msgid "Solar time - Panel background"
+msgstr "Сонце — фон панелі"
+
+msgid "Solar time - Heading"
+msgstr "Сонце — заголовок"
+
+msgid "Solar time - Text"
+msgstr "Сонце — текст"
+
+msgid "Solar time - Hint"
+msgstr "Сонце — підказка"
+
+msgid "Lunar time - Panel background"
+msgstr "Місяць — фон панелі"
+
+msgid "Lunar time - Heading"
+msgstr "Місяць — заголовок"
+
+msgid "Lunar time - Text"
+msgstr "Місяць — текст"
+
+msgid "Lunar time - Hint"
+msgstr "Місяць — підказка"
+
+msgid "Automatic (receiver resolution)"
+msgstr "Автоматично (роздільна здатність ресивера)"
+
+msgid "Plugin layout resolution:"
+msgstr "Роздільна здатність плагіна:"
+
+msgid "Rain expected soon!"
+msgstr "Незабаром очікується дощ!"
+
+msgid "Live weather cams"
+msgstr "Погодні вебкамери наживо"
+
+msgid "Open international live weather cams."
+msgstr "Відкриває міжнародні погодні вебкамери наживо."
+
+msgid "Webcam module unavailable"
+msgstr "Модуль вебкамер недоступний"
+
+msgid "Select country"
+msgstr "Вибрати країну"
+
+msgid "Select webcam"
+msgstr "Вибрати вебкамеру"
+
+msgid "Germany"
+msgstr "Німеччина"
+
+msgid "Italy"
+msgstr "Італія"
+
+msgid "Austria"
+msgstr "Австрія"
+
+msgid "Poland"
+msgstr "Польща"
+
+msgid "Turkey"
+msgstr "Туреччина"
+
+msgid "Source"
+msgstr "Джерело"
+
+msgid "Loading webcam..."
+msgstr "Завантаження вебкамери..."
+
+msgid "Webcam unavailable"
+msgstr "Вебкамера недоступна"
+
+msgid "Last updated"
+msgstr "Останнє оновлення"
+
+msgid "Green: Favorites | Blue: Refresh interval"
+msgstr "Зелена: Обране | Синя: Інтервал оновлення"
+
+msgid "No favorites yet"
+msgstr "Обраних вебкамер ще немає"
+
+msgid "Refresh interval"
+msgstr "Інтервал оновлення"
+
+msgid "Cannot save webcam settings"
+msgstr "Не вдалося зберегти налаштування вебкамер"
+
+msgid "Red: Favorite | Green: Refresh | Yellow: Slideshow | Blue: Interval"
+msgstr "Червона: Обране | Зелена: Оновити | Жовта: Слайд-шоу | Синя: Інтервал"
+
+msgid "Favorite removed"
+msgstr "Видалено з обраного"
+
+msgid "Favorite added"
+msgstr "Додано до обраного"
+
+msgid "Slideshow on"
+msgstr "Слайд-шоу увімкнено"
+
+msgid "Slideshow off"
+msgstr "Слайд-шоу вимкнено"
+
+msgid "Favorites"
+msgstr "Обране"
+
+msgid "Favorite"
+msgstr "Обране"
+
+msgid "Refresh"
+msgstr "Оновити"
+
+msgid "Slideshow"
+msgstr "Слайд-шоу"
+
+msgid "Interval"
+msgstr "Інтервал"
+
+msgid "Live stream test"
+msgstr "Тест прямої трансляції"
+
+msgid "Live stream requested"
+msgstr "Запитано пряму трансляцію"
+
+msgid "Video requested"
+msgstr "Запитано відео"
+

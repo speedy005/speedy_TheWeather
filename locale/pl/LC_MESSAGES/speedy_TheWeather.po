@@ -10,7 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Poedit-KeywordsList: _;gettext;gettext_noop;\n"
 "X-Poedit-Basepath: ../ me/..\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -491,10 +491,7 @@ msgid ""
 "The plugin is already up to date.\n"
 "\n"
 "Version: %s"
-msgstr ""
-"Wtyczka jest już aktualna.\n"
-"\n"
-"Wersja: %s"
+msgstr "Wtyczka jest już aktualna.\n\nWersja: %s"
 
 msgid "Update check failed."
 msgstr "Sprawdzanie aktualizacji nie powiodło się."
@@ -527,19 +524,13 @@ msgid ""
 "The update is being installed.\n"
 "\n"
 "Please wait."
-msgstr ""
-"Trwa instalacja aktualizacji.\n"
-"\n"
-"Proszę czekać."
+msgstr "Trwa instalacja aktualizacji.\n\nProszę czekać."
 
 msgid ""
 "The update could not be installed.\n"
 "\n"
 "Please check the Internet connection and try again."
-msgstr ""
-"Nie można zainstalować aktualizacji.\n"
-"\n"
-"Sprawdź połączenie z internetem i spróbuj ponownie."
+msgstr "Nie można zainstalować aktualizacji.\n\nSprawdź połączenie z internetem i spróbuj ponownie."
 
 msgid "Updating..."
 msgstr "Aktualizowanie..."
@@ -548,10 +539,7 @@ msgid ""
 "The update has been installed successfully.\n"
 "\n"
 "Would you like to restart the Enigma2 GUI now?"
-msgstr ""
-"Aktualizacja została pomyślnie zainstalowana.\n"
-"\n"
-"Czy chcesz teraz zrestartować interfejs Enigma2?"
+msgstr "Aktualizacja została pomyślnie zainstalowana.\n\nCzy chcesz teraz zrestartować interfejs Enigma2?"
 
 msgid "Hours"
 msgstr "Godziny"
@@ -1038,3 +1026,315 @@ msgstr "Zaktualizowano: "
 
 msgid "Updated: --:--"
 msgstr "Zaktualizowano: --:--"
+
+msgid "Install update"
+msgstr "Zainstaluj aktualizację"
+
+msgid "Federal state for holiday backgrounds:"
+msgstr "Kraj związkowy dla teł świątecznych:"
+
+msgid "No federal state"
+msgstr "Brak kraju związkowego"
+
+msgid "Baden-Württemberg"
+msgstr "Badenia-Wirtembergia"
+
+msgid "Bavaria"
+msgstr "Bawaria"
+
+msgid "Berlin"
+msgstr "Berlin"
+
+msgid "Brandenburg"
+msgstr "Brandenburgia"
+
+msgid "Bremen"
+msgstr "Brema"
+
+msgid "Hamburg"
+msgstr "Hamburg"
+
+msgid "Hesse"
+msgstr "Hesja"
+
+msgid "Mecklenburg-Western Pomerania"
+msgstr "Meklemburgia-Pomorze Przednie"
+
+msgid "Lower Saxony"
+msgstr "Dolna Saksonia"
+
+msgid "North Rhine-Westphalia"
+msgstr "Nadrenia Północna-Westfalia"
+
+msgid "Rhineland-Palatinate"
+msgstr "Nadrenia-Palatynat"
+
+msgid "Saarland"
+msgstr "Saara"
+
+msgid "Saxony"
+msgstr "Saksonia"
+
+msgid "Saxony-Anhalt"
+msgstr "Saksonia-Anhalt"
+
+msgid "Schleswig-Holstein"
+msgstr "Szlezwik-Holsztyn"
+
+msgid "Thuringia"
+msgstr "Turyngia"
+
+# ============================================================
+# Sun and Moon times screens
+# ============================================================
+
+msgid "EXIT: Close"
+msgstr "EXIT: Zamknij"
+
+msgid "Sun times"
+msgstr "Czasy wschodu i zachodu słońca"
+
+msgid "SUN PATH"
+msgstr "DROGA SŁOŃCA"
+
+msgid "Selected location: %s"
+msgstr "Wybrana lokalizacja: %s"
+
+msgid "Sunrise: %s"
+msgstr "Wschód słońca: %s"
+
+msgid "Sunset: %s"
+msgstr "Zachód słońca: %s"
+
+msgid "Sunset has passed"
+msgstr "Słońce już zaszło"
+
+msgid "Day length: %s"
+msgstr "Długość dnia: %s"
+
+msgid "Time until sunset: %s"
+msgstr "Czas do zachodu słońca: %s"
+
+msgid "%d h %02d min"
+msgstr "%d godz. %02d min"
+
+msgid "No solar data available for the selected location."
+msgstr "Brak danych o słońcu dla wybranej lokalizacji."
+
+msgid "Moon times"
+msgstr "Czasy wschodu i zachodu księżyca"
+
+msgid "Moonrise: %s"
+msgstr "Wschód księżyca: %s"
+
+msgid "Moonset: %s"
+msgstr "Zachód księżyca: %s"
+
+msgid "Illumination: %d%%"
+msgstr "Oświetlenie: %d%%"
+
+msgid "New moon"
+msgstr "Nów"
+
+msgid "Waxing crescent"
+msgstr "Przybywający sierp"
+
+msgid "First quarter"
+msgstr "Pierwsza kwadra"
+
+msgid "Waxing gibbous"
+msgstr "Przybywający księżyc garbaty"
+
+msgid "Full moon"
+msgstr "Pełnia"
+
+msgid "Waning gibbous"
+msgstr "Ubywający księżyc garbaty"
+
+msgid "Last quarter"
+msgstr "Ostatnia kwadra"
+
+msgid "Waning crescent"
+msgstr "Ubywający sierp"
+
+# ============================================================
+# Settings: Sun/Moon, performance and weather alerts
+# ============================================================
+
+msgid "Auto"
+msgstr "Automatycznie"
+
+msgid "Ultra Low-End"
+msgstr "Urządzenia o bardzo niskiej wydajności"
+
+msgid "Low-End"
+msgstr "Urządzenia o niskiej wydajności"
+
+msgid "15 minutes"
+msgstr "15 minut"
+
+msgid "30 minutes"
+msgstr "30 minut"
+
+msgid "60 minutes"
+msgstr "60 minut"
+
+msgid "120 minutes"
+msgstr "120 minut"
+
+msgid "Sun times (sunrise / sunset)"
+msgstr "Czasy słoneczne (wschód / zachód słońca)"
+
+msgid "Moon times (moonrise / moonset)"
+msgstr "Czasy księżycowe (wschód / zachód księżyca)"
+
+msgid "Performance:"
+msgstr "Wydajność:"
+
+msgid "Weather refresh interval:"
+msgstr "Interwał aktualizacji pogody:"
+
+msgid "Weather warnings:"
+msgstr "Ostrzeżenia pogodowe:"
+
+msgid "Rain warning from probability:"
+msgstr "Ostrzeżenie o deszczu od prawdopodobieństwa opadów:"
+
+msgid "Sunrise / sunset backgrounds:"
+msgstr "Tła wschodu / zachodu słońca:"
+
+msgid "Could not open the sun/moon color settings."
+msgstr "Nie udało się otworzyć ustawień kolorów słońca i księżyca."
+
+msgid "Sonne / Mond Farben einstellen:"
+msgstr "Ustaw kolory czasów słonecznych i księżycowych:"
+
+msgid "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."
+msgstr "Otwiera wspólne ustawienia kolorów czasów słonecznych i księżycowych."
+
+msgid "Solar time - Panel background"
+msgstr "Czas słoneczny - tło panelu"
+
+msgid "Solar time - Heading"
+msgstr "Czas słoneczny - nagłówek"
+
+msgid "Solar time - Text"
+msgstr "Czas słoneczny - tekst"
+
+msgid "Solar time - Hint"
+msgstr "Czas słoneczny - wskazówka"
+
+msgid "Lunar time - Panel background"
+msgstr "Czas księżycowy - tło panelu"
+
+msgid "Lunar time - Heading"
+msgstr "Czas księżycowy - nagłówek"
+
+msgid "Lunar time - Text"
+msgstr "Czas księżycowy - tekst"
+
+msgid "Lunar time - Hint"
+msgstr "Czas księżycowy - wskazówka"
+
+msgid "Automatic (receiver resolution)"
+msgstr "Automatycznie (rozdzielczość odbiornika)"
+
+msgid "Plugin layout resolution:"
+msgstr "Rozdzielczość układu wtyczki:"
+
+msgid "Rain expected soon!"
+msgstr "Wkrótce spodziewany deszcz!"
+
+msgid "Live weather cams"
+msgstr "Kamery pogodowe na żywo"
+
+msgid "Open international live weather cams."
+msgstr "Otwiera międzynarodowe kamery pogodowe na żywo."
+
+msgid "Webcam module unavailable"
+msgstr "Moduł kamer internetowych niedostępny"
+
+msgid "Select country"
+msgstr "Wybierz kraj"
+
+msgid "Select webcam"
+msgstr "Wybierz kamerę"
+
+msgid "Germany"
+msgstr "Niemcy"
+
+msgid "Italy"
+msgstr "Włochy"
+
+msgid "Austria"
+msgstr "Austria"
+
+msgid "Poland"
+msgstr "Polska"
+
+msgid "Turkey"
+msgstr "Turcja"
+
+msgid "Source"
+msgstr "Źródło"
+
+msgid "Loading webcam..."
+msgstr "Wczytywanie kamery..."
+
+msgid "Webcam unavailable"
+msgstr "Kamera niedostępna"
+
+msgid "Last updated"
+msgstr "Ostatnia aktualizacja"
+
+msgid "Green: Favorites | Blue: Refresh interval"
+msgstr "Zielony: Ulubione | Niebieski: Interwał odświeżania"
+
+msgid "No favorites yet"
+msgstr "Brak ulubionych"
+
+msgid "Refresh interval"
+msgstr "Interwał odświeżania"
+
+msgid "Cannot save webcam settings"
+msgstr "Nie można zapisać ustawień kamer"
+
+msgid "Red: Favorite | Green: Refresh | Yellow: Slideshow | Blue: Interval"
+msgstr "Czerwony: Ulubione | Zielony: Odśwież | Żółty: Pokaz slajdów | Niebieski: Interwał"
+
+msgid "Favorite removed"
+msgstr "Usunięto z ulubionych"
+
+msgid "Favorite added"
+msgstr "Dodano do ulubionych"
+
+msgid "Slideshow on"
+msgstr "Pokaz slajdów włączony"
+
+msgid "Slideshow off"
+msgstr "Pokaz slajdów wyłączony"
+
+msgid "Favorites"
+msgstr "Ulubione"
+
+msgid "Favorite"
+msgstr "Ulubione"
+
+msgid "Refresh"
+msgstr "Odśwież"
+
+msgid "Slideshow"
+msgstr "Pokaz slajdów"
+
+msgid "Interval"
+msgstr "Interwał"
+
+msgid "Live stream test"
+msgstr "Test transmisji na żywo"
+
+msgid "Live stream requested"
+msgstr "Zażądano transmisji na żywo"
+
+msgid "Video requested"
+msgstr "Zażądano wideo"
+

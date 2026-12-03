@@ -6,7 +6,7 @@ msgstr ""
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: el\n"
+"Language: el_GR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -410,10 +410,6 @@ msgstr "- Πατήστε Menu για ραντάρ βροχής"
 msgid "Appearance"
 msgstr "Εμφάνιση"
 
-# ============================================================
-# SevenDay Colors
-# ============================================================
-
 msgid "City / Location"
 msgstr "Πόλη / Τοποθεσία"
 
@@ -477,24 +473,14 @@ msgstr "Προεπιλεγμένα χρώματα"
 msgid "Save & exit"
 msgstr "Αποθήκευση & έξοδος"
 
-# ============================================================
-# Update
-# ============================================================
-
 msgid "TheWeather update"
 msgstr "Ενημέρωση TheWeather"
 
 msgid "Search for update"
 msgstr "Αναζήτηση ενημέρωσης"
 
-msgid ""
-"The plugin is already up to date.\n"
-"\n"
-"Version: %s"
-msgstr ""
-"Το πρόσθετο είναι ήδη ενημερωμένο.\n"
-"\n"
-"Έκδοση: %s"
+msgid "The plugin is already up to date.\n\nVersion: %s"
+msgstr "Το πρόσθετο είναι ήδη ενημερωμένο.\n\nΈκδοση: %s"
 
 msgid "Update check failed."
 msgstr "Ο έλεγχος ενημέρωσης απέτυχε."
@@ -523,35 +509,17 @@ msgstr "Νέα έκδοση: %s"
 msgid "Do you want to install the update?"
 msgstr "Θέλετε να εγκαταστήσετε την ενημέρωση;"
 
-msgid ""
-"The update is being installed.\n"
-"\n"
-"Please wait."
-msgstr ""
-"Γίνεται εγκατάσταση της ενημέρωσης.\n"
-"\n"
-"Παρακαλώ περιμένετε."
+msgid "The update is being installed.\n\nPlease wait."
+msgstr "Γίνεται εγκατάσταση της ενημέρωσης.\n\nΠαρακαλώ περιμένετε."
 
-msgid ""
-"The update could not be installed.\n"
-"\n"
-"Please check the Internet connection and try again."
-msgstr ""
-"Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης.\n"
-"\n"
-"Ελέγξτε τη σύνδεση στο Διαδίκτυο και προσπαθήστε ξανά."
+msgid "The update could not be installed.\n\nPlease check the Internet connection and try again."
+msgstr "Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης.\n\nΕλέγξτε τη σύνδεση στο Διαδίκτυο και προσπαθήστε ξανά."
 
 msgid "Updating..."
 msgstr "Ενημέρωση..."
 
-msgid ""
-"The update has been installed successfully.\n"
-"\n"
-"Would you like to restart the Enigma2 GUI now?"
-msgstr ""
-"Η ενημέρωση εγκαταστάθηκε επιτυχώς.\n"
-"\n"
-"Θέλετε να επανεκκινήσετε το γραφικό περιβάλλον (GUI) του Enigma2 τώρα;"
+msgid "The update has been installed successfully.\n\nWould you like to restart the Enigma2 GUI now?"
+msgstr "Η ενημέρωση εγκαταστάθηκε επιτυχώς.\n\nΘέλετε να επανεκκινήσετε το γραφικό περιβάλλον (GUI) του Enigma2 τώρα;"
 
 msgid "Hours"
 msgstr "Ώρες"
@@ -1038,3 +1006,306 @@ msgstr "Ενημερώθηκε: "
 
 msgid "Updated: --:--"
 msgstr "Ενημερώθηκε: --:--"
+
+msgid "Install update"
+msgstr "Εγκατάσταση ενημέρωσης"
+
+msgid "Federal state for holiday backgrounds:"
+msgstr "Ομόσπονδο κρατίδιο για φόντα αργιών:"
+
+msgid "No federal state"
+msgstr "Χωρίς ομόσπονδο κρατίδιο"
+
+msgid "Baden-Württemberg"
+msgstr "Βάδη-Βυρτεμβέργη"
+
+msgid "Bavaria"
+msgstr "Βαυαρία"
+
+msgid "Berlin"
+msgstr "Βερολίνο"
+
+msgid "Brandenburg"
+msgstr "Βρανδεμβούργο"
+
+msgid "Bremen"
+msgstr "Βρέμη"
+
+msgid "Hamburg"
+msgstr "Αμβούργο"
+
+msgid "Hesse"
+msgstr "Έσση"
+
+msgid "Mecklenburg-Western Pomerania"
+msgstr "Μεκλεμβούργο-Δυτική Πομερανία"
+
+msgid "Lower Saxony"
+msgstr "Κάτω Σαξονία"
+
+msgid "North Rhine-Westphalia"
+msgstr "Βόρεια Ρηνανία-Βεστφαλία"
+
+msgid "Rhineland-Palatinate"
+msgstr "Ρηνανία-Παλατινάτο"
+
+msgid "Saarland"
+msgstr "Σάαρλαντ"
+
+msgid "Saxony"
+msgstr "Σαξονία"
+
+msgid "Saxony-Anhalt"
+msgstr "Σαξονία-Άνχαλτ"
+
+msgid "Schleswig-Holstein"
+msgstr "Σλέσβιχ-Χόλσταϊν"
+
+msgid "Thuringia"
+msgstr "Θουριγγία"
+
+msgid "EXIT: Close"
+msgstr "EXIT: Κλείσιμο"
+
+msgid "Sun times"
+msgstr "Ώρες ήλιου"
+
+msgid "SUN PATH"
+msgstr "ΠΟΡΕΙΑ ΗΛΙΟΥ"
+
+msgid "Selected location: %s"
+msgstr "Επιλεγμένη τοποθεσία: %s"
+
+msgid "Sunrise: %s"
+msgstr "Ανατολή ηλίου: %s"
+
+msgid "Sunset: %s"
+msgstr "Δύση ηλίου: %s"
+
+msgid "Sunset has passed"
+msgstr "Ο ήλιος έχει ήδη δύσει"
+
+msgid "Day length: %s"
+msgstr "Διάρκεια ημέρας: %s"
+
+msgid "Time until sunset: %s"
+msgstr "Χρόνος μέχρι τη δύση: %s"
+
+msgid "%d h %02d min"
+msgstr "%d ώρες %02d λεπτά"
+
+msgid "No solar data available for the selected location."
+msgstr "Δεν υπάρχουν διαθέσιμα ηλιακά δεδομένα για την επιλεγμένη τοποθεσία."
+
+msgid "Moon times"
+msgstr "Ώρες σελήνης"
+
+msgid "Moonrise: %s"
+msgstr "Ανατολή σελήνης: %s"
+
+msgid "Moonset: %s"
+msgstr "Δύση σελήνης: %s"
+
+msgid "Illumination: %d%%"
+msgstr "Φωτισμός: %d%%"
+
+msgid "New moon"
+msgstr "Νέα σελήνη"
+
+msgid "Waxing crescent"
+msgstr "Αύξων μηνίσκος"
+
+msgid "First quarter"
+msgstr "Πρώτο τέταρτο"
+
+msgid "Waxing gibbous"
+msgstr "Αύξουσα αμφίκυρτη σελήνη"
+
+msgid "Full moon"
+msgstr "Πανσέληνος"
+
+msgid "Waning gibbous"
+msgstr "Φθίνουσα αμφίκυρτη σελήνη"
+
+msgid "Last quarter"
+msgstr "Τελευταίο τέταρτο"
+
+msgid "Waning crescent"
+msgstr "Φθίνων μηνίσκος"
+
+msgid "Auto"
+msgstr "Αυτόματα"
+
+msgid "Ultra Low-End"
+msgstr "Συσκευές πολύ χαμηλών επιδόσεων"
+
+msgid "Low-End"
+msgstr "Συσκευές χαμηλών επιδόσεων"
+
+msgid "15 minutes"
+msgstr "15 λεπτά"
+
+msgid "30 minutes"
+msgstr "30 λεπτά"
+
+msgid "60 minutes"
+msgstr "60 λεπτά"
+
+msgid "120 minutes"
+msgstr "120 λεπτά"
+
+msgid "Sun times (sunrise / sunset)"
+msgstr "Ώρες ήλιου (ανατολή / δύση)"
+
+msgid "Moon times (moonrise / moonset)"
+msgstr "Ώρες σελήνης (ανατολή / δύση)"
+
+msgid "Performance:"
+msgstr "Επιδόσεις:"
+
+msgid "Weather refresh interval:"
+msgstr "Διάστημα ενημέρωσης καιρού:"
+
+msgid "Weather warnings:"
+msgstr "Προειδοποιήσεις καιρού:"
+
+msgid "Rain warning from probability:"
+msgstr "Προειδοποίηση βροχής από πιθανότητα βροχόπτωσης:"
+
+msgid "Sunrise / sunset backgrounds:"
+msgstr "Φόντα ανατολής / δύσης ηλίου:"
+
+msgid "Could not open the sun/moon color settings."
+msgstr "Δεν ήταν δυνατό το άνοιγμα των ρυθμίσεων χρωμάτων ήλιου/σελήνης."
+
+msgid "Sonne / Mond Farben einstellen:"
+msgstr "Ρύθμιση χρωμάτων ήλιου / σελήνης:"
+
+msgid "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."
+msgstr "Ανοίγει τις κοινές ρυθμίσεις χρωμάτων για τις ώρες ήλιου και σελήνης."
+
+msgid "Solar time - Panel background"
+msgstr "Ώρες ήλιου - Φόντο πλαισίου"
+
+msgid "Solar time - Heading"
+msgstr "Ώρες ήλιου - Επικεφαλίδα"
+
+msgid "Solar time - Text"
+msgstr "Ώρες ήλιου - Κείμενο"
+
+msgid "Solar time - Hint"
+msgstr "Ώρες ήλιου - Υπόδειξη"
+
+msgid "Lunar time - Panel background"
+msgstr "Ώρες σελήνης - Φόντο πλαισίου"
+
+msgid "Lunar time - Heading"
+msgstr "Ώρες σελήνης - Επικεφαλίδα"
+
+msgid "Lunar time - Text"
+msgstr "Ώρες σελήνης - Κείμενο"
+
+msgid "Lunar time - Hint"
+msgstr "Ώρες σελήνης - Υπόδειξη"
+
+msgid "Automatic (receiver resolution)"
+msgstr "Αυτόματα (ανάλυση δέκτη)"
+
+msgid "Plugin layout resolution:"
+msgstr "Ανάλυση διάταξης πρόσθετου:"
+
+msgid "Rain expected soon!"
+msgstr "Αναμένεται βροχή σύντομα!"
+
+msgid "Live weather cams"
+msgstr "Ζωντανές κάμερες καιρού"
+
+msgid "Open international live weather cams."
+msgstr "Ανοίγει τις διεθνείς ζωντανές κάμερες καιρού."
+
+msgid "Webcam module unavailable"
+msgstr "Η μονάδα διαδικτυακών καμερών δεν είναι διαθέσιμη"
+
+msgid "Select country"
+msgstr "Επιλογή χώρας"
+
+msgid "Select webcam"
+msgstr "Επιλογή κάμερας"
+
+msgid "Germany"
+msgstr "Γερμανία"
+
+msgid "Italy"
+msgstr "Ιταλία"
+
+msgid "Austria"
+msgstr "Αυστρία"
+
+msgid "Poland"
+msgstr "Πολωνία"
+
+msgid "Turkey"
+msgstr "Τουρκία"
+
+msgid "Source"
+msgstr "Πηγή"
+
+msgid "Loading webcam..."
+msgstr "Φόρτωση κάμερας..."
+
+msgid "Webcam unavailable"
+msgstr "Η κάμερα δεν είναι διαθέσιμη"
+
+msgid "Last updated"
+msgstr "Τελευταία ενημέρωση"
+
+msgid "Green: Favorites | Blue: Refresh interval"
+msgstr "Πράσινο: Αγαπημένα | Μπλε: Διάστημα ανανέωσης"
+
+msgid "No favorites yet"
+msgstr "Δεν υπάρχουν ακόμη αγαπημένα"
+
+msgid "Refresh interval"
+msgstr "Διάστημα ανανέωσης"
+
+msgid "Cannot save webcam settings"
+msgstr "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων κάμερας"
+
+msgid "Red: Favorite | Green: Refresh | Yellow: Slideshow | Blue: Interval"
+msgstr "Κόκκινο: Αγαπημένο | Πράσινο: Ανανέωση | Κίτρινο: Παρουσίαση | Μπλε: Διάστημα"
+
+msgid "Favorite removed"
+msgstr "Το αγαπημένο αφαιρέθηκε"
+
+msgid "Favorite added"
+msgstr "Το αγαπημένο προστέθηκε"
+
+msgid "Slideshow on"
+msgstr "Παρουσίαση ενεργή"
+
+msgid "Slideshow off"
+msgstr "Παρουσίαση ανενεργή"
+
+msgid "Favorites"
+msgstr "Αγαπημένα"
+
+msgid "Favorite"
+msgstr "Αγαπημένο"
+
+msgid "Refresh"
+msgstr "Ανανέωση"
+
+msgid "Slideshow"
+msgstr "Παρουσίαση"
+
+msgid "Interval"
+msgstr "Διάστημα"
+
+msgid "Live stream test"
+msgstr "Δοκιμή ζωντανής ροής"
+
+msgid "Live stream requested"
+msgstr "Ζητήθηκε ζωντανή ροή"
+
+msgid "Video requested"
+msgstr "Ζητήθηκε βίντεο"

@@ -410,10 +410,6 @@ msgstr "- Stiskněte Menu pro dešťový radar"
 msgid "Appearance"
 msgstr "Vzhled"
 
-# ============================================================
-# SevenDay Colors
-# ============================================================
-
 msgid "City / Location"
 msgstr "Město / Místo"
 
@@ -477,10 +473,6 @@ msgstr "Výchozí barvy"
 msgid "Save & exit"
 msgstr "Uložit a ukončit"
 
-# ============================================================
-# Update
-# ============================================================
-
 msgid "TheWeather update"
 msgstr "Aktualizace TheWeather"
 
@@ -491,10 +483,7 @@ msgid ""
 "The plugin is already up to date.\n"
 "\n"
 "Version: %s"
-msgstr ""
-"Doplněk je již aktuální.\n"
-"\n"
-"Verze: %s"
+msgstr "Doplněk je již aktuální.\n\nVerze: %s"
 
 msgid "Update check failed."
 msgstr "Kontrola aktualizací selhala."
@@ -527,19 +516,13 @@ msgid ""
 "The update is being installed.\n"
 "\n"
 "Please wait."
-msgstr ""
-"Aktualizace se instaluje.\n"
-"\n"
-"Čekejte prosím."
+msgstr "Aktualizace se instaluje.\n\nČekejte prosím."
 
 msgid ""
 "The update could not be installed.\n"
 "\n"
 "Please check the Internet connection and try again."
-msgstr ""
-"Aktualizaci se nepodařilo nainstalovat.\n"
-"\n"
-"Zkontrolujte připojení k internetu a zkuste to znovu."
+msgstr "Aktualizaci se nepodařilo nainstalovat.\n\nZkontrolujte připojení k internetu a zkuste to znovu."
 
 msgid "Updating..."
 msgstr "Aktualizace..."
@@ -548,10 +531,7 @@ msgid ""
 "The update has been installed successfully.\n"
 "\n"
 "Would you like to restart the Enigma2 GUI now?"
-msgstr ""
-"Aktualizace byla úspěšně nainstalována.\n"
-"\n"
-"Chcete nyní restartovat rozhraní Enigma2?"
+msgstr "Aktualizace byla úspěšně nainstalována.\n\nChcete nyní restartovat rozhraní Enigma2?"
 
 msgid "Hours"
 msgstr "Hodiny"
@@ -1038,3 +1018,306 @@ msgstr "Aktualizováno: "
 
 msgid "Updated: --:--"
 msgstr "Aktualizováno: --:--"
+
+msgid "Install update"
+msgstr "Nainstalovat aktualizaci"
+
+msgid "Federal state for holiday backgrounds:"
+msgstr "Spolková země pro sváteční pozadí:"
+
+msgid "No federal state"
+msgstr "Žádná spolková země"
+
+msgid "Baden-Württemberg"
+msgstr "Bádensko-Württembersko"
+
+msgid "Bavaria"
+msgstr "Bavorsko"
+
+msgid "Berlin"
+msgstr "Berlín"
+
+msgid "Brandenburg"
+msgstr "Braniborsko"
+
+msgid "Bremen"
+msgstr "Brémy"
+
+msgid "Hamburg"
+msgstr "Hamburk"
+
+msgid "Hesse"
+msgstr "Hesensko"
+
+msgid "Mecklenburg-Western Pomerania"
+msgstr "Meklenbursko-Přední Pomořansko"
+
+msgid "Lower Saxony"
+msgstr "Dolní Sasko"
+
+msgid "North Rhine-Westphalia"
+msgstr "Severní Porýní-Vestfálsko"
+
+msgid "Rhineland-Palatinate"
+msgstr "Porýní-Falc"
+
+msgid "Saarland"
+msgstr "Sársko"
+
+msgid "Saxony"
+msgstr "Sasko"
+
+msgid "Saxony-Anhalt"
+msgstr "Sasko-Anhaltsko"
+
+msgid "Schleswig-Holstein"
+msgstr "Šlesvicko-Holštýnsko"
+
+msgid "Thuringia"
+msgstr "Durynsko"
+
+msgid "EXIT: Close"
+msgstr "EXIT: Zavřít"
+
+msgid "Sun times"
+msgstr "Časy Slunce"
+
+msgid "SUN PATH"
+msgstr "DRÁHA SLUNCE"
+
+msgid "Selected location: %s"
+msgstr "Vybrané místo: %s"
+
+msgid "Sunrise: %s"
+msgstr "Východ Slunce: %s"
+
+msgid "Sunset: %s"
+msgstr "Západ Slunce: %s"
+
+msgid "Sunset has passed"
+msgstr "Slunce již zapadlo"
+
+msgid "Day length: %s"
+msgstr "Délka dne: %s"
+
+msgid "Time until sunset: %s"
+msgstr "Čas do západu Slunce: %s"
+
+msgid "%d h %02d min"
+msgstr "%d h %02d min"
+
+msgid "No solar data available for the selected location."
+msgstr "Pro vybrané místo nejsou dostupné údaje o Slunci."
+
+msgid "Moon times"
+msgstr "Časy Měsíce"
+
+msgid "Moonrise: %s"
+msgstr "Východ Měsíce: %s"
+
+msgid "Moonset: %s"
+msgstr "Západ Měsíce: %s"
+
+msgid "Illumination: %d%%"
+msgstr "Osvětlení: %d%%"
+
+msgid "New moon"
+msgstr "Nov"
+
+msgid "Waxing crescent"
+msgstr "Dorůstající srpek"
+
+msgid "First quarter"
+msgstr "První čtvrť"
+
+msgid "Waxing gibbous"
+msgstr "Dorůstající Měsíc"
+
+msgid "Full moon"
+msgstr "Úplněk"
+
+msgid "Waning gibbous"
+msgstr "Ubývající Měsíc"
+
+msgid "Last quarter"
+msgstr "Poslední čtvrť"
+
+msgid "Waning crescent"
+msgstr "Ubývající srpek"
+
+msgid "Auto"
+msgstr "Automaticky"
+
+msgid "Ultra Low-End"
+msgstr "Velmi málo výkonná zařízení"
+
+msgid "Low-End"
+msgstr "Málo výkonná zařízení"
+
+msgid "15 minutes"
+msgstr "15 minut"
+
+msgid "30 minutes"
+msgstr "30 minut"
+
+msgid "60 minutes"
+msgstr "60 minut"
+
+msgid "120 minutes"
+msgstr "120 minut"
+
+msgid "Sun times (sunrise / sunset)"
+msgstr "Časy Slunce (východ / západ)"
+
+msgid "Moon times (moonrise / moonset)"
+msgstr "Časy Měsíce (východ / západ)"
+
+msgid "Performance:"
+msgstr "Výkon:"
+
+msgid "Weather refresh interval:"
+msgstr "Interval aktualizace počasí:"
+
+msgid "Weather warnings:"
+msgstr "Výstrahy před počasím:"
+
+msgid "Rain warning from probability:"
+msgstr "Výstraha před deštěm od pravděpodobnosti srážek:"
+
+msgid "Sunrise / sunset backgrounds:"
+msgstr "Pozadí pro východ / západ Slunce:"
+
+msgid "Could not open the sun/moon color settings."
+msgstr "Nastavení barev Slunce a Měsíce se nepodařilo otevřít."
+
+msgid "Sonne / Mond Farben einstellen:"
+msgstr "Nastavit barvy časů Slunce a Měsíce:"
+
+msgid "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."
+msgstr "Otevře společné nastavení barev pro časy Slunce a Měsíce."
+
+msgid "Solar time - Panel background"
+msgstr "Časy Slunce – pozadí panelu"
+
+msgid "Solar time - Heading"
+msgstr "Časy Slunce – nadpis"
+
+msgid "Solar time - Text"
+msgstr "Časy Slunce – text"
+
+msgid "Solar time - Hint"
+msgstr "Časy Slunce – nápověda"
+
+msgid "Lunar time - Panel background"
+msgstr "Časy Měsíce – pozadí panelu"
+
+msgid "Lunar time - Heading"
+msgstr "Časy Měsíce – nadpis"
+
+msgid "Lunar time - Text"
+msgstr "Časy Měsíce – text"
+
+msgid "Lunar time - Hint"
+msgstr "Časy Měsíce – nápověda"
+
+msgid "Automatic (receiver resolution)"
+msgstr "Automaticky (rozlišení přijímače)"
+
+msgid "Plugin layout resolution:"
+msgstr "Rozlišení rozhraní pluginu:"
+
+msgid "Rain expected soon!"
+msgstr "Brzy se očekává déšť!"
+
+msgid "Live weather cams"
+msgstr "Živé meteorologické kamery"
+
+msgid "Open international live weather cams."
+msgstr "Otevře mezinárodní živé meteorologické kamery."
+
+msgid "Webcam module unavailable"
+msgstr "Modul webkamer není dostupný"
+
+msgid "Select country"
+msgstr "Vybrat zemi"
+
+msgid "Select webcam"
+msgstr "Vybrat webkameru"
+
+msgid "Germany"
+msgstr "Německo"
+
+msgid "Italy"
+msgstr "Itálie"
+
+msgid "Austria"
+msgstr "Rakousko"
+
+msgid "Poland"
+msgstr "Polsko"
+
+msgid "Turkey"
+msgstr "Turecko"
+
+msgid "Source"
+msgstr "Zdroj"
+
+msgid "Loading webcam..."
+msgstr "Načítání webkamery..."
+
+msgid "Webcam unavailable"
+msgstr "Webkamera není dostupná"
+
+msgid "Last updated"
+msgstr "Poslední aktualizace"
+
+msgid "Green: Favorites | Blue: Refresh interval"
+msgstr "Zelené: Oblíbené | Modré: Interval aktualizace"
+
+msgid "No favorites yet"
+msgstr "Zatím žádné oblíbené položky"
+
+msgid "Refresh interval"
+msgstr "Interval aktualizace"
+
+msgid "Cannot save webcam settings"
+msgstr "Nastavení webkamer nelze uložit"
+
+msgid "Red: Favorite | Green: Refresh | Yellow: Slideshow | Blue: Interval"
+msgstr "Červené: Oblíbené | Zelené: Aktualizovat | Žluté: Prezentace | Modré: Interval"
+
+msgid "Favorite removed"
+msgstr "Odebráno z oblíbených"
+
+msgid "Favorite added"
+msgstr "Přidáno do oblíbených"
+
+msgid "Slideshow on"
+msgstr "Prezentace zapnuta"
+
+msgid "Slideshow off"
+msgstr "Prezentace vypnuta"
+
+msgid "Favorites"
+msgstr "Oblíbené"
+
+msgid "Favorite"
+msgstr "Oblíbená položka"
+
+msgid "Refresh"
+msgstr "Aktualizovat"
+
+msgid "Slideshow"
+msgstr "Prezentace"
+
+msgid "Interval"
+msgstr "Interval"
+
+msgid "Live stream test"
+msgstr "Test živého přenosu"
+
+msgid "Live stream requested"
+msgstr "Vyžádán živý přenos"
+
+msgid "Video requested"
+msgstr "Vyžádáno video"

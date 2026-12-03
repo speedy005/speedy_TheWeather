@@ -6,7 +6,7 @@ msgstr ""
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: nl\n"
+"Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -491,10 +491,7 @@ msgid ""
 "The plugin is already up to date.\n"
 "\n"
 "Version: %s"
-msgstr ""
-"De plugin is al up-to-date.\n"
-"\n"
-"Versie: %s"
+msgstr "De plugin is al up-to-date.\n\nVersie: %s"
 
 msgid "Update check failed."
 msgstr "Controleren op updates mislukt."
@@ -527,19 +524,13 @@ msgid ""
 "The update is being installed.\n"
 "\n"
 "Please wait."
-msgstr ""
-"De update wordt geïnstalleerd.\n"
-"\n"
-"Even geduld."
+msgstr "De update wordt geïnstalleerd.\n\nEven geduld."
 
 msgid ""
 "The update could not be installed.\n"
 "\n"
 "Please check the Internet connection and try again."
-msgstr ""
-"De update kon niet worden geïnstalleerd.\n"
-"\n"
-"Controleer de internetverbinding en probeer het opnieuw."
+msgstr "De update kon niet worden geïnstalleerd.\n\nControleer de internetverbinding en probeer het opnieuw."
 
 msgid "Updating..."
 msgstr "Bijwerken..."
@@ -548,10 +539,7 @@ msgid ""
 "The update has been installed successfully.\n"
 "\n"
 "Would you like to restart the Enigma2 GUI now?"
-msgstr ""
-"De update is met succes geïnstalleerd.\n"
-"\n"
-"Wilt u de Enigma2 GUI nu herstarten?"
+msgstr "De update is met succes geïnstalleerd.\n\nWilt u de Enigma2 GUI nu herstarten?"
 
 msgid "Hours"
 msgstr "Uur"
@@ -1038,3 +1026,315 @@ msgstr "Bijgewerkt: "
 
 msgid "Updated: --:--"
 msgstr "Bijgewerkt: --:--"
+
+msgid "Install update"
+msgstr "Update installeren"
+
+msgid "Federal state for holiday backgrounds:"
+msgstr "Deelstaat voor feestdagachtergronden:"
+
+msgid "No federal state"
+msgstr "Geen deelstaat"
+
+msgid "Baden-Württemberg"
+msgstr "Baden-Württemberg"
+
+msgid "Bavaria"
+msgstr "Beieren"
+
+msgid "Berlin"
+msgstr "Berlijn"
+
+msgid "Brandenburg"
+msgstr "Brandenburg"
+
+msgid "Bremen"
+msgstr "Bremen"
+
+msgid "Hamburg"
+msgstr "Hamburg"
+
+msgid "Hesse"
+msgstr "Hessen"
+
+msgid "Mecklenburg-Western Pomerania"
+msgstr "Mecklenburg-Voor-Pommeren"
+
+msgid "Lower Saxony"
+msgstr "Nedersaksen"
+
+msgid "North Rhine-Westphalia"
+msgstr "Noordrijn-Westfalen"
+
+msgid "Rhineland-Palatinate"
+msgstr "Rijnland-Palts"
+
+msgid "Saarland"
+msgstr "Saarland"
+
+msgid "Saxony"
+msgstr "Saksen"
+
+msgid "Saxony-Anhalt"
+msgstr "Saksen-Anhalt"
+
+msgid "Schleswig-Holstein"
+msgstr "Sleeswijk-Holstein"
+
+msgid "Thuringia"
+msgstr "Thüringen"
+
+# ============================================================
+# Sun and Moon times screens
+# ============================================================
+
+msgid "EXIT: Close"
+msgstr "EXIT: Sluiten"
+
+msgid "Sun times"
+msgstr "Zonnetijden"
+
+msgid "SUN PATH"
+msgstr "ZONNEBAAN"
+
+msgid "Selected location: %s"
+msgstr "Geselecteerde locatie: %s"
+
+msgid "Sunrise: %s"
+msgstr "Zonsopkomst: %s"
+
+msgid "Sunset: %s"
+msgstr "Zonsondergang: %s"
+
+msgid "Sunset has passed"
+msgstr "De zon is al ondergegaan"
+
+msgid "Day length: %s"
+msgstr "Daglengte: %s"
+
+msgid "Time until sunset: %s"
+msgstr "Tijd tot zonsondergang: %s"
+
+msgid "%d h %02d min"
+msgstr "%d u %02d min"
+
+msgid "No solar data available for the selected location."
+msgstr "Geen zonnegegevens beschikbaar voor de geselecteerde locatie."
+
+msgid "Moon times"
+msgstr "Maantijden"
+
+msgid "Moonrise: %s"
+msgstr "Maanopkomst: %s"
+
+msgid "Moonset: %s"
+msgstr "Maanondergang: %s"
+
+msgid "Illumination: %d%%"
+msgstr "Verlichting: %d%%"
+
+msgid "New moon"
+msgstr "Nieuwe maan"
+
+msgid "Waxing crescent"
+msgstr "Wassende maansikkel"
+
+msgid "First quarter"
+msgstr "Eerste kwartier"
+
+msgid "Waxing gibbous"
+msgstr "Wassende maan"
+
+msgid "Full moon"
+msgstr "Volle maan"
+
+msgid "Waning gibbous"
+msgstr "Afnemende maan"
+
+msgid "Last quarter"
+msgstr "Laatste kwartier"
+
+msgid "Waning crescent"
+msgstr "Afnemende maansikkel"
+
+# ============================================================
+# Settings: Sun/Moon, performance and weather alerts
+# ============================================================
+
+msgid "Auto"
+msgstr "Automatisch"
+
+msgid "Ultra Low-End"
+msgstr "Zeer trage apparaten"
+
+msgid "Low-End"
+msgstr "Trage apparaten"
+
+msgid "15 minutes"
+msgstr "15 minuten"
+
+msgid "30 minutes"
+msgstr "30 minuten"
+
+msgid "60 minutes"
+msgstr "60 minuten"
+
+msgid "120 minutes"
+msgstr "120 minuten"
+
+msgid "Sun times (sunrise / sunset)"
+msgstr "Zonnetijden (zonsopkomst / zonsondergang)"
+
+msgid "Moon times (moonrise / moonset)"
+msgstr "Maantijden (maanopkomst / maanondergang)"
+
+msgid "Performance:"
+msgstr "Prestaties:"
+
+msgid "Weather refresh interval:"
+msgstr "Interval voor weerupdates:"
+
+msgid "Weather warnings:"
+msgstr "Weerwaarschuwingen:"
+
+msgid "Rain warning from probability:"
+msgstr "Regenwaarschuwing vanaf neerslagkans:"
+
+msgid "Sunrise / sunset backgrounds:"
+msgstr "Achtergronden voor zonsopkomst / zonsondergang:"
+
+msgid "Could not open the sun/moon color settings."
+msgstr "De kleurinstellingen voor zon en maan konden niet worden geopend."
+
+msgid "Sonne / Mond Farben einstellen:"
+msgstr "Kleuren voor zon en maan instellen:"
+
+msgid "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."
+msgstr "Opent de gezamenlijke kleurinstellingen voor zonnetijden en maantijden."
+
+msgid "Solar time - Panel background"
+msgstr "Zonnetijden - Paneelachtergrond"
+
+msgid "Solar time - Heading"
+msgstr "Zonnetijden - Koptekst"
+
+msgid "Solar time - Text"
+msgstr "Zonnetijden - Tekst"
+
+msgid "Solar time - Hint"
+msgstr "Zonnetijden - Aanwijzing"
+
+msgid "Lunar time - Panel background"
+msgstr "Maantijden - Paneelachtergrond"
+
+msgid "Lunar time - Heading"
+msgstr "Maantijden - Koptekst"
+
+msgid "Lunar time - Text"
+msgstr "Maantijden - Tekst"
+
+msgid "Lunar time - Hint"
+msgstr "Maantijden - Aanwijzing"
+
+msgid "Automatic (receiver resolution)"
+msgstr "Automatisch (ontvangerresolutie)"
+
+msgid "Plugin layout resolution:"
+msgstr "Resolutie van de plug-in:"
+
+msgid "Rain expected soon!"
+msgstr "Binnenkort wordt regen verwacht!"
+
+msgid "Live weather cams"
+msgstr "Live weerwebcams"
+
+msgid "Open international live weather cams."
+msgstr "Internationale live weerwebcams openen."
+
+msgid "Webcam module unavailable"
+msgstr "Webcammodule niet beschikbaar"
+
+msgid "Select country"
+msgstr "Land selecteren"
+
+msgid "Select webcam"
+msgstr "Webcam selecteren"
+
+msgid "Germany"
+msgstr "Duitsland"
+
+msgid "Italy"
+msgstr "Italië"
+
+msgid "Austria"
+msgstr "Oostenrijk"
+
+msgid "Poland"
+msgstr "Polen"
+
+msgid "Turkey"
+msgstr "Turkije"
+
+msgid "Source"
+msgstr "Bron"
+
+msgid "Loading webcam..."
+msgstr "Webcam wordt geladen..."
+
+msgid "Webcam unavailable"
+msgstr "Webcam niet beschikbaar"
+
+msgid "Last updated"
+msgstr "Laatst bijgewerkt"
+
+msgid "Green: Favorites | Blue: Refresh interval"
+msgstr "Groen: Favorieten | Blauw: Vernieuwingsinterval"
+
+msgid "No favorites yet"
+msgstr "Nog geen favorieten"
+
+msgid "Refresh interval"
+msgstr "Vernieuwingsinterval"
+
+msgid "Cannot save webcam settings"
+msgstr "Webcaminstellingen konden niet worden opgeslagen"
+
+msgid "Red: Favorite | Green: Refresh | Yellow: Slideshow | Blue: Interval"
+msgstr "Rood: Favoriet | Groen: Vernieuwen | Geel: Diavoorstelling | Blauw: Interval"
+
+msgid "Favorite removed"
+msgstr "Favoriet verwijderd"
+
+msgid "Favorite added"
+msgstr "Favoriet toegevoegd"
+
+msgid "Slideshow on"
+msgstr "Diavoorstelling aan"
+
+msgid "Slideshow off"
+msgstr "Diavoorstelling uit"
+
+msgid "Favorites"
+msgstr "Favorieten"
+
+msgid "Favorite"
+msgstr "Favoriet"
+
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+msgid "Slideshow"
+msgstr "Diavoorstelling"
+
+msgid "Interval"
+msgstr "Interval"
+
+msgid "Live stream test"
+msgstr "Livestreamtest"
+
+msgid "Live stream requested"
+msgstr "Livestream aangevraagd"
+
+msgid "Video requested"
+msgstr "Video aangevraagd"
+

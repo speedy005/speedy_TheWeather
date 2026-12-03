@@ -491,10 +491,7 @@ msgid ""
 "The plugin is already up to date.\n"
 "\n"
 "Version: %s"
-msgstr ""
-"A bővítmény már naprakész.\n"
-"\n"
-"Verzió: %s"
+msgstr "A bővítmény már naprakész.\n\nVerzió: %s"
 
 msgid "Update check failed."
 msgstr "A frissítésellenőrzés sikertelen."
@@ -527,19 +524,13 @@ msgid ""
 "The update is being installed.\n"
 "\n"
 "Please wait."
-msgstr ""
-"A frissítés telepítése folyamatban.\n"
-"\n"
-"Kérjük, várjon."
+msgstr "A frissítés telepítése folyamatban.\n\nKérjük, várjon."
 
 msgid ""
 "The update could not be installed.\n"
 "\n"
 "Please check the Internet connection and try again."
-msgstr ""
-"A frissítést nem sikerült telepíteni.\n"
-"\n"
-"Kérjük, ellenőrizze az internetkapcsolatot, és próbálja újra."
+msgstr "A frissítést nem sikerült telepíteni.\n\nKérjük, ellenőrizze az internetkapcsolatot, és próbálja újra."
 
 msgid "Updating..."
 msgstr "Frissítés..."
@@ -548,10 +539,7 @@ msgid ""
 "The update has been installed successfully.\n"
 "\n"
 "Would you like to restart the Enigma2 GUI now?"
-msgstr ""
-"A frissítés sikeresen telepítve.\n"
-"\n"
-"Szeretné most újraindítani az Enigma2 grafikus felületét?"
+msgstr "A frissítés sikeresen telepítve.\n\nSzeretné most újraindítani az Enigma2 grafikus felületét?"
 
 msgid "Hours"
 msgstr "Órák"
@@ -1038,3 +1026,315 @@ msgstr "Frissítve: "
 
 msgid "Updated: --:--"
 msgstr "Frissítve: --:--"
+
+msgid "Install update"
+msgstr "Frissítés telepítése"
+
+msgid "Federal state for holiday backgrounds:"
+msgstr "Ünnepi hátterekhez tartomány:"
+
+msgid "No federal state"
+msgstr "Nincs tartomány"
+
+msgid "Baden-Württemberg"
+msgstr "Baden-Württemberg"
+
+msgid "Bavaria"
+msgstr "Bajorország"
+
+msgid "Berlin"
+msgstr "Berlin"
+
+msgid "Brandenburg"
+msgstr "Brandenburg"
+
+msgid "Bremen"
+msgstr "Bréma"
+
+msgid "Hamburg"
+msgstr "Hamburg"
+
+msgid "Hesse"
+msgstr "Hessen"
+
+msgid "Mecklenburg-Western Pomerania"
+msgstr "Mecklenburg-Elő-Pomeránia"
+
+msgid "Lower Saxony"
+msgstr "Alsó-Szászország"
+
+msgid "North Rhine-Westphalia"
+msgstr "Észak-Rajna-Vesztfália"
+
+msgid "Rhineland-Palatinate"
+msgstr "Rajna-vidék-Pfalz"
+
+msgid "Saarland"
+msgstr "Saar-vidék"
+
+msgid "Saxony"
+msgstr "Szászország"
+
+msgid "Saxony-Anhalt"
+msgstr "Szász-Anhalt"
+
+msgid "Schleswig-Holstein"
+msgstr "Schleswig-Holstein"
+
+msgid "Thuringia"
+msgstr "Türingia"
+
+# ============================================================
+# Sun and Moon times screens
+# ============================================================
+
+msgid "EXIT: Close"
+msgstr "EXIT: Bezárás"
+
+msgid "Sun times"
+msgstr "Napkelte és napnyugta"
+
+msgid "SUN PATH"
+msgstr "A NAP PÁLYÁJA"
+
+msgid "Selected location: %s"
+msgstr "Kiválasztott hely: %s"
+
+msgid "Sunrise: %s"
+msgstr "Napkelte: %s"
+
+msgid "Sunset: %s"
+msgstr "Napnyugta: %s"
+
+msgid "Sunset has passed"
+msgstr "A nap már lenyugodott"
+
+msgid "Day length: %s"
+msgstr "A nappal hossza: %s"
+
+msgid "Time until sunset: %s"
+msgstr "Napnyugtáig hátralévő idő: %s"
+
+msgid "%d h %02d min"
+msgstr "%d óra %02d perc"
+
+msgid "No solar data available for the selected location."
+msgstr "A kiválasztott helyhez nem érhetők el napadatok."
+
+msgid "Moon times"
+msgstr "Holdkelte és holdnyugta"
+
+msgid "Moonrise: %s"
+msgstr "Holdkelte: %s"
+
+msgid "Moonset: %s"
+msgstr "Holdnyugta: %s"
+
+msgid "Illumination: %d%%"
+msgstr "Megvilágítottság: %d%%"
+
+msgid "New moon"
+msgstr "Újhold"
+
+msgid "Waxing crescent"
+msgstr "Növekvő holdsarló"
+
+msgid "First quarter"
+msgstr "Első negyed"
+
+msgid "Waxing gibbous"
+msgstr "Növekvő hold"
+
+msgid "Full moon"
+msgstr "Telihold"
+
+msgid "Waning gibbous"
+msgstr "Fogyó hold"
+
+msgid "Last quarter"
+msgstr "Utolsó negyed"
+
+msgid "Waning crescent"
+msgstr "Fogyó holdsarló"
+
+# ============================================================
+# Settings: Sun/Moon, performance and weather alerts
+# ============================================================
+
+msgid "Auto"
+msgstr "Automatikus"
+
+msgid "Ultra Low-End"
+msgstr "Nagyon kis teljesítményű készülékek"
+
+msgid "Low-End"
+msgstr "Kis teljesítményű készülékek"
+
+msgid "15 minutes"
+msgstr "15 perc"
+
+msgid "30 minutes"
+msgstr "30 perc"
+
+msgid "60 minutes"
+msgstr "60 perc"
+
+msgid "120 minutes"
+msgstr "120 perc"
+
+msgid "Sun times (sunrise / sunset)"
+msgstr "Napadatok (napkelte / napnyugta)"
+
+msgid "Moon times (moonrise / moonset)"
+msgstr "Holdadatok (holdkelte / holdnyugta)"
+
+msgid "Performance:"
+msgstr "Teljesítmény:"
+
+msgid "Weather refresh interval:"
+msgstr "Időjárás-frissítési időköz:"
+
+msgid "Weather warnings:"
+msgstr "Időjárási figyelmeztetések:"
+
+msgid "Rain warning from probability:"
+msgstr "Esőriasztás ettől a csapadékvalószínűségtől:"
+
+msgid "Sunrise / sunset backgrounds:"
+msgstr "Napkelte / napnyugta hátterei:"
+
+msgid "Could not open the sun/moon color settings."
+msgstr "A nap- és holdadatok színbeállításai nem nyithatók meg."
+
+msgid "Sonne / Mond Farben einstellen:"
+msgstr "Nap- és holdadatok színbeállításai:"
+
+msgid "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."
+msgstr "Megnyitja a nap- és holdadatok közös színbeállításait."
+
+msgid "Solar time - Panel background"
+msgstr "Napadatok – panel háttere"
+
+msgid "Solar time - Heading"
+msgstr "Napadatok – címsor"
+
+msgid "Solar time - Text"
+msgstr "Napadatok – szöveg"
+
+msgid "Solar time - Hint"
+msgstr "Napadatok – tájékoztató szöveg"
+
+msgid "Lunar time - Panel background"
+msgstr "Holdadatok – panel háttere"
+
+msgid "Lunar time - Heading"
+msgstr "Holdadatok – címsor"
+
+msgid "Lunar time - Text"
+msgstr "Holdadatok – szöveg"
+
+msgid "Lunar time - Hint"
+msgstr "Holdadatok – tájékoztató szöveg"
+
+msgid "Automatic (receiver resolution)"
+msgstr "Automatikus (vevőkészülék felbontása)"
+
+msgid "Plugin layout resolution:"
+msgstr "Bővítmény felbontása:"
+
+msgid "Rain expected soon!"
+msgstr "Hamarosan eső várható!"
+
+msgid "Live weather cams"
+msgstr "Élő időjárási webkamerák"
+
+msgid "Open international live weather cams."
+msgstr "Megnyitja a nemzetközi élő időjárási webkamerákat."
+
+msgid "Webcam module unavailable"
+msgstr "A webkamera-modul nem érhető el"
+
+msgid "Select country"
+msgstr "Ország kiválasztása"
+
+msgid "Select webcam"
+msgstr "Webkamera kiválasztása"
+
+msgid "Germany"
+msgstr "Németország"
+
+msgid "Italy"
+msgstr "Olaszország"
+
+msgid "Austria"
+msgstr "Ausztria"
+
+msgid "Poland"
+msgstr "Lengyelország"
+
+msgid "Turkey"
+msgstr "Törökország"
+
+msgid "Source"
+msgstr "Forrás"
+
+msgid "Loading webcam..."
+msgstr "Webkamera betöltése..."
+
+msgid "Webcam unavailable"
+msgstr "A webkamera nem érhető el"
+
+msgid "Last updated"
+msgstr "Utolsó frissítés"
+
+msgid "Green: Favorites | Blue: Refresh interval"
+msgstr "Zöld: Kedvencek | Kék: Frissítési időköz"
+
+msgid "No favorites yet"
+msgstr "Még nincsenek kedvencek"
+
+msgid "Refresh interval"
+msgstr "Frissítési időköz"
+
+msgid "Cannot save webcam settings"
+msgstr "A webkamera-beállítások nem menthetők"
+
+msgid "Red: Favorite | Green: Refresh | Yellow: Slideshow | Blue: Interval"
+msgstr "Piros: Kedvenc | Zöld: Frissítés | Sárga: Diavetítés | Kék: Időköz"
+
+msgid "Favorite removed"
+msgstr "Kedvenc eltávolítva"
+
+msgid "Favorite added"
+msgstr "Kedvenc hozzáadva"
+
+msgid "Slideshow on"
+msgstr "Diavetítés bekapcsolva"
+
+msgid "Slideshow off"
+msgstr "Diavetítés kikapcsolva"
+
+msgid "Favorites"
+msgstr "Kedvencek"
+
+msgid "Favorite"
+msgstr "Kedvenc"
+
+msgid "Refresh"
+msgstr "Frissítés"
+
+msgid "Slideshow"
+msgstr "Diavetítés"
+
+msgid "Interval"
+msgstr "Időköz"
+
+msgid "Live stream test"
+msgstr "Élő közvetítés tesztje"
+
+msgid "Live stream requested"
+msgstr "Élő közvetítés lekérve"
+
+msgid "Video requested"
+msgstr "Videó lekérve"
+

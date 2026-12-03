@@ -491,10 +491,7 @@ msgid ""
 "The plugin is already up to date.\n"
 "\n"
 "Version: %s"
-msgstr ""
-"Liitännäinen on jo ajan tasalla.\n"
-"\n"
-"Versio: %s"
+msgstr "Liitännäinen on jo ajan tasalla.\n\nVersio: %s"
 
 msgid "Update check failed."
 msgstr "Päivityksen tarkistus epäonnistui."
@@ -527,19 +524,13 @@ msgid ""
 "The update is being installed.\n"
 "\n"
 "Please wait."
-msgstr ""
-"Päivitystä asennetaan.\n"
-"\n"
-"Odota."
+msgstr "Päivitystä asennetaan.\n\nOdota."
 
 msgid ""
 "The update could not be installed.\n"
 "\n"
 "Please check the Internet connection and try again."
-msgstr ""
-"Päivitystä ei voitu asentaa.\n"
-"\n"
-"Tarkista internetyhteys ja yritä uudelleen."
+msgstr "Päivitystä ei voitu asentaa.\n\nTarkista internetyhteys ja yritä uudelleen."
 
 msgid "Updating..."
 msgstr "Päivitetään..."
@@ -548,10 +539,7 @@ msgid ""
 "The update has been installed successfully.\n"
 "\n"
 "Would you like to restart the Enigma2 GUI now?"
-msgstr ""
-"Päivitys on asennettu onnistuneesti.\n"
-"\n"
-"Haluatko käynnistää Enigma2-käyttöliittymän uudelleen nyt?"
+msgstr "Päivitys on asennettu onnistuneesti.\n\nHaluatko käynnistää Enigma2-käyttöliittymän uudelleen nyt?"
 
 msgid "Hours"
 msgstr "Tuntia"
@@ -1038,3 +1026,315 @@ msgstr "Päivitetty: "
 
 msgid "Updated: --:--"
 msgstr "Päivitetty: --:--"
+
+msgid "Install update"
+msgstr "Asenna päivitys"
+
+msgid "Federal state for holiday backgrounds:"
+msgstr "Osavaltio juhlapäivien taustakuvia varten:"
+
+msgid "No federal state"
+msgstr "Ei osavaltiota"
+
+msgid "Baden-Württemberg"
+msgstr "Baden-Württemberg"
+
+msgid "Bavaria"
+msgstr "Baijeri"
+
+msgid "Berlin"
+msgstr "Berliini"
+
+msgid "Brandenburg"
+msgstr "Brandenburg"
+
+msgid "Bremen"
+msgstr "Bremen"
+
+msgid "Hamburg"
+msgstr "Hampuri"
+
+msgid "Hesse"
+msgstr "Hessen"
+
+msgid "Mecklenburg-Western Pomerania"
+msgstr "Mecklenburg-Etu-Pommeri"
+
+msgid "Lower Saxony"
+msgstr "Ala-Saksi"
+
+msgid "North Rhine-Westphalia"
+msgstr "Nordrhein-Westfalen"
+
+msgid "Rhineland-Palatinate"
+msgstr "Rheinland-Pfalz"
+
+msgid "Saarland"
+msgstr "Saarland"
+
+msgid "Saxony"
+msgstr "Saksi"
+
+msgid "Saxony-Anhalt"
+msgstr "Saksi-Anhalt"
+
+msgid "Schleswig-Holstein"
+msgstr "Schleswig-Holstein"
+
+msgid "Thuringia"
+msgstr "Thüringen"
+
+# ============================================================
+# Sun and Moon times screens
+# ============================================================
+
+msgid "EXIT: Close"
+msgstr "EXIT: Sulje"
+
+msgid "Sun times"
+msgstr "Auringon nousu- ja laskuajat"
+
+msgid "SUN PATH"
+msgstr "AURINGON KULKU"
+
+msgid "Selected location: %s"
+msgstr "Valittu sijainti: %s"
+
+msgid "Sunrise: %s"
+msgstr "Auringonnousu: %s"
+
+msgid "Sunset: %s"
+msgstr "Auringonlasku: %s"
+
+msgid "Sunset has passed"
+msgstr "Aurinko on jo laskenut"
+
+msgid "Day length: %s"
+msgstr "Päivän pituus: %s"
+
+msgid "Time until sunset: %s"
+msgstr "Aikaa auringonlaskuun: %s"
+
+msgid "%d h %02d min"
+msgstr "%d h %02d min"
+
+msgid "No solar data available for the selected location."
+msgstr "Valitulle sijainnille ei ole saatavilla aurinkotietoja."
+
+msgid "Moon times"
+msgstr "Kuun nousu- ja laskuajat"
+
+msgid "Moonrise: %s"
+msgstr "Kuunnousu: %s"
+
+msgid "Moonset: %s"
+msgstr "Kuunlasku: %s"
+
+msgid "Illumination: %d%%"
+msgstr "Valaistus: %d%%"
+
+msgid "New moon"
+msgstr "Uusikuu"
+
+msgid "Waxing crescent"
+msgstr "Kasvava kuunsirppi"
+
+msgid "First quarter"
+msgstr "Ensimmäinen neljännes"
+
+msgid "Waxing gibbous"
+msgstr "Kasvava kupera kuu"
+
+msgid "Full moon"
+msgstr "Täysikuu"
+
+msgid "Waning gibbous"
+msgstr "Vähenevä kupera kuu"
+
+msgid "Last quarter"
+msgstr "Viimeinen neljännes"
+
+msgid "Waning crescent"
+msgstr "Vähenevä kuunsirppi"
+
+# ============================================================
+# Settings: Sun/Moon, performance and weather alerts
+# ============================================================
+
+msgid "Auto"
+msgstr "Automaattinen"
+
+msgid "Ultra Low-End"
+msgstr "Erittäin heikkotehoiset laitteet"
+
+msgid "Low-End"
+msgstr "Heikkotehoiset laitteet"
+
+msgid "15 minutes"
+msgstr "15 minuuttia"
+
+msgid "30 minutes"
+msgstr "30 minuuttia"
+
+msgid "60 minutes"
+msgstr "60 minuuttia"
+
+msgid "120 minutes"
+msgstr "120 minuuttia"
+
+msgid "Sun times (sunrise / sunset)"
+msgstr "Auringon ajat (nousu / lasku)"
+
+msgid "Moon times (moonrise / moonset)"
+msgstr "Kuun ajat (nousu / lasku)"
+
+msgid "Performance:"
+msgstr "Suorituskyky:"
+
+msgid "Weather refresh interval:"
+msgstr "Säätietojen päivitysväli:"
+
+msgid "Weather warnings:"
+msgstr "Säävaroitukset:"
+
+msgid "Rain warning from probability:"
+msgstr "Sadevaroituksen todennäköisyysraja:"
+
+msgid "Sunrise / sunset backgrounds:"
+msgstr "Auringonnousun ja -laskun taustakuvat:"
+
+msgid "Could not open the sun/moon color settings."
+msgstr "Auringon ja kuun väriasetuksia ei voitu avata."
+
+msgid "Sonne / Mond Farben einstellen:"
+msgstr "Aseta auringon ja kuun aikojen värit:"
+
+msgid "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."
+msgstr "Avaa auringon ja kuun aikojen yhteiset väriasetukset."
+
+msgid "Solar time - Panel background"
+msgstr "Auringon ajat – paneelin tausta"
+
+msgid "Solar time - Heading"
+msgstr "Auringon ajat – otsikko"
+
+msgid "Solar time - Text"
+msgstr "Auringon ajat – teksti"
+
+msgid "Solar time - Hint"
+msgstr "Auringon ajat – ohjeteksti"
+
+msgid "Lunar time - Panel background"
+msgstr "Kuun ajat – paneelin tausta"
+
+msgid "Lunar time - Heading"
+msgstr "Kuun ajat – otsikko"
+
+msgid "Lunar time - Text"
+msgstr "Kuun ajat – teksti"
+
+msgid "Lunar time - Hint"
+msgstr "Kuun ajat – ohjeteksti"
+
+msgid "Automatic (receiver resolution)"
+msgstr "Automaattinen (vastaanottimen resoluutio)"
+
+msgid "Plugin layout resolution:"
+msgstr "Lisäosan resoluutio:"
+
+msgid "Rain expected soon!"
+msgstr "Sadetta odotettavissa pian!"
+
+msgid "Live weather cams"
+msgstr "Reaaliaikaiset sääkamerat"
+
+msgid "Open international live weather cams."
+msgstr "Avaa kansainväliset reaaliaikaiset sääkamerat."
+
+msgid "Webcam module unavailable"
+msgstr "Verkkokameramoduuli ei ole käytettävissä"
+
+msgid "Select country"
+msgstr "Valitse maa"
+
+msgid "Select webcam"
+msgstr "Valitse verkkokamera"
+
+msgid "Germany"
+msgstr "Saksa"
+
+msgid "Italy"
+msgstr "Italia"
+
+msgid "Austria"
+msgstr "Itävalta"
+
+msgid "Poland"
+msgstr "Puola"
+
+msgid "Turkey"
+msgstr "Turkki"
+
+msgid "Source"
+msgstr "Lähde"
+
+msgid "Loading webcam..."
+msgstr "Ladataan verkkokameraa..."
+
+msgid "Webcam unavailable"
+msgstr "Verkkokamera ei ole käytettävissä"
+
+msgid "Last updated"
+msgstr "Viimeksi päivitetty"
+
+msgid "Green: Favorites | Blue: Refresh interval"
+msgstr "Vihreä: Suosikit | Sininen: Päivitysväli"
+
+msgid "No favorites yet"
+msgstr "Ei vielä suosikkeja"
+
+msgid "Refresh interval"
+msgstr "Päivitysväli"
+
+msgid "Cannot save webcam settings"
+msgstr "Verkkokameran asetuksia ei voitu tallentaa"
+
+msgid "Red: Favorite | Green: Refresh | Yellow: Slideshow | Blue: Interval"
+msgstr "Punainen: Suosikki | Vihreä: Päivitä | Keltainen: Diaesitys | Sininen: Väli"
+
+msgid "Favorite removed"
+msgstr "Suosikki poistettu"
+
+msgid "Favorite added"
+msgstr "Suosikki lisätty"
+
+msgid "Slideshow on"
+msgstr "Diaesitys käytössä"
+
+msgid "Slideshow off"
+msgstr "Diaesitys pois käytöstä"
+
+msgid "Favorites"
+msgstr "Suosikit"
+
+msgid "Favorite"
+msgstr "Suosikki"
+
+msgid "Refresh"
+msgstr "Päivitä"
+
+msgid "Slideshow"
+msgstr "Diaesitys"
+
+msgid "Interval"
+msgstr "Väli"
+
+msgid "Live stream test"
+msgstr "Suoran lähetyksen testi"
+
+msgid "Live stream requested"
+msgstr "Suoraa lähetystä pyydetty"
+
+msgid "Video requested"
+msgstr "Videota pyydetty"
+

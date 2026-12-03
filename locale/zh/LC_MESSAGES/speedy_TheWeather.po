@@ -491,10 +491,7 @@ msgid ""
 "The plugin is already up to date.\n"
 "\n"
 "Version: %s"
-msgstr ""
-"插件已经是最新版本。\n"
-"\n"
-"版本：%s"
+msgstr "插件已经是最新版本。\n\n版本：%s"
 
 msgid "Update check failed."
 msgstr "检查更新失败。"
@@ -527,19 +524,13 @@ msgid ""
 "The update is being installed.\n"
 "\n"
 "Please wait."
-msgstr ""
-"正在安装更新。\n"
-"\n"
-"请稍候。"
+msgstr "正在安装更新。\n\n请稍候。"
 
 msgid ""
 "The update could not be installed.\n"
 "\n"
 "Please check the Internet connection and try again."
-msgstr ""
-"无法安装更新。\n"
-"\n"
-"请检查网络连接后重试。"
+msgstr "无法安装更新。\n\n请检查网络连接后重试。"
 
 msgid "Updating..."
 msgstr "正在更新..."
@@ -548,10 +539,7 @@ msgid ""
 "The update has been installed successfully.\n"
 "\n"
 "Would you like to restart the Enigma2 GUI now?"
-msgstr ""
-"更新已成功安装。\n"
-"\n"
-"是否现在重启 Enigma2 图形界面？"
+msgstr "更新已成功安装。\n\n是否现在重启 Enigma2 图形界面？"
 
 msgid "Hours"
 msgstr "小时"
@@ -796,8 +784,8 @@ msgstr "[找到] 压缩包中的自动 JPG 文件：%s"
 msgid "[FOUND] EXTRA JPG files in ZIP: %s"
 msgstr "[找到] 压缩包中的额外 JPG 文件：%s"
 
-msgid "[ERROR] No AUTO JPG files found inZIP!"
-msgstr "[错误] 在压缩包中未找到自动 JPG 文件！"
+msgid "[ERROR] No AUTO JPG files found in ZIP!"
+msgstr "[错误] ZIP 压缩包中未找到 AUTO JPG 文件！"
 
 msgid "No AUTO files found"
 msgstr "未找到自动文件"
@@ -1038,3 +1026,315 @@ msgstr "更新时间："
 
 msgid "Updated: --:--"
 msgstr "更新时间：--:--"
+
+msgid "Install update"
+msgstr "安装更新"
+
+msgid "Federal state for holiday backgrounds:"
+msgstr "节日背景适用的联邦州："
+
+msgid "No federal state"
+msgstr "不选择联邦州"
+
+msgid "Baden-Württemberg"
+msgstr "巴登-符腾堡州"
+
+msgid "Bavaria"
+msgstr "巴伐利亚州"
+
+msgid "Berlin"
+msgstr "柏林"
+
+msgid "Brandenburg"
+msgstr "勃兰登堡州"
+
+msgid "Bremen"
+msgstr "不来梅"
+
+msgid "Hamburg"
+msgstr "汉堡"
+
+msgid "Hesse"
+msgstr "黑森州"
+
+msgid "Mecklenburg-Western Pomerania"
+msgstr "梅克伦堡-前波美拉尼亚州"
+
+msgid "Lower Saxony"
+msgstr "下萨克森州"
+
+msgid "North Rhine-Westphalia"
+msgstr "北莱茵-威斯特法伦州"
+
+msgid "Rhineland-Palatinate"
+msgstr "莱茵兰-普法尔茨州"
+
+msgid "Saarland"
+msgstr "萨尔州"
+
+msgid "Saxony"
+msgstr "萨克森州"
+
+msgid "Saxony-Anhalt"
+msgstr "萨克森-安哈尔特州"
+
+msgid "Schleswig-Holstein"
+msgstr "石勒苏益格-荷尔斯泰因州"
+
+msgid "Thuringia"
+msgstr "图林根州"
+
+# ============================================================
+# Sun and Moon times screens
+# ============================================================
+
+msgid "EXIT: Close"
+msgstr "EXIT：关闭"
+
+msgid "Sun times"
+msgstr "日出日落时间"
+
+msgid "SUN PATH"
+msgstr "太阳运行轨迹"
+
+msgid "Selected location: %s"
+msgstr "所选地点：%s"
+
+msgid "Sunrise: %s"
+msgstr "日出：%s"
+
+msgid "Sunset: %s"
+msgstr "日落：%s"
+
+msgid "Sunset has passed"
+msgstr "太阳已落山"
+
+msgid "Day length: %s"
+msgstr "白昼时长：%s"
+
+msgid "Time until sunset: %s"
+msgstr "距离日落还有：%s"
+
+msgid "%d h %02d min"
+msgstr "%d 小时 %02d 分钟"
+
+msgid "No solar data available for the selected location."
+msgstr "所选地点暂无太阳数据。"
+
+msgid "Moon times"
+msgstr "月出月落时间"
+
+msgid "Moonrise: %s"
+msgstr "月出：%s"
+
+msgid "Moonset: %s"
+msgstr "月落：%s"
+
+msgid "Illumination: %d%%"
+msgstr "照亮比例：%d%%"
+
+msgid "New moon"
+msgstr "新月"
+
+msgid "Waxing crescent"
+msgstr "娥眉月（渐盈）"
+
+msgid "First quarter"
+msgstr "上弦月"
+
+msgid "Waxing gibbous"
+msgstr "盈凸月"
+
+msgid "Full moon"
+msgstr "满月"
+
+msgid "Waning gibbous"
+msgstr "亏凸月"
+
+msgid "Last quarter"
+msgstr "下弦月"
+
+msgid "Waning crescent"
+msgstr "残月"
+
+# ============================================================
+# Settings: Sun/Moon, performance and weather alerts
+# ============================================================
+
+msgid "Auto"
+msgstr "自动"
+
+msgid "Ultra Low-End"
+msgstr "超低性能设备"
+
+msgid "Low-End"
+msgstr "低性能设备"
+
+msgid "15 minutes"
+msgstr "15 分钟"
+
+msgid "30 minutes"
+msgstr "30 分钟"
+
+msgid "60 minutes"
+msgstr "60 分钟"
+
+msgid "120 minutes"
+msgstr "120 分钟"
+
+msgid "Sun times (sunrise / sunset)"
+msgstr "太阳时间（日出 / 日落）"
+
+msgid "Moon times (moonrise / moonset)"
+msgstr "月亮时间（月出 / 月落）"
+
+msgid "Performance:"
+msgstr "性能："
+
+msgid "Weather refresh interval:"
+msgstr "天气刷新间隔："
+
+msgid "Weather warnings:"
+msgstr "天气预警："
+
+msgid "Rain warning from probability:"
+msgstr "降雨预警概率阈值："
+
+msgid "Sunrise / sunset backgrounds:"
+msgstr "日出 / 日落背景："
+
+msgid "Could not open the sun/moon color settings."
+msgstr "无法打开太阳和月亮颜色设置。"
+
+msgid "Sonne / Mond Farben einstellen:"
+msgstr "设置太阳 / 月亮颜色："
+
+msgid "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."
+msgstr "打开太阳和月亮时间的共用颜色设置。"
+
+msgid "Solar time - Panel background"
+msgstr "太阳时间 - 面板背景"
+
+msgid "Solar time - Heading"
+msgstr "太阳时间 - 标题"
+
+msgid "Solar time - Text"
+msgstr "太阳时间 - 文本"
+
+msgid "Solar time - Hint"
+msgstr "太阳时间 - 提示"
+
+msgid "Lunar time - Panel background"
+msgstr "月亮时间 - 面板背景"
+
+msgid "Lunar time - Heading"
+msgstr "月亮时间 - 标题"
+
+msgid "Lunar time - Text"
+msgstr "月亮时间 - 文本"
+
+msgid "Lunar time - Hint"
+msgstr "月亮时间 - 提示"
+
+msgid "Automatic (receiver resolution)"
+msgstr "自动（接收机分辨率）"
+
+msgid "Plugin layout resolution:"
+msgstr "插件界面分辨率："
+
+msgid "Rain expected soon!"
+msgstr "预计即将降雨！"
+
+msgid "Live weather cams"
+msgstr "实时天气摄像头"
+
+msgid "Open international live weather cams."
+msgstr "打开全球实时天气摄像头。"
+
+msgid "Webcam module unavailable"
+msgstr "网络摄像头模块不可用"
+
+msgid "Select country"
+msgstr "选择国家"
+
+msgid "Select webcam"
+msgstr "选择摄像头"
+
+msgid "Germany"
+msgstr "德国"
+
+msgid "Italy"
+msgstr "意大利"
+
+msgid "Austria"
+msgstr "奥地利"
+
+msgid "Poland"
+msgstr "波兰"
+
+msgid "Turkey"
+msgstr "土耳其"
+
+msgid "Source"
+msgstr "来源"
+
+msgid "Loading webcam..."
+msgstr "正在加载摄像头..."
+
+msgid "Webcam unavailable"
+msgstr "摄像头不可用"
+
+msgid "Last updated"
+msgstr "最后更新"
+
+msgid "Green: Favorites | Blue: Refresh interval"
+msgstr "绿键：收藏夹 | 蓝键：刷新间隔"
+
+msgid "No favorites yet"
+msgstr "暂无收藏"
+
+msgid "Refresh interval"
+msgstr "刷新间隔"
+
+msgid "Cannot save webcam settings"
+msgstr "无法保存摄像头设置"
+
+msgid "Red: Favorite | Green: Refresh | Yellow: Slideshow | Blue: Interval"
+msgstr "红键：收藏 | 绿键：刷新 | 黄键：幻灯片播放 | 蓝键：间隔"
+
+msgid "Favorite removed"
+msgstr "已取消收藏"
+
+msgid "Favorite added"
+msgstr "已添加收藏"
+
+msgid "Slideshow on"
+msgstr "幻灯片播放已开启"
+
+msgid "Slideshow off"
+msgstr "幻灯片播放已关闭"
+
+msgid "Favorites"
+msgstr "收藏夹"
+
+msgid "Favorite"
+msgstr "收藏"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Slideshow"
+msgstr "幻灯片播放"
+
+msgid "Interval"
+msgstr "间隔"
+
+msgid "Live stream test"
+msgstr "直播流测试"
+
+msgid "Live stream requested"
+msgstr "已请求直播流"
+
+msgid "Video requested"
+msgstr "已请求视频"
+

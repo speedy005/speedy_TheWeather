@@ -491,10 +491,7 @@ msgid ""
 "The plugin is already up to date.\n"
 "\n"
 "Version: %s"
-msgstr ""
-"المكون الإضافي مُحدث بالفعل.\n"
-"\n"
-"الإصدار: %s"
+msgstr "المكون الإضافي مُحدث بالفعل.\n\nالإصدار: %s"
 
 msgid "Update check failed."
 msgstr "فشل التحقق من التحديث."
@@ -527,19 +524,13 @@ msgid ""
 "The update is being installed.\n"
 "\n"
 "Please wait."
-msgstr ""
-"جاري تثبيت التحديث.\n"
-"\n"
-"يرجى الانتظار."
+msgstr "جاري تثبيت التحديث.\n\nيرجى الانتظار."
 
 msgid ""
 "The update could not be installed.\n"
 "\n"
 "Please check the Internet connection and try again."
-msgstr ""
-"تعذر تثبيت التحديث.\n"
-"\n"
-"يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى."
+msgstr "تعذر تثبيت التحديث.\n\nيرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى."
 
 msgid "Updating..."
 msgstr "جاري التحديث..."
@@ -548,10 +539,7 @@ msgid ""
 "The update has been installed successfully.\n"
 "\n"
 "Would you like to restart the Enigma2 GUI now?"
-msgstr ""
-"تم تثبيت التحديث بنجاح.\n"
-"\n"
-"هل تريد إعادة تشغيل واجهة Enigma2 الآن؟"
+msgstr "تم تثبيت التحديث بنجاح.\n\nهل تريد إعادة تشغيل واجهة Enigma2 الآن؟"
 
 msgid "Hours"
 msgstr "الساعات"
@@ -1038,3 +1026,315 @@ msgstr "تم التحديث: "
 
 msgid "Updated: --:--"
 msgstr "تم التحديث: --:--"
+
+msgid "Install update"
+msgstr "تثبيت التحديث"
+
+msgid "Federal state for holiday backgrounds:"
+msgstr "الولاية الاتحادية لخلفيات العطلات الرسمية:"
+
+msgid "No federal state"
+msgstr "بدون ولاية اتحادية"
+
+msgid "Baden-Württemberg"
+msgstr "بادن فورتمبيرغ"
+
+msgid "Bavaria"
+msgstr "بافاريا"
+
+msgid "Berlin"
+msgstr "برلين"
+
+msgid "Brandenburg"
+msgstr "براندنبورغ"
+
+msgid "Bremen"
+msgstr "بريمن"
+
+msgid "Hamburg"
+msgstr "هامبورغ"
+
+msgid "Hesse"
+msgstr "هيسن"
+
+msgid "Mecklenburg-Western Pomerania"
+msgstr "مكلنبورغ فوربومرن"
+
+msgid "Lower Saxony"
+msgstr "ساكسونيا السفلى"
+
+msgid "North Rhine-Westphalia"
+msgstr "شمال الراين وستفاليا"
+
+msgid "Rhineland-Palatinate"
+msgstr "راينلاند بالاتينات"
+
+msgid "Saarland"
+msgstr "سارلاند"
+
+msgid "Saxony"
+msgstr "ساكسونيا"
+
+msgid "Saxony-Anhalt"
+msgstr "ساكسونيا أنهالت"
+
+msgid "Schleswig-Holstein"
+msgstr "شليسفيغ هولشتاين"
+
+msgid "Thuringia"
+msgstr "تورينغن"
+
+# ============================================================
+# Sun and Moon times screens
+# ============================================================
+
+msgid "EXIT: Close"
+msgstr "EXIT: إغلاق"
+
+msgid "Sun times"
+msgstr "أوقات الشمس"
+
+msgid "SUN PATH"
+msgstr "مسار الشمس"
+
+msgid "Selected location: %s"
+msgstr "الموقع المحدد: %s"
+
+msgid "Sunrise: %s"
+msgstr "شروق الشمس: %s"
+
+msgid "Sunset: %s"
+msgstr "غروب الشمس: %s"
+
+msgid "Sunset has passed"
+msgstr "غربت الشمس بالفعل"
+
+msgid "Day length: %s"
+msgstr "طول النهار: %s"
+
+msgid "Time until sunset: %s"
+msgstr "الوقت المتبقي حتى غروب الشمس: %s"
+
+msgid "%d h %02d min"
+msgstr "%d ساعة %02d دقيقة"
+
+msgid "No solar data available for the selected location."
+msgstr "لا تتوفر بيانات الشمس للموقع المحدد."
+
+msgid "Moon times"
+msgstr "أوقات القمر"
+
+msgid "Moonrise: %s"
+msgstr "طلوع القمر: %s"
+
+msgid "Moonset: %s"
+msgstr "غروب القمر: %s"
+
+msgid "Illumination: %d%%"
+msgstr "الإضاءة: %d%%"
+
+msgid "New moon"
+msgstr "المحاق"
+
+msgid "Waxing crescent"
+msgstr "الهلال المتزايد"
+
+msgid "First quarter"
+msgstr "التربيع الأول"
+
+msgid "Waxing gibbous"
+msgstr "الأحدب المتزايد"
+
+msgid "Full moon"
+msgstr "البدر"
+
+msgid "Waning gibbous"
+msgstr "الأحدب المتناقص"
+
+msgid "Last quarter"
+msgstr "التربيع الأخير"
+
+msgid "Waning crescent"
+msgstr "الهلال المتناقص"
+
+# ============================================================
+# Settings: Sun/Moon, performance and weather alerts
+# ============================================================
+
+msgid "Auto"
+msgstr "تلقائي"
+
+msgid "Ultra Low-End"
+msgstr "أجهزة ذات أداء منخفض جدًا"
+
+msgid "Low-End"
+msgstr "أجهزة ذات أداء منخفض"
+
+msgid "15 minutes"
+msgstr "15 دقيقة"
+
+msgid "30 minutes"
+msgstr "30 دقيقة"
+
+msgid "60 minutes"
+msgstr "60 دقيقة"
+
+msgid "120 minutes"
+msgstr "120 دقيقة"
+
+msgid "Sun times (sunrise / sunset)"
+msgstr "أوقات الشمس (الشروق / الغروب)"
+
+msgid "Moon times (moonrise / moonset)"
+msgstr "أوقات القمر (الطلوع / الغروب)"
+
+msgid "Performance:"
+msgstr "الأداء:"
+
+msgid "Weather refresh interval:"
+msgstr "الفاصل الزمني لتحديث الطقس:"
+
+msgid "Weather warnings:"
+msgstr "تحذيرات الطقس:"
+
+msgid "Rain warning from probability:"
+msgstr "تحذير المطر بدءًا من احتمال الهطول:"
+
+msgid "Sunrise / sunset backgrounds:"
+msgstr "خلفيات شروق الشمس / غروب الشمس:"
+
+msgid "Could not open the sun/moon color settings."
+msgstr "تعذر فتح إعدادات ألوان الشمس والقمر."
+
+msgid "Sonne / Mond Farben einstellen:"
+msgstr "ضبط ألوان أوقات الشمس والقمر:"
+
+msgid "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."
+msgstr "يفتح إعدادات الألوان المشتركة لأوقات الشمس والقمر."
+
+msgid "Solar time - Panel background"
+msgstr "أوقات الشمس - خلفية اللوحة"
+
+msgid "Solar time - Heading"
+msgstr "أوقات الشمس - العنوان"
+
+msgid "Solar time - Text"
+msgstr "أوقات الشمس - النص"
+
+msgid "Solar time - Hint"
+msgstr "أوقات الشمس - نص التلميح"
+
+msgid "Lunar time - Panel background"
+msgstr "أوقات القمر - خلفية اللوحة"
+
+msgid "Lunar time - Heading"
+msgstr "أوقات القمر - العنوان"
+
+msgid "Lunar time - Text"
+msgstr "أوقات القمر - النص"
+
+msgid "Lunar time - Hint"
+msgstr "أوقات القمر - نص التلميح"
+
+msgid "Automatic (receiver resolution)"
+msgstr "تلقائي (دقة جهاز الاستقبال)"
+
+msgid "Plugin layout resolution:"
+msgstr "دقة واجهة الإضافة:"
+
+msgid "Rain expected soon!"
+msgstr "من المتوقع هطول المطر قريبًا!"
+
+msgid "Live weather cams"
+msgstr "كاميرات الطقس المباشرة"
+
+msgid "Open international live weather cams."
+msgstr "يفتح كاميرات الطقس المباشرة حول العالم."
+
+msgid "Webcam module unavailable"
+msgstr "وحدة كاميرات الويب غير متوفرة"
+
+msgid "Select country"
+msgstr "اختر البلد"
+
+msgid "Select webcam"
+msgstr "اختر كاميرا الويب"
+
+msgid "Germany"
+msgstr "ألمانيا"
+
+msgid "Italy"
+msgstr "إيطاليا"
+
+msgid "Austria"
+msgstr "النمسا"
+
+msgid "Poland"
+msgstr "بولندا"
+
+msgid "Turkey"
+msgstr "تركيا"
+
+msgid "Source"
+msgstr "المصدر"
+
+msgid "Loading webcam..."
+msgstr "جارٍ تحميل كاميرا الويب..."
+
+msgid "Webcam unavailable"
+msgstr "كاميرا الويب غير متوفرة"
+
+msgid "Last updated"
+msgstr "آخر تحديث"
+
+msgid "Green: Favorites | Blue: Refresh interval"
+msgstr "الأخضر: المفضلة | الأزرق: الفاصل الزمني للتحديث"
+
+msgid "No favorites yet"
+msgstr "لا توجد مفضلات بعد"
+
+msgid "Refresh interval"
+msgstr "الفاصل الزمني للتحديث"
+
+msgid "Cannot save webcam settings"
+msgstr "تعذر حفظ إعدادات كاميرا الويب"
+
+msgid "Red: Favorite | Green: Refresh | Yellow: Slideshow | Blue: Interval"
+msgstr "الأحمر: المفضلة | الأخضر: تحديث | الأصفر: عرض الشرائح | الأزرق: الفاصل الزمني"
+
+msgid "Favorite removed"
+msgstr "تمت الإزالة من المفضلة"
+
+msgid "Favorite added"
+msgstr "تمت الإضافة إلى المفضلة"
+
+msgid "Slideshow on"
+msgstr "عرض الشرائح قيد التشغيل"
+
+msgid "Slideshow off"
+msgstr "عرض الشرائح متوقف"
+
+msgid "Favorites"
+msgstr "المفضلة"
+
+msgid "Favorite"
+msgstr "مفضل"
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Slideshow"
+msgstr "عرض الشرائح"
+
+msgid "Interval"
+msgstr "الفاصل الزمني"
+
+msgid "Live stream test"
+msgstr "اختبار البث المباشر"
+
+msgid "Live stream requested"
+msgstr "تم طلب البث المباشر"
+
+msgid "Video requested"
+msgstr "تم طلب الفيديو"
+

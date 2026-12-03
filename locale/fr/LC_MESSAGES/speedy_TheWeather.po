@@ -410,10 +410,6 @@ msgstr "- Appuyez sur Menu pour le radar de pluie"
 msgid "Appearance"
 msgstr "Apparence"
 
-# ============================================================
-# SevenDay Colors
-# ============================================================
-
 msgid "City / Location"
 msgstr "Ville / Emplacement"
 
@@ -477,10 +473,6 @@ msgstr "Couleurs par défaut"
 msgid "Save & exit"
 msgstr "Enregistrer et quitter"
 
-# ============================================================
-# Update
-# ============================================================
-
 msgid "TheWeather update"
 msgstr "Mise à jour de TheWeather"
 
@@ -491,10 +483,7 @@ msgid ""
 "The plugin is already up to date.\n"
 "\n"
 "Version: %s"
-msgstr ""
-"Le plugin est déjà à jour.\n"
-"\n"
-"Version : %s"
+msgstr "Le plugin est déjà à jour.\n\nVersion : %s"
 
 msgid "Update check failed."
 msgstr "Échec de la vérification des mises à jour."
@@ -527,19 +516,13 @@ msgid ""
 "The update is being installed.\n"
 "\n"
 "Please wait."
-msgstr ""
-"La mise à jour est en cours d'installation.\n"
-"\n"
-"Veuillez patienter."
+msgstr "La mise à jour est en cours d'installation.\n\nVeuillez patienter."
 
 msgid ""
 "The update could not be installed.\n"
 "\n"
 "Please check the Internet connection and try again."
-msgstr ""
-"La mise à jour n'a pas pu être installée.\n"
-"\n"
-"Veuillez vérifier la connexion Internet et réessayer."
+msgstr "La mise à jour n'a pas pu être installée.\n\nVeuillez vérifier la connexion Internet et réessayer."
 
 msgid "Updating..."
 msgstr "Mise à jour en cours..."
@@ -548,10 +531,7 @@ msgid ""
 "The update has been installed successfully.\n"
 "\n"
 "Would you like to restart the Enigma2 GUI now?"
-msgstr ""
-"La mise à jour a été installée avec succès.\n"
-"\n"
-"Souhaitez-vous redémarrer l'interface Enigma2 maintenant ?"
+msgstr "La mise à jour a été installée avec succès.\n\nSouhaitez-vous redémarrer l'interface Enigma2 maintenant ?"
 
 msgid "Hours"
 msgstr "Heures"
@@ -1038,3 +1018,306 @@ msgstr "Mis à jour : "
 
 msgid "Updated: --:--"
 msgstr "Mis à jour : --:--"
+
+msgid "Install update"
+msgstr "Installer la mise à jour"
+
+msgid "Federal state for holiday backgrounds:"
+msgstr "Land pour les arrière-plans des jours fériés :"
+
+msgid "No federal state"
+msgstr "Aucun Land"
+
+msgid "Baden-Württemberg"
+msgstr "Bade-Wurtemberg"
+
+msgid "Bavaria"
+msgstr "Bavière"
+
+msgid "Berlin"
+msgstr "Berlin"
+
+msgid "Brandenburg"
+msgstr "Brandebourg"
+
+msgid "Bremen"
+msgstr "Brême"
+
+msgid "Hamburg"
+msgstr "Hambourg"
+
+msgid "Hesse"
+msgstr "Hesse"
+
+msgid "Mecklenburg-Western Pomerania"
+msgstr "Mecklembourg-Poméranie-Occidentale"
+
+msgid "Lower Saxony"
+msgstr "Basse-Saxe"
+
+msgid "North Rhine-Westphalia"
+msgstr "Rhénanie-du-Nord-Westphalie"
+
+msgid "Rhineland-Palatinate"
+msgstr "Rhénanie-Palatinat"
+
+msgid "Saarland"
+msgstr "Sarre"
+
+msgid "Saxony"
+msgstr "Saxe"
+
+msgid "Saxony-Anhalt"
+msgstr "Saxe-Anhalt"
+
+msgid "Schleswig-Holstein"
+msgstr "Schleswig-Holstein"
+
+msgid "Thuringia"
+msgstr "Thuringe"
+
+msgid "EXIT: Close"
+msgstr "EXIT : Fermer"
+
+msgid "Sun times"
+msgstr "Horaires du soleil"
+
+msgid "SUN PATH"
+msgstr "TRAJECTOIRE DU SOLEIL"
+
+msgid "Selected location: %s"
+msgstr "Lieu sélectionné : %s"
+
+msgid "Sunrise: %s"
+msgstr "Lever du soleil : %s"
+
+msgid "Sunset: %s"
+msgstr "Coucher du soleil : %s"
+
+msgid "Sunset has passed"
+msgstr "Le soleil est déjà couché"
+
+msgid "Day length: %s"
+msgstr "Durée du jour : %s"
+
+msgid "Time until sunset: %s"
+msgstr "Temps avant le coucher du soleil : %s"
+
+msgid "%d h %02d min"
+msgstr "%d h %02d min"
+
+msgid "No solar data available for the selected location."
+msgstr "Aucune donnée solaire disponible pour le lieu sélectionné."
+
+msgid "Moon times"
+msgstr "Horaires de la lune"
+
+msgid "Moonrise: %s"
+msgstr "Lever de la lune : %s"
+
+msgid "Moonset: %s"
+msgstr "Coucher de la lune : %s"
+
+msgid "Illumination: %d%%"
+msgstr "Illumination : %d%%"
+
+msgid "New moon"
+msgstr "Nouvelle lune"
+
+msgid "Waxing crescent"
+msgstr "Premier croissant"
+
+msgid "First quarter"
+msgstr "Premier quartier"
+
+msgid "Waxing gibbous"
+msgstr "Lune gibbeuse croissante"
+
+msgid "Full moon"
+msgstr "Pleine lune"
+
+msgid "Waning gibbous"
+msgstr "Lune gibbeuse décroissante"
+
+msgid "Last quarter"
+msgstr "Dernier quartier"
+
+msgid "Waning crescent"
+msgstr "Dernier croissant"
+
+msgid "Auto"
+msgstr "Automatique"
+
+msgid "Ultra Low-End"
+msgstr "Appareils très peu puissants"
+
+msgid "Low-End"
+msgstr "Appareils peu puissants"
+
+msgid "15 minutes"
+msgstr "15 minutes"
+
+msgid "30 minutes"
+msgstr "30 minutes"
+
+msgid "60 minutes"
+msgstr "60 minutes"
+
+msgid "120 minutes"
+msgstr "120 minutes"
+
+msgid "Sun times (sunrise / sunset)"
+msgstr "Horaires du soleil (lever / coucher)"
+
+msgid "Moon times (moonrise / moonset)"
+msgstr "Horaires de la lune (lever / coucher)"
+
+msgid "Performance:"
+msgstr "Performances :"
+
+msgid "Weather refresh interval:"
+msgstr "Intervalle d’actualisation météo :"
+
+msgid "Weather warnings:"
+msgstr "Alertes météo :"
+
+msgid "Rain warning from probability:"
+msgstr "Alerte pluie à partir de la probabilité :"
+
+msgid "Sunrise / sunset backgrounds:"
+msgstr "Arrière-plans du lever / coucher du soleil :"
+
+msgid "Could not open the sun/moon color settings."
+msgstr "Impossible d’ouvrir les paramètres de couleur du soleil et de la lune."
+
+msgid "Sonne / Mond Farben einstellen:"
+msgstr "Régler les couleurs du soleil et de la lune :"
+
+msgid "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."
+msgstr "Ouvre les paramètres de couleur communs aux horaires du soleil et de la lune."
+
+msgid "Solar time - Panel background"
+msgstr "Horaires du soleil - Fond du panneau"
+
+msgid "Solar time - Heading"
+msgstr "Horaires du soleil - Titre"
+
+msgid "Solar time - Text"
+msgstr "Horaires du soleil - Texte"
+
+msgid "Solar time - Hint"
+msgstr "Horaires du soleil - Indication"
+
+msgid "Lunar time - Panel background"
+msgstr "Horaires de la lune - Fond du panneau"
+
+msgid "Lunar time - Heading"
+msgstr "Horaires de la lune - Titre"
+
+msgid "Lunar time - Text"
+msgstr "Horaires de la lune - Texte"
+
+msgid "Lunar time - Hint"
+msgstr "Horaires de la lune - Indication"
+
+msgid "Automatic (receiver resolution)"
+msgstr "Automatique (résolution du récepteur)"
+
+msgid "Plugin layout resolution:"
+msgstr "Résolution de l’interface du plugin :"
+
+msgid "Rain expected soon!"
+msgstr "Pluie attendue prochainement !"
+
+msgid "Live weather cams"
+msgstr "Webcams météo en direct"
+
+msgid "Open international live weather cams."
+msgstr "Ouvrir les webcams météo internationales en direct."
+
+msgid "Webcam module unavailable"
+msgstr "Module webcam indisponible"
+
+msgid "Select country"
+msgstr "Sélectionner un pays"
+
+msgid "Select webcam"
+msgstr "Sélectionner une webcam"
+
+msgid "Germany"
+msgstr "Allemagne"
+
+msgid "Italy"
+msgstr "Italie"
+
+msgid "Austria"
+msgstr "Autriche"
+
+msgid "Poland"
+msgstr "Pologne"
+
+msgid "Turkey"
+msgstr "Turquie"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Loading webcam..."
+msgstr "Chargement de la webcam..."
+
+msgid "Webcam unavailable"
+msgstr "Webcam indisponible"
+
+msgid "Last updated"
+msgstr "Dernière actualisation"
+
+msgid "Green: Favorites | Blue: Refresh interval"
+msgstr "Vert : Favoris | Bleu : Intervalle d’actualisation"
+
+msgid "No favorites yet"
+msgstr "Aucun favori pour le moment"
+
+msgid "Refresh interval"
+msgstr "Intervalle d’actualisation"
+
+msgid "Cannot save webcam settings"
+msgstr "Impossible d’enregistrer les paramètres des webcams"
+
+msgid "Red: Favorite | Green: Refresh | Yellow: Slideshow | Blue: Interval"
+msgstr "Rouge : Favori | Vert : Actualiser | Jaune : Diaporama | Bleu : Intervalle"
+
+msgid "Favorite removed"
+msgstr "Favori supprimé"
+
+msgid "Favorite added"
+msgstr "Favori ajouté"
+
+msgid "Slideshow on"
+msgstr "Diaporama activé"
+
+msgid "Slideshow off"
+msgstr "Diaporama désactivé"
+
+msgid "Favorites"
+msgstr "Favoris"
+
+msgid "Favorite"
+msgstr "Favori"
+
+msgid "Refresh"
+msgstr "Actualiser"
+
+msgid "Slideshow"
+msgstr "Diaporama"
+
+msgid "Interval"
+msgstr "Intervalle"
+
+msgid "Live stream test"
+msgstr "Test du flux en direct"
+
+msgid "Live stream requested"
+msgstr "Flux en direct demandé"
+
+msgid "Video requested"
+msgstr "Vidéo demandée"

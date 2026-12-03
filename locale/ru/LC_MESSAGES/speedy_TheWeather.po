@@ -6,11 +6,11 @@ msgstr ""
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: ru\n"
+"Language: ru_RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Poedit-KeywordsList: _;gettext;gettext_noop;\n"
 "X-Poedit-Basepath: ../ me/..\n"
 "X-Poedit-SourceCharset: UTF-8\n"
@@ -65,8 +65,26 @@ msgstr "Бельгия"
 msgid "Changeable and chance of mist"
 msgstr "Переменно, возможен туман"
 
-msgid "Tip!\nPress the hidden Yellow button in the main menu to open the RainRadar.\n\nPress the hidden Green button in the main menu to change the hour interval.\n\nPress the hidden Blue button in the main menu to compare two cities.\n\nPress OK here to toggle the temperature overlay: %s"
-msgstr "Совет!\nНажмите скрытую желтую кнопку в главном меню, чтобы открыть радар осадков.\n\nНажмите скрытую зеленую кнопку в главном меню, чтобы изменить часовой интервал.\n\nНажмите скрытую синюю кнопку в главном меню, чтобы сравнить два города.\n\nНажмите здесь OK, чтобы переключить наложение температуры: %s"
+#, python-format
+msgid ""
+"Tip!\n"
+"Press the hidden Yellow button in the main menu to open the RainRadar.\n"
+"\n"
+"Press the hidden Green button in the main menu to change the hour interval.\n"
+"\n"
+"Press the hidden Blue button in the main menu to compare two cities.\n"
+"\n"
+"Press OK here to toggle the temperature overlay: %s"
+msgstr ""
+"Совет!\n"
+"Нажмите скрытую желтую кнопку в главном меню, чтобы открыть радар осадков.\n"
+"\n"
+"Нажмите скрытую зеленую кнопку в главном меню, чтобы изменить часовой "
+"интервал.\n"
+"\n"
+"Нажмите скрытую синюю кнопку в главном меню, чтобы сравнить два города.\n"
+"\n"
+"Нажмите здесь OK, чтобы переключить наложение температуры: %s"
 
 msgid "Changeable cloudy light snowfall"
 msgstr "Переменно облачно, небольшой снегопад"
@@ -296,8 +314,12 @@ msgstr "Сильный дождь!"
 msgid "Heavy storm!"
 msgstr "Сильный шторм!"
 
-msgid "Icon pack changed.\nThe plugin will restart..."
-msgstr "Пакет иконок изменен.\nПлагин перезапустится..."
+msgid ""
+"Icon pack changed.\n"
+"The plugin will restart..."
+msgstr ""
+"Пакет иконок изменен.\n"
+"Плагин перезапустится..."
 
 msgid "Loading background image, please wait..."
 msgstr "Загрузка фонового изображения, подождите..."
@@ -317,8 +339,12 @@ msgstr "Нет 2-го места"
 msgid "No info"
 msgstr "Нет информации"
 
-msgid "No saved cities found.\nFirst add cities via the location screen."
-msgstr "Сохраненные города не найдены.\nСначала добавьте города через меню мест."
+msgid ""
+"No saved cities found.\n"
+"First add cities via the location screen."
+msgstr ""
+"Сохраненные города не найдены.\n"
+"Сначала добавьте города через меню мест."
 
 msgid "Not found"
 msgstr "Не найдено"
@@ -359,8 +385,14 @@ msgstr "Очень сильный дождь!"
 msgid "Warm weather!"
 msgstr "Теплая погода!"
 
-msgid "Whoops!\nSlow or no Internet connection\nPlease try again"
-msgstr "Упс!\nМедленное или отсутствующее интернет-соединение\nПожалуйста, попробуйте снова"
+msgid ""
+"Whoops!\n"
+"Slow or no Internet connection\n"
+"Please try again"
+msgstr ""
+"Упс!\n"
+"Медленное или отсутствующее интернет-соединение\n"
+"Пожалуйста, попробуйте снова"
 
 msgid "Wind: "
 msgstr "Ветер: "
@@ -395,6 +427,7 @@ msgstr "Загрузка радара..."
 msgid "Please wait..."
 msgstr "Пожалуйста, подождите..."
 
+#, python-format
 msgid "Map zoom: %s"
 msgstr "Масштаб карты: %s"
 
@@ -412,8 +445,6 @@ msgstr "Внешний вид"
 
 # ============================================================
 # SevenDay Colors
-# ============================================================
-
 msgid "City / Location"
 msgstr "Город / Место"
 
@@ -479,14 +510,13 @@ msgstr "Сохранить и выйти"
 
 # ============================================================
 # Update
-# ============================================================
-
 msgid "TheWeather update"
 msgstr "Обновление TheWeather"
 
 msgid "Search for update"
 msgstr "Поиск обновлений"
 
+#, python-format
 msgid ""
 "The plugin is already up to date.\n"
 "\n"
@@ -502,6 +532,7 @@ msgstr "Не удалось проверить наличие обновлени
 msgid "Changes:"
 msgstr "Изменения:"
 
+#, python-format
 msgid "Installer version: %s"
 msgstr "Версия установщика: %s"
 
@@ -514,9 +545,11 @@ msgstr "Нет доступных изменений."
 msgid "A new version of speedy_TheWeather is available."
 msgstr "Доступна новая версия speedy_TheWeather."
 
+#, python-format
 msgid "Installed version: %s"
 msgstr "Установленная версия: %s"
 
+#, python-format
 msgid "New version: %s"
 msgstr "Новая версия: %s"
 
@@ -589,6 +622,7 @@ msgstr "Фоны погоды успешно скачаны."
 msgid "The weather backgrounds could not be downloaded."
 msgstr "Не удалось скачать фоны погоды."
 
+#, python-format
 msgid "You are already using the latest version (%s)."
 msgstr "Вы уже используете последнюю версию (%s)."
 
@@ -631,6 +665,7 @@ msgstr "Установка автоматических фонов..."
 msgid "[SCREEN] Automatic background installation"
 msgstr "[ЭКРАН] Установка автоматических фонов"
 
+#, python-format
 msgid "[SCREEN] Resolution: %sx%s"
 msgstr "[ЭКРАН] Разрешение: %sx%s"
 
@@ -640,9 +675,11 @@ msgstr "[ЭКРАН] Запуск установки..."
 msgid "Error starting the download"
 msgstr "Ошибка запуска загрузки"
 
+#, python-format
 msgid "[ERROR] Worker could not be started: %s"
 msgstr "[ОШИБКА] Не удалось запустить воркер: %s"
 
+#, python-format
 msgid "[ERROR] Worker exception: %s"
 msgstr "[ОШИБКА] Исключение воркера: %s"
 
@@ -670,6 +707,7 @@ msgstr "[ОШИБКА] Подробности см. в логе выше."
 msgid "AUTO BACKGROUND INSTALLATION START"
 msgstr "НАЧАЛО УСТАНОВКИ АВТО-ФОНОВ"
 
+#, python-format
 msgid "Log file: %s"
 msgstr "Файл лога: %s"
 
@@ -682,30 +720,38 @@ msgstr "ПРОВЕРКА АВТО-ФОНОВ"
 msgid "[STEP] Checking background directories"
 msgstr "[ШАГ] Проверка каталогов фонов"
 
+#, python-format
 msgid "[CREATE] Background root: %s"
 msgstr "[СОЗДАНИЕ] Корневой каталог фонов: %s"
 
+#, python-format
 msgid "[OK] Background root exists: %s"
 msgstr "[OK] Корневой каталог фонов существует: %s"
 
+#, python-format
 msgid "[CREATE] Auto directory: %s"
 msgstr "[СОЗДАНИЕ] Авто-каталог: %s"
 
+#, python-format
 msgid "[OK] Auto directory exists: %s"
 msgstr "[OK] Авто-каталог существует: %s"
 
+#, python-format
 msgid "Background root: %s"
 msgstr "Корневой каталог фонов: %s"
 
+#, python-format
 msgid "Auto directory: %s"
 msgstr "Авто-каталог: %s"
 
+#, python-format
 msgid "[INFO] Installation marker exists: %s"
 msgstr "[ИНФО] Маркер установки существует: %s"
 
 msgid "[INFO] No installation marker found"
 msgstr "[ИНФО] Маркер установки не найден"
 
+#, python-format
 msgid "[STEP] Checking old ZIP: %s"
 msgstr "[ШАГ] Проверка старого ZIP: %s"
 
@@ -718,27 +764,32 @@ msgstr "[OK] Старый ZIP удален"
 msgid "[INFO] No old ZIP found"
 msgstr "[ИНФО] Старый ZIP не найден"
 
+#, python-format
 msgid "[WARNING] Old ZIP could not be deleted: %s"
 msgstr "[ПРЕДУПРЕЖДЕНИЕ] Не удалось удалить старый ZIP: %s"
 
 msgid "[DOWNLOAD] DOWNLOAD START"
 msgstr "[ЗАГРУЗКА] НАЧАЛО ЗАГРУЗКИ"
 
+#, python-format
 msgid "[DOWNLOAD] URL: %s"
 msgstr "[ЗАГРУЗКА] URL: %s"
 
+#, python-format
 msgid "[DOWNLOAD] Target: %s"
 msgstr "[ЗАГРУЗКА] Цель: %s"
 
 msgid "[ERROR] wget was not found!"
 msgstr "[ОШИБКА] Утилита wget не найдена!"
 
+#, python-format
 msgid "[DOWNLOAD] wget: %s"
 msgstr "[ЗАГРУЗКА] wget: %s"
 
 msgid "[DOWNLOAD] Running wget..."
 msgstr "[ЗАГРУЗКА] Запуск wget..."
 
+#, python-format
 msgid "[DOWNLOAD] wget return code: %s"
 msgstr "[ЗАГРУЗКА] Код возврата wget: %s"
 
@@ -757,6 +808,7 @@ msgstr "[ШАГ] Проверка скачанного ZIP"
 msgid "[ERROR] ZIP was not created!"
 msgstr "[ОШИБКА] ZIP не был создан!"
 
+#, python-format
 msgid "[ZIP] Size: %s bytes"
 msgstr "[ZIP] Размер: %s байт"
 
@@ -778,21 +830,27 @@ msgstr "[OK] ZIP действителен"
 msgid "[ZIP] Opening ZIP..."
 msgstr "[ZIP] Открытие ZIP..."
 
+#, python-format
 msgid "[ZIP] Files in ZIP: %s"
 msgstr "[ZIP] Файлов в ZIP: %s"
 
+#, python-format
 msgid "[ZIP] %s"
 msgstr "[ZIP] %s"
 
+#, python-format
 msgid "[SKIP] AUTO is not a JPG file: %s"
 msgstr "[ПРОПУСК] AUTO не является файлом JPG: %s"
 
+#, python-format
 msgid "[SKIP] EXTRA is not a JPG file: %s"
 msgstr "[ПРОПУСК] EXTRA не является файлом JPG: %s"
 
+#, python-format
 msgid "[FOUND] AUTO JPG files in ZIP: %s"
 msgstr "[НАЙДЕНО] Файлов AUTO JPG в ZIP: %s"
 
+#, python-format
 msgid "[FOUND] EXTRA JPG files in ZIP: %s"
 msgstr "[НАЙДЕНО] Файлов EXTRA JPG в ZIP: %s"
 
@@ -808,78 +866,102 @@ msgstr "[ПРЕДУПРЕЖДЕНИЕ] В ZIP не найдены файлы EXT
 msgid "[INSTALL] AUTO INSTALLATION START"
 msgstr "[УСТАНОВКА] НАЧАЛО УСТАНОВКИ AUTO"
 
+#, python-format
 msgid "[INSTALL] AUTO files: %s"
 msgstr "[УСТАНОВКА] Файлы AUTO: %s"
 
+#, python-format
 msgid "[INSTALL] AUTO source: %s"
 msgstr "[УСТАНОВКА] Источник AUTO: %s"
 
+#, python-format
 msgid "[INSTALL] AUTO target: %s"
 msgstr "[УСТАНОВКА] Цель AUTO: %s"
 
+#, python-format
 msgid "[INSTALL] AUTO read: %s bytes"
 msgstr "[УСТАНОВКА] Прочитано AUTO: %s байт"
 
+#, python-format
 msgid "[ERROR] AUTO file is empty: %s"
 msgstr "[ОШИБКА] Файл AUTO пуст: %s"
 
+#, python-format
 msgid "[ERROR] AUTO temporary file is empty: %s"
 msgstr "[ОШИБКА] Временный файл AUTO пуст: %s"
 
+#, python-format
 msgid "[INSTALL] Replacing old AUTO file: %s"
 msgstr "[УСТАНОВКА] Замена старого файла AUTO: %s"
 
+#, python-format
 msgid "[ERROR] AUTO target does not exist: %s"
 msgstr "[ОШИБКА] Целевой файл AUTO не существует: %s"
 
+#, python-format
 msgid "[ERROR] AUTO target is empty: %s"
 msgstr "[ОШИБКА] Целевой файл AUTO пуст: %s"
 
+#, python-format
 msgid "[OK] AUTO INSTALLED: %s (%s bytes)"
 msgstr "[OK] AUTO УСТАНОВЛЕН: %s (%s байт)"
 
+#, python-format
 msgid "[ERROR] AUTO error %s: %s"
 msgstr "[ОШИБКА] Ошибка AUTO %s: %s"
 
+#, python-format
 msgid "[INSTALL] AUTO FINISHED: %s/%s"
 msgstr "[УСТАНОВКА] AUTO ЗАВЕРШЕНО: %s/%s"
 
 msgid "[INSTALL] EXTRA INSTALLATION START"
 msgstr "[УСТАНОВКА] НАЧАЛО УСТАНОВКИ EXTRA"
 
+#, python-format
 msgid "[INSTALL] EXTRA files: %s"
 msgstr "[УСТАНОВКА] Файлы EXTRA: %s"
 
+#, python-format
 msgid "[INSTALL] EXTRA source: %s"
 msgstr "[УСТАНОВКА] Источник EXTRA: %s"
 
+#, python-format
 msgid "[INSTALL] EXTRA target: %s"
 msgstr "[УСТАНОВКА] Цель EXTRA: %s"
 
+#, python-format
 msgid "[INSTALL] EXTRA read: %s bytes"
 msgstr "[УСТАНОВКА] Прочитано EXTRA: %s байт"
 
+#, python-format
 msgid "[ERROR] EXTRA file is empty: %s"
 msgstr "[ОШИБКА] Файл EXTRA пуст: %s"
 
+#, python-format
 msgid "[ERROR] EXTRA temporary file is empty: %s"
 msgstr "[ОШИБКА] Временный файл EXTRA пуст: %s"
 
+#, python-format
 msgid "[INSTALL] Replacing old EXTRA file: %s"
 msgstr "[УСТАНОВКА] Замена старого файла EXTRA: %s"
 
+#, python-format
 msgid "[ERROR] EXTRA target does not exist: %s"
 msgstr "[ОШИБКА] Целевой файл EXTRA не существует: %s"
 
+#, python-format
 msgid "[ERROR] EXTRA target is empty: %s"
 msgstr "[ОШИБКА] Целевой файл EXTRA пуст: %s"
 
+#, python-format
 msgid "[OK] EXTRA INSTALLED: %s (%s bytes)"
 msgstr "[OK] EXTRA УСТАНОВЛЕН: %s (%s байт)"
 
+#, python-format
 msgid "[ERROR] EXTRA error %s: %s"
 msgstr "[ОШИБКА] Ошибка EXTRA %s: %s"
 
+#, python-format
 msgid "[INSTALL] EXTRA FINISHED: %s/%s"
 msgstr "[УСТАНОВКА] EXTRA ЗАВЕРШЕНО: %s/%s"
 
@@ -889,42 +971,55 @@ msgstr "[ZIP] ZIP закрыт"
 msgid "[VERIFY] FINAL VERIFICATION"
 msgstr "[ПРОВЕРКА] ФИНАЛЬНАЯ ПРОВЕРКА"
 
+#, python-format
 msgid "[VERIFY] AUTO: %s/%s"
 msgstr "[ПРОВЕРКА] AUTO: %s/%s"
 
+#, python-format
 msgid "[FAIL] AUTO MISSING: %s"
 msgstr "[СБОЙ] AUTO ОТСУТСТВУЕТ: %s"
 
+#, python-format
 msgid "[FAIL] AUTO EMPTY: %s"
 msgstr "[СБОЙ] AUTO ПУСТЫЕ: %s"
 
+#, python-format
 msgid "[OK] AUTO VERIFIED: %s (%s bytes)"
 msgstr "[OK] AUTO ПРОВЕРЕН: %s (%s байт)"
 
+#, python-format
 msgid "[VERIFY] EXTRA: %s/%s"
 msgstr "[ПРОВЕРКА] EXTRA: %s/%s"
 
+#, python-format
 msgid "[FAIL] EXTRA MISSING: %s"
 msgstr "[СБОЙ] EXTRA ОТСУТСТВУЕТ: %s"
 
+#, python-format
 msgid "[FAIL] EXTRA EMPTY: %s"
 msgstr "[СБОЙ] EXTRA ПУСТЫЕ: %s"
 
+#, python-format
 msgid "[OK] EXTRA VERIFIED: %s (%s bytes)"
 msgstr "[OK] EXTRA ПРОВЕРЕН: %s (%s байт)"
 
+#, python-format
 msgid "[RESULT] AUTO: %s/%s"
 msgstr "[РЕЗУЛЬТАТ] AUTO: %s/%s"
 
+#, python-format
 msgid "[RESULT] EXTRA: %s/%s"
 msgstr "[РЕЗУЛЬТАТ] EXTRA: %s/%s"
 
+#, python-format
 msgid "[RESULT] AUTO errors: %s"
 msgstr "[РЕЗУЛЬТАТ] Ошибки AUTO: %s"
 
+#, python-format
 msgid "[RESULT] EXTRA errors: %s"
 msgstr "[РЕЗУЛЬТАТ] Ошибки EXTRA: %s"
 
+#, python-format
 msgid "[RESULT] Verification errors: %s"
 msgstr "[РЕЗУЛЬТАТ] Ошибки проверки: %s"
 
@@ -934,60 +1029,71 @@ msgstr "[ОШИБКА] Файлы AUTO не найдены!"
 msgid "[ERROR] AUTO INSTALLATION INCOMPLETE"
 msgstr "[ОШИБКА] УСТАНОВКА AUTO НЕ ЗАВЕРШЕНА"
 
+#, python-format
 msgid "[ERROR] AUTO: %s/%s"
 msgstr "[ОШИБКА] AUTO: %s/%s"
 
 msgid "[CLEANUP] Old marker removed"
 msgstr "[ОЧИСТКА] Старый маркер удален"
 
+#, python-format
 msgid "[WARNING] Marker could not be removed: %s"
 msgstr "[ПРЕДУПРЕЖДЕНИЕ] Не удалось удалить маркер: %s"
 
 msgid "[ERROR] EXTRA INSTALLATION INCOMPLETE"
 msgstr "[ОШИБКА] УСТАНОВКА EXTRA НЕ ЗАВЕРШЕНА"
 
+#, python-format
 msgid "[ERROR] EXTRA: %s/%s"
 msgstr "[ОШИБКА] EXTRA: %s/%s"
 
 msgid "[ERROR] FINAL VERIFICATION FAILED"
 msgstr "[ОШИБКА] ФИНАЛЬНАЯ ПРОВЕРКА НЕ ПРОШЛА"
 
+#, python-format
 msgid "[ERROR] %s"
 msgstr "[ОШИБКА] %s"
 
 msgid "[MARKER] Writing installation marker..."
 msgstr "[МАРКЕР] Запись маркера установки..."
 
+#, python-format
 msgid "[OK] Marker written: %s"
 msgstr "[OK] Маркер записан: %s"
 
+#, python-format
 msgid "[ERROR] Marker error: %s"
 msgstr "[ОШИБКА] Ошибка маркера: %s"
 
 msgid "[CLEANUP] Checking ZIP for deletion..."
 msgstr "[ОЧИСТКА] Проверка ZIP для удаления..."
 
+#, python-format
 msgid "[OK] ZIP deleted: %s"
 msgstr "[OK] ZIP удален: %s"
 
 msgid "[INFO] ZIP is already absent"
 msgstr "[ИНФО] ZIP уже отсутствует"
 
+#, python-format
 msgid "[WARNING] ZIP could not be deleted: %s"
 msgstr "[ПРЕДУПРЕЖДЕНИЕ] Не удалось удалить ZIP: %s"
 
 msgid "[SUCCESS] AUTO BACKGROUNDS INSTALLED SUCCESSFULLY"
 msgstr "[УСПЕХ] АВТО-ФОНЫ УСПЕШНО УСТАНОВЛЕНЫ"
 
+#, python-format
 msgid "[SUCCESS] AUTO: %s/%s"
 msgstr "[УСПЕХ] AUTO: %s/%s"
 
+#, python-format
 msgid "[SUCCESS] EXTRA: %s/%s"
 msgstr "[УСПЕХ] EXTRA: %s/%s"
 
 msgid "[SUCCESS] INSTALLATION COMPLETED"
 msgstr "[УСПЕХ] УСТАНОВКА ЗАВЕРШЕНА"
 
+#, python-format
 msgid "[FATAL ERROR] ensureAutoBackgrounds: %s"
 msgstr "[КРИТИЧЕСКАЯ ОШИБКА] ensureAutoBackgrounds: %s"
 
@@ -1038,3 +1144,320 @@ msgstr "Обновлено: "
 
 msgid "Updated: --:--"
 msgstr "Обновлено: --:--"
+
+msgid "Install update"
+msgstr "Установить обновление"
+
+msgid "Federal state for holiday backgrounds:"
+msgstr "Федеральная земля для праздничных фонов:"
+
+msgid "No federal state"
+msgstr "Без выбора федеральной земли"
+
+msgid "Baden-Württemberg"
+msgstr "Баден-Вюртемберг"
+
+msgid "Bavaria"
+msgstr "Бавария"
+
+msgid "Berlin"
+msgstr "Берлин"
+
+msgid "Brandenburg"
+msgstr "Бранденбург"
+
+msgid "Bremen"
+msgstr "Бремен"
+
+msgid "Hamburg"
+msgstr "Гамбург"
+
+msgid "Hesse"
+msgstr "Гессен"
+
+msgid "Mecklenburg-Western Pomerania"
+msgstr "Мекленбург — Передняя Померания"
+
+msgid "Lower Saxony"
+msgstr "Нижняя Саксония"
+
+msgid "North Rhine-Westphalia"
+msgstr "Северный Рейн — Вестфалия"
+
+msgid "Rhineland-Palatinate"
+msgstr "Рейнланд-Пфальц"
+
+msgid "Saarland"
+msgstr "Саар"
+
+msgid "Saxony"
+msgstr "Саксония"
+
+msgid "Saxony-Anhalt"
+msgstr "Саксония-Анхальт"
+
+msgid "Schleswig-Holstein"
+msgstr "Шлезвиг-Гольштейн"
+
+msgid "Thuringia"
+msgstr "Тюрингия"
+
+# ============================================================
+# Sun and Moon times screens
+msgid "EXIT: Close"
+msgstr "EXIT: Закрыть"
+
+msgid "Sun times"
+msgstr "Время восхода и захода Солнца"
+
+msgid "SUN PATH"
+msgstr "ПУТЬ СОЛНЦА"
+
+#, python-format
+msgid "Selected location: %s"
+msgstr "Выбранное место: %s"
+
+#, python-format
+msgid "Sunrise: %s"
+msgstr "Восход Солнца: %s"
+
+#, python-format
+msgid "Sunset: %s"
+msgstr "Заход Солнца: %s"
+
+msgid "Sunset has passed"
+msgstr "Солнце уже зашло"
+
+#, python-format
+msgid "Day length: %s"
+msgstr "Длительность дня: %s"
+
+#, python-format
+msgid "Time until sunset: %s"
+msgstr "До захода Солнца: %s"
+
+#, python-format
+msgid "%d h %02d min"
+msgstr "%d ч %02d мин"
+
+msgid "No solar data available for the selected location."
+msgstr "Нет данных о Солнце для выбранного места."
+
+msgid "Moon times"
+msgstr "Время восхода и захода Луны"
+
+#, python-format
+msgid "Moonrise: %s"
+msgstr "Восход Луны: %s"
+
+#, python-format
+msgid "Moonset: %s"
+msgstr "Заход Луны: %s"
+
+#, python-format
+msgid "Illumination: %d%%"
+msgstr "Освещённость: %d%%"
+
+msgid "New moon"
+msgstr "Новолуние"
+
+msgid "Waxing crescent"
+msgstr "Растущий серп"
+
+msgid "First quarter"
+msgstr "Первая четверть"
+
+msgid "Waxing gibbous"
+msgstr "Растущая Луна"
+
+msgid "Full moon"
+msgstr "Полнолуние"
+
+msgid "Waning gibbous"
+msgstr "Убывающая Луна"
+
+msgid "Last quarter"
+msgstr "Последняя четверть"
+
+msgid "Waning crescent"
+msgstr "Убывающий серп"
+
+# ============================================================
+# Settings: Sun/Moon, performance and weather alerts
+msgid "Auto"
+msgstr "Автоматически"
+
+msgid "Ultra Low-End"
+msgstr "Очень маломощные устройства"
+
+msgid "Low-End"
+msgstr "Маломощные устройства"
+
+msgid "15 minutes"
+msgstr "15 минут"
+
+msgid "30 minutes"
+msgstr "30 минут"
+
+msgid "60 minutes"
+msgstr "60 минут"
+
+msgid "120 minutes"
+msgstr "120 минут"
+
+msgid "Sun times (sunrise / sunset)"
+msgstr "Время восхода и захода Солнца"
+
+msgid "Moon times (moonrise / moonset)"
+msgstr "Время восхода и захода Луны"
+
+msgid "Performance:"
+msgstr "Производительность:"
+
+msgid "Weather refresh interval:"
+msgstr "Интервал обновления погоды:"
+
+msgid "Weather warnings:"
+msgstr "Предупреждения о погоде:"
+
+msgid "Rain warning from probability:"
+msgstr "Порог вероятности осадков для предупреждения о дожде:"
+
+msgid "Sunrise / sunset backgrounds:"
+msgstr "Фоны для восхода и захода Солнца:"
+
+msgid "Could not open the sun/moon color settings."
+msgstr "Не удалось открыть настройки цветов Солнца и Луны."
+
+msgid "Sonne / Mond Farben einstellen:"
+msgstr "Настройка цветов Солнца и Луны:"
+
+msgid "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."
+msgstr "Открывает общие настройки цветов времени восхода и захода Солнца и Луны."
+
+msgid "Solar time - Panel background"
+msgstr "Солнце — фон панели"
+
+msgid "Solar time - Heading"
+msgstr "Солнце — заголовок"
+
+msgid "Solar time - Text"
+msgstr "Солнце — текст"
+
+msgid "Solar time - Hint"
+msgstr "Солнце — подсказка"
+
+msgid "Lunar time - Panel background"
+msgstr "Луна — фон панели"
+
+msgid "Lunar time - Heading"
+msgstr "Луна — заголовок"
+
+msgid "Lunar time - Text"
+msgstr "Луна — текст"
+
+msgid "Lunar time - Hint"
+msgstr "Луна — подсказка"
+
+msgid "Automatic (receiver resolution)"
+msgstr "Автоматически (разрешение ресивера)"
+
+msgid "Plugin layout resolution:"
+msgstr "Разрешение интерфейса плагина:"
+
+msgid "Rain expected soon!"
+msgstr "Скоро ожидается дождь!"
+
+msgid "Live weather cams"
+msgstr "Метеокамеры в реальном времени"
+
+msgid "Open international live weather cams."
+msgstr "Открыть международные метеокамеры в реальном времени."
+
+msgid "Webcam module unavailable"
+msgstr "Модуль веб-камер недоступен"
+
+msgid "Select country"
+msgstr "Выбрать страну"
+
+msgid "Select webcam"
+msgstr "Выбрать веб-камеру"
+
+msgid "Germany"
+msgstr "Германия"
+
+msgid "Italy"
+msgstr "Италия"
+
+msgid "Austria"
+msgstr "Австрия"
+
+msgid "Poland"
+msgstr "Польша"
+
+msgid "Turkey"
+msgstr "Турция"
+
+msgid "Source"
+msgstr "Источник"
+
+msgid "Loading webcam..."
+msgstr "Загрузка веб-камеры..."
+
+msgid "Webcam unavailable"
+msgstr "Веб-камера недоступна"
+
+msgid "Last updated"
+msgstr "Последнее обновление"
+
+msgid "Green: Favorites | Blue: Refresh interval"
+msgstr "Зелёная: Избранное | Синяя: Интервал обновления"
+
+msgid "No favorites yet"
+msgstr "Избранных камер пока нет"
+
+msgid "Refresh interval"
+msgstr "Интервал обновления"
+
+msgid "Cannot save webcam settings"
+msgstr "Не удалось сохранить настройки веб-камер"
+
+msgid "Red: Favorite | Green: Refresh | Yellow: Slideshow | Blue: Interval"
+msgstr "Красная: Избранное | Зелёная: Обновить | Жёлтая: Слайд-шоу | Синяя: Интервал"
+
+msgid "Favorite removed"
+msgstr "Удалено из избранного"
+
+msgid "Favorite added"
+msgstr "Добавлено в избранное"
+
+msgid "Slideshow on"
+msgstr "Слайд-шоу включено"
+
+msgid "Slideshow off"
+msgstr "Слайд-шоу выключено"
+
+msgid "Favorites"
+msgstr "Избранное"
+
+msgid "Favorite"
+msgstr "Избранное"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Slideshow"
+msgstr "Слайд-шоу"
+
+msgid "Interval"
+msgstr "Интервал"
+
+msgid "Live stream test"
+msgstr "Тест прямой трансляции"
+
+msgid "Live stream requested"
+msgstr "Запрошена прямая трансляция"
+
+msgid "Video requested"
+msgstr "Запрошено видео"
+
