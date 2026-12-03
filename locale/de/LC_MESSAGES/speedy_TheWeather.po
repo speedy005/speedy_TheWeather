@@ -1257,3 +1257,96 @@ msgstr "Plugin-Auflösung:"
 msgid "Rain expected soon!"
 msgstr "Regen wird in Kürze erwartet!"
 
+msgid "Live weather cams"
+msgstr "Live-Wettercams"
+
+msgid "Open international live weather cams."
+msgstr "Öffnet die internationalen Live-Wettercams."
+
+msgid "Webcam module unavailable"
+msgstr "Webcam-Modul nicht verfügbar"
+
+msgid "Select country"
+msgstr "Land auswählen"
+
+msgid "Select webcam"
+msgstr "Webcam auswählen"
+
+msgid "Germany"
+msgstr "Deutschland"
+
+msgid "Italy"
+msgstr "Italien"
+
+msgid "Austria"
+msgstr "Österreich"
+
+msgid "Poland"
+msgstr "Polen"
+
+msgid "Turkey"
+msgstr "Türkei"
+
+msgid "Source"
+msgstr "Quelle"
+
+msgid "Loading webcam..."
+msgstr "Webcam wird geladen..."
+
+msgid "Webcam unavailable"
+msgstr "Webcam nicht verfügbar"
+
+msgid "Last updated"
+msgstr "Letzte Aktualisierung"
+
+msgid "Green: Favorites | Blue: Refresh interval"
+msgstr "Grün: Favoriten | Blau: Aktualisierungsintervall"
+
+msgid "No favorites yet"
+msgstr "Noch keine Favoriten"
+
+msgid "Refresh interval"
+msgstr "Aktualisierungsintervall"
+
+msgid "Cannot save webcam settings"
+msgstr "Webcam-Einstellungen konnten nicht gespeichert werden"
+
+msgid "Red: Favorite | Green: Refresh | Yellow: Slideshow | Blue: Interval"
+msgstr "Rot: Favorit | Grün: Aktualisieren | Gelb: Diashow | Blau: Intervall"
+
+msgid "Favorite removed"
+msgstr "Favorit entfernt"
+
+msgid "Favorite added"
+msgstr "Favorit hinzugefügt"
+
+msgid "Slideshow on"
+msgstr "Diashow an"
+
+msgid "Slideshow off"
+msgstr "Diashow aus"
+
+msgid "Favorites"
+msgstr "Favoriten"
+
+msgid "Favorite"
+msgstr "Favorit"
+
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+msgid "Slideshow"
+msgstr "Diashow"
+
+msgid "Interval"
+msgstr "Intervall"
+
+msgid "Live stream test"
+msgstr "Livestream-Test"
+
+msgid "Live stream requested"
+msgstr "Livestream angefordert"
+
+msgid "Video requested"
+msgstr "Video angefordert"
+
