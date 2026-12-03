@@ -5160,69 +5160,56 @@ def _update_start_check():
 
 class UpdateAvailableScreen(Screen):
 
-    def __init__(self, session, title, message):
+    def __init__(self, session, title, message, installed_version=None,
+                 remote_version=None, installer_version=None):
 
         Screen.__init__(self, session)
 
-        width, height = 1920, 1080
-
+        # Fix14.8: use widget backgrounds instead of overlapping static panels.
         self.skin = """
-        <screen name="UpdateAvailableScreen"
-            position="center,center"
-            size="%d,%d"
-            flags="wfNoBorder"
-            title="Update">
+        <screen name="UpdateAvailableScreen" position="center,center"
+            size="1920,1080" flags="wfNoBorder" title="Update"
+            backgroundColor="#000d121c">
 
-            <widget name="updateTitle"
-                position="60,45"
-                size="%d,55"
-                font="Regular;34"
-                foregroundColor="#00ff0000"
-                backgroundColor="#00182030"
-                transparent="0"
-                halign="left"
-                valign="center" />
+            <widget name="updateTitle" position="80,45" size="1760,64"
+                font="Regular;34" foregroundColor="#008bcaff"
+                transparent="0" backgroundColor="#00182030" valign="center" />
 
-            <widget name="updateInfo"
-                position="60,115"
-                size="%d,%d"
-                font="Regular;26"
-                foregroundColor="#00ffffff"
-                backgroundColor="#00182030"
-                transparent="0"
-                valign="top"
-                halign="left"
-                scrollbarMode="showOnDemand" />
-
-            <widget name="key_red"
-                position="60,%d"
-                size="350,45"
-                font="Regular;26"
-                foregroundColor="#00ff0000"
-                transparent="1" />
-
-            <widget name="key_green"
-                position="%d,%d"
-                size="500,45"
-                font="Regular;26"
-                foregroundColor="#0000ff00"
-                transparent="1" />
-
+            <widget name="intro" position="80,132" size="1760,38"
+                font="Regular;26" foregroundColor="#00ffffff" transparent="0" backgroundColor="#00182030" />
+            <widget name="installedVersion" position="80,184" size="1760,34"
+                font="Regular;26" foregroundColor="#00ffffff" transparent="0" backgroundColor="#00182030" />
+            <widget name="newVersion" position="80,220" size="1760,34"
+                font="Regular;26" foregroundColor="#0069e88b" transparent="0" backgroundColor="#00182030" />
+            <widget name="installerVersion" position="80,256" size="1760,34"
+                font="Regular;26" foregroundColor="#00ffffff" transparent="0" backgroundColor="#00182030" />
+            <eLabel position="80,302" size="1760,2" backgroundColor="#0040546b" />
+            <widget name="updateInfo" position="80,320" size="1760,648"
+                font="Regular;26" foregroundColor="#00ffffff"
+                backgroundColor="#00182030" transparent="0"
+                valign="top" halign="left" scrollbarMode="showOnDemand"
+                scrollbarWidth="8" />
+            <eLabel position="60,1025" size="12,30" backgroundColor="#00ff3030" />
+            <widget name="key_red" position="84,1018" size="650,44"
+                font="Regular;26" foregroundColor="#00ff5555"
+                transparent="0" backgroundColor="#000d121c" valign="center" />
+            <eLabel position="1300,1025" size="12,30" backgroundColor="#0048df70" />
+            <widget name="key_green" position="1324,1018" size="536,44"
+                font="Regular;26" foregroundColor="#0069e88b"
+                transparent="0" backgroundColor="#000d121c" valign="center" />
         </screen>
-        """ % (
-            width,
-            height,
-            width - 120,
-            width - 120,
-            height - 190,
-            height - 65,
-            width - 560,
-            height - 65
-        )
+        """
 
-        _preparePluginSkin(self, 1920)
+        desktop = getDesktop(0).size()
+        factor = min(desktop.width() / 1920.0, desktop.height() / 1080.0)
+        if factor != 1.0:
+            self.skin = _scalePluginSkin(self.skin, factor)
 
         self["updateTitle"] = Label(title)
+        self["intro"] = Label(_("A new version of speedy_TheWeather is available."))
+        self["installedVersion"] = Label(_("Installed version: %s") % installed_version if installed_version is not None else "")
+        self["newVersion"] = Label(_("New version: %s") % remote_version if remote_version is not None else "")
+        self["installerVersion"] = Label(_("Installer version: %s") % installer_version if installer_version else "")
         self["updateInfo"] = ScrollLabel(message)
         self["key_red"] = Label(_("Cancel"))
         self["key_green"] = Label(_("Install update"))
@@ -5287,36 +5274,10 @@ def _update_show_message(info):
     if not changes:
         changes = _("No changes available.")
 
-    installer_note = ""
-
-    if installer_version:
-        installer_note = (
-            "\n"
-            + _("Installer version: %s")
-            % installer_version
-        )
-
     try:
         installed_version = VERSION
     except Exception:
         installed_version = __version__
-
-    message = (
-        _("A new version of speedy_TheWeather is available.")
-        + "\n\n"
-        + _("Installed version: %s")
-        % installed_version
-        + "\n"
-        + _("New version: %s")
-        % remote_version
-        + installer_note
-        + "\n\n"
-        + _("Changes:")
-        + "\n"
-        + changes
-        + "\n\n"
-        + _("Do you want to install the update?")
-    )
 
     print(
         "[speedy_TheWeather] "
@@ -5344,7 +5305,10 @@ def _update_show_message(info):
                 _update_install_callback,
                 UpdateAvailableScreen,
                 _("speedy_TheWeather - Update verfügbar"),
-                message
+                _("Changes:") + "\n" + changes + "\n\n" + _("Do you want to install the update?"),
+                installed_version,
+                remote_version,
+                installer_version
             )
 
         else:
