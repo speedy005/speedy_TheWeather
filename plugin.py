@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# v.2.1.7
+# v.2.1.8
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -1432,7 +1432,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.1.7"
+__version__ = "2.1.8"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -9295,15 +9295,16 @@ class sevendays(Screen):
                     alphatest="on"/>
 
                 <widget name="weatheralerticon1"
-                    position="1305,244"
-                    size="64,64"
+                    position="1430,250"
+                    size="52,52"
                     zPosition="4"
+                    scale="1"
                     alphatest="blend"
                     transparent="1"/>
 
                 <widget name="weatheralert1"
-                    position="1380,244"
-                    size="490,64"
+                    position="1492,244"
+                    size="378,64"
                     zPosition="3"
                     valign="center"
                     halign="left"
@@ -9393,15 +9394,16 @@ class sevendays(Screen):
                 alphatest="on"/>
 
             <widget name="weatheralerticon1"
-                position="883,165"
-                size="42,42"
+                position="952,168"
+                size="36,36"
                 zPosition="4"
-                alphatest="blend"
+                scale="1"
+                    alphatest="blend"
                 transparent="1"/>
 
             <widget name="weatheralert1"
-                position="935,165"
-                size="310,42"
+                position="995,165"
+                size="250,42"
                 zPosition="3"
                 valign="center"
                 halign="left"
@@ -13784,6 +13786,7 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
         self.moonTimesEntry = ConfigNothing()
 
         self.autoBackgroundDownloadEntry = ConfigNothing()
+        self.liveWebcamsEntry = ConfigNothing()
 
         self.sevenDayColorEntry = ConfigNothing()
         self.twolocationsColorEntry = ConfigNothing()
@@ -13933,6 +13936,8 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
             )
         )
 
+        self.list.append(getConfigListEntry(_("Live weather cams"), self.liveWebcamsEntry))
+
         # ====================================================
         # SEVENDAY FARBEN
         # ====================================================
@@ -14056,6 +14061,8 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
             info = _("Öffnet die Einstellungen für Sonnenzeiten.")
         elif entry is self.moonTimesEntry:
             info = _("Öffnet die Einstellungen für Mondzeiten.")
+        elif entry is self.liveWebcamsEntry:
+            info = _("Open international live weather cams.")
         elif entry is self.autoBackgroundDownloadEntry:
             info = _("Lädt die Wetterhintergründe herunter.")
         elif entry is self.sevenDayColorEntry:
@@ -14113,6 +14120,15 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
         # ====================================================
         # AUTO BACKGROUNDS
         # ====================================================
+
+        if entry is self.liveWebcamsEntry:
+            try:
+                from .webcams import WebcamCountries
+                self.session.open(WebcamCountries, _)
+            except Exception as e:
+                print("[speedy_TheWeather] Webcam: %s" % e)
+                self.session.open(MessageBox, _("Webcam module unavailable"), MessageBox.TYPE_ERROR)
+            return
 
         if entry is self.autoBackgroundDownloadEntry:
 

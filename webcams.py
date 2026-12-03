@@ -1,0 +1,309 @@
+# -*- coding: utf-8 -*-
+# speedy005 - weather webcam module
+from __future__ import absolute_import
+import os, json, tempfile, threading, time
+try:
+    from urllib.request import urlopen, Request
+    from queue import Queue, Empty
+except ImportError:
+    from urllib2 import urlopen, Request
+    from Queue import Queue, Empty
+from Screens.Screen import Screen
+from Screens.MessageBox import MessageBox
+from Components.MenuList import MenuList
+from Components.MultiContent import MultiContentEntryText
+from Components.ActionMap import ActionMap
+from Components.Label import Label
+from Components.Pixmap import Pixmap
+from enigma import eTimer, ePicLoad, getDesktop, gFont, eListboxPythonMultiContent, RT_HALIGN_LEFT
+
+def countries(tr):
+    # Literal gettext keys for extraction; unused countries remain hidden.
+    return {'Germany': tr('Germany'), 'Italy': tr('Italy'), 'Austria': tr('Austria'), 'Poland': tr('Poland'), 'Turkey': tr('Turkey'), 'Test': tr('Live stream test')}
+
+class WebcamPreferences(object):
+    def __init__(self):
+        self.path = '/etc/enigma2/speedy_weather_webcams.json'
+        self.favorites = []
+        self.interval = 60
+        try:
+            with open(self.path) as f: data = json.load(f)
+            self.favorites = [x for x in data.get('favorites', []) if isinstance(x, type(u'')) or isinstance(x, str)]
+            if data.get('interval') in (15, 30, 60): self.interval = data['interval']
+        except Exception: pass
+    def save(self):
+        fd, path = tempfile.mkstemp(prefix='.speedycam-', dir=os.path.dirname(self.path))
+        try:
+            with os.fdopen(fd, 'w') as f:
+                json.dump({'favorites': self.favorites, 'interval': self.interval}, f)
+            os.rename(path, self.path)
+        finally:
+            if os.path.exists(path): os.unlink(path)
+
+def color_footer(items, x, y, width, height, font):
+    parts = []
+    colors = {'red': '#00ff3333', 'green': '#0000ff00', 'yellow': '#00ffff00', 'blue': '#006699ff'}
+    cell = width // len(items)
+    icon = min(height, font)
+    gap = max(4, font // 3)
+    for i, (color, label) in enumerate(items):
+        left = x + i * cell
+        parts.append('<ePixmap pixmap="skin_default/buttons/%s.png" position="%d,%d" size="%d,%d" scale="1" alphatest="blend"/>' % (color, left, y+(height-icon)//2, icon, icon))
+        parts.append('<widget name="key_%s" position="%d,%d" size="%d,%d" font="Bold;%d" foregroundColor="%s" transparent="1" valign="center"/>' % (color, left+icon+gap, y, cell-icon-2*gap, height, font, colors[color]))
+    return ''.join(parts)
+
+class WebcamSelection(Screen):
+    def __init__(self, session, title, entries, callback, show_flags=False, extra_actions=None, help_items=None):
+        d = getDesktop(0).size()
+        scale = min(d.width()/1920.0, d.height()/1080.0)
+        w = int(1500*scale)
+        h = int(850*scale)
+        margin = max(10, int(35*scale))
+        self._menu_font = max(10, int(24*scale))
+        self._menu_row = max(20, int(39*scale))
+        footer = max(30, int(40*scale)) if help_items else 0
+        self.skin = ('<screen name="SpeedyWebcamSelection" position="center,center" size="%d,%d">'
+                     '<widget name="list" position="%d,%d" size="%d,%d" scrollbarMode="showOnDemand"/>'
+                     '%s</screen>') % (w,h,margin,margin,w-2*margin,h-2*margin-footer, color_footer(help_items, margin, h-margin-footer, w-2*margin, footer, self._menu_font) if help_items else '')
+        Screen.__init__(self, session)
+        self.setTitle(title)
+        self._webcam_select_callback = callback
+        self.entries = entries
+        rows = []
+        for entry in entries:
+            row = [entry[0]]
+            x = 10
+            if show_flags:
+                x = max(10, int(62*scale))
+                try:
+                    from Components.MultiContent import MultiContentEntryPixmapAlphaTest
+                    from Tools.LoadPixmap import LoadPixmap
+                    path = os.path.join(os.path.dirname(__file__), 'webcam_flags', entry[1] + '.png')
+                    if os.path.isfile(path):
+                        pix = LoadPixmap(path=path)
+                        if pix is not None:
+                            fw = max(12, int(36*scale))
+                            fh = max(8, int(24*scale))
+                            row.append(MultiContentEntryPixmapAlphaTest(pos=(10, (self._menu_row-fh)//2), size=(fw, fh), png=pix, flags=1))
+                except Exception:
+                    pass
+            row.append(MultiContentEntryText(pos=(x, 0), size=(w-2*margin-x-10, self._menu_row), font=0, flags=RT_HALIGN_LEFT, text=entry[0]))
+            rows.append(row)
+        self['list'] = MenuList(rows, True, eListboxPythonMultiContent)
+        self.apply_menu_font()
+        actions = {'ok': self.choose, 'green': self.choose, 'cancel': self.close, 'red': self.close}
+        if extra_actions: actions.update(extra_actions)
+        if help_items:
+            for color, label in help_items: self['key_'+color] = Label(label)
+        self['actions'] = ActionMap(['OkCancelActions', 'ColorActions'], actions, -2)
+
+    def apply_menu_font(self):
+        try:
+            self['list'].l.setFont(0, gFont("Bold", self._menu_font))
+        except Exception:
+            self['list'].l.setFont(0, gFont("Regular", self._menu_font))
+        self['list'].l.setItemHeight(self._menu_row)
+
+    def choose(self):
+        index = self['list'].getSelectedIndex()
+        if 0 <= index < len(self.entries) and callable(self._webcam_select_callback):
+            self._webcam_select_callback(self.entries[index][1])
+
+class WebcamCountries(WebcamSelection):
+    def __init__(self, session, tr):
+        self.tr = tr
+        self.prefs = WebcamPreferences()
+        with open(os.path.join(os.path.dirname(__file__), 'webcams.json')) as f:
+            self.cams = json.load(f)
+        names = countries(tr)
+        entries = [(names.get(c,c),c) for c in sorted(set(x['country'] for x in self.cams))]
+        WebcamSelection.__init__(self, session, tr('Select country'), entries, self.select_country, show_flags=True, extra_actions={'green': self.show_favorites, 'blue': self.choose_interval}, help_items=[('green', tr('Favorites')), ('blue', tr('Refresh interval'))])
+
+    def select_country(self, country):
+        self.open_cams([x for x in self.cams if x['country']==country])
+
+    def show_favorites(self):
+        cams = [x for x in self.cams if x['url'] in self.prefs.favorites]
+        if not cams:
+            self.session.open(MessageBox, self.tr('No favorites yet'), type=MessageBox.TYPE_INFO)
+            return
+        self.open_cams(cams)
+
+    def open_cams(self, cams):
+        self.session.open(WebcamSelection, self.tr('Select webcam'), [(x['name'] + ({'hls': ' [LIVE]', 'mp4': ' [VIDEO]'}.get(x.get('type'), ' [FOTO]')), x) for x in cams], lambda cam: self.open_camera(cam, cams))
+
+    def open_camera(self, cam, cams):
+        if cam.get("type") in ("hls", "mp4"):
+            self.session.open(WebcamLiveViewer, cam, self.tr, self.prefs)
+        else:
+            self.session.open(WebcamViewer, cam, self.tr, self.prefs, [x for x in cams if x.get("type") not in ("hls", "mp4")])
+
+    def choose_interval(self):
+        self.session.open(WebcamSelection, self.tr('Refresh interval'), [(str(x)+' s',x) for x in (15,30,60)], self.set_interval)
+
+    def set_interval(self, value):
+        old = self.prefs.interval
+        self.prefs.interval = value
+        try: self.prefs.save()
+        except Exception:
+            self.prefs.interval = old
+            self.session.open(MessageBox, self.tr('Cannot save webcam settings'), type=MessageBox.TYPE_ERROR)
+
+class WebcamViewer(Screen):
+    def __init__(self, session, cam, tr, prefs, cams):
+        self.cam, self.tr = cam, tr
+        self.prefs, self.cams = prefs, cams
+        self.slideshow = False
+        d = getDesktop(0).size()
+        w,h = d.width(),d.height()
+        scale = min(w/1920.0, h/1080.0)
+        margin = max(10, int(30*scale))
+        top = max(40, int(70*scale))
+        line = max(28, int(48*scale))
+        iw = min(w-2*margin, (h-top-3*line-margin)*16//9)
+        iw -= iw%16; ih = iw*9//16
+        help_items = [('red', tr('Favorite')), ('green', tr('Refresh')), ('yellow', tr('Slideshow')), ('blue', tr('Interval'))]
+        self.skin = ('<screen name="SpeedyWebcam" position="center,center" size="%d,%d" flags="wfNoBorder" backgroundColor="#000000">'
+                     '<widget name="picture" position="%d,%d" size="%d,%d"/>'
+                     '<widget name="heading" position="%d,5" size="%d,%d" font="Bold;%d"/>'
+                     '<widget name="status" position="%d,%d" size="%d,%d" font="Bold;%d"/>'
+                     '<widget name="source" position="%d,%d" size="%d,%d" font="Bold;%d"/>%s</screen>') % (
+                         w,h,(w-iw)//2,top,iw,ih,margin,w-2*margin,top-5,max(24,int(48*scale)),
+                         margin,top+ih,w-2*margin,line,max(18,int(34*scale)),
+                         margin,top+ih+line,w-2*margin,line,max(16,int(30*scale)), color_footer(help_items, margin, top+ih+2*line, w-2*margin, line, max(14,int(24*scale))))
+        Screen.__init__(self,session)
+        self['picture']=Pixmap(); self['heading']=Label(cam['name']); self['status']=Label(''); self['source']=Label(tr('Source')+': '+cam['source'])
+        for color, label in help_items: self['key_'+color] = Label(label)
+        self['actions']=ActionMap(['OkCancelActions','ColorActions'], {'cancel':self.close,'red':self.toggle_favorite,'ok':self.fetch,'green':self.fetch,'yellow':self.toggle_slideshow,'blue':self.choose_interval},-2)
+        self.q=Queue(); self.closed=False; self.busy=False; self.path=None; self.loader=ePicLoad(); self.conn=None
+        try: self.loader.PictureData.get().append(self.decoded)
+        except AttributeError: self.conn=self.loader.PictureData.connect(self.decoded)
+        self.timer=eTimer(); self.timerconn=None
+        try: self.timer.callback.append(self.poll)
+        except AttributeError: self.timerconn=self.timer.timeout.connect(self.poll)
+        self.next=0; self.onLayoutFinish.append(self.start); self.onClose.append(self.cleanup)
+    def toggle_favorite(self):
+        old = list(self.prefs.favorites)
+        url = self.cam['url']
+        if url in old:
+            self.prefs.favorites.remove(url)
+            msg = 'Favorite removed'
+        else:
+            self.prefs.favorites.append(url)
+            msg = 'Favorite added'
+        try: self.prefs.save()
+        except Exception:
+            self.prefs.favorites = old
+            msg = 'Cannot save webcam settings'
+        self['status'].setText(self.tr(msg))
+    def toggle_slideshow(self):
+        self.slideshow = not self.slideshow
+        self.next = time.time()+self.prefs.interval
+        self['status'].setText(self.tr('Slideshow on' if self.slideshow else 'Slideshow off'))
+    def choose_interval(self):
+        self.session.open(WebcamSelection, self.tr('Refresh interval'), [(str(x)+' s',x) for x in (15,30,60)], self.set_interval)
+    def set_interval(self, value):
+        old = self.prefs.interval
+        self.prefs.interval = value
+        try: self.prefs.save()
+        except Exception:
+            self.prefs.interval = old
+            self['status'].setText(self.tr('Cannot save webcam settings'))
+        self.next = time.time()+self.prefs.interval
+    def advance(self):
+        if self.slideshow and len(self.cams)>1:
+            self.cam = self.cams[(self.cams.index(self.cam)+1)%len(self.cams)]
+            self['heading'].setText(self.cam['name'])
+            self['source'].setText(self.tr('Source')+': '+self.cam['source'])
+            self['picture'].hide()
+        self.fetch()
+    def start(self):
+        self.timer.start(500,False); self.fetch()
+    def fetch(self):
+        if self.closed or self.busy: return
+        self.busy=True; self['status'].setText(self.tr('Loading webcam...'))
+        t=threading.Thread(target=self.worker); t.daemon=True; t.start()
+    def worker(self):
+        try:
+            response=urlopen(Request(self.cam['url'],headers={'User-Agent':'speedy_TheWeather/2.1.8'}),timeout=12)
+            try: data=response.read(2*1024*1024+1)
+            finally: response.close()
+            if len(data)>2*1024*1024 or not data.startswith(b'\xff\xd8'): raise ValueError('JPEG')
+            self.q.put(data)
+        except Exception: self.q.put(None)
+    def poll(self):
+        if self.closed: return
+        try: data=self.q.get_nowait()
+        except Empty:
+            if not self.busy and time.time()>=self.next: self.advance()
+            return
+        if data is None: self.failed(); return
+        try:
+            fd,self.path=tempfile.mkstemp(suffix='.jpg',prefix='speedycam-')
+            with os.fdopen(fd,'wb') as f: f.write(data)
+            size=self['picture'].instance.size()
+            self.loader.setPara((size.width(),size.height(),1,1,False,1,'#00000000'))
+            if self.loader.startDecode(self.path): self.failed()
+        except Exception: self.failed()
+    def remove(self):
+        if self.path:
+            try: os.unlink(self.path)
+            except OSError: pass
+            self.path=None
+    def failed(self):
+        self.remove(); self.busy=False; self.next=time.time()+self.prefs.interval
+        self['status'].setText(self.tr('Webcam unavailable'))
+    def decoded(self,*args):
+        if self.closed: return
+        ptr=self.loader.getData()
+        if ptr is None: self.failed(); return
+        self['picture'].instance.setPixmap(ptr); self['picture'].show(); self.remove(); self.busy=False; self.next=time.time()+self.prefs.interval
+        self['status'].setText(self.tr('Last updated')+': '+time.strftime('%H:%M:%S'))
+    def cleanup(self):
+        self.closed=True; self.timer.stop(); self.remove()
+        try: self.loader.PictureData.get().remove(self.decoded)
+        except Exception: pass
+        self.conn=None; self.timerconn=None
+
+
+class WebcamLiveViewer(Screen):
+    def __init__(self, session, cam, tr, prefs):
+        d = getDesktop(0).size()
+        w, h = d.width(), d.height()
+        scale = min(w/1920.0, h/1080.0)
+        font = max(14, int(24*scale))
+        height = max(90, int(120*scale))
+        self.skin = ('<screen name="SpeedyWebcamLive" position="0,%d" size="%d,%d" flags="wfNoBorder" backgroundColor="#000000">'
+                     '<widget name="heading" position="20,0" size="%d,%d" font="Bold;%d"/>'
+                     '<widget name="status" position="20,%d" size="%d,%d" font="Bold;%d"/>%s</screen>') % (h-height,w,height,w-40,height//3,font,height//3,w-40,height//3,font,color_footer([('red',tr('Favorite')),('green',tr('Refresh'))],20,2*height//3,w-40,height//3,font))
+        Screen.__init__(self, session)
+        self.cam, self.tr, self.prefs = cam, tr, prefs
+        self.previous = session.nav.getCurrentlyPlayingServiceReference()
+        self.stream_ref = None
+        self['heading'] = Label(cam['name']+(' [VIDEO] - ' if cam.get('type') == 'mp4' else ' [LIVE] - ')+tr('Source')+': '+cam['source'])
+        self['status'] = Label('')
+        self['key_red'] = Label(tr('Favorite'))
+        self['key_green'] = Label(tr('Refresh'))
+        self['actions'] = ActionMap(['OkCancelActions','ColorActions'], {'cancel':self.close,'ok':self.play,'green':self.play,'red':self.toggle_favorite},-2)
+        self.onLayoutFinish.append(self.play)
+        self.onClose.append(self.restore)
+    def play(self):
+        try:
+            from enigma import eServiceReference
+            ref = eServiceReference(4097, 0, self.cam['url'])
+            ref.setName(self.cam['name'])
+            self.stream_ref = ref
+            result = self.session.nav.playService(ref)
+            self['status'].setText(self.tr('Video requested' if self.cam.get('type') == 'mp4' else 'Live stream requested') if not result else self.tr('Webcam unavailable'))
+        except Exception:
+            self['status'].setText(self.tr('Webcam unavailable'))
+    def restore(self):
+        if self.stream_ref is not None:
+            try:
+                self.session.nav.stopService()
+                if self.previous is not None:
+                    self.session.nav.playService(self.previous)
+            except Exception as exc:
+                print('[speedy webcam] restore: %s' % exc)
+    def toggle_favorite(self):
+        WebcamViewer.toggle_favorite(self)
