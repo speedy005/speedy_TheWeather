@@ -95,6 +95,12 @@
     "source": "www.foto-webcam.eu"
   },
   {
+    "country": "Austria",
+    "name": "Sillian - Dorfzentrum (Megacam)",
+    "url": "https://www.hochpustertal.megacam.at/webcam/sillian/current/1200.jpg",
+    "source": "www.hochpustertal.megacam.at"
+  },
+  {
     "country": "Bulgaria",
     "name": "Atliman Beach, Kiten Live Cam",
     "url": "https://s168.ipcamlive.com/streams/a8dejj3c6sbfzy0vn/stream.m3u8",
@@ -356,6 +362,12 @@
     "name": "Marquartstein",
     "url": "https://www.foto-webcam.eu/webcam/marquartstein/current/720.jpg",
     "source": "www.foto-webcam.eu"
+  },
+  {
+    "country": "Germany",
+    "name": "Ratingen - Marktplatz",
+    "url": "https://www.webcam-ratingen.de/current.jpg",
+    "source": "www.webcam-ratingen.de"
   },
   {
     "country": "Greece",

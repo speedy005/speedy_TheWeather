@@ -556,13 +556,14 @@ class WebcamSelection(Screen):
                 try:
                     from Components.MultiContent import MultiContentEntryPixmapAlphaTest
                     from Tools.LoadPixmap import LoadPixmap
+                    from enigma import BT_SCALE
                     path = os.path.join(os.path.dirname(__file__), 'webcam_flags', entry[1] + '.png')
                     if os.path.isfile(path):
                         pix = LoadPixmap(path=path)
                         if pix is not None:
                             fw = max(12, int((50 if wqhd else 36)*scale))
                             fh = max(8, int((33 if wqhd else 24)*scale))
-                            row.append(MultiContentEntryPixmapAlphaTest(pos=(10, (self._menu_row-fh)//2), size=(fw, fh), png=pix, flags=1))
+                            row.append(MultiContentEntryPixmapAlphaTest(pos=(10, (self._menu_row-fh)//2), size=(fw, fh), png=pix, flags=BT_SCALE))
                 except Exception:
                     pass
             row.append(MultiContentEntryText(pos=(x, 0), size=(w-2*margin-x-10, self._menu_row), font=0, flags=RT_HALIGN_LEFT, text=entry[0]))
