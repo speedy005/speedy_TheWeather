@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# v.2.2.1
+# v.2.2.2
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -1432,7 +1432,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.2.1"
+__version__ = "2.2.2"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1504,7 +1504,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.2.1'
+version = '2.2.2'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -6793,7 +6793,52 @@ def _weather_cache_put(key, data):
             oldest = min(_weatherCache.items(), key=lambda item: item[1][0])[0]
             _weatherCache.pop(oldest, None)
 
-def _get_weather_by_city_id(city_id):
+def _openmeteo_convert(data):
+    hourly, daily = data['hourly'], data['daily']
+    def icon(code, daylight=True):
+        mapping = {0:'a', 1:'j', 2:'b', 3:'c', 45:'d', 48:'d',
+                   51:'m', 53:'m', 55:'m', 56:'w', 57:'w', 61:'m',
+                   63:'m', 65:'q', 66:'w', 67:'w', 71:'v', 73:'v',
+                   75:'t', 77:'v', 80:'f', 81:'m', 82:'q', 85:'u',
+                   86:'t', 95:'s', 96:'s', 99:'s'}
+        result = mapping.get(code, 'na')
+        return result if daylight or result == 'na' else result * 2
+    def wind(degrees):
+        if degrees is None:
+            return 'na'
+        return ('N','NO','O','ZO','Z','ZW','W','NW')[int((degrees + 22.5) / 45) % 8]
+    hours = {}
+    for i, stamp in enumerate(hourly['time']):
+        def h(key):
+            return hourly[key][i]
+        if h('temperature_2m') is None:
+            continue
+        sunshine = h('sunshine_duration')
+        item = dict(hour=int(stamp[11:13]), temperature=h('temperature_2m'),
+                    feeltemperature=h('apparent_temperature'),
+                    iconcode=icon(h('weather_code'), h('is_day') == 1),
+                    winddirection=wind(h('wind_direction_10m')), windspeed=h('wind_speed_10m'),
+                    precipitation=h('precipitation_probability'), precipitationmm=h('precipitation'),
+                    sunshine=int(round(sunshine / 36.0)) if sunshine is not None else '--',
+                    humidity=h('relative_humidity_2m'))
+        hours.setdefault(stamp[:10], []).append(item)
+    days = []
+    for i, stamp in enumerate(daily['time']):
+        def d(key):
+            return daily[key][i]
+        if not hours.get(stamp) or any(d(k) is None for k in ('temperature_2m_max','temperature_2m_min','precipitation_sum')):
+            continue
+        days.append(dict(date=stamp+'T00:00:00', hours=hours[stamp],
+                         temperature=d('temperature_2m_max'), maxtemperature=d('temperature_2m_max'),
+                         mintemperature=d('temperature_2m_min'), iconcode=icon(d('weather_code')),
+                         winddirection=wind(d('wind_direction_10m_dominant')), windspeed=d('wind_speed_10m_max'),
+                         precipitationmm=d('precipitation_sum'), sunrise=d('sunrise'), sunset=d('sunset')))
+    if not days:
+        return None
+    return {'days': days, 'provider': 'Open-Meteo', 'latitude': data['latitude'], 'longitude': data['longitude']}
+
+
+def _get_weather_by_city_id(city_id, coords=None, city_name=None):
     try:
         city_id = int(city_id)
     except (TypeError, ValueError):
@@ -6802,10 +6847,37 @@ def _get_weather_by_city_id(city_id):
     cached = _weather_cache_get(key)
     if cached is not None:
         return cached
-    data = _http_json('http://api.buienradar.nl/data/forecast/1.1/all/%s' % city_id)
+    data = _http_json('https://api.buienradar.nl/data/forecast/1.1/all/%s' % city_id)
+    if not isinstance(data, dict) or not data.get('days'):
+        try:
+            lat, lon = coords or (None, None)
+            if (lat is None or lon is None) and city_name:
+                results = _http_json('https://location.buienradar.nl/1.1/location/search?query=' + quote_plus(city_name))
+                for item in results or []:
+                    if str(item.get('id')) == str(city_id):
+                        loc = item.get('location') or {}
+                        lat, lon = loc.get('lat'), loc.get('lon')
+                        break
+            if lat is None or lon is None:
+                return None
+            lat, lon = float(lat), float(lon)
+            if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+                return None
+            url = ('https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s'
+                   '&hourly=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_direction_10m,sunshine_duration,is_day'
+                   '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant'
+                   '&timezone=auto&forecast_days=14') % (lat, lon)
+            raw = _http_json(url)
+            data = _openmeteo_convert(raw) if raw else None
+            if data:
+                print('[speedy_TheWeather] Open-Meteo fallback active')
+        except Exception as exc:
+            print('[speedy_TheWeather] Open-Meteo error:', exc)
+            return None
     if data is not None:
         _weather_cache_put(key, data)
     return data
+
 
 def _search_city(query):
     try:
@@ -6930,7 +7002,7 @@ def _search_city(query):
         # ----------------------------------------
 
         data = _get_weather_by_city_id(
-            city_id
+            city_id, ((selected.get("location") or {}).get("lat"), (selected.get("location") or {}).get("lon")), city
         )
 
         print(
@@ -6998,7 +7070,7 @@ def getLocWeer(iscity=None, update_overlay=True):
     try:
         parts = entry.rsplit('-', 1)
         if len(parts) == 2:
-            data = _get_weather_by_city_id(parts[1])
+            data = _get_weather_by_city_id(parts[1], getCoordsFromEntry(iscity), parts[0])
             if data is not None:
                 weatherData = data
                 citynamedisplay = safeStr(parts[0])
@@ -7027,13 +7099,14 @@ def getLocWeer(iscity=None, update_overlay=True):
 
 def getLocWeerFor(inputCity):
     """Return actual weather data and display name for a saved city."""
+    coords = getCoordsFromEntry(inputCity)
     inputCity = stripCoords(inputCity)
 
     try:
         parts = inputCity.rsplit("-", 1)
         if len(parts) == 2:
             citynumb = int(parts[1])
-            data = _get_weather_by_city_id(citynumb)
+            data = _get_weather_by_city_id(citynumb, coords, parts[0])
             if data is not None:
                 return data, str(parts[0]).strip()
     except (TypeError, ValueError, IndexError):
@@ -12497,7 +12570,7 @@ class localcityscreen(Screen):
                     file.close()
                     self.session.open(sevendays)
                 else:
-                    self.session.open(MessageBox, _("Download error: Check spelling."), MessageBox.TYPE_INFO)
+                    self.session.open(MessageBox, _("Download error: No response try again"), MessageBox.TYPE_INFO)
             except Exception:
                 self.session.open(MessageBox, _("Download error: No response try again"), MessageBox.TYPE_INFO)
 
