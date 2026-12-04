@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.2.1
+# Version: 2.2.2
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.2.1"
+VERSION="2.2.2"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,10 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+• Added Open-Meteo as an additional worldwide weather provider.
+• Automatic fallback to Open-Meteo if the Buienradar weather request fails.
+• Adapted weather data to the existing forecasts and weather icons; corrected the misleading download error message.
+• Expanded the worldwide webcam database and country translations.
 • Native WQHD support (2560 × 1440) with corrected scaling of fonts, icons, positions and weather cards.
 • Fixed weather backgrounds, color buttons, temperature readability and hourly forecast layout.
 • Improved settings and favorites screens, webcam display, country and webcam selection, and country flags.
@@ -102,6 +106,10 @@ changelog_EN='
 '
 
 changelog_DE='
+• Open-Meteo als zusätzlichen weltweiten Wetteranbieter hinzugefügt.
+• Automatische Umschaltung auf Open-Meteo bei fehlgeschlagenem Buienradar-Wetterabruf.
+• Wetterdaten an die bestehenden Vorhersagen und Wetter-Icons angepasst; irreführende Download-Fehlermeldung korrigiert.
+• Weltweite Webcam-Datenbank und Länderübersetzungen erweitert.
 • Native WQHD-Unterstützung (2560 × 1440) mit korrigierter Skalierung von Schriften, Symbolen, Positionen und Wetterkarten.
 • Wetterhintergründe, Farbtasten, Lesbarkeit der Temperaturen und Darstellung der Stundenprognose korrigiert.
 • Einstellungs- und Favoritenfenster, Webcam-Anzeige, Länder- und Webcam-Auswahl sowie Länderflaggen verbessert.
@@ -132,6 +140,10 @@ changelog_DE='
 '
 
 changelog_AR='
+• تمت إضافة Open-Meteo كمزود إضافي لبيانات الطقس حول العالم.
+• التبديل تلقائيًا إلى Open-Meteo عند فشل جلب بيانات الطقس من Buienradar.
+• تمت مواءمة بيانات الطقس مع التوقعات والأيقونات الحالية وتصحيح رسالة خطأ التنزيل المضللة.
+• تم توسيع قاعدة بيانات كاميرات الويب العالمية وترجمات أسماء الدول.
 • دعم أصلي لدقة WQHD ‏(2560 × 1440) مع تصحيح تحجيم الخطوط والأيقونات والمواضع وبطاقات الطقس.
 • تم تصحيح خلفيات الطقس والأزرار الملونة ووضوح درجات الحرارة وتنسيق توقعات الطقس بالساعة.
 • تم تحسين نوافذ الإعدادات والمفضلة وعرض كاميرات الويب واختيار الدول والكاميرات وأعلام الدول.
@@ -162,6 +174,10 @@ changelog_AR='
 '
 
 changelog_CS='
+• Přidán Open-Meteo jako další celosvětový poskytovatel údajů o počasí.
+• Automatické přepnutí na Open-Meteo při selhání načítání počasí z Buienradar.
+• Údaje o počasí přizpůsobeny stávajícím předpovědím a ikonám; opravena zavádějící chybová zpráva při stahování.
+• Rozšířena celosvětová databáze webkamer a překlady názvů zemí.
 • Nativní podpora WQHD (2560 × 1440) s opraveným škálováním písem, ikon, pozic a karet počasí.
 • Opravena pozadí počasí, barevná tlačítka, čitelnost teplot a rozložení hodinové předpovědi.
 • Vylepšena okna nastavení a oblíbených položek, zobrazení webkamer, výběr zemí a webkamer a vlajky zemí.
@@ -192,6 +208,10 @@ changelog_CS='
 '
 
 changelog_EL='
+• Προστέθηκε το Open-Meteo ως επιπλέον παγκόσμιος πάροχος δεδομένων καιρού.
+• Αυτόματη μετάβαση στο Open-Meteo όταν αποτυγχάνει η λήψη δεδομένων καιρού από το Buienradar.
+• Προσαρμόστηκαν τα δεδομένα στις υπάρχουσες προγνώσεις και τα εικονίδια καιρού και διορθώθηκε το παραπλανητικό μήνυμα σφάλματος λήψης.
+• Επεκτάθηκε η παγκόσμια βάση δεδομένων καμερών και οι μεταφράσεις ονομάτων χωρών.
 • Εγγενής υποστήριξη WQHD (2560 × 1440) με διορθωμένη κλιμάκωση γραμματοσειρών, εικονιδίων, θέσεων και καρτών καιρού.
 • Διορθώθηκαν τα φόντα καιρού, τα χρωματιστά πλήκτρα, η αναγνωσιμότητα των θερμοκρασιών και η διάταξη της ωριαίας πρόγνωσης.
 • Βελτιώθηκαν τα παράθυρα ρυθμίσεων και αγαπημένων, η προβολή καμερών, η επιλογή χωρών και καμερών και οι σημαίες χωρών.
@@ -222,6 +242,10 @@ changelog_EL='
 '
 
 changelog_FI='
+• Lisätty Open-Meteo maailmanlaajuiseksi vaihtoehtoiseksi säätietojen tarjoajaksi.
+• Automaattinen siirtyminen Open-Meteoon, jos säätietojen haku Buienradarista epäonnistuu.
+• Säätiedot sovitettu nykyisiin ennusteisiin ja sääkuvakkeisiin; harhaanjohtava latausvirheilmoitus korjattu.
+• Laajennettu maailmanlaajuista webkameratietokantaa ja maiden nimien käännöksiä.
 • Natiivi WQHD-tuki (2560 × 1440) sekä korjattu fonttien, kuvakkeiden, sijaintien ja sääkorttien skaalaus.
 • Korjattu säätaustat, väripainikkeet, lämpötilojen luettavuus ja tuntiennusteen asettelu.
 • Parannettu asetus- ja suosikki-ikkunoita, webkameranäkymää, maiden ja webkameroiden valintaa sekä maiden lippuja.
@@ -252,6 +276,10 @@ changelog_FI='
 '
 
 changelog_FR='
+• Ajout de Open-Meteo comme fournisseur supplémentaire de données météo mondiales.
+• Basculement automatique vers Open-Meteo en cas d’échec de la récupération des données météo de Buienradar.
+• Adaptation des données aux prévisions et icônes météo existantes et correction du message trompeur de téléchargement.
+• Extension de la base mondiale de webcams et des traductions des noms de pays.
 • Prise en charge native du WQHD (2560 × 1440) avec correction de la mise à l’échelle des polices, icônes, positions et cartes météo.
 • Correction des arrière-plans météo, des touches de couleur, de la lisibilité des températures et de la disposition des prévisions horaires.
 • Amélioration des fenêtres de paramètres et de favoris, de l’affichage des webcams, de la sélection des pays et des webcams ainsi que des drapeaux.
@@ -282,6 +310,10 @@ changelog_FR='
 '
 
 changelog_HU='
+• Az Open-Meteo hozzáadása további, világszerte elérhető időjárási adatforrásként.
+• Automatikus átváltás az Open-Meteóra, ha a Buienradar időjárási adatainak lekérése sikertelen.
+• Az időjárási adatok hozzáigazítása a meglévő előrejelzésekhez és ikonokhoz; a félrevezető letöltési hibaüzenet javítása.
+• A világméretű webkamera-adatbázis és az országnevek fordításainak bővítése.
 • Natív WQHD-támogatás (2560 × 1440), a betűtípusok, ikonok, pozíciók és időjáráskártyák javított méretezésével.
 • Javítva az időjárási hátterek, a színes gombok, a hőmérsékletek olvashatósága és az óránkénti előrejelzés elrendezése.
 • Továbbfejlesztett beállítási és kedvencek ablakok, webkamera-megjelenítés, ország- és webkamera-választás, valamint országzászlók.
@@ -312,6 +344,10 @@ changelog_HU='
 '
 
 changelog_IT='
+• Aggiunto Open-Meteo come ulteriore fornitore di dati meteo a livello mondiale.
+• Passaggio automatico a Open-Meteo se il recupero dei dati meteo da Buienradar non riesce.
+• Adattati i dati alle previsioni e alle icone meteo esistenti; corretto il messaggio di errore di download fuorviante.
+• Ampliato il database mondiale delle webcam e le traduzioni dei nomi dei paesi.
 • Supporto nativo WQHD (2560 × 1440) con ridimensionamento corretto di caratteri, icone, posizioni e schede meteo.
 • Corretti gli sfondi meteo, i tasti colorati, la leggibilità delle temperature e la disposizione delle previsioni orarie.
 • Migliorate le finestre delle impostazioni e dei preferiti, la visualizzazione delle webcam, la selezione di paesi e webcam e le bandiere nazionali.
@@ -342,6 +378,10 @@ changelog_IT='
 '
 
 changelog_NL='
+• Open-Meteo toegevoegd als aanvullende wereldwijde leverancier van weergegevens.
+• Automatische overschakeling naar Open-Meteo als het ophalen van weergegevens bij Buienradar mislukt.
+• Weergegevens aangepast aan de bestaande voorspellingen en weericonen; misleidende downloadfoutmelding gecorrigeerd.
+• Wereldwijde webcamdatabase en vertalingen van landnamen uitgebreid.
 • Native WQHD-ondersteuning (2560 × 1440) met gecorrigeerde schaling van lettertypen, pictogrammen, posities en weerkaarten.
 • Weerachtergronden, kleurtoetsen, leesbaarheid van temperaturen en indeling van de uurvoorspelling gecorrigeerd.
 • Instellingen- en favorietenvensters, webcamweergave, landen- en webcamselectie en landvlaggen verbeterd.
@@ -372,6 +412,10 @@ changelog_NL='
 '
 
 changelog_PL='
+• Dodano Open-Meteo jako dodatkowego dostawcę danych pogodowych z całego świata.
+• Automatyczne przełączanie na Open-Meteo w przypadku niepowodzenia pobierania danych pogodowych z Buienradar.
+• Dostosowano dane do istniejących prognoz i ikon pogody oraz poprawiono mylący komunikat błędu pobierania.
+• Rozszerzono światową bazę kamer internetowych i tłumaczenia nazw krajów.
 • Natywna obsługa WQHD (2560 × 1440) z poprawionym skalowaniem czcionek, ikon, pozycji i kart pogodowych.
 • Poprawiono tła pogodowe, kolorowe przyciski, czytelność temperatur i układ prognozy godzinowej.
 • Ulepszono okna ustawień i ulubionych, wyświetlanie kamer, wybór krajów i kamer oraz flagi krajów.
@@ -402,6 +446,10 @@ changelog_PL='
 '
 
 changelog_RU='
+• Добавлен Open-Meteo как дополнительный источник погодных данных по всему миру.
+• Автоматическое переключение на Open-Meteo при сбое получения погодных данных от Buienradar.
+• Данные адаптированы к существующим прогнозам и погодным значкам; исправлено вводящее в заблуждение сообщение об ошибке загрузки.
+• Расширена всемирная база веб-камер и переводы названий стран.
 • Нативная поддержка WQHD (2560 × 1440) с исправленным масштабированием шрифтов, значков, позиций и карточек погоды.
 • Исправлены погодные фоны, цветные кнопки, читаемость температур и расположение элементов почасового прогноза.
 • Улучшены окна настроек и избранного, отображение веб-камер, выбор стран и камер, а также флаги стран.
@@ -432,6 +480,10 @@ changelog_RU='
 '
 
 changelog_SK='
+• Pridaný Open-Meteo ako ďalší celosvetový poskytovateľ údajov o počasí.
+• Automatické prepnutie na Open-Meteo pri neúspešnom načítaní počasia z Buienradar.
+• Údaje o počasí prispôsobené existujúcim predpovediam a ikonám; opravené zavádzajúce chybové hlásenie pri sťahovaní.
+• Rozšírená celosvetová databáza webkamier a preklady názvov krajín.
 • Natívna podpora WQHD (2560 × 1440) s opraveným škálovaním písiem, ikon, pozícií a kariet počasia.
 • Opravené pozadia počasia, farebné tlačidlá, čitateľnosť teplôt a rozloženie hodinovej predpovede.
 • Vylepšené okná nastavení a obľúbených položiek, zobrazenie webkamier, výber krajín a webkamier a vlajky krajín.
@@ -462,6 +514,10 @@ changelog_SK='
 '
 
 changelog_UA='
+• Додано Open-Meteo як додаткове джерело погодних даних з усього світу.
+• Автоматичне перемикання на Open-Meteo в разі невдалого отримання погодних даних від Buienradar.
+• Дані адаптовано до наявних прогнозів та іконок погоди; виправлено оманливе повідомлення про помилку завантаження.
+• Розширено світову базу вебкамер і переклади назв країн.
 • Нативна підтримка WQHD (2560 × 1440) з виправленим масштабуванням шрифтів, піктограм, позицій і карток погоди.
 • Виправлено погодні фони, кольорові кнопки, читабельність температур і розташування елементів погодинного прогнозу.
 • Покращено вікна налаштувань і обраного, відображення вебкамер, вибір країн і вебкамер, а також прапори країн.
@@ -492,6 +548,10 @@ changelog_UA='
 '
 
 changelog_ZH='
+• 添加 Open-Meteo 作为额外的全球天气数据提供商。
+• 当 Buienradar 天气数据获取失败时，自动切换至 Open-Meteo。
+• 将天气数据适配现有预报和天气图标，并修正误导性的下载错误提示。
+• 扩充全球网络摄像头数据库及国家名称翻译。
 • 原生支持 WQHD（2560 × 1440），修正字体、图标、位置和天气卡片的缩放。
 • 修正天气背景、彩色按键、温度显示的可读性及逐小时天气预报布局。
 • 改进设置和收藏夹窗口、网络摄像头显示、国家和摄像头选择以及国家旗帜。
