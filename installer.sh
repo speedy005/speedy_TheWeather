@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.2.3
+# Version: 2.2.4
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.2.3"
+VERSION="2.2.4"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,7 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+• The notification can now be enabled or disabled in the Speedy weather settings.
 • Added Open-Meteo as an additional worldwide weather provider.
 • Automatic fallback to Open-Meteo if the Buienradar weather request fails.
 • Adapted weather data to the existing forecasts and weather icons; corrected the misleading download error message.
@@ -106,6 +107,7 @@ changelog_EN='
 '
 
 changelog_DE='
+• Die Meldung kann jetzt in den Speedy-Wettereinstellungen ein- und ausgeschaltet werden.
 • Open-Meteo als zusätzlichen weltweiten Wetteranbieter hinzugefügt.
 • Automatische Umschaltung auf Open-Meteo bei fehlgeschlagenem Buienradar-Wetterabruf.
 • Wetterdaten an die bestehenden Vorhersagen und Wetter-Icons angepasst; irreführende Download-Fehlermeldung korrigiert.
@@ -140,6 +142,7 @@ changelog_DE='
 '
 
 changelog_AR='
+• يمكن الآن تفعيل الإشعار أو تعطيله في إعدادات الطقس في Speedy.
 • تمت إضافة Open-Meteo كمزود إضافي لبيانات الطقس حول العالم.
 • التبديل تلقائيًا إلى Open-Meteo عند فشل جلب بيانات الطقس من Buienradar.
 • تمت مواءمة بيانات الطقس مع التوقعات والأيقونات الحالية وتصحيح رسالة خطأ التنزيل المضللة.
@@ -174,6 +177,7 @@ changelog_AR='
 '
 
 changelog_CS='
+• Oznámení lze nyní zapnout nebo vypnout v nastavení počasí Speedy.
 • Přidán Open-Meteo jako další celosvětový poskytovatel údajů o počasí.
 • Automatické přepnutí na Open-Meteo při selhání načítání počasí z Buienradar.
 • Údaje o počasí přizpůsobeny stávajícím předpovědím a ikonám; opravena zavádějící chybová zpráva při stahování.
@@ -208,6 +212,7 @@ changelog_CS='
 '
 
 changelog_EL='
+• Η ειδοποίηση μπορεί πλέον να ενεργοποιηθεί ή να απενεργοποιηθεί στις ρυθμίσεις καιρού του Speedy.
 • Προστέθηκε το Open-Meteo ως επιπλέον παγκόσμιος πάροχος δεδομένων καιρού.
 • Αυτόματη μετάβαση στο Open-Meteo όταν αποτυγχάνει η λήψη δεδομένων καιρού από το Buienradar.
 • Προσαρμόστηκαν τα δεδομένα στις υπάρχουσες προγνώσεις και τα εικονίδια καιρού και διορθώθηκε το παραπλανητικό μήνυμα σφάλματος λήψης.
@@ -242,6 +247,7 @@ changelog_EL='
 '
 
 changelog_FI='
+• Ilmoituksen voi nyt ottaa käyttöön tai poistaa käytöstä Speedyn sääasetuksissa.
 • Lisätty Open-Meteo maailmanlaajuiseksi vaihtoehtoiseksi säätietojen tarjoajaksi.
 • Automaattinen siirtyminen Open-Meteoon, jos säätietojen haku Buienradarista epäonnistuu.
 • Säätiedot sovitettu nykyisiin ennusteisiin ja sääkuvakkeisiin; harhaanjohtava latausvirheilmoitus korjattu.
@@ -276,6 +282,7 @@ changelog_FI='
 '
 
 changelog_FR='
+• La notification peut désormais être activée ou désactivée dans les paramètres météo de Speedy.
 • Ajout de Open-Meteo comme fournisseur supplémentaire de données météo mondiales.
 • Basculement automatique vers Open-Meteo en cas d’échec de la récupération des données météo de Buienradar.
 • Adaptation des données aux prévisions et icônes météo existantes et correction du message trompeur de téléchargement.
@@ -310,6 +317,7 @@ changelog_FR='
 '
 
 changelog_HU='
+• Az értesítés mostantól be- és kikapcsolható a Speedy időjárási beállításaiban.
 • Az Open-Meteo hozzáadása további, világszerte elérhető időjárási adatforrásként.
 • Automatikus átváltás az Open-Meteóra, ha a Buienradar időjárási adatainak lekérése sikertelen.
 • Az időjárási adatok hozzáigazítása a meglévő előrejelzésekhez és ikonokhoz; a félrevezető letöltési hibaüzenet javítása.
@@ -344,6 +352,7 @@ changelog_HU='
 '
 
 changelog_IT='
+• La notifica può ora essere attivata o disattivata nelle impostazioni meteo di Speedy.
 • Aggiunto Open-Meteo come ulteriore fornitore di dati meteo a livello mondiale.
 • Passaggio automatico a Open-Meteo se il recupero dei dati meteo da Buienradar non riesce.
 • Adattati i dati alle previsioni e alle icone meteo esistenti; corretto il messaggio di errore di download fuorviante.
@@ -378,6 +387,7 @@ changelog_IT='
 '
 
 changelog_NL='
+• De melding kan nu worden in- en uitgeschakeld in de weerinstellingen van Speedy.
 • Open-Meteo toegevoegd als aanvullende wereldwijde leverancier van weergegevens.
 • Automatische overschakeling naar Open-Meteo als het ophalen van weergegevens bij Buienradar mislukt.
 • Weergegevens aangepast aan de bestaande voorspellingen en weericonen; misleidende downloadfoutmelding gecorrigeerd.
@@ -412,6 +422,7 @@ changelog_NL='
 '
 
 changelog_PL='
+• Powiadomienie można teraz włączać i wyłączać w ustawieniach pogody Speedy.
 • Dodano Open-Meteo jako dodatkowego dostawcę danych pogodowych z całego świata.
 • Automatyczne przełączanie na Open-Meteo w przypadku niepowodzenia pobierania danych pogodowych z Buienradar.
 • Dostosowano dane do istniejących prognoz i ikon pogody oraz poprawiono mylący komunikat błędu pobierania.
@@ -446,6 +457,7 @@ changelog_PL='
 '
 
 changelog_RU='
+• Уведомление теперь можно включать и отключать в настройках погоды Speedy.
 • Добавлен Open-Meteo как дополнительный источник погодных данных по всему миру.
 • Автоматическое переключение на Open-Meteo при сбое получения погодных данных от Buienradar.
 • Данные адаптированы к существующим прогнозам и погодным значкам; исправлено вводящее в заблуждение сообщение об ошибке загрузки.
@@ -480,6 +492,7 @@ changelog_RU='
 '
 
 changelog_SK='
+• Oznámenie je teraz možné zapnúť alebo vypnúť v nastaveniach počasia Speedy.
 • Pridaný Open-Meteo ako ďalší celosvetový poskytovateľ údajov o počasí.
 • Automatické prepnutie na Open-Meteo pri neúspešnom načítaní počasia z Buienradar.
 • Údaje o počasí prispôsobené existujúcim predpovediam a ikonám; opravené zavádzajúce chybové hlásenie pri sťahovaní.
@@ -514,6 +527,7 @@ changelog_SK='
 '
 
 changelog_UA='
+• Сповіщення тепер можна вмикати та вимикати в налаштуваннях погоди Speedy.
 • Додано Open-Meteo як додаткове джерело погодних даних з усього світу.
 • Автоматичне перемикання на Open-Meteo в разі невдалого отримання погодних даних від Buienradar.
 • Дані адаптовано до наявних прогнозів та іконок погоди; виправлено оманливе повідомлення про помилку завантаження.
@@ -548,6 +562,7 @@ changelog_UA='
 '
 
 changelog_ZH='
+• 现在可以在 Speedy 天气设置中开启或关闭该通知。
 • 添加 Open-Meteo 作为额外的全球天气数据提供商。
 • 当 Buienradar 天气数据获取失败时，自动切换至 Open-Meteo。
 • 将天气数据适配现有预报和天气图标，并修正误导性的下载错误提示。
