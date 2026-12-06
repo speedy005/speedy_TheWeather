@@ -1338,3 +1338,7 @@ msgstr "已请求直播流"
 msgid "Video requested"
 msgstr "已请求视频"
 
+
+#: plugin.py:103
+msgid "Show message when version is up to date"
+msgstr "使用最新版本时显示提示"

@@ -1338,3 +1338,7 @@ msgstr "Zażądano transmisji na żywo"
 msgid "Video requested"
 msgstr "Zażądano wideo"
 
+
+#: plugin.py:103
+msgid "Show message when version is up to date"
+msgstr "Pokaż komunikat, gdy jest zainstalowana najnowsza wersja"

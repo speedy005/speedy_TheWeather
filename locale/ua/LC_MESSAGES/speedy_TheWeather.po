@@ -1338,3 +1338,7 @@ msgstr "Запитано пряму трансляцію"
 msgid "Video requested"
 msgstr "Запитано відео"
 
+
+#: plugin.py:103
+msgid "Show message when version is up to date"
+msgstr "Показувати повідомлення, якщо встановлено найновішу версію"

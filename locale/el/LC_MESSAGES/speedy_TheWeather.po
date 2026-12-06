@@ -1309,3 +1309,7 @@ msgstr "Ζητήθηκε ζωντανή ροή"
 
 msgid "Video requested"
 msgstr "Ζητήθηκε βίντεο"
+
+#: plugin.py:103
+msgid "Show message when version is up to date"
+msgstr "Εμφάνιση μηνύματος όταν χρησιμοποιείται η πιο πρόσφατη έκδοση"

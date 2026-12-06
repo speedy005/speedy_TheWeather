@@ -1321,3 +1321,7 @@ msgstr "Vyžiadané živé vysielanie"
 
 msgid "Video requested"
 msgstr "Vyžiadané video"
+
+#: plugin.py:103
+msgid "Show message when version is up to date"
+msgstr "Zobraziť správu pri používaní najnovšej verzie"

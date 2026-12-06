@@ -1338,3 +1338,7 @@ msgstr "تم طلب البث المباشر"
 msgid "Video requested"
 msgstr "تم طلب الفيديو"
 
+
+#: plugin.py:103
+msgid "Show message when version is up to date"
+msgstr "عرض رسالة عند استخدام أحدث إصدار"

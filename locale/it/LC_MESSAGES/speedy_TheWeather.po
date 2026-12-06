@@ -1337,3 +1337,7 @@ msgstr "Streaming in diretta richiesto"
 
 msgid "Video requested"
 msgstr "Video richiesto"
+
+#: plugin.py:103
+msgid "Show message when version is up to date"
+msgstr "Mostra un messaggio se la versione è aggiornata"

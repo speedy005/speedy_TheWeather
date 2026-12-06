@@ -1338,3 +1338,7 @@ msgstr "Élő közvetítés lekérve"
 msgid "Video requested"
 msgstr "Videó lekérve"
 
+
+#: plugin.py:103
+msgid "Show message when version is up to date"
+msgstr "Üzenet megjelenítése, ha a legfrissebb verzió van telepítve"

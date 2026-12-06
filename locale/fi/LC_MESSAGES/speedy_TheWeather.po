@@ -1338,3 +1338,7 @@ msgstr "Suoraa lähetystä pyydetty"
 msgid "Video requested"
 msgstr "Videota pyydetty"
 
+
+#: plugin.py:103
+msgid "Show message when version is up to date"
+msgstr "Näytä ilmoitus, kun käytössä on uusin versio"

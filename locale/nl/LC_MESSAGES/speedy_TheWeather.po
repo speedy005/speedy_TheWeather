@@ -1338,3 +1338,7 @@ msgstr "Livestream aangevraagd"
 msgid "Video requested"
 msgstr "Video aangevraagd"
 
+
+#: plugin.py:103
+msgid "Show message when version is up to date"
+msgstr "Melding tonen als de nieuwste versie is geïnstalleerd"

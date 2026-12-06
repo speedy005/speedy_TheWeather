@@ -99,6 +99,30 @@ def _(txt):
     except Exception:
         return txt
 
+def _current_version_setting_label():
+    text = "Show message when version is up to date"
+    translated = _(text)
+    if translated != text:
+        return translated
+    return {
+        "ar": "عرض رسالة عند استخدام أحدث إصدار",
+        "cs": "Zobrazit zprávu při používání nejnovější verze",
+        "de": "Meldung bei aktueller Version anzeigen",
+        "el": "Εμφάνιση μηνύματος όταν χρησιμοποιείται η πιο πρόσφατη έκδοση",
+        "fi": "Näytä ilmoitus, kun käytössä on uusin versio",
+        "fr": "Afficher un message si la version est à jour",
+        "hu": "Üzenet megjelenítése, ha a legfrissebb verzió van telepítve",
+        "it": "Mostra un messaggio se la versione è aggiornata",
+        "nl": "Melding tonen als de nieuwste versie is geïnstalleerd",
+        "pl": "Pokaż komunikat, gdy jest zainstalowana najnowsza wersja",
+        "ru": "Показывать сообщение, если установлена актуальная версия",
+        "sk": "Zobraziť správu pri používaní najnovšej verzie",
+        "ua": "Показувати повідомлення, якщо встановлено найновішу версію",
+        "uk": "Показувати повідомлення, якщо встановлено найновішу версію",
+        "zh": "使用最新版本时显示提示",
+    }.get(language.getLanguage()[:2], text)
+
+
 OAWeather = resolveFilename(SCOPE_PLUGINS, "Extensions/{}".format('OAWeather'))
 
 # 1. Konfigurations-Variablen definieren
@@ -150,6 +174,7 @@ config.plugins.speedy_TheWeather.refreshInterval = ConfigSelection(
 
 # Lokale Regen- und Unwetterhinweise.
 config.plugins.speedy_TheWeather.weatherAlerts = ConfigYesNo(default=True)
+config.plugins.speedy_TheWeather.showCurrentVersionMessage = ConfigYesNo(default=True)
 config.plugins.speedy_TheWeather.rainAlertThreshold = ConfigSelection(
     default="60",
     choices=[
@@ -4786,17 +4811,10 @@ def _update_poll():
                         % currentVersion
                     )
 
-                    # ------------------------------------------------------
-                    # Nur bei manueller Prüfung anzeigen.
-                    #
-                    # Automatische Prüfungen sollen den Benutzer nicht
-                    # ständig mit einer "bereits aktuell"-Meldung stören.
-                    # ------------------------------------------------------
-
                     if (
-                        currentVersion
-                        and
-                        _overlaySession is not None
+                        config.plugins.speedy_TheWeather.showCurrentVersionMessage.value
+                        and currentVersion
+                        and _overlaySession is not None
                     ):
 
                         try:
@@ -14142,6 +14160,13 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
         # ====================================================
         # UPDATE
         # ====================================================
+
+        self.list.append(
+            getConfigListEntry(
+                _current_version_setting_label(),
+                config.plugins.speedy_TheWeather.showCurrentVersionMessage
+            )
+        )
 
         self.list.append(
             getConfigListEntry(

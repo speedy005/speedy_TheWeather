@@ -1321,3 +1321,7 @@ msgstr "Flux en direct demandé"
 
 msgid "Video requested"
 msgstr "Vidéo demandée"
+
+#: plugin.py:103
+msgid "Show message when version is up to date"
+msgstr "Afficher un message si la version est à jour"
