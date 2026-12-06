@@ -12,10 +12,11 @@ from Screens.Screen import Screen
 from Screens.MessageBox import MessageBox
 from Components.MenuList import MenuList
 from Components.MultiContent import MultiContentEntryText
+from .plugin import VERSION, _canvasScale, _desktopSize, _getConfiguredCanvasSize, _nativeScreen, _LIST_TEXT_FLAGS
 from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.Pixmap import Pixmap
-from enigma import eTimer, ePicLoad, getDesktop, gFont, eListboxPythonMultiContent, RT_HALIGN_LEFT
+from enigma import eTimer, ePicLoad, gFont, eListboxPythonMultiContent, RT_HALIGN_LEFT
 
 def countries(tr):
     from Components.Language import language
@@ -528,21 +529,21 @@ def color_footer(items, x, y, width, height, font):
 
 class WebcamSelection(Screen):
     def __init__(self, session, title, entries, callback, show_flags=False, extra_actions=None, help_items=None):
-        d = getDesktop(0).size()
-        scale = min(d.width()/1920.0, d.height()/1080.0)
-        wqhd = d.width() >= 2560 and d.height() >= 1440
+        desktop = _desktopSize()
+        scale = _canvasScale(_getConfiguredCanvasSize(desktop))
         w = int(1500*scale)
         h = int(850*scale)
         margin = max(10, int(35*scale))
-        self._menu_font = max(10, int((32 if wqhd else 24)*scale))
-        self._menu_row = max(20, int((50 if wqhd else 39)*scale))
-        footer = max(30, int((52 if wqhd else 40)*scale)) if help_items else 0
+        self._menu_font = max(10, int(26*scale))
+        self._menu_row = max(20, int(42*scale))
+        footer = max(30, int(44*scale)) if help_items else 0
         title_h = max(40, int(56*scale))
         self.skin = ('<screen name="SpeedyWebcamSelection" position="center,center" size="%d,%d" flags="wfNoBorder" backgroundColor="#00151515">'
                      '<widget name="heading" position="%d,0" size="%d,%d" font="Regular;%d" foregroundColor="#00ffffff" backgroundColor="#00101010" transparent="0" valign="center"/>' 
                      '<widget name="list" position="%d,%d" size="%d,%d" scrollbarMode="showOnDemand" backgroundColor="#00151515" transparent="0"/>'
                      '%s</screen>') % (w,h,margin,w-2*margin,title_h,max(20,int(32*scale)),margin,title_h+margin//2,w-2*margin,h-title_h-margin//2-margin-footer, color_footer(help_items, margin, h-margin-footer, w-2*margin, footer, self._menu_font) if help_items else '')
         Screen.__init__(self, session)
+        self.skin = _nativeScreen(self.skin, desktop)
         self.setTitle(title)
         self['heading'] = Label(title)
         self._webcam_select_callback = callback
@@ -561,12 +562,12 @@ class WebcamSelection(Screen):
                     if os.path.isfile(path):
                         pix = LoadPixmap(path=path)
                         if pix is not None:
-                            fw = max(12, int((50 if wqhd else 36)*scale))
-                            fh = max(8, int((33 if wqhd else 24)*scale))
+                            fw = max(12, int(42*scale))
+                            fh = max(8, int(28*scale))
                             row.append(MultiContentEntryPixmapAlphaTest(pos=(10, (self._menu_row-fh)//2), size=(fw, fh), png=pix, flags=BT_SCALE))
                 except Exception:
                     pass
-            row.append(MultiContentEntryText(pos=(x, 0), size=(w-2*margin-x-10, self._menu_row), font=0, flags=RT_HALIGN_LEFT, text=entry[0]))
+            row.append(MultiContentEntryText(pos=(x, 0), size=(w-2*margin-x-10, self._menu_row), font=0, flags=RT_HALIGN_LEFT | _LIST_TEXT_FLAGS, text=entry[0]))
             rows.append(row)
         self['list'] = MenuList(rows, True, eListboxPythonMultiContent)
         self.apply_menu_font()
@@ -634,16 +635,16 @@ class WebcamViewer(Screen):
         self.cam, self.tr = cam, tr
         self.prefs, self.cams = prefs, cams
         self.slideshow = False
-        d = getDesktop(0).size()
-        w,h = d.width(),d.height()
-        scale = min(w/1920.0, h/1080.0)
+        desktop = _desktopSize()
+        w, h = _getConfiguredCanvasSize(desktop)
+        scale = _canvasScale((w, h))
         margin = max(10, int(30*scale))
         top = max(40, int(70*scale))
         line = max(28, int(48*scale))
         iw = min(w-2*margin, (h-top-3*line-margin)*16//9)
         iw -= iw%16; ih = iw*9//16
         help_items = [('red', tr('Favorite')), ('green', tr('Refresh')), ('yellow', tr('Slideshow')), ('blue', tr('Interval'))]
-        self.skin = ('<screen name="SpeedyWebcam" position="0,0" size="%d,%d" flags="wfNoBorder" backgroundColor="#00000000">'
+        self.skin = ('<screen name="SpeedyWebcam" position="center,center" size="%d,%d" flags="wfNoBorder" backgroundColor="#00000000">'
                      '<widget name="picture" position="%d,%d" size="%d,%d"/>'
                      '<widget name="heading" position="%d,0" size="%d,%d" font="Bold;%d" backgroundColor="#00000000" foregroundColor="#00ffffff" transparent="0" valign="center"/>'
                      '<widget name="status" position="%d,%d" size="%d,%d" font="Bold;%d" backgroundColor="#00000000" foregroundColor="#00ffffff" transparent="0" valign="center"/>'
@@ -652,6 +653,7 @@ class WebcamViewer(Screen):
                          margin,top+ih,w-2*margin,line,max(18,int(34*scale)),
                          margin,top+ih+line,w-2*margin,line,max(16,int(30*scale)), color_footer(help_items, margin, top+ih+2*line, w-2*margin, line, max(14,int(24*scale))))
         Screen.__init__(self,session)
+        self.skin = _nativeScreen(self.skin, desktop)
         self['picture']=Pixmap(); self['heading']=Label(cam['name']); self['status']=Label(''); self['source']=Label(tr('Source')+': '+cam['source'])
         for color, label in help_items: self['key_'+color] = Label(label)
         self['actions']=ActionMap(['OkCancelActions','ColorActions'], {'cancel':self.close,'red':self.toggle_favorite,'ok':self.fetch,'green':self.fetch,'yellow':self.toggle_slideshow,'blue':self.choose_interval},-2)
@@ -705,7 +707,7 @@ class WebcamViewer(Screen):
         t=threading.Thread(target=self.worker); t.daemon=True; t.start()
     def worker(self):
         try:
-            response=urlopen(Request(self.cam['url'],headers={'User-Agent':'speedy_TheWeather/2.2.0'}),timeout=12)
+            response=urlopen(Request(self.cam['url'],headers={'User-Agent':'speedy_TheWeather/%s' % VERSION}),timeout=12)
             try: data=response.read(2*1024*1024+1)
             finally: response.close()
             if len(data)>2*1024*1024 or not data.startswith(b'\xff\xd8'): raise ValueError('JPEG')
@@ -748,15 +750,16 @@ class WebcamViewer(Screen):
 
 class WebcamLiveViewer(Screen):
     def __init__(self, session, cam, tr, prefs):
-        d = getDesktop(0).size()
-        w, h = d.width(), d.height()
-        scale = min(w/1920.0, h/1080.0)
+        desktop = _desktopSize()
+        w, h = _getConfiguredCanvasSize(desktop)
+        scale = _canvasScale((w, h))
         font = max(14, int(24*scale))
         height = max(90, int(120*scale))
-        self.skin = ('<screen name="SpeedyWebcamLive" position="0,%d" size="%d,%d" flags="wfNoBorder" backgroundColor="#000000">'
+        self.skin = ('<screen name="SpeedyWebcamLive" position="center,%d" size="%d,%d" flags="wfNoBorder" backgroundColor="#000000">'
                      '<widget name="heading" position="20,0" size="%d,%d" font="Bold;%d"/>'
-                     '<widget name="status" position="20,%d" size="%d,%d" font="Bold;%d"/>%s</screen>') % (h-height,w,height,w-40,height//3,font,height//3,w-40,height//3,font,color_footer([('red',tr('Favorite')),('green',tr('Refresh'))],20,2*height//3,w-40,height//3,font))
+                     '<widget name="status" position="20,%d" size="%d,%d" font="Bold;%d"/>%s</screen>') % (desktop[1]-height,w,height,w-40,height//3,font,height//3,w-40,height//3,font,color_footer([('red',tr('Favorite')),('green',tr('Refresh'))],20,2*height//3,w-40,height//3,font))
         Screen.__init__(self, session)
+        self.skin = _nativeScreen(self.skin, desktop)
         self.cam, self.tr, self.prefs = cam, tr, prefs
         self.previous = session.nav.getCurrentlyPlayingServiceReference()
         self.stream_ref = None
@@ -772,8 +775,10 @@ class WebcamLiveViewer(Screen):
             from enigma import eServiceReference
             ref = eServiceReference(4097, 0, self.cam['url'])
             ref.setName(self.cam['name'])
+            restarting = self.stream_ref is not None
             self.stream_ref = ref
-            result = self.session.nav.playService(ref)
+            # OpenATV ignores a repeated service reference unless restart is explicit.
+            result = self.session.nav.playService(ref, forceRestart=restarting)
             self['status'].setText(self.tr('Video requested' if self.cam.get('type') == 'mp4' else 'Live stream requested') if not result else self.tr('Webcam unavailable'))
         except Exception:
             self['status'].setText(self.tr('Webcam unavailable'))

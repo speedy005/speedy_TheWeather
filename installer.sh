@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.2.4
+# Version: 2.2.5
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.2.4"
+VERSION="2.2.5"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,10 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+2.2.5
+• Complete support for HD, FHD and WQHD (2560 × 1440) across plugin windows and webcam views, with consistent automatic scaling of layouts, lists, fonts, icons and images.
+• Fixed live webcam refresh on openATV 8.1.0. Refresh now restarts the current HLS or MP4 stream.
+
 • The notification can now be enabled or disabled in the Speedy weather settings.
 • Added Open-Meteo as an additional worldwide weather provider.
 • Automatic fallback to Open-Meteo if the Buienradar weather request fails.
@@ -107,6 +111,10 @@ changelog_EN='
 '
 
 changelog_DE='
+2.2.5
+• Vollständige Unterstützung für HD, FHD und WQHD (2560 × 1440) in den Plugin-Fenstern und Webcam-Ansichten. Layouts, Listen, Schriften, Symbole und Bilder skalieren im Auto-Modus einheitlich.
+• Aktualisierung von Live-Webcams unter openATV 8.1.0 korrigiert. Beim Aktualisieren wird der laufende HLS- oder MP4-Stream neu gestartet.
+
 • Die Meldung kann jetzt in den Speedy-Wettereinstellungen ein- und ausgeschaltet werden.
 • Open-Meteo als zusätzlichen weltweiten Wetteranbieter hinzugefügt.
 • Automatische Umschaltung auf Open-Meteo bei fehlgeschlagenem Buienradar-Wetterabruf.
@@ -142,6 +150,10 @@ changelog_DE='
 '
 
 changelog_AR='
+2.2.5
+• دعم كامل لدقات HD وFHD وWQHD ‏(2560 × 1440) في نوافذ الإضافة وعروض كاميرات الويب، مع تحجيم تلقائي موحّد للتخطيطات والقوائم والخطوط والأيقونات والصور.
+• تم إصلاح تحديث البث المباشر لكاميرات الويب في openATV 8.1.0. يعيد التحديث الآن تشغيل بث HLS أو MP4 الحالي.
+
 • يمكن الآن تفعيل الإشعار أو تعطيله في إعدادات الطقس في Speedy.
 • تمت إضافة Open-Meteo كمزود إضافي لبيانات الطقس حول العالم.
 • التبديل تلقائيًا إلى Open-Meteo عند فشل جلب بيانات الطقس من Buienradar.
@@ -177,6 +189,10 @@ changelog_AR='
 '
 
 changelog_CS='
+2.2.5
+• Plná podpora rozlišení HD, FHD a WQHD (2560 × 1440) v oknech pluginu a náhledech webkamer s jednotným automatickým škálováním rozvržení, seznamů, písem, ikon a obrázků.
+• Opraveno obnovení živého obrazu webkamer na openATV 8.1.0. Obnovení nyní znovu spustí aktuální stream HLS nebo MP4.
+
 • Oznámení lze nyní zapnout nebo vypnout v nastavení počasí Speedy.
 • Přidán Open-Meteo jako další celosvětový poskytovatel údajů o počasí.
 • Automatické přepnutí na Open-Meteo při selhání načítání počasí z Buienradar.
@@ -212,6 +228,10 @@ changelog_CS='
 '
 
 changelog_EL='
+2.2.5
+• Πλήρης υποστήριξη HD, FHD και WQHD (2560 × 1440) στα παράθυρα του πρόσθετου και στις προβολές κάμερας, με ενιαία αυτόματη κλιμάκωση για διατάξεις, λίστες, γραμματοσειρές, εικονίδια και εικόνες.
+• Διορθώθηκε η ανανέωση ζωντανής εικόνας κάμερας στο openATV 8.1.0. Η ανανέωση επανεκκινεί πλέον την τρέχουσα ροή HLS ή MP4.
+
 • Η ειδοποίηση μπορεί πλέον να ενεργοποιηθεί ή να απενεργοποιηθεί στις ρυθμίσεις καιρού του Speedy.
 • Προστέθηκε το Open-Meteo ως επιπλέον παγκόσμιος πάροχος δεδομένων καιρού.
 • Αυτόματη μετάβαση στο Open-Meteo όταν αποτυγχάνει η λήψη δεδομένων καιρού από το Buienradar.
@@ -247,6 +267,10 @@ changelog_EL='
 '
 
 changelog_FI='
+2.2.5
+• Täysi HD-, FHD- ja WQHD-tuki (2560 × 1440) laajennuksen ikkunoissa ja webkameranäkymissä. Asettelut, luettelot, fontit, kuvakkeet ja kuvat skaalautuvat automaattisesti yhtenäisellä tavalla.
+• Korjattu suoran webkamerakuvan päivitys openATV 8.1.0:ssa. Päivitys käynnistää nykyisen HLS- tai MP4-virran uudelleen.
+
 • Ilmoituksen voi nyt ottaa käyttöön tai poistaa käytöstä Speedyn sääasetuksissa.
 • Lisätty Open-Meteo maailmanlaajuiseksi vaihtoehtoiseksi säätietojen tarjoajaksi.
 • Automaattinen siirtyminen Open-Meteoon, jos säätietojen haku Buienradarista epäonnistuu.
@@ -282,6 +306,10 @@ changelog_FI='
 '
 
 changelog_FR='
+2.2.5
+• Prise en charge complète des résolutions HD, FHD et WQHD (2560 × 1440) dans les fenêtres du plugin et les vues des webcams, avec mise à l’échelle automatique cohérente des mises en page, listes, polices, icônes et images.
+• Correction de l’actualisation des webcams en direct sous openATV 8.1.0. L’actualisation redémarre désormais le flux HLS ou MP4 en cours.
+
 • La notification peut désormais être activée ou désactivée dans les paramètres météo de Speedy.
 • Ajout de Open-Meteo comme fournisseur supplémentaire de données météo mondiales.
 • Basculement automatique vers Open-Meteo en cas d’échec de la récupération des données météo de Buienradar.
@@ -317,6 +345,10 @@ changelog_FR='
 '
 
 changelog_HU='
+2.2.5
+• Teljes HD-, FHD- és WQHD-támogatás (2560 × 1440) a bővítmény ablakaiban és a webkamera-nézetekben, az elrendezések, listák, betűtípusok, ikonok és képek egységes automatikus méretezésével.
+• Javítva az élő webkamerák frissítése openATV 8.1.0 alatt. Frissítéskor az aktuális HLS- vagy MP4-adatfolyam újraindul.
+
 • Az értesítés mostantól be- és kikapcsolható a Speedy időjárási beállításaiban.
 • Az Open-Meteo hozzáadása további, világszerte elérhető időjárási adatforrásként.
 • Automatikus átváltás az Open-Meteóra, ha a Buienradar időjárási adatainak lekérése sikertelen.
@@ -352,6 +384,10 @@ changelog_HU='
 '
 
 changelog_IT='
+2.2.5
+• Supporto completo per HD, FHD e WQHD (2560 × 1440) nelle finestre del plugin e nelle viste delle webcam, con ridimensionamento automatico uniforme di layout, elenchi, caratteri, icone e immagini.
+• Corretto l’aggiornamento delle webcam in diretta su openATV 8.1.0. L’aggiornamento riavvia ora il flusso HLS o MP4 in corso.
+
 • La notifica può ora essere attivata o disattivata nelle impostazioni meteo di Speedy.
 • Aggiunto Open-Meteo come ulteriore fornitore di dati meteo a livello mondiale.
 • Passaggio automatico a Open-Meteo se il recupero dei dati meteo da Buienradar non riesce.
@@ -387,6 +423,10 @@ changelog_IT='
 '
 
 changelog_NL='
+2.2.5
+• Volledige ondersteuning voor HD, FHD en WQHD (2560 × 1440) in plug-invensters en webcamweergaven, met uniforme automatische schaling van indelingen, lijsten, lettertypen, pictogrammen en afbeeldingen.
+• Vernieuwen van livewebcams opgelost op openATV 8.1.0. Vernieuwen start de huidige HLS- of MP4-stream opnieuw.
+
 • De melding kan nu worden in- en uitgeschakeld in de weerinstellingen van Speedy.
 • Open-Meteo toegevoegd als aanvullende wereldwijde leverancier van weergegevens.
 • Automatische overschakeling naar Open-Meteo als het ophalen van weergegevens bij Buienradar mislukt.
@@ -422,6 +462,10 @@ changelog_NL='
 '
 
 changelog_PL='
+2.2.5
+• Pełna obsługa HD, FHD i WQHD (2560 × 1440) w oknach wtyczki oraz widokach kamer internetowych, z jednolitym automatycznym skalowaniem układów, list, czcionek, ikon i obrazów.
+• Naprawiono odświeżanie transmisji na żywo z kamer w openATV 8.1.0. Odświeżenie ponownie uruchamia bieżący strumień HLS lub MP4.
+
 • Powiadomienie można teraz włączać i wyłączać w ustawieniach pogody Speedy.
 • Dodano Open-Meteo jako dodatkowego dostawcę danych pogodowych z całego świata.
 • Automatyczne przełączanie na Open-Meteo w przypadku niepowodzenia pobierania danych pogodowych z Buienradar.
@@ -457,6 +501,10 @@ changelog_PL='
 '
 
 changelog_RU='
+2.2.5
+• Полная поддержка HD, FHD и WQHD (2560 × 1440) в окнах плагина и на экранах веб-камер с единым автоматическим масштабированием макетов, списков, шрифтов, значков и изображений.
+• Исправлено обновление прямых трансляций веб-камер в openATV 8.1.0. При обновлении текущий поток HLS или MP4 запускается заново.
+
 • Уведомление теперь можно включать и отключать в настройках погоды Speedy.
 • Добавлен Open-Meteo как дополнительный источник погодных данных по всему миру.
 • Автоматическое переключение на Open-Meteo при сбое получения погодных данных от Buienradar.
@@ -492,6 +540,10 @@ changelog_RU='
 '
 
 changelog_SK='
+2.2.5
+• Plná podpora rozlíšení HD, FHD a WQHD (2560 × 1440) v oknách doplnku a zobrazeniach webkamier s jednotným automatickým prispôsobením rozloženia, zoznamov, písiem, ikon a obrázkov.
+• Opravené obnovenie živého obrazu webkamier v openATV 8.1.0. Obnovenie teraz znova spustí aktuálny stream HLS alebo MP4.
+
 • Oznámenie je teraz možné zapnúť alebo vypnúť v nastaveniach počasia Speedy.
 • Pridaný Open-Meteo ako ďalší celosvetový poskytovateľ údajov o počasí.
 • Automatické prepnutie na Open-Meteo pri neúspešnom načítaní počasia z Buienradar.
@@ -527,6 +579,10 @@ changelog_SK='
 '
 
 changelog_UA='
+2.2.5
+• Повна підтримка HD, FHD та WQHD (2560 × 1440) у вікнах плагіна й режимах перегляду вебкамер, з єдиним автоматичним масштабуванням макетів, списків, шрифтів, піктограм і зображень.
+• Виправлено оновлення прямих трансляцій вебкамер в openATV 8.1.0. Оновлення тепер перезапускає поточний потік HLS або MP4.
+
 • Сповіщення тепер можна вмикати та вимикати в налаштуваннях погоди Speedy.
 • Додано Open-Meteo як додаткове джерело погодних даних з усього світу.
 • Автоматичне перемикання на Open-Meteo в разі невдалого отримання погодних даних від Buienradar.
@@ -562,6 +618,10 @@ changelog_UA='
 '
 
 changelog_ZH='
+2.2.5
+• 插件窗口和网络摄像头界面全面支持 HD、FHD 和 WQHD（2560 × 1440），布局、列表、字体、图标和图片采用统一的自动缩放。
+• 修复 openATV 8.1.0 上的网络摄像头直播刷新问题。刷新时会重新启动当前的 HLS 或 MP4 视频流。
+
 • 现在可以在 Speedy 天气设置中开启或关闭该通知。
 • 添加 Open-Meteo 作为额外的全球天气数据提供商。
 • 当 Buienradar 天气数据获取失败时，自动切换至 Open-Meteo。

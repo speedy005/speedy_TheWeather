@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# v.2.2.4
+# v.2.2.5
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -33,7 +33,7 @@ except ImportError:
 from enigma import gRGB, getDesktop
 from Screens.Console import Console
 from enigma import eTimer
-from enigma import ePoint
+from enigma import ePoint, eSize
 from Screens.Screen import Screen
 from Components.Label import Label
 from Components.ScrollLabel import ScrollLabel
@@ -60,6 +60,11 @@ from Screens.VirtualKeyBoard import VirtualKeyBoard
 from Components.Sources.StaticText import StaticText
 from Components.Converter.ClockToText import ClockToText
 from Components.MultiContent import MultiContentEntryText
+try:
+    from enigma import RT_ELLIPSIS, RT_VALIGN_CENTER
+    _LIST_TEXT_FLAGS = RT_ELLIPSIS | RT_VALIGN_CENTER
+except ImportError:
+    _LIST_TEXT_FLAGS = 0
 from Components.ActionMap import ActionMap, HelpableActionMap
 from Tools.Directories import resolveFilename, SCOPE_CONFIG, SCOPE_PLUGINS, SCOPE_LANGUAGE
 from enigma import eListboxPythonMultiContent, loadPNG, gFont, RT_HALIGN_LEFT, RT_HALIGN_RIGHT, RT_HALIGN_CENTER
@@ -1457,7 +1462,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.2.4"
+__version__ = "2.2.5"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1529,7 +1534,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.2.4'
+version = '2.2.5'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -5218,10 +5223,7 @@ class UpdateAvailableScreen(Screen):
         </screen>
         """
 
-        desktop = getDesktop(0).size()
-        factor = min(desktop.width() / 1920.0, desktop.height() / 1080.0)
-        if factor != 1.0:
-            self.skin = _scalePluginSkin(self.skin, factor)
+        _preparePluginSkin(self, 1920)
 
         self["updateTitle"] = Label(title)
         self["intro"] = Label(_("A new version of speedy_TheWeather is available."))
@@ -6361,193 +6363,186 @@ backgroundpath = ""
 currentWeatherBackground = ""
 CFG_DIR = "/etc/enigma2/speedy_TheWeather"
 
-def _getConfiguredCanvasSize():
-    """Return the requested canvas, limited to the active Enigma2 desktop."""
-    try:
-        mode = config.plugins.speedy_TheWeather.layoutResolution.value
-    except Exception:
-        mode = "auto"
-
-    sizes = {
-        "hd": (1280, 720),
-        "fhd": (1920, 1080),
-        "wqhd": (2560, 1440)
-    }
+def _desktopSize():
     try:
         desktop = getDesktop(0).size()
-        actual_w = max(1, int(desktop.width()))
-        actual_h = max(1, int(desktop.height()))
+        return max(1, int(desktop.width())), max(1, int(desktop.height()))
     except Exception:
-        actual_w, actual_h = 1920, 1080
-
-    requested_w, requested_h = sizes.get(mode, (actual_w, actual_h))
-    # A plugin canvas cannot exceed the real desktop; keep the aspect ratio.
-    fit = min(1.0, float(actual_w) / requested_w, float(actual_h) / requested_h)
-    return (max(1, int(round(requested_w * fit))),
-            max(1, int(round(requested_h * fit))))
-
-def _detectCanvasWidth():
-    try:
-        return _getConfiguredCanvasSize()[0]
-    except Exception:
-        return 1920
+        return 1920, 1080
 
 
-def _pluginSkinScale():
-    """Scale the plugin's legacy 1280/1920 skins to the selected canvas."""
-    try:
-        canvas_w = int(_getConfiguredCanvasSize()[0])
-    except Exception:
-        canvas_w = 1920
-    # Legacy layouts are authored in HD or FHD coordinates.
-    base_w = 1920 if sz_w > 1800 else 1280
-    return float(canvas_w) / float(base_w)
+def _getConfiguredCanvasSize(desktop=None):
+    """Fit the selected GUI layout to the current Enigma2 desktop."""
+    actual_w, actual_h = desktop or _desktopSize()
+    mode = getattr(config.plugins.speedy_TheWeather.layoutResolution, "value", "auto")
+    requested_w, requested_h = {
+        "hd": (1280, 720), "fhd": (1920, 1080), "wqhd": (2560, 1440)
+    }.get(mode, (actual_w, actual_h))
+    factor = min(1.0, actual_w / requested_w, actual_h / requested_h)
+    return max(1, round(requested_w * factor)), max(1, round(requested_h * factor))
 
 
-def _scalePluginSkin(skin, factor):
-    """Scale positions, sizes and font sizes in this plugin's skin XML only."""
+def _canvasScale(canvas, base_width=1920):
+    width, height = canvas
+    return min(width / base_width, height / (base_width * 9 / 16))
+
+
+def _legacyWidth(canvas):
+    return 1920 if _canvasScale(canvas) >= 1 else 1280
+
+
+def _pixelSize(value, factor):
+    return max(1, round(value * factor))
+
+
+def _nativeScreen(skin, desktop):
+    return skin.replace("<screen ", '<screen resolution="%d,%d" ' % desktop, 1)
+
+
+def _sevenDayLargeLayout(screen, skin):
     import re
-    if not isinstance(skin, str) or not skin or abs(factor - 1.0) < 0.0001:
-        return skin
+    # Keep clock/date inside the top-right panel, not beyond the canvas.
+    skin = skin.replace('position="1760,35" size="400,45"', 'position="1750,35" size="145,32"')
+    skin = skin.replace('position="1760,72" size="450,35"', 'position="1750,67" size="145,30"')
+    # Fix14.6: center footer contents within the bottom strip.
+    # Keep the label rectangles inside the 1080-line reference canvas.
+    for x in (27, 342, 657, 972):
+        skin = skin.replace('position="%d,1040" size="' % x, 'position="%d,1039" size="' % x)
+    for x in (20, 335, 650, 965):
+        skin = skin.replace('position="%d,1050"' % x, 'position="%d,1049"' % x)
+    skin = skin.replace('position="1619,1050"', 'position="1619,1043"')
+    # Preserve text size and center it in a shorter, in-bounds box.
+    def footer_label(match):
+        tag = match.group(0)
+        if any('name="key_%s"' % key in tag or 'source="key_%s"' % key in tag for key in ('red', 'green', 'yellow', 'blue')):
+            tag = re.sub(r'(size="\d+),45"', r'\1,41"', tag)
+        return tag
+    skin = re.sub(r'<widget\b[^>]*>', footer_label, skin)
+    # WQHD-only refinements in FHD reference coordinates.
+    def refine_label(match):
+        tag = match.group(0)
+        if 'source="dayhour3' in tag:
+            tag = re.sub(r'position="(\d+),757"', lambda m: 'position="%d,757"' % (int(m.group(1))-5), tag)
+            tag = tag.replace('size="105,42"', 'size="86,42"').replace('Regular;33', 'Regular;28')
+        elif 'source="minitemp2' in tag:
+            tag = tag.replace('Regular;28', 'Regular;34').replace('size="110,36"', 'size="76,42"').replace('#00004080', '#0066baff')
+        return tag
+    skin = re.sub(r'<widget\b[^>]*>', refine_label, skin)
+    # Use a single managed pixmap for the full-screen frame layer.
+    def managed_frame(match):
+        tag = match.group(0)
+        if '/backgroundhd_2.png' not in tag:
+            return tag
+        tag = tag.replace('<ePixmap', '<widget name="wqhdFrameLayer"', 1)
+        return tag.replace('position="center,center"', 'position="0,0"')
+    skin = re.sub(r'<ePixmap\b[^>]*>', managed_frame, skin)
+    screen["wqhdFrameLayer"] = Pixmap()
 
-    def scale_block(match):
-        block = match.group(0)
-        # Geometry is expressed as comma-separated integer pairs.
-        for attr in ("position", "size"):
-            pattern = r'(' + attr + r'\s*=\s*["\'])(-?\d+)\s*,\s*(-?\d+)(["\'])'
-            def pair_repl(m):
-                x = int(round(int(m.group(2)) * factor))
-                y = int(round(int(m.group(3)) * factor))
-                return m.group(1) + str(x) + "," + str(y) + m.group(4)
-            block = re.sub(pattern, pair_repl, block)
-
-        # Enigma2 font syntax: font="Regular;24".
-        def font_repl(m):
-            return m.group(1) + str(max(1, int(round(int(m.group(2)) * factor)))) + m.group(3)
-        block = re.sub(r'(font\s*=\s*["\'][^;"\']+;\s*)(\d+)(["\'])', font_repl, block)
-
-        for attr in ("itemHeight", "scrollbarWidth", "borderWidth", "cornerRadius"):
-            pattern = r'(' + attr + r'\s*=\s*["\'])(\d+)(["\'])'
-            def scalar_repl(m):
-                return m.group(1) + str(max(1, int(round(int(m.group(2)) * factor)))) + m.group(3)
-            block = re.sub(pattern, scalar_repl, block)
-        return block
-
-    return re.sub(r'<screen\b.*?</screen>', scale_block, skin, flags=re.S)
-
-
-def _speedyWqhdDiagnostic(screen, stage):
-    """Temporary SevenDay diagnostics; never interfere with rendering."""
-    try:
-        import xml.etree.ElementTree as ET
-        desktop = getDesktop(0).size()
-        with open('/tmp/speedy_wqhd_debug.log', 'a') as log:
-            log.write('\nFix14.6 %s desktop=%dx%d canvas=%s base_width=%s factor=%s\n' % (
-                stage, desktop.width(), desktop.height(), _getConfiguredCanvasSize(),
-                sz_w, getattr(screen, '_speedy_layout_factor', 'unset')))
-            if stage != 'actual':
-                root = ET.fromstring(screen.skin)
-                log.write('screen=%s\n' % root.attrib)
-                for node in root:
-                    log.write('%s %s pos=%s size=%s font=%s\n' % (
-                        node.tag, node.get('name', node.get('pixmap', node.get('source', ''))),
-                        node.get('position'), node.get('size'), node.get('font')))
-            else:
-                for name, component in screen.items():
-                    try:
-                        instance = component.instance
-                        pos, size = instance.position(), instance.size()
-                        log.write('%s pos=%d,%d size=%d,%d\n' % (
-                            name, pos.x(), pos.y(), size.width(), size.height()))
-                    except Exception:
-                        pass
-    except Exception as exc:
-        try:
-            with open('/tmp/speedy_wqhd_debug.log', 'a') as log:
-                log.write('diagnostic error: %s\n' % exc)
-        except Exception:
-            pass
+    return skin
 
 
 def _preparePluginSkin(screen, base_width=None):
-    """Prepare plugin layouts; WQHD corrections are limited to tested problem screens."""
+    """Prepare inline XML and expose the same scale for runtime widgets."""
     import re
-    try:
-        canvas_w, canvas_h = _getConfiguredCanvasSize()
-        desktop = getDesktop(0).size()
-        actual_w, actual_h = desktop.width(), desktop.height()
-        target = screen.__class__.__name__ in ("sevendays", "speedy_TheWeatherSetup")
-        if actual_w < 2560 or actual_h < 1440 or not target:
-            # Keep the existing effective layout on other screens and older GUIs.
-            return
-        if getattr(screen, "_speedy_wqhd_prepared", False):
-            return
-        base = base_width or (1920 if sz_w > 1800 else 1280)
-        factor = min(float(canvas_w) / base, float(canvas_h) / (base * 9.0 / 16.0))
-        skin = getattr(screen, "skin", None)
-        if not isinstance(skin, str):
-            return
-        if screen.__class__.__name__ == "sevendays" and base == 1920:
-            # Keep clock/date inside the top-right panel, not beyond the canvas.
-            skin = skin.replace('position="1760,35" size="400,45"', 'position="1750,35" size="145,32"')
-            skin = skin.replace('position="1760,72" size="450,35"', 'position="1750,67" size="145,30"')
-            # Fix14.6: center footer contents within the bottom strip.
-            # Keep the label rectangles inside the 1080-line reference canvas.
-            for x in (27, 342, 657, 972):
-                skin = skin.replace('position="%d,1040" size="' % x, 'position="%d,1039" size="' % x)
-            for x in (20, 335, 650, 965):
-                skin = skin.replace('position="%d,1050"' % x, 'position="%d,1049"' % x)
-            skin = skin.replace('position="1619,1050"', 'position="1619,1043"')
-            # Preserve text size and center it in a shorter, in-bounds box.
-            def footer_label(match):
-                tag = match.group(0)
-                if any('name="key_%s"' % key in tag or 'source="key_%s"' % key in tag for key in ('red', 'green', 'yellow', 'blue')):
-                    tag = re.sub(r'(size="\d+),45"', r'\1,41"', tag)
-                return tag
-            skin = re.sub(r'<widget\b[^>]*>', footer_label, skin)
-            # WQHD-only refinements in FHD reference coordinates.
-            def refine_label(match):
-                tag = match.group(0)
-                if 'source="dayhour3' in tag:
-                    tag = re.sub(r'position="(\d+),757"', lambda m: 'position="%d,757"' % (int(m.group(1))-5), tag)
-                    tag = tag.replace('size="105,42"', 'size="86,42"').replace('Regular;33', 'Regular;28')
-                elif 'source="minitemp2' in tag:
-                    tag = tag.replace('Regular;28', 'Regular;34').replace('size="110,36"', 'size="76,42"').replace('#00004080', '#0066baff')
-                return tag
-            skin = re.sub(r'<widget\b[^>]*>', refine_label, skin)
-            # Use a single managed pixmap for the full-screen frame layer.
-            def managed_frame(match):
-                tag = match.group(0)
-                if '/backgroundhd_2.png' not in tag:
-                    return tag
-                tag = tag.replace('<ePixmap', '<widget name="wqhdFrameLayer"', 1)
-                return tag.replace('position="center,center"', 'position="0,0"')
-            skin = re.sub(r'<ePixmap\b[^>]*>', managed_frame, skin)
-            screen["wqhdFrameLayer"] = Pixmap()
 
-        skin = _scalePluginSkin(skin, factor)
-        # Explicit physical coordinate space: Enigma2 must not scale again.
-        def native_screen(match):
-            tag = re.sub(r'\s+resolution\s*=\s*["\'][^"\']*["\']', '', match.group(0))
-            if screen.__class__.__name__ == "speedy_TheWeatherSetup":
-                tag = re.sub(r'position\s*=\s*["\'][^"\']*["\']', 'position="center,center"', tag, count=1)
-            return tag if screen.__class__.__name__ == 'sevendays' else tag[:-1] + ' resolution="%d,%d">' % (actual_w, actual_h)
-        skin = re.sub(r'<screen\b[^>]*>', native_screen, skin)
-        if screen.__class__.__name__ == "sevendays":
-            # PNG assets need to follow the widget rectangle on WQHD.
-            def scale_pixmap(match):
-                tag = match.group(0)
-                if 'pixmap=' not in tag or re.search(r'\bscale\s*=', tag):
-                    return tag
-                return re.sub(r'(/?>)$', r' scale="1"\1', tag)
-            skin = re.sub(r'<(?:widget|ePixmap)\b[^>]*>', scale_pixmap, skin)
-            skin = skin.replace('<widget name="bgpic"', '<widget name="bgpic" scale="1"', 1)
-        screen.skin = skin
-        screen._speedy_wqhd_prepared = True
-        screen._speedy_layout_factor = factor
-        print("[speedy_TheWeather] Fix14.1 %s: %dx%d, factor %.3f" % (screen.__class__.__name__, actual_w, actual_h, factor))
-    except Exception as e:
-        print("[speedy_TheWeather] layout scaling error: %s" % e)
+    desktop = _desktopSize()
+    canvas = getattr(screen, "_speedy_canvas", None) or _getConfiguredCanvasSize(desktop)
+    base = base_width or _legacyWidth(canvas)
+    factor = _canvasScale(canvas, base)
+    skin = screen.skin
+    name = type(screen).__name__
+    if name == "sevendays" and base == 1920 and factor > 1:
+        skin = _sevenDayLargeLayout(screen, skin)
+
+    def geometry(value):
+        if value and re.fullmatch(r"-?\d+\s*,\s*-?\d+", value):
+            return tuple(map(int, value.split(",")))
+        return None
+
+    def scaled_pair(values):
+        return "%d,%d" % tuple(round(value * factor) for value in values)
+
+    def scaled_tag(match):
+        tag = match.group(0)
+        for attr in ("position", "size", "shadowOffset", "textOffset"):
+            tag = re.sub(
+                r'(\b' + attr + r'=")(-?\d+\s*,\s*-?\d+)(")',
+                lambda m: m[1] + scaled_pair(geometry(m[2])) + m[3],
+                tag,
+            )
+        tag = re.sub(r'(\bfont="[^";]+;\s*)(\d+)(")',
+                     lambda m: m[1] + str(_pixelSize(int(m[2]), factor)) + m[3], tag)
+        tag = re.sub(r'(\b(?:itemHeight|scrollbarWidth|borderWidth|cornerRadius)=")(\d+)(")',
+                     lambda m: m[1] + str(max(0, round(int(m[2]) * factor))) + m[3], tag)
+        return tag
+
+    skin = re.sub(r'<(?:screen|widget|ePixmap|eLabel)\b[^>]*>', scaled_tag, skin)
+    root = re.search(r'<screen\b[^>]*>', skin)
+    if not root:
+        return
+    root_tag = root[0]
+    root_size = re.search(r'\bsize="([^"]+)"', root_tag)
+    panel = geometry(root_size[1]) if root_size else None
+    if not panel:
+        return
+    if name == "speedy_TheWeatherSetup" or panel == tuple(round(v * factor) for v in (base, base * 9 / 16)):
+        skin = skin.replace(root_tag, re.sub(r'\bposition="[^"]+"', 'position="center,center"', root_tag), 1)
+    if name == "CitySearchKeyBoard":
+        skin = _fitCityKeyboard(screen, skin, panel, desktop)
+        panel = geometry(re.search(r'<screen\b[^>]*?\bsize="([^"]+)"', skin)[1])
+
+    def fit_widget(match):
+        tag = match[0]
+        pos = re.search(r'\bposition="([^"]+)"', tag)
+        size = re.search(r'\bsize="([^"]+)"', tag)
+        bounds = geometry(pos[1]) if pos else None
+        dimensions = geometry(size[1]) if size else None
+        if bounds and dimensions:
+            x, y = bounds
+            width, height = dimensions
+            # Keep oversized legacy boxes and rounding at the canvas edge in bounds.
+            # Preserve dimensions for bottom-aligned text wherever there is space.
+            width = max(1, min(width, panel[0] - max(0, x)))
+            x = max(0, min(x, panel[0] - width))
+            height = max(1, min(height, panel[1]))
+            if 'name="helpinfo"' in tag:
+                height = max(1, min(height, panel[1] - max(0, y)))
+            y = max(0, min(y, panel[1] - height))
+            tag = tag[:size.start(1)] + ("%d,%d" % (width, height)) + tag[size.end(1):]
+            tag = re.sub(r'\bposition="[^"]+"', 'position="%d,%d"' % (x, y), tag, count=1)
+        if abs(factor - 1) > 0.0001:
+            # The bundled selection PNG is sized to one legacy row.
+            tag = re.sub(r'\s+selectionPixmap="[^"]+"', '', tag)
+            component = re.search(r'\bname="([^"]+)"', tag)
+            if ('pixmap=' in tag or 'render="Pixmap"' in tag or
+                    component and isinstance(screen.get(component[1]), Pixmap)):
+                if ' scale=' not in tag:
+                    tag = re.sub(r'(/?>)$', r' scale="1"\1', tag)
+        return tag
+
+    skin = re.sub(r'<(?:widget|ePixmap|eLabel)\b[^>]*>', fit_widget, skin)
+    screen.skin = _nativeScreen(skin, desktop)
+    screen._speedy_layout_factor = factor
+
+
+def _fitCityKeyboard(screen, skin, panel, desktop):
+    """Leave room for the native keyboard's own key images and cell size."""
+    import re
+
+    def numbers(value):
+        return tuple(map(int, value.split(",")))
+
+    tag = re.search(r'<widget name="list"[^>]+>', skin)[0]
+    x, y = numbers(re.search(r'position="([^"]+)"', tag)[1])
+    width, height = numbers(re.search(r'size="([^"]+)"', tag)[1])
+    extra_w = max(0, min(desktop[0] - panel[0], 14 * getattr(screen, "width", 0) - width))
+    extra_h = max(0, min(desktop[1] - panel[1], 6 * getattr(screen, "height", 0) - height))
+    skin = skin.replace(tag, re.sub(r'size="[^"]+"', 'size="%d,%d"' % (width + extra_w, height + extra_h), tag), 1)
+    skin = re.sub(r'(<screen[^>]*?size=")[^"]+', lambda m: m[1] + "%d,%d" % (panel[0] + extra_w, panel[1] + extra_h), skin, count=1)
+    return re.sub(r'position="(\d+),(\d+)"',
+                  lambda m: 'position="%s,%d"' % (m[1], int(m[2]) + (extra_h if int(m[2]) >= y + height else 0)),
+                  skin)
+
 
 weatherData = []
 screens = []
@@ -6572,30 +6567,31 @@ def _readOverlayConfig():
     except Exception:
         return False
 
-_overlay_last_width = None
+_overlay_last_geometry = None
 _overlay_z_set = False
 
 def _overlayGeometry():
-    d = getDesktop(0).size()
-    w, h = int(d.width()), int(d.height())
-    factor = min(w / 1920.0, h / 1080.0)
-    if w <= 1800:
-        return w, 105, 44, 34, 15
-    return (w,) + tuple(max(1, int(round(v * factor))) for v in (125, 50, 34, 15))
+    desktop = _desktopSize()
+    factor = _canvasScale(_getConfiguredCanvasSize(desktop))
+    return (desktop[0],) + tuple(_pixelSize(value, factor) for value in (150, 56, 34, 15))
 
 
 def _overlayCheckVisibility():
     global _overlayScreen, _overlayEnabled, _overlaySession
-    global _overlay_last_width, _overlay_z_set
+    global _overlay_last_geometry, _overlay_z_set
     if _overlayScreen is None:
         return
     try:
         cur_w, ov_w, ov_h, font, margin = _overlayGeometry()
         if _overlayScreen.instance:
-            if cur_w != _overlay_last_width:
+            if (cur_w, ov_w, ov_h, font, margin) != _overlay_last_geometry:
                 try:
                     _overlayScreen.instance.move(ePoint(cur_w - ov_w - margin, 0))
-                    _overlay_last_width = cur_w
+                    _overlayScreen.instance.resize(eSize(ov_w, ov_h))
+                    label = _overlayScreen["overlay_temp"].instance
+                    label.resize(eSize(ov_w, ov_h))
+                    label.setFont(gFont("Regular", font))
+                    _overlay_last_geometry = (cur_w, ov_w, ov_h, font, margin)
                 except Exception:
                     pass
             if not _overlay_z_set:
@@ -6676,7 +6672,6 @@ lockaaleStad = ""
 citynamedisplay = ""
 
 # Gemeinsame logische Arbeitsflaeche fuer die Layout-Auswahl.
-sz_w, sz_h = _getConfiguredCanvasSize()
 
 HTTP_TIMEOUT = 15
 HTTP_USER_AGENT = 'speedy_TheWeather-Enigma2Plugin/4.0'
@@ -7423,6 +7418,7 @@ class sevendays(Screen):
             self,
             session
         )
+        self._speedy_canvas = _getConfiguredCanvasSize()
 
         AddNewScreen(self)
 
@@ -7806,6 +7802,7 @@ class sevendays(Screen):
         # STARTANZEIGE
         # ============================================================
 
+        _preparePluginSkin(self)
         self.updateFrameselect()
 
         # ============================================================
@@ -7844,7 +7841,6 @@ class sevendays(Screen):
             self._stopCurrentHourTimer
         )
 
-        _preparePluginSkin(self)
 
     # ================================================================
     # ALLGEMEIN
@@ -9785,6 +9781,7 @@ class sevendays(Screen):
             flags="wfNoBorder"
             position="center,center"
             size="1280,720">
+            <widget name="bgpic" position="0,0" size="1280,720" zPosition="-1" alphatest="blend"/>
             <widget name="updateTime"
                 position="1060,680"
                 size="200,28"
@@ -9883,7 +9880,7 @@ class sevendays(Screen):
             tempicon
     ):
 
-        if sz_w > 1800:
+        if _legacyWidth(self._speedy_canvas) == 1920:
 
             return self._build_hd_skin(
                 data,
@@ -10136,6 +10133,7 @@ class sevendays(Screen):
             self,
             session
         )
+        self._speedy_canvas = _getConfiguredCanvasSize()
 
         AddNewScreen(self)
 
@@ -10523,6 +10521,7 @@ class sevendays(Screen):
         # STARTANZEIGE
         # ============================================================
 
+        _preparePluginSkin(self)
         self.updateFrameselect()
 
         # ============================================================
@@ -10565,9 +10564,6 @@ class sevendays(Screen):
             self._stopCurrentHourTimer
         )
 
-        _speedyWqhdDiagnostic(self, 'before')
-        _preparePluginSkin(self)
-        _speedyWqhdDiagnostic(self, 'after')
 
     # ================================================================
     # FARBEN LADEN
@@ -10853,7 +10849,7 @@ class sevendays(Screen):
         # GELBER PUNKT
         # ============================================================
 
-        if sz_w > 1800:
+        if _legacyWidth(self._speedy_canvas) == 1920:
 
             self["yellowdot"].moveTo(
                 int(round((275 + 248 * self.selected) * getattr(self, "_speedy_layout_factor", 1.0))),
@@ -11035,7 +11031,7 @@ class sevendays(Screen):
 
             try:
 
-                if sz_w > 1800:
+                if _legacyWidth(self._speedy_canvas) == 1920:
 
                     iconpad = (
                         "/usr/lib/enigma2/python/"
@@ -11774,37 +11770,15 @@ class sevendays(Screen):
 
         try:
 
-            desktop = getDesktop(0).size()
-            if desktop.width() >= 2560 and desktop.height() >= 1440:
-                width, height = _getConfiguredCanvasSize()
-                self.picload.setPara([width, height, 1, 1, False, 1, "#ff000000"])
-            elif sz_w > 1800:
-
-                self.picload.setPara(
-                    [
-                        1920,
-                        1080,
-                        1,
-                        1,
-                        False,
-                        1,
-                        "#ff000000"
-                    ]
-                )
-
+            widget = self["bgpic"].instance
+            if widget is None:
+                base = _legacyWidth(self._speedy_canvas)
+                scale = _canvasScale(self._speedy_canvas, base)
+                width, height = round(base * scale), round(base * 9 / 16 * scale)
             else:
-
-                self.picload.setPara(
-                    [
-                        1280,
-                        720,
-                        1,
-                        1,
-                        False,
-                        1,
-                        "#ff000000"
-                    ]
-                )
+                size = widget.size()
+                width, height = size.width(), size.height()
+            self.picload.setPara([width, height, 1, 1, False, 1, "#ff000000"])
 
             result = self.picload.startDecode(bgfile)
             if result in (0, None):
@@ -11992,12 +11966,13 @@ class fourteen(Screen):
     def __init__(self, session):
 
         Screen.__init__(self, session)
+        self._speedy_canvas = _getConfiguredCanvasSize()
         screen_title = _("7-Tage-Wetter")
         AddNewScreen(self)
         self.onClose.append(lambda: RemoveScreen(self))
         global weatherData
         skin = ""
-        if sz_w > 1800:
+        if _legacyWidth(self._speedy_canvas) == 1920:
             dayinfoblok = ""
             lines_size = {'-1.png': [122, 15], '-2.png': [122, 30], '-3.png': [122, 45], '-4.png': [122, 60], '-5.png': [122, 75], '-6.png': [122, 90], '-7.png': [122, 105], '-8.png': [122, 120], '-9.png': [122, 135], '-10.png': [122, 150], '-11.png': [122, 165], '-12.png': [122, 180], '-13.png': [122, 195], '-14.png': [122, 210], '-15.png': [122, 225], '0.png': [122, 5], '1.png': [122, 15], '2.png': [122, 30], '3.png': [122, 45], '4.png': [122, 60], '5.png': [122, 75], '6.png': [122, 90], '7.png': [122, 105], '8.png': [122, 120], '9.png': [122, 135], '10.png': [122, 150], '11.png': [122, 165], '12.png': [122, 180], '13.png': [122, 195], '14.png': [122, 210], '15.png': [122, 225], 'b-1.png': [122, 15], 'b-2.png': [122, 30], 'b-3.png': [122, 45], 'b-4.png': [122, 60], 'b-5.png': [122, 75], 'b-6.png': [122, 90], 'b-7.png': [122, 105], 'b-8.png': [122, 120], 'b-9.png': [122, 135], 'b-10.png': [122, 150], 'b-11.png': [122, 165], 'b-12.png': [122, 180], 'b-13.png': [122, 195], 'b-14.png': [122, 210], 'b-15.png': [122, 225], 'b0.png': [122, 5], 'b1.png': [122, 15], 'b2.png': [122, 30], 'b3.png': [122, 45], 'b4.png': [122, 60], 'b5.png': [122, 75], 'b6.png': [122, 90], 'b7.png': [122, 105], 'b8.png': [122, 120], 'b9.png': [122, 135], 'b10.png': [122, 150], 'b11.png': [122, 165], 'b12.png': [122, 180], 'b13.png': [122, 195], 'b14.png': [122, 210], 'b15.png': [122, 225]}
             dataDagen = weatherData["days"]
@@ -12048,8 +12023,8 @@ class fourteen(Screen):
                 thatdaymin = (yposlinecold + 15) + lineheightcold + 54  # take 60 if hight of the linetempmin-label is too low (HD)
                 if thatdaymin > maxlowertemp:
                     maxlowertemp = thatdaymin
-            if maxlowertemp > sz_h:
-                maxlowertempmover = maxlowertemp- sz_h
+            if maxlowertemp > (_legacyWidth(self._speedy_canvas) * 9 // 16):
+                maxlowertempmover = maxlowertemp- (_legacyWidth(self._speedy_canvas) * 9 // 16)
 
             for day in range(0, len(dataDagen)):
                 dagenbefore = dataDagen[day]
@@ -12244,8 +12219,8 @@ class fourteen(Screen):
                 thatdaymin = (yposlinecold + 10) + lineheightcold + 36  # take 40 if hight of the linetempmin-label is too low (SD)
                 if thatdaymin > maxlowertemp:
                     maxlowertemp = thatdaymin
-            if maxlowertemp > sz_h:
-                maxlowertempmover = maxlowertemp- sz_h
+            if maxlowertemp > (_legacyWidth(self._speedy_canvas) * 9 // 16):
+                maxlowertempmover = maxlowertemp- (_legacyWidth(self._speedy_canvas) * 9 // 16)
 
 
 
@@ -12378,6 +12353,7 @@ class fourteen(Screen):
 class CitySearchKeyBoard(VirtualKeyBoard):
     def __init__(self, session, title=_("Enter cityname e.g. london"), text=""):
         VirtualKeyBoard.__init__(self, session, title=title, text=text)
+        self._speedy_canvas = _getConfiguredCanvasSize()
         self.skinName = ["CitySearchKeyBoard"]
         for wname in ("prompt", "locale", "key_red", "key_green", "key_yellow", "key_blue"):
             try:
@@ -12385,7 +12361,7 @@ class CitySearchKeyBoard(VirtualKeyBoard):
             except KeyError:
                 self[wname] = Label("")
 
-        if sz_w > 1800:
+        if _legacyWidth(self._speedy_canvas) == 1920:
             self.skin = """
                 <screen name="CitySearchKeyBoard" position="center,center" size="1200,790" flags="wfNoBorder" title="Virtual keyboard">
                 <widget name="prompt" position="15,10" size="1170,30" font="Regular;24" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
@@ -12411,6 +12387,14 @@ class CitySearchKeyBoard(VirtualKeyBoard):
                 <widget name="key_yellow" position="297,500" size="133,20" font="Regular;14" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
                 <widget name="key_blue" position="440,500" size="133,20" font="Regular;14" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
                 </screen>"""
+
+        # OpenATV versions use either Label widgets or StaticText sources here.
+        for color in ("red", "green", "yellow", "blue"):
+            name = "key_" + color
+            if isinstance(self[name], StaticText):
+                self.skin = self.skin.replace(
+                    'name="%s"' % name, 'source="%s" render="Label"' % name
+                )
 
         self["suggestions"] = Label("")
         self.lastCheckedText = text
@@ -12469,7 +12453,8 @@ class CitySearchKeyBoard(VirtualKeyBoard):
 
 class localcityscreen(Screen):
     def __init__(self, session):
-        if sz_w > 1800:
+        self._speedy_canvas = _getConfiguredCanvasSize()
+        if _legacyWidth(self._speedy_canvas) == 1920:
             skin = """
                     <screen name="startScreen" flags="wfNoBorder" position="center,center" size="1920,1080">
                     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/borders/smallline3.png" position="0,112" size="1920,3" zPosition="1"/>
@@ -12518,9 +12503,7 @@ class localcityscreen(Screen):
 
         Screen.__init__(self, session)
         self.skin = skin.replace("Format:%a %d/%m/%y", getDateFormat())
-        desktop = getDesktop(0).size()
-        self._favorites_wqhd = desktop.width() >= 2560 and desktop.height() >= 1440
-        if self._favorites_wqhd:
+        if _canvasScale(self._speedy_canvas) > 1:
             self.skin = self.skin.replace('foregroundColor="#000000ff"', 'foregroundColor="#006699ff"')
         AddNewScreen(self)
         self.onClose.append(lambda: RemoveScreen(self))
@@ -12537,6 +12520,7 @@ class localcityscreen(Screen):
         self["plaatsn"] = Label(_("Location:"))
         self.radarLoadTimer = eTimer()
         self._radarLoadTimerConn = safeTimerCallback(self.radarLoadTimer, self._openRadarDeferred)
+        factor = _canvasScale(self._speedy_canvas, _legacyWidth(self._speedy_canvas))
         self.res = []
         self._citySearchTimer = eTimer()
         self._citySearchTimerConn = safeTimerCallback(self._citySearchTimer, self._pollCitySearch)
@@ -12549,33 +12533,24 @@ class localcityscreen(Screen):
         global SavedLokaleWeer
         for x in SavedLokaleWeer:
             cleanmadecity = stripCoords(x).rsplit("-", 1)[0]
-            if sz_w > 1800:
-                self.res.append([x, MultiContentEntryText(pos=(0, 0), size=(960, 63), font=0, flags=RT_HALIGN_LEFT, text=cleanmadecity, color_sel=0x00D2D226)])
+            if _legacyWidth(self._speedy_canvas) == 1920:
+                self.res.append([x, MultiContentEntryText(pos=(0, 0), size=tuple(_pixelSize(value, factor) for value in (960, 63)), font=0, flags=RT_HALIGN_LEFT | _LIST_TEXT_FLAGS, text=cleanmadecity, color_sel=0x00D2D226)])
             else:
-                self.res.append([x, MultiContentEntryText(pos=(0, 0), size=(590, 42), font=0, flags=RT_HALIGN_LEFT, text=cleanmadecity, color_sel=0x00D2D226)])
+                self.res.append([x, MultiContentEntryText(pos=(0, 0), size=tuple(_pixelSize(value, factor) for value in (590, 42)), font=0, flags=RT_HALIGN_LEFT | _LIST_TEXT_FLAGS, text=cleanmadecity, color_sel=0x00D2D226)])
 
         self["list"] = MenuList(self.res, True, eListboxPythonMultiContent)
-        if sz_w > 1800:
-            self["list"].l.setItemHeight(max(1, int(round(63 * _pluginSkinScale()))))
-            self['list'].l.setFont(0, gFont("Regular", max(1, int(round(50 * _pluginSkinScale())))))
+        if _legacyWidth(self._speedy_canvas) == 1920:
+            self["list"].l.setItemHeight(max(1, int(round(63 * factor))))
+            self['list'].l.setFont(0, gFont("Regular", max(1, int(round(50 * factor)))))
         else:
-            self["list"].l.setItemHeight(max(1, int(round(42 * _pluginSkinScale()))))
-            self['list'].l.setFont(0, gFont("Regular", max(1, int(round(33 * _pluginSkinScale())))))
-
-        if self._favorites_wqhd:
-            # This window retains its FHD geometry; do not scale only the font.
-            self._applyFavoritesListMetrics()
-            self.onLayoutFinish.append(self._applyFavoritesListMetrics)
+            self["list"].l.setItemHeight(max(1, int(round(42 * factor))))
+            self['list'].l.setFont(0, gFont("Regular", max(1, int(round(33 * factor)))))
 
         self["list"].show()
         self["actions"] = ActionMap(["WizardActions", "MenuActions", "ShortcutActions"], {"ok": self.go, "back": self.cancel, "menu": self.openRadarForSelected}, -1)
         self["ColorActions"] = HelpableActionMap(self, "ColorActions", {"red": self.exit, "yellow": self.removeLoc, "green": self.addLoc, "blue": self.addcityinf}, -1)
 
         _preparePluginSkin(self)
-
-    def _applyFavoritesListMetrics(self):
-        self["list"].l.setItemHeight(63)
-        self["list"].l.setFont(0, gFont("Regular", 44))
 
     def go(self):
         if len(SavedLokaleWeer) > 0:
@@ -12950,18 +12925,9 @@ class _SolarLunarInfoScreen(Screen):
         # -------------------------------------------------
         # DISPLAY RESOLUTION
         # -------------------------------------------------
-        try:
-            desktop = getDesktop(0).size()
-            width = int(desktop.width())
-            height = int(desktop.height())
-        except Exception:
-            width = _detectCanvasWidth()
-            height = 1080 if width >= 1800 else 720
-
-        width = max(640, width)
-        height = max(480, height)
-
-        scale = min(width / 1920.0, height / 1080.0)
+        desktop = _desktopSize()
+        width, height = _getConfiguredCanvasSize(desktop)
+        scale = _canvasScale((width, height))
 
         margin_x = int(36 * scale)
         margin_y = int(28 * scale)
@@ -13115,15 +13081,7 @@ class _SolarLunarInfoScreen(Screen):
         else:
             content_bottom = footer_y
 
-        content_h = max(
-            max(70, int(100 * scale)),
-            content_bottom - content_y
-        )
-
-        content_h = min(
-            content_h,
-            max(1, footer_y - content_y)
-        )
+        content_h = max(1, content_bottom - content_y)
 
         # -------------------------------------------------
         # INDEPENDENT SOLAR / LUNAR COLORS
@@ -13177,7 +13135,7 @@ class _SolarLunarInfoScreen(Screen):
 
         skin = (
             '<screen name="%s" '
-            'position="0,0" size="%d,%d" '
+            'position="center,center" size="%d,%d" '
             'title="%s" flags="wfNoBorder">'
 
             '<widget name="bgpic" '
@@ -13261,7 +13219,7 @@ class _SolarLunarInfoScreen(Screen):
             external_skin_available = False
 
         if not external_skin_available:
-            self.skin = skin
+            self.skin = _nativeScreen(skin, desktop)
 
             print(
                 "[speedy_TheWeather] Using internal skin: %s"
@@ -13278,9 +13236,14 @@ class _SolarLunarInfoScreen(Screen):
         self["bgpic"] = Pixmap()
 
         self["heading"] = Label(title)
-        self["content"] = Label("\n".join(
-            [str(line) for line in lines]
-        ))
+        content = "\n".join(str(line) for line in lines)
+        self["content"] = Label(content) if external_skin_available else ScrollLabel(content)
+        if not external_skin_available:
+            self["scrollActions"] = ActionMap(
+                ["DirectionActions"],
+                {"up": self["content"].pageUp, "down": self["content"].pageDown},
+                -2,
+            )
         self["hint"] = Label(_("EXIT: Close"))
 
         if phase_image_path:
@@ -15388,11 +15351,12 @@ class CitySuggestListScreen(Screen):
     def __init__(self, session, results):
 
         Screen.__init__(self, session)
+        self._speedy_canvas = _getConfiguredCanvasSize()
         AddNewScreen(self)
         self.onClose.append(lambda: RemoveScreen(self))
         self._results = results
 
-        if sz_w > 1800:
+        if _legacyWidth(self._speedy_canvas) == 1920:
             skin = """
                 <screen name="CitySuggestListScreen" flags="wfNoBorder" position="center,center" size="1920,1080">
                 <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/borders/smallline3.png" position="0,112" size="1920,3" zPosition="1"/>
@@ -15425,6 +15389,7 @@ class CitySuggestListScreen(Screen):
         self["title"] = Label(_("Choose a match:"))
         self["key_red"] = Label(_("Exit"))
 
+        factor = _canvasScale(self._speedy_canvas, _legacyWidth(self._speedy_canvas))
         self.res = []
         base_counts = {}
         for r in results:
@@ -15448,18 +15413,18 @@ class CitySuggestListScreen(Screen):
                 label = base
             if not PY3 and isinstance(label, unicode):
                 label = label.encode("utf-8")
-            if sz_w > 1800:
-                self.res.append([r, MultiContentEntryText(pos=(0, 0), size=(960, 63), font=0, flags=RT_HALIGN_LEFT, text=label, color_sel=0x00D2D226)])
+            if _legacyWidth(self._speedy_canvas) == 1920:
+                self.res.append([r, MultiContentEntryText(pos=(0, 0), size=tuple(_pixelSize(value, factor) for value in (960, 63)), font=0, flags=RT_HALIGN_LEFT | _LIST_TEXT_FLAGS, text=label, color_sel=0x00D2D226)])
             else:
-                self.res.append([r, MultiContentEntryText(pos=(0, 0), size=(590, 42), font=0, flags=RT_HALIGN_LEFT, text=label, color_sel=0x00D2D226)])
+                self.res.append([r, MultiContentEntryText(pos=(0, 0), size=tuple(_pixelSize(value, factor) for value in (590, 42)), font=0, flags=RT_HALIGN_LEFT | _LIST_TEXT_FLAGS, text=label, color_sel=0x00D2D226)])
 
         self["list"] = MenuList(self.res, True, eListboxPythonMultiContent)
-        if sz_w > 1800:
-            self["list"].l.setItemHeight(max(1, int(round(63 * _pluginSkinScale()))))
-            self["list"].l.setFont(0, gFont("Regular", max(1, int(round(50 * _pluginSkinScale())))))
+        if _legacyWidth(self._speedy_canvas) == 1920:
+            self["list"].l.setItemHeight(max(1, int(round(63 * factor))))
+            self["list"].l.setFont(0, gFont("Regular", max(1, int(round(50 * factor)))))
         else:
-            self["list"].l.setItemHeight(max(1, int(round(42 * _pluginSkinScale()))))
-            self["list"].l.setFont(0, gFont("Regular", max(1, int(round(33 * _pluginSkinScale())))))
+            self["list"].l.setItemHeight(max(1, int(round(42 * factor))))
+            self["list"].l.setFont(0, gFont("Regular", max(1, int(round(33 * factor)))))
         self["list"].show()
 
         self["actions"] = ActionMap(["WizardActions", "MenuActions", "ShortcutActions"], {"ok": self.selecteer, "back": self.annuleer, "red": self.annuleer}, -1)
@@ -15489,7 +15454,8 @@ class infoscreen(Screen):
         except Exception:
             date_fmt = "Format:%a %d/%m/%y"
 
-        if sz_w > 1800:
+        self._speedy_canvas = _getConfiguredCanvasSize()
+        if _legacyWidth(self._speedy_canvas) == 1920:
             skin = """
                     <screen name="startScreen" title="Infoscreen" flags="wfNoBorder" position="center,center" size="1920,1080">
                     <widget name="infos" position="85,45" size="1085,55" valign="center" halign="left" zPosition="1" font="Regular;36" foregroundColor="#000000ff" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
@@ -15650,10 +15616,11 @@ class CityPickerScreen(Screen):
     def __init__(self, session, steden):
 
         Screen.__init__(self, session)
+        self._speedy_canvas = _getConfiguredCanvasSize()
         AddNewScreen(self)
         self.onClose.append(lambda: RemoveScreen(self))
 
-        if sz_w > 1800:
+        if _legacyWidth(self._speedy_canvas) == 1920:
             skin = """
                 <screen name="CityPickerScreen" flags="wfNoBorder" position="center,center" size="1920,1080">
                 <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/borders/smallline3.png" position="0,112" size="1920,3" zPosition="1"/>
@@ -15684,22 +15651,23 @@ class CityPickerScreen(Screen):
 
         self.skin = skin.replace("Format:%a %d/%m/%y", getDateFormat())
         self._steden = steden
+        factor = _canvasScale(self._speedy_canvas, _legacyWidth(self._speedy_canvas))
         self.res = []
 
         for stad in steden:
             cleanmadecity = stripCoords(stad).rsplit("-", 1)[0]
-            if sz_w > 1800:
-                self.res.append([stad, MultiContentEntryText(pos=(0, 0), size=(860, 63), font=0, flags=RT_HALIGN_LEFT, text=cleanmadecity, color_sel=0x00D2D226)])
+            if _legacyWidth(self._speedy_canvas) == 1920:
+                self.res.append([stad, MultiContentEntryText(pos=(0, 0), size=tuple(_pixelSize(value, factor) for value in (860, 63)), font=0, flags=RT_HALIGN_LEFT | _LIST_TEXT_FLAGS, text=cleanmadecity, color_sel=0x00D2D226)])
             else:
-                self.res.append([stad, MultiContentEntryText(pos=(0, 0), size=(580, 42), font=0, flags=RT_HALIGN_LEFT, text=cleanmadecity, color_sel=0x00D2D226)])
+                self.res.append([stad, MultiContentEntryText(pos=(0, 0), size=tuple(_pixelSize(value, factor) for value in (580, 42)), font=0, flags=RT_HALIGN_LEFT | _LIST_TEXT_FLAGS, text=cleanmadecity, color_sel=0x00D2D226)])
 
         self["list"] = MenuList(self.res, True, eListboxPythonMultiContent)
-        if sz_w > 1800:
-            self["list"].l.setItemHeight(max(1, int(round(63 * _pluginSkinScale()))))
-            self["list"].l.setFont(0, gFont("Regular", max(1, int(round(50 * _pluginSkinScale())))))
+        if _legacyWidth(self._speedy_canvas) == 1920:
+            self["list"].l.setItemHeight(max(1, int(round(63 * factor))))
+            self["list"].l.setFont(0, gFont("Regular", max(1, int(round(50 * factor)))))
         else:
-            self["list"].l.setItemHeight(max(1, int(round(42 * _pluginSkinScale()))))
-            self["list"].l.setFont(0, gFont("Regular", max(1, int(round(33 * _pluginSkinScale())))))
+            self["list"].l.setItemHeight(max(1, int(round(42 * factor))))
+            self["list"].l.setFont(0, gFont("Regular", max(1, int(round(33 * factor)))))
         self["list"].show()
         self["2elocation"] = Label(_("Choose 2nd location:"))
         self["key_red"] = Label("Exit")
@@ -15735,6 +15703,7 @@ class twolocations(Screen):
             self,
             session
         )
+        self._speedy_canvas = _getConfiguredCanvasSize()
 
         AddNewScreen(self)
 
@@ -15766,7 +15735,7 @@ class twolocations(Screen):
         # HD
         # =========================================================
 
-        if sz_w > 1800:
+        if _legacyWidth(self._speedy_canvas) == 1920:
 
             skin = """
                 <screen name="twolocations"
@@ -16095,7 +16064,7 @@ class twolocations(Screen):
 
                 <widget name="loc2alert"
                     position="1280,772"
-                    size="808,68"
+                    size="620,68"
                     zPosition="3"
                     font="Regular;48"
                     foregroundColor="#00ffffff"
@@ -16384,7 +16353,7 @@ class twolocations(Screen):
 
                 <widget name="loc2name"
                     position="842,95"
-                    size="618,52"
+                    size="418,52"
                     zPosition="3"
                     font="Regular;42"
                     halign="left"
@@ -16509,7 +16478,7 @@ class twolocations(Screen):
 
                 <widget name="loc2alert"
                     position="842,570"
-                    size="576,40"
+                    size="418,40"
                     zPosition="3"
                     font="Regular;32"
                     halign="left"
@@ -17765,7 +17734,7 @@ class twolocations(Screen):
 
                 try:
 
-                    if sz_w > 1800:
+                    if _legacyWidth(self._speedy_canvas) == 1920:
 
                         alerticon = (
                             "/usr/lib/enigma2/python/"
@@ -18069,10 +18038,11 @@ class BackgroundPickerScreen(Screen):
     def __init__(self, session):
 
         Screen.__init__(self, session)
+        self._speedy_canvas = _getConfiguredCanvasSize()
         AddNewScreen(self)
         self.onClose.append(lambda: RemoveScreen(self))
 
-        if sz_w > 1800:
+        if _legacyWidth(self._speedy_canvas) == 1920:
             skin = """
                 <screen name="BackgroundPickerScreen" flags="wfNoBorder" position="center,center" size="1920,1080">
                 <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/borders/smallline3.png" position="0,112" size="1920,3" zPosition="1"/>
@@ -18117,21 +18087,22 @@ class BackgroundPickerScreen(Screen):
 
         self._bestanden.insert(0, "")
 
+        factor = _canvasScale(self._speedy_canvas, _legacyWidth(self._speedy_canvas))
         self.res = []
         for pad in self._bestanden:
             naam = _("Standard") if pad == "" else os.path.basename(pad)
-            if sz_w > 1800:
-                self.res.append([pad, MultiContentEntryText(pos=(0, 0), size=(860, 63), font=0, flags=RT_HALIGN_LEFT, text=naam, color_sel=0x00D2D226)])
+            if _legacyWidth(self._speedy_canvas) == 1920:
+                self.res.append([pad, MultiContentEntryText(pos=(0, 0), size=tuple(_pixelSize(value, factor) for value in (860, 63)), font=0, flags=RT_HALIGN_LEFT | _LIST_TEXT_FLAGS, text=naam, color_sel=0x00D2D226)])
             else:
-                self.res.append([pad, MultiContentEntryText(pos=(0, 0), size=(580, 42), font=0, flags=RT_HALIGN_LEFT, text=naam, color_sel=0x00D2D226)])
+                self.res.append([pad, MultiContentEntryText(pos=(0, 0), size=tuple(_pixelSize(value, factor) for value in (580, 42)), font=0, flags=RT_HALIGN_LEFT | _LIST_TEXT_FLAGS, text=naam, color_sel=0x00D2D226)])
 
         self["list"] = MenuList(self.res, True, eListboxPythonMultiContent)
-        if sz_w > 1800:
-            self["list"].l.setItemHeight(max(1, int(round(63 * _pluginSkinScale()))))
-            self["list"].l.setFont(0, gFont("Regular", max(1, int(round(50 * _pluginSkinScale())))))
+        if _legacyWidth(self._speedy_canvas) == 1920:
+            self["list"].l.setItemHeight(max(1, int(round(63 * factor))))
+            self["list"].l.setFont(0, gFont("Regular", max(1, int(round(50 * factor)))))
         else:
-            self["list"].l.setItemHeight(max(1, int(round(42 * _pluginSkinScale()))))
-            self["list"].l.setFont(0, gFont("Regular", max(1, int(round(33 * _pluginSkinScale())))))
+            self["list"].l.setItemHeight(max(1, int(round(42 * factor))))
+            self["list"].l.setFont(0, gFont("Regular", max(1, int(round(33 * factor)))))
         self["list"].show()
 
         self["backgr"] = Label(_("Choose background:"))
@@ -18180,15 +18151,13 @@ class BackgroundPickerScreen(Screen):
         idx = self["list"].getSelectedIndex()
         pad = self._bestanden[idx] if idx < len(self._bestanden) else ""
         if not pad:
-            if sz_w > 1800:
+            if _legacyWidth(self._speedy_canvas) == 1920:
                 pad = "/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/" + SHARED_PACK + "/backgroundhd_2.png"
             else:
                 pad = "/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/" + SHARED_PACK + "/backgroundhd_2.png"
         try:
-            if sz_w > 1800:
-                self.picload.setPara([720, 405, 1, 1, False, 1, "#ff000000"])
-            else:
-                self.picload.setPara([417, 243, 1, 1, False, 1, "#ff000000"])
+            size = self["preview"].instance.size()
+            self.picload.setPara([size.width(), size.height(), 1, 1, False, 1, "#ff000000"])
             self.picload.startDecode(pad)
         except Exception as e:
             print("BackgroundPicker laadPreview fout:", e)
@@ -18469,7 +18438,7 @@ class TempOverlay(Screen):
         <widget name="overlay_temp" position="0,0" size="%d,%d" valign="center" halign="center" zPosition="1" font="Regular;%d" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
         </screen>""" % (cur_w - ov_w - margin, ov_w, ov_h, ov_w, ov_h, font)
         Screen.__init__(self, session)
-        self.skin = skin
+        self.skin = _nativeScreen(skin, _desktopSize())
         self["overlay_temp"] = Label("")
         self.refreshTimer = eTimer()
         self._refreshTimerConn = safeTimerCallback(self.refreshTimer, self.refresh)
@@ -18588,6 +18557,7 @@ class RadarScreen(Screen):
     ):
 
         Screen.__init__(self, session)
+        self._speedy_canvas = _getConfiguredCanvasSize()
         self.skinName = ["RadarScreen"]
 
         # =========================================================
@@ -18694,7 +18664,7 @@ class RadarScreen(Screen):
         # FHD
         # =========================================================
 
-        if sz_w > 1800:
+        if _legacyWidth(self._speedy_canvas) == 1920:
 
             cell = self.CELL_HD
             x0, y0 = 959, 160
