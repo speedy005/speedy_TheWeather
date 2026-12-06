@@ -6,7 +6,7 @@
 
 Das Plugin bietet aktuelle Wetterdaten, Mehrtagesvorhersagen, stündliche Prognosen, Sonnen- und Monddaten sowie ein integriertes animiertes Regenradar.
 
-Das Projekt basiert auf der ursprünglichen Arbeit von **Caught** und wurde von **speedy005 / speedy006** weiterentwickelt, modernisiert und optimiert.
+Das Projekt basiert auf der ursprünglichen Arbeit von **Caught** und wurde von **speedy005** weiterentwickelt, modernisiert und optimiert.
 
 ---
 
@@ -627,7 +627,6 @@ Moonset
 **Weiterentwicklung & Erweiterungen**
 
 * speedy005
-* speedy006
 
 **Copyright**
 
@@ -646,7 +645,7 @@ Alle Rechte vorbehalten.
 
 It provides detailed current weather information, multi-day forecasts, hourly weather data, sun and moon information, and an integrated animated rain radar.
 
-The plugin is based on the original work by **Caught** and has been further developed, modernized, and optimized by **speedy005 / speedy006**.
+The plugin is based on the original work by **Caught** and has been further developed, modernized, and optimized by **speedy005**.
 
 ---
 
@@ -801,7 +800,6 @@ Moonset
 **Development & Enhancements**
 
 * speedy005
-* speedy006
 
 ```text
 Copyright © Caught / speedy005
