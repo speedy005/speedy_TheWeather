@@ -1,3 +1,5 @@
+![speedy_TheWeather - Weather Without Limits](speedy_TheWeather-banner.png)
+
 # 🌤️ speedy_TheWeather
 
 **speedy_TheWeather** ist ein umfangreiches Wetter-Plugin für **Enigma2-Receiver**.
