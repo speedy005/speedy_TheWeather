@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# v.2.2.7
+# v.2.2.8
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -90,6 +90,7 @@ def _(txt):
         return ""
     try:
         lang = language.getLanguage()[:2]
+        lang = "ua" if lang == "uk" else lang
         translation = _translation_cache.get(lang)
         if translation is None:
             translation = gettext.translation(
@@ -1462,7 +1463,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.2.7"
+__version__ = "2.2.8"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1534,7 +1535,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.2.7'
+version = '2.2.8'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -1675,6 +1676,8 @@ _updateStartTimer = None
 
 # Einziger Timer für die Queue-Verarbeitung
 _updatePollTimer = None
+_updatePollTimerConn = None
+_updateManualCheckPending = False
 
 # Gemeinsame Update-Queue
 _updateQueue = queue.Queue()
@@ -3853,7 +3856,7 @@ def _update_check_worker():
                 (
                     "error",
                     _(
-                        "Could not create temporary update file."
+                        "Update check failed."
                     )
                 )
             )
@@ -3894,7 +3897,7 @@ def _update_check_worker():
                 (
                     "error",
                     _(
-                        "Could not download update information."
+                        "Update check failed."
                     )
                 )
             )
@@ -3917,7 +3920,7 @@ def _update_check_worker():
                 (
                     "error",
                     _(
-                        "Downloaded update file is missing."
+                        "Update information is incomplete."
                     )
                 )
             )
@@ -3954,7 +3957,7 @@ def _update_check_worker():
                 (
                     "error",
                     _(
-                        "Downloaded update file is empty."
+                        "Update information is incomplete."
                     )
                 )
             )
@@ -3992,7 +3995,7 @@ def _update_check_worker():
                 (
                     "error",
                     _(
-                        "Could not read update information."
+                        "Update information is incomplete."
                     )
                 )
             )
@@ -4100,25 +4103,7 @@ def _update_check_worker():
 
             try:
 
-                error_message = (
-                    "Remote plugin.py contains invalid Python syntax.\n\n"
-                    "Line: %s\n"
-                    "Column: %s\n\n"
-                    "%s"
-                    % (
-                        getattr(
-                            e,
-                            "lineno",
-                            "?"
-                        ),
-                        getattr(
-                            e,
-                            "offset",
-                            "?"
-                        ),
-                        safeStr(e)
-                    )
-                )
+                error_message = _("Update information is incomplete.")
 
                 _updateQueue.put(
                     (
@@ -4170,7 +4155,7 @@ def _update_check_worker():
                     (
                         "error",
                         _(
-                            "Could not validate remote plugin.py."
+                            "Update information is incomplete."
                         )
                     )
                 )
@@ -4212,7 +4197,7 @@ def _update_check_worker():
                 (
                     "error",
                     _(
-                        "Could not read remote plugin version."
+                        "Update information is incomplete."
                     )
                 )
             )
@@ -4266,7 +4251,7 @@ def _update_check_worker():
                 (
                     "error",
                     _(
-                        "Could not compare plugin versions."
+                        "Update check failed."
                     )
                 )
             )
@@ -4296,7 +4281,7 @@ def _update_check_worker():
                 (
                     "current",
                     {
-                        "version": remote_version
+                        "version": current_version
                     }
                 )
             )
@@ -4408,9 +4393,11 @@ def _update_check_worker():
 
                     try:
 
+                        language_code = language.getLanguage()[:2].lower()
                         installer_info = (
                             _update_extract_installer_info(
-                                installer_source
+                                installer_source,
+                                language={"uk": "UA"}.get(language_code, language_code.upper())
                             )
                         )
 
@@ -4638,6 +4625,7 @@ def _update_check_worker():
 
 def _update_poll():
 
+    global _updateManualCheckPending
     global _updatePollTimer
     global _updateInfo
     global _updateInstallInProgress
@@ -4677,6 +4665,10 @@ def _update_poll():
                 "UPDATE QUEUE RESULT: %s"
                 % str(resultType)
             )
+
+            manual_check = _updateManualCheckPending
+            if resultType in ("available", "current", "error"):
+                _updateManualCheckPending = False
 
             # ==============================================================
             # UPDATE AVAILABLE
@@ -4817,7 +4809,7 @@ def _update_poll():
                     )
 
                     if (
-                        config.plugins.speedy_TheWeather.showCurrentVersionMessage.value
+                        (manual_check or config.plugins.speedy_TheWeather.showCurrentVersionMessage.value)
                         and currentVersion
                         and _overlaySession is not None
                     ):
@@ -4877,7 +4869,7 @@ def _update_poll():
                     if not errorMessage:
 
                         errorMessage = _(
-                            "Could not check for updates."
+                            "Update check failed."
                         )
 
                     print(
@@ -5040,79 +5032,36 @@ def _update_poll():
 # START UPDATE WORKER
 # ============================================================================
 
-def _update_begin_worker():
+def _update_begin_worker(manual=False):
+    global _updatePollTimer, _updatePollTimerConn
+    global _updateManualCheckPending, _updateWorkerStarted
 
-    global _updatePollTimer
-    global _updateWorkerStarted
+    if manual:
+        _updateManualCheckPending = True
 
-    if _updateWorkerStarted:
-
-        print(
-            "[speedy_TheWeather] "
-            "Update worker already running."
-        )
-
+    # A running worker or an unread result can serve the manual request too.
+    if _updateWorkerStarted or not _updateQueue.empty():
         return
 
-    _updateWorkerStarted = True
-
     try:
-
-        # --------------------------------------------------------------------
-        # CREATE POLL TIMER
-        # --------------------------------------------------------------------
-
         if _updatePollTimer is None:
+            poll_timer = eTimer()
+            _updatePollTimerConn = safeTimerCallback(poll_timer, _update_poll)
+            _updatePollTimer = poll_timer
 
-            _updatePollTimer = eTimer()
-
-            safeTimerCallback(
-                _updatePollTimer,
-                _update_poll
-            )
-
-        else:
-
-            try:
-
-                _updatePollTimer.stop()
-
-            except Exception:
-
-                pass
-
-        _updatePollTimer.start(
-            500,
-            True
-        )
-
-        # --------------------------------------------------------------------
-        # START THREAD
-        # --------------------------------------------------------------------
-
+        _updatePollTimer.start(500, True)
+        _updateWorkerStarted = True
         thread = threading.Thread(
-            target=_update_check_worker,
-            name="speedy_TheWeather_UpdateCheck"
+            target=_update_check_worker, name="speedy_TheWeather_UpdateCheck"
         )
-
         thread.daemon = True
-
         thread.start()
-
-        print(
-            "[speedy_TheWeather] "
-            "GitHub update check started."
-        )
-
-    except Exception as e:
-
+    except Exception as error:
         _updateWorkerStarted = False
-
-        print(
-            "[speedy_TheWeather] "
-            "Could not start update worker: %s"
-            % e
-        )
+        _updateManualCheckPending = False
+        print("[speedy_TheWeather] Could not start update worker: %s" % error)
+        if manual and _overlaySession is not None:
+            _overlaySession.open(MessageBox, _("Update check failed."), MessageBox.TYPE_ERROR)
 
 # ============================================================================
 # START UPDATE CHECK
@@ -5324,7 +5273,7 @@ def _update_show_message(info):
             _overlaySession.openWithCallback(
                 _update_install_callback,
                 UpdateAvailableScreen,
-                _("speedy_TheWeather - Update verfügbar"),
+                _("TheWeather update"),
                 _("Changes:") + "\n" + changes + "\n\n" + _("Do you want to install the update?"),
                 installed_version,
                 remote_version,
@@ -14553,205 +14502,14 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
     # ========================================================
 
     def checkUpdate(self):
-
         global _overlaySession
-        global _updatePollTimer
-        global _updateWorkerStarted
-        global _updateInfo
 
-        # ----------------------------------------------------
-        # Sicherheit: wirklich Update-Menüpunkt ausgewählt?
-        # ----------------------------------------------------
-
-        try:
-
-            current = self["config"].getCurrent()
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "Could not get current config entry: %s"
-                % e
-            )
-
+        current = self["config"].getCurrent()
+        if not current or current[1] is not self.updateEntry:
             return
-
-        if not current:
-
-            return
-
-        if current[1] is not self.updateEntry:
-
-            return
-
-        # ----------------------------------------------------
-        # Aktuelle Session für das globale Update-System setzen
-        # ----------------------------------------------------
 
         _overlaySession = self.session
-
-        _updateInfo = None
-
-        print(
-            "[speedy_TheWeather] "
-            "Starting manual update check..."
-        )
-
-        # ----------------------------------------------------
-        # Alten globalen Poll-Timer stoppen
-        # ----------------------------------------------------
-
-        try:
-
-            if _updatePollTimer is not None:
-
-                _updatePollTimer.stop()
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "Could not stop update poll timer: %s"
-                % e
-            )
-
-        # ----------------------------------------------------
-        # Falls bereits ein Worker läuft, keinen zweiten starten
-        # ----------------------------------------------------
-
-        if _updateWorkerStarted:
-
-            print(
-                "[speedy_TheWeather] "
-                "Update worker already running."
-            )
-
-            return
-
-        # ----------------------------------------------------
-        # Alte Queue-Einträge entfernen
-        #
-        # Dadurch verarbeitet die neue Suche keine alten
-        # Update-Ergebnisse.
-        # ----------------------------------------------------
-
-        try:
-
-            while True:
-
-                _updateQueue.get_nowait()
-
-        except Exception:
-
-            pass
-
-        # ----------------------------------------------------
-        # Globalen Poll-Timer sicherstellen
-        #
-        # WICHTIG:
-        # NUR _update_poll() liest die Queue.
-        # Es gibt KEINEN lokalen checkUpdateQueue()-Timer mehr.
-        # ----------------------------------------------------
-
-        try:
-
-            if _updatePollTimer is None:
-
-                _updatePollTimer = eTimer()
-
-                _updatePollTimer.callback.append(
-                    safeTimerCallback(
-                        _update_poll
-                    )
-                )
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "Could not create update poll timer: %s"
-                % e
-            )
-
-            self.session.open(
-                MessageBox,
-                _(
-                    "Update check failed."
-                ),
-                MessageBox.TYPE_ERROR
-            )
-
-            return
-
-        # ----------------------------------------------------
-        # Poller starten
-        #
-        # Nach 500 ms wird _update_poll() aufgerufen.
-        # _update_poll() startet sich danach selbst erneut.
-        # ----------------------------------------------------
-
-        try:
-
-            _updatePollTimer.start(
-                500,
-                True
-            )
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "Could not start update poll timer: %s"
-                % e
-            )
-
-        # ----------------------------------------------------
-        # Update Worker starten
-        # ----------------------------------------------------
-
-        try:
-
-            _updateWorkerStarted = True
-
-            thread = threading.Thread(
-                target=_update_check_worker,
-                name="speedy_TheWeather_ConfigUpdateCheck"
-            )
-
-            thread.daemon = True
-
-            thread.start()
-
-            print(
-                "[speedy_TheWeather] "
-                "Manual update worker started."
-            )
-
-        except Exception as e:
-
-            _updateWorkerStarted = False
-
-            print(
-                "[speedy_TheWeather] "
-                "Could not start update worker: %s"
-                % e
-            )
-
-            try:
-
-                _updateQueue.put(
-                    (
-                        "error",
-                        _(
-                            "Update check failed."
-                        )
-                    )
-                )
-
-            except Exception:
-
-                pass
+        _update_begin_worker(manual=True)
 
     # ========================================================
     # TWO LOCATIONS

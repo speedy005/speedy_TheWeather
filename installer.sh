@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.2.7
+# Version: 2.2.8
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.2.7"
+VERSION="2.2.8"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,9 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+2.2.8
+• Fixed the manual update check and result delivery during an automatic check. A manual check now also confirms when the installed version is current.
+
 2.2.7
 • The city-entry keyboard opens again. HD, FHD and WQHD scaling is retained. The webcam selection callback fix is included.
 
@@ -117,6 +120,9 @@ changelog_EN='
 '
 
 changelog_DE='
+2.2.8
+• Manuelle Update-Suche und Ergebnisanzeige bei gleichzeitig laufender automatischer Prüfung korrigiert. Die manuelle Suche meldet auch, wenn die installierte Version bereits aktuell ist.
+
 2.2.7
 • Die Tastatur zur Ortseingabe lässt sich wieder öffnen. Die Skalierung für HD, FHD und WQHD bleibt erhalten. Der Absturz bei der Webcam-Auswahl ist behoben.
 
@@ -162,6 +168,9 @@ changelog_DE='
 '
 
 changelog_AR='
+2.2.8
+• تم إصلاح البحث اليدوي عن التحديثات وعرض النتيجة أثناء الفحص التلقائي. يعرض البحث اليدوي رسالة أيضًا عندما يكون الإصدار المثبّت محدّثًا.
+
 2.2.7
 • تفتح لوحة مفاتيح إدخال المدينة مجددًا، مع الحفاظ على التحجيم في HD وFHD وWQHD. تم إصلاح التعطل عند اختيار كاميرا الويب.
 
@@ -207,6 +216,9 @@ changelog_AR='
 '
 
 changelog_CS='
+2.2.8
+• Opraveno ruční vyhledávání aktualizací a zobrazení výsledku při souběžné automatické kontrole. Ruční kontrola také oznámí, že je nainstalována aktuální verze.
+
 2.2.7
 • Klávesnice pro zadání města se opět otevírá. Škálování pro HD, FHD a WQHD zůstává zachováno. Opraven pád při výběru webkamery.
 
@@ -252,6 +264,9 @@ changelog_CS='
 '
 
 changelog_EL='
+2.2.8
+• Διορθώθηκαν ο χειροκίνητος έλεγχος ενημερώσεων και η εμφάνιση του αποτελέσματος κατά τον αυτόματο έλεγχο. Ο χειροκίνητος έλεγχος ενημερώνει επίσης όταν η εγκατεστημένη έκδοση είναι ήδη ενημερωμένη.
+
 2.2.7
 • Το πληκτρολόγιο εισαγωγής πόλης ανοίγει ξανά. Η κλιμάκωση σε HD, FHD και WQHD διατηρείται. Διορθώθηκε το σφάλμα κατά την επιλογή κάμερας.
 
@@ -297,6 +312,9 @@ changelog_EL='
 '
 
 changelog_FI='
+2.2.8
+• Korjattu manuaalinen päivitystarkistus ja tuloksen näyttäminen automaattisen tarkistuksen aikana. Manuaalinen tarkistus ilmoittaa myös, kun asennettu versio on ajan tasalla.
+
 2.2.7
 • Paikkakunnan syöttönäppäimistö avautuu jälleen. HD-, FHD- ja WQHD-skaalaus säilyy. Verkkokameran valinnan kaatuminen on korjattu.
 
@@ -342,6 +360,9 @@ changelog_FI='
 '
 
 changelog_FR='
+2.2.8
+• Correction de la recherche manuelle de mises à jour et de l’affichage du résultat pendant une vérification automatique. La recherche manuelle indique aussi si la version installée est déjà à jour.
+
 2.2.7
 • Le clavier de saisie de la ville s’ouvre de nouveau. La mise à l’échelle en HD, FHD et WQHD est conservée. Le plantage lors de la sélection d’une webcam est corrigé.
 
@@ -387,6 +408,9 @@ changelog_FR='
 '
 
 changelog_HU='
+2.2.8
+• Javítva a kézi frissítéskeresés és az eredmény megjelenítése folyamatban lévő automatikus ellenőrzés közben. A kézi ellenőrzés akkor is jelez, ha a telepített verzió naprakész.
+
 2.2.7
 • A település megadására szolgáló billentyűzet ismét megnyitható. A HD, FHD és WQHD méretezés megmaradt. Javítva a webkamera kiválasztásakor fellépő összeomlás.
 
@@ -432,6 +456,9 @@ changelog_HU='
 '
 
 changelog_IT='
+2.2.8
+• Corretto il controllo manuale degli aggiornamenti e la visualizzazione del risultato durante un controllo automatico. Il controllo manuale segnala anche quando la versione installata è già aggiornata.
+
 2.2.7
 • La tastiera per inserire la località si apre di nuovo. Il ridimensionamento in HD, FHD e WQHD è confermato. Corretto il blocco durante la selezione della webcam.
 
@@ -477,6 +504,9 @@ changelog_IT='
 '
 
 changelog_NL='
+2.2.8
+• De handmatige updatecontrole en de weergave van het resultaat tijdens een automatische controle zijn hersteld. De handmatige controle meldt ook wanneer de geïnstalleerde versie actueel is.
+
 2.2.7
 • Het toetsenbord voor plaatsinvoer opent weer. Schaling voor HD, FHD en WQHD blijft behouden. De crash bij het kiezen van een webcam is opgelost.
 
@@ -522,6 +552,9 @@ changelog_NL='
 '
 
 changelog_PL='
+2.2.8
+• Naprawiono ręczne sprawdzanie aktualizacji i wyświetlanie wyniku w trakcie automatycznego sprawdzania. Ręczne sprawdzanie informuje również, gdy zainstalowana wersja jest aktualna.
+
 2.2.7
 • Klawiatura do wpisywania miejscowości ponownie się otwiera. Zachowano skalowanie w HD, FHD i WQHD. Usunięto awarię przy wyborze kamery.
 
@@ -567,6 +600,9 @@ changelog_PL='
 '
 
 changelog_RU='
+2.2.8
+• Исправлены ручная проверка обновлений и показ результата во время автоматической проверки. При ручной проверке также отображается сообщение, если установлена актуальная версия.
+
 2.2.7
 • Клавиатура для ввода города снова открывается. Масштабирование в HD, FHD и WQHD сохранено. Исправлен сбой при выборе веб-камеры.
 
@@ -612,6 +648,9 @@ changelog_RU='
 '
 
 changelog_SK='
+2.2.8
+• Opravené ručné vyhľadávanie aktualizácií a zobrazenie výsledku počas automatickej kontroly. Ručná kontrola oznámi aj to, že nainštalovaná verzia je aktuálna.
+
 2.2.7
 • Klávesnica na zadanie mesta sa opäť otvára. Škálovanie pre HD, FHD a WQHD je zachované. Opravený pád pri výbere webkamery.
 
@@ -657,6 +696,9 @@ changelog_SK='
 '
 
 changelog_UA='
+2.2.8
+• Виправлено ручну перевірку оновлень і показ результату під час автоматичної перевірки. Ручна перевірка також повідомляє, якщо встановлена версія актуальна.
+
 2.2.7
 • Клавіатура для введення міста знову відкривається. Масштабування в HD, FHD і WQHD збережено. Виправлено збій під час вибору вебкамери.
 
@@ -702,6 +744,9 @@ changelog_UA='
 '
 
 changelog_ZH='
+2.2.8
+• 修复手动检查更新以及自动检查期间的结果显示。手动检查现在也会提示已安装最新版本。
+
 2.2.7
 • 修复了输入城市时无法打开键盘的问题，保留 HD、FHD 和 WQHD 缩放。修复了选择网络摄像头时的崩溃。
 
