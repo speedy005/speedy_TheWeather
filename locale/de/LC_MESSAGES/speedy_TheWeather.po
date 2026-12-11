@@ -1128,7 +1128,7 @@ msgid "Time until sunset: %s"
 msgstr "Zeit bis zum Sonnenuntergang: %s"
 
 msgid "%d h %02d min"
-msgstr "%d Std. %02d Min."
+msgstr "%d h %02d min"
 
 msgid "No solar data available for the selected location."
 msgstr "Keine Sonnendaten für den ausgewählten Ort verfügbar."
@@ -1354,3 +1354,93 @@ msgstr "Video angefordert"
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "Meldung bei aktueller Version anzeigen"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== Farben für Standort 1 ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== Farben für Standort 2 ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "Aktuelle Temperatur"
+
+msgid "Datum"
+msgstr "Datum"
+
+msgid "Gefühlte Temperatur"
+msgstr "Gefühlte Temperatur"
+
+msgid "Höchsttemperatur"
+msgstr "Höchsttemperatur"
+
+msgid "Luftfeuchtigkeit"
+msgstr "Luftfeuchtigkeit"
+
+msgid "Mond"
+msgstr "Mond"
+
+msgid "Mondaufgang"
+msgstr "Mondaufgang"
+
+msgid "Monduntergang"
+msgstr "Monduntergang"
+
+msgid "Regen"
+msgstr "Regen"
+
+msgid "Sonne"
+msgstr "Sonne"
+
+msgid "Sonnenaufgang"
+msgstr "Sonnenaufgang"
+
+msgid "Sonnenuntergang"
+msgstr "Sonnenuntergang"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "Sonnenwahrscheinlichkeit"
+
+msgid "Stadt / Ort"
+msgstr "Stadt / Ort"
+
+msgid "Stunde / Uhrzeit"
+msgstr "Stunde / Uhrzeit"
+
+msgid "Stundentemperatur"
+msgstr "Stundentemperatur"
+
+msgid "Tages-Wettertext"
+msgstr "Tages-Wettertext"
+
+msgid "Tiefsttemperatur"
+msgstr "Tiefsttemperatur"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "Trennzeichen Sonne / Mond"
+
+msgid "Uhr"
+msgstr "Uhr"
+
+msgid "Wetterbeschreibung"
+msgstr "Wetterbeschreibung"
+
+msgid "Wetterwarnung"
+msgstr "Wetterwarnung"
+
+msgid "Wind"
+msgstr "Wind"
+
+msgid "Windgeschwindigkeit"
+msgstr "Windgeschwindigkeit"
+
+msgid "Windrichtung"
+msgstr "Windrichtung"
+
+msgid "Wochentag"
+msgstr "Wochentag"
+
+msgid "SevenDay Colors"
+msgstr "SevenDay-Farben"
+
+msgid "Two Locations Colors"
+msgstr "Farben für zwei Standorte"

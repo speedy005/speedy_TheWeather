@@ -288,7 +288,7 @@ msgid "Extreme heat!"
 msgstr "Ακραία ζέστη!"
 
 msgid "h"
-msgstr "ώρ."
+msgstr "ω"
 
 msgid "Heavy rain!"
 msgstr "Ισχυρή βροχόπτωση!"
@@ -1313,3 +1313,93 @@ msgstr "Ζητήθηκε βίντεο"
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "Εμφάνιση μηνύματος όταν χρησιμοποιείται η πιο πρόσφατη έκδοση"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== Χρώματα τοποθεσίας 1 ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== Χρώματα τοποθεσίας 2 ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "Τρέχουσα θερμοκρασία"
+
+msgid "Datum"
+msgstr "Ημερομηνία"
+
+msgid "Gefühlte Temperatur"
+msgstr "Αισθητή θερμοκρασία"
+
+msgid "Höchsttemperatur"
+msgstr "Μέγιστη θερμοκρασία"
+
+msgid "Luftfeuchtigkeit"
+msgstr "Υγρασία"
+
+msgid "Mond"
+msgstr "Σελήνη"
+
+msgid "Mondaufgang"
+msgstr "Ανατολή σελήνης"
+
+msgid "Monduntergang"
+msgstr "Δύση σελήνης"
+
+msgid "Regen"
+msgstr "Βροχή"
+
+msgid "Sonne"
+msgstr "Ήλιος"
+
+msgid "Sonnenaufgang"
+msgstr "Ανατολή ηλίου"
+
+msgid "Sonnenuntergang"
+msgstr "Δύση ηλίου"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "Πιθανότητα ηλιοφάνειας"
+
+msgid "Stadt / Ort"
+msgstr "Πόλη / τοποθεσία"
+
+msgid "Stunde / Uhrzeit"
+msgstr "Ώρα"
+
+msgid "Stundentemperatur"
+msgstr "Ωριαία θερμοκρασία"
+
+msgid "Tages-Wettertext"
+msgstr "Ημερήσια περιγραφή καιρού"
+
+msgid "Tiefsttemperatur"
+msgstr "Ελάχιστη θερμοκρασία"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "Διαχωριστικό ήλιου / σελήνης"
+
+msgid "Uhr"
+msgstr "Ρολόι"
+
+msgid "Wetterbeschreibung"
+msgstr "Περιγραφή καιρού"
+
+msgid "Wetterwarnung"
+msgstr "Προειδοποίηση καιρού"
+
+msgid "Wind"
+msgstr "Άνεμος"
+
+msgid "Windgeschwindigkeit"
+msgstr "Ταχύτητα ανέμου"
+
+msgid "Windrichtung"
+msgstr "Διεύθυνση ανέμου"
+
+msgid "Wochentag"
+msgstr "Ημέρα της εβδομάδας"
+
+msgid "SevenDay Colors"
+msgstr "Χρώματα πρόγνωσης επτά ημερών"
+
+msgid "Two Locations Colors"
+msgstr "Χρώματα δύο τοποθεσιών"

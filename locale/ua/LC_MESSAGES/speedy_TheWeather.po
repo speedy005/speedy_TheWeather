@@ -138,7 +138,7 @@ msgid "Help"
 msgstr "Допомога"
 
 msgid "Km/h"
-msgstr "км/год"
+msgstr "Км/год"
 
 msgid "Light cloudy"
 msgstr "Малохмарно"
@@ -288,7 +288,7 @@ msgid "Extreme heat!"
 msgstr "Екстремальна спека!"
 
 msgid "h"
-msgstr "год."
+msgstr "год"
 
 msgid "Heavy rain!"
 msgstr "Сильний дощ!"
@@ -366,10 +366,10 @@ msgid "Wind: "
 msgstr "Вітер: "
 
 msgid "ON"
-msgstr "УВІМК."
+msgstr "УВІМК"
 
 msgid "OFF"
-msgstr "ВИМК."
+msgstr "ВИМК"
 
 msgid "Wind speed:"
 msgstr "Швидкість вітру:"
@@ -1342,3 +1342,93 @@ msgstr "Запитано відео"
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "Показувати повідомлення, якщо встановлено найновішу версію"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== Кольори місця 1 ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== Кольори місця 2 ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "Поточна температура"
+
+msgid "Datum"
+msgstr "Дата"
+
+msgid "Gefühlte Temperatur"
+msgstr "Відчутна температура"
+
+msgid "Höchsttemperatur"
+msgstr "Найвища температура"
+
+msgid "Luftfeuchtigkeit"
+msgstr "Вологість повітря"
+
+msgid "Mond"
+msgstr "Місяць"
+
+msgid "Mondaufgang"
+msgstr "Схід Місяця"
+
+msgid "Monduntergang"
+msgstr "Захід Місяця"
+
+msgid "Regen"
+msgstr "Дощ"
+
+msgid "Sonne"
+msgstr "Сонце"
+
+msgid "Sonnenaufgang"
+msgstr "Схід Сонця"
+
+msgid "Sonnenuntergang"
+msgstr "Захід Сонця"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "Імовірність сонячної погоди"
+
+msgid "Stadt / Ort"
+msgstr "Місто / місце"
+
+msgid "Stunde / Uhrzeit"
+msgstr "Година / час"
+
+msgid "Stundentemperatur"
+msgstr "Погодинна температура"
+
+msgid "Tages-Wettertext"
+msgstr "Опис погоди на день"
+
+msgid "Tiefsttemperatur"
+msgstr "Найнижча температура"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "Роздільник Сонця і Місяця"
+
+msgid "Uhr"
+msgstr "Годинник"
+
+msgid "Wetterbeschreibung"
+msgstr "Опис погоди"
+
+msgid "Wetterwarnung"
+msgstr "Попередження про погоду"
+
+msgid "Wind"
+msgstr "Вітер"
+
+msgid "Windgeschwindigkeit"
+msgstr "Швидкість вітру"
+
+msgid "Windrichtung"
+msgstr "Напрямок вітру"
+
+msgid "Wochentag"
+msgstr "День тижня"
+
+msgid "SevenDay Colors"
+msgstr "Кольори прогнозу на сім днів"
+
+msgid "Two Locations Colors"
+msgstr "Кольори двох місць"

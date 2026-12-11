@@ -288,7 +288,7 @@ msgid "Extreme heat!"
 msgstr "Ekstremalny upał!"
 
 msgid "h"
-msgstr "godz."
+msgstr "h"
 
 msgid "Heavy rain!"
 msgstr "Ulewny deszcz!"
@@ -366,10 +366,10 @@ msgid "Wind: "
 msgstr "Wiatr: "
 
 msgid "ON"
-msgstr "WŁ."
+msgstr "WŁ"
 
 msgid "OFF"
-msgstr "WYŁ."
+msgstr "WYŁ"
 
 msgid "Wind speed:"
 msgstr "Prędkość wiatru:"
@@ -1342,3 +1342,93 @@ msgstr "Zażądano wideo"
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "Pokaż komunikat, gdy jest zainstalowana najnowsza wersja"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== Kolory lokalizacji 1 ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== Kolory lokalizacji 2 ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "Bieżąca temperatura"
+
+msgid "Datum"
+msgstr "Data"
+
+msgid "Gefühlte Temperatur"
+msgstr "Temperatura odczuwalna"
+
+msgid "Höchsttemperatur"
+msgstr "Temperatura maksymalna"
+
+msgid "Luftfeuchtigkeit"
+msgstr "Wilgotność powietrza"
+
+msgid "Mond"
+msgstr "Księżyc"
+
+msgid "Mondaufgang"
+msgstr "Wschód księżyca"
+
+msgid "Monduntergang"
+msgstr "Zachód księżyca"
+
+msgid "Regen"
+msgstr "Deszcz"
+
+msgid "Sonne"
+msgstr "Słońce"
+
+msgid "Sonnenaufgang"
+msgstr "Wschód słońca"
+
+msgid "Sonnenuntergang"
+msgstr "Zachód słońca"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "Szansa na słońce"
+
+msgid "Stadt / Ort"
+msgstr "Miasto / lokalizacja"
+
+msgid "Stunde / Uhrzeit"
+msgstr "Godzina / czas"
+
+msgid "Stundentemperatur"
+msgstr "Temperatura godzinowa"
+
+msgid "Tages-Wettertext"
+msgstr "Dzienny opis pogody"
+
+msgid "Tiefsttemperatur"
+msgstr "Temperatura minimalna"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "Separator słońca i księżyca"
+
+msgid "Uhr"
+msgstr "Zegar"
+
+msgid "Wetterbeschreibung"
+msgstr "Opis pogody"
+
+msgid "Wetterwarnung"
+msgstr "Ostrzeżenie pogodowe"
+
+msgid "Wind"
+msgstr "Wiatr"
+
+msgid "Windgeschwindigkeit"
+msgstr "Prędkość wiatru"
+
+msgid "Windrichtung"
+msgstr "Kierunek wiatru"
+
+msgid "Wochentag"
+msgstr "Dzień tygodnia"
+
+msgid "SevenDay Colors"
+msgstr "Kolory prognozy siedmiodniowej"
+
+msgid "Two Locations Colors"
+msgstr "Kolory dwóch lokalizacji"

@@ -18,7 +18,7 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 
 msgid "Mo"
-msgstr "Lun"
+msgstr "Lu"
 
 msgid "Tu"
 msgstr "Mar"
@@ -1325,3 +1325,93 @@ msgstr "Vidéo demandée"
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "Afficher un message si la version est à jour"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== Couleurs du lieu 1 ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== Couleurs du lieu 2 ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "Température actuelle"
+
+msgid "Datum"
+msgstr "Date"
+
+msgid "Gefühlte Temperatur"
+msgstr "Température ressentie"
+
+msgid "Höchsttemperatur"
+msgstr "Température maximale"
+
+msgid "Luftfeuchtigkeit"
+msgstr "Humidité"
+
+msgid "Mond"
+msgstr "Lune"
+
+msgid "Mondaufgang"
+msgstr "Lever de lune"
+
+msgid "Monduntergang"
+msgstr "Coucher de lune"
+
+msgid "Regen"
+msgstr "Pluie"
+
+msgid "Sonne"
+msgstr "Soleil"
+
+msgid "Sonnenaufgang"
+msgstr "Lever du soleil"
+
+msgid "Sonnenuntergang"
+msgstr "Coucher du soleil"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "Probabilité d’ensoleillement"
+
+msgid "Stadt / Ort"
+msgstr "Ville / lieu"
+
+msgid "Stunde / Uhrzeit"
+msgstr "Heure"
+
+msgid "Stundentemperatur"
+msgstr "Température horaire"
+
+msgid "Tages-Wettertext"
+msgstr "Description météo du jour"
+
+msgid "Tiefsttemperatur"
+msgstr "Température minimale"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "Séparateur soleil / lune"
+
+msgid "Uhr"
+msgstr "Horloge"
+
+msgid "Wetterbeschreibung"
+msgstr "Description météo"
+
+msgid "Wetterwarnung"
+msgstr "Alerte météo"
+
+msgid "Wind"
+msgstr "Vent"
+
+msgid "Windgeschwindigkeit"
+msgstr "Vitesse du vent"
+
+msgid "Windrichtung"
+msgstr "Direction du vent"
+
+msgid "Wochentag"
+msgstr "Jour de la semaine"
+
+msgid "SevenDay Colors"
+msgstr "Couleurs des prévisions à sept jours"
+
+msgid "Two Locations Colors"
+msgstr "Couleurs des deux lieux"

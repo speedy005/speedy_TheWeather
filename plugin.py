@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# v.2.2.9
+# v.2.3.0
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -1463,7 +1463,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.2.9"
+__version__ = "2.3.0"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1535,7 +1535,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.2.9'
+version = '2.3.0'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -14583,6 +14583,34 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
 
             pass
 
+def _weatherColorSetupSkin(name):
+    """Use one centered reference layout for both weather palette dialogs."""
+    return """
+    <screen name="%s" position="center,center" size="1520,820">
+        <widget name="config" position="40,26" size="1440,672"
+            scrollbarMode="showOnDemand" itemHeight="48"
+            itemTextSelectedColor="#ffffff" itemTextUnselectedColor="#ffffff"
+            font="Regular;30" />
+        <ePixmap pixmap="skin_default/buttons/red.png" position="58,750"
+            size="30,30" alphatest="on" zPosition="1" />
+        <widget name="key_red" position="100,736" size="300,58"
+            zPosition="2" transparent="1" font="Regular;23" halign="center" valign="center" />
+        <ePixmap pixmap="skin_default/buttons/green.png" position="412,750"
+            size="30,30" alphatest="on" zPosition="1" />
+        <widget name="key_green" position="454,736" size="300,58"
+            zPosition="2" transparent="1" font="Regular;23" halign="center" valign="center" foregroundColor="green" />
+        <ePixmap pixmap="skin_default/buttons/yellow.png" position="766,750"
+            size="30,30" alphatest="on" zPosition="1" />
+        <widget name="key_yellow" position="808,736" size="300,58"
+            zPosition="2" transparent="1" font="Regular;23" halign="center" valign="center" foregroundColor="yellow" />
+        <ePixmap pixmap="skin_default/buttons/blue.png" position="1120,750"
+            size="30,30" alphatest="on" zPosition="1" />
+        <widget name="key_blue" position="1162,736" size="300,58"
+            zPosition="2" transparent="1" font="Regular;23" halign="center" valign="center" foregroundColor="blue" />
+    </screen>
+    """ % name
+
+
 class sevendayColorSetup(ConfigListScreen, Screen):
     """
     Separates Farbmenü für den SevenDay-Screen.
@@ -14590,90 +14618,7 @@ class sevendayColorSetup(ConfigListScreen, Screen):
     Alle Farben sind ConfigSelection-Werte.
     """
 
-    skin = """
-    <screen name="sevendayColorSetup"
-        position="center,center"
-        size="1100,700"
-        title="SevenDay Farben">
-
-        <widget name="config"
-            position="4,4"
-            size="1070,600"
-            scrollbarMode="showOnDemand"
-            itemHeight="45"
-            itemTextSelectedColor="#ffffff"
-            itemTextUnselectedColor="#ffffff"
-            font="Regular;30" />
-
-        <ePixmap
-            pixmap="skin_default/buttons/red.png"
-            position="11,650"
-            size="20,40"
-            alphatest="on"
-            zPosition="1" />
-
-        <widget name="key_red"
-            position="36,650"
-            size="240,40"
-            zPosition="2"
-            transparent="1"
-            font="Regular;25"
-            halign="center"
-            valign="center" />
-
-        <ePixmap
-            pixmap="skin_default/buttons/green.png"
-            position="282,650"
-            size="20,40"
-            alphatest="on"
-            zPosition="1" />
-
-        <widget name="key_green"
-            position="308,650"
-            size="240,40"
-            zPosition="2"
-            transparent="1"
-            font="Regular;25"
-            halign="center"
-            valign="center"
-            foregroundColor="green" />
-
-        <ePixmap
-            pixmap="skin_default/buttons/yellow.png"
-            position="554,650"
-            size="20,40"
-            alphatest="on"
-            zPosition="1" />
-
-        <widget name="key_yellow"
-            position="579,650"
-            size="240,40"
-            zPosition="2"
-            transparent="1"
-            font="Regular;25"
-            halign="center"
-            valign="center"
-            foregroundColor="yellow" />
-
-        <ePixmap
-            pixmap="skin_default/buttons/blue.png"
-            position="825,650"
-            size="20,40"
-            alphatest="on"
-            zPosition="1" />
-
-        <widget name="key_blue"
-            position="851,650"
-            size="240,40"
-            zPosition="2"
-            transparent="1"
-            font="Regular;25"
-            halign="center"
-            valign="center"
-            foregroundColor="blue" />
-
-    </screen>
-    """
+    skin = _weatherColorSetupSkin("sevendayColorSetup")
 
     _ENTRIES = (
         ("Stadt / Ort", "city"),
@@ -14709,6 +14654,7 @@ class sevendayColorSetup(ConfigListScreen, Screen):
             session
         )
 
+        self.setTitle(_("SevenDay Colors"))
         self.session = session
 
         self["key_red"] = Label(
@@ -14836,32 +14782,7 @@ class twolocationsColorSetup(ConfigListScreen, Screen):
     Standort 1 und Standort 2 besitzen jeweils eine eigene Palette.
     """
 
-    skin = """
-    <screen name="twolocationsColorSetup"
-        position="center,center"
-        size="1100,700"
-        title="Two Locations Farben">
-
-        <widget name="config"
-            position="4,4"
-            size="1070,600"
-            scrollbarMode="showOnDemand"
-            itemHeight="45"
-            itemTextSelectedColor="#ffffff"
-            itemTextUnselectedColor="#ffffff"
-            font="Regular;30" />
-
-        <ePixmap pixmap="skin_default/buttons/red.png" position="11,650" size="20,40" alphatest="on" zPosition="1" />
-        <widget name="key_red" position="36,650" size="240,40" zPosition="2" transparent="1" font="Regular;25" halign="center" valign="center" />
-        <ePixmap pixmap="skin_default/buttons/green.png" position="282,650" size="20,40" alphatest="on" zPosition="1" />
-        <widget name="key_green" position="308,650" size="240,40" zPosition="2" transparent="1" font="Regular;25" halign="center" valign="center" foregroundColor="green" />
-        <ePixmap pixmap="skin_default/buttons/yellow.png" position="554,650" size="20,40" alphatest="on" zPosition="1" />
-        <widget name="key_yellow" position="579,650" size="240,40" zPosition="2" transparent="1" font="Regular;25" halign="center" valign="center" foregroundColor="yellow" />
-        <ePixmap pixmap="skin_default/buttons/blue.png" position="825,650" size="20,40" alphatest="on" zPosition="1" />
-        <widget name="key_blue" position="851,650" size="240,40" zPosition="2" transparent="1" font="Regular;25" halign="center" valign="center" foregroundColor="blue" />
-
-    </screen>
-    """
+    skin = _weatherColorSetupSkin("twolocationsColorSetup")
 
     _ENTRIES = (
         ("Wetterbeschreibung", "weathertype"),
@@ -14876,6 +14797,7 @@ class twolocationsColorSetup(ConfigListScreen, Screen):
 
 
         Screen.__init__(self, session)
+        self.setTitle(_("Two Locations Colors"))
         self.session = session
 
         self["key_red"] = Label(_("Cancel"))
@@ -15518,838 +15440,415 @@ class twolocations(Screen):
             except Exception:
                 pass
 
-        # =========================================================
-        # HD
-        # =========================================================
-
-        if _legacyWidth(self._speedy_canvas) == 1920:
-
-            skin = """
-                <screen name="twolocations"
-                    flags="wfNoBorder"
-                    position="center,center"
-                    size="1920,1080">
-
-                <ePixmap
-                    pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/borders/smallline3.png"
-                    position="0,112"
-                    size="1920,3"
-                    zPosition="1"/>
-
-                <ePixmap
-                    pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/borders/smallline3.png"
-                    position="0,1010"
-                    size="1920,3"
-                    zPosition="1"/>
-
-                <ePixmap
-                    pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/borders/smallline3.png"
-                    position="958,112"
-                    size="3,868"
-                    zPosition="1"/>
-
-                <widget source="global.CurrentTime"
-                    render="Label"
-                    position="1634,35"
-                    size="225,45"
-                    transparent="1"
-                    zPosition="3"
-                    font="Regular;36"
-                    foregroundColor="#00ff0000"
-                    backgroundColor="#00ff0000"
-                    valign="center"
-                    halign="right">
-                    <convert type="ClockToText">Format:%-H:%M:%S</convert>
-                </widget>
-
-                <widget source="global.CurrentTime"
-                    render="Label"
-                    position="1409,74"
-                    size="450,37"
-                    transparent="1"
-                    zPosition="3"
-                    font="Regular;24"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#0000ff00"
-                    valign="center"
-                    halign="right">
-                    <convert type="ClockToText">Format:%a %d/%m/%y</convert>
-                </widget>
-
-                <!-- ===================== ORT 1 ===================== -->
-
-                <widget name="loc1name"
-                    position="40,125"
-                    size="880,72"
-                    zPosition="3"
-                    font="Regular;58"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    halign="center"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1icon"
-                    position="140,215"
-                    size="160,160"
-                    zPosition="3"
-                    alphatest="blend"/>
-
-                <widget name="loc1maxtemp"
-                    position="320,215"
-                    size="380,95"
-                    zPosition="3"
-                    font="Regular;78"
-                    foregroundColor="#00ff0000"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1mintemp"
-                    position="320,310"
-                    size="600,60"
-                    zPosition="3"
-                    font="Regular;48"
-                    foregroundColor="#000000ff"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1weertype"
-                    position="320,400"
-                    size="600,56"
-                    zPosition="3"
-                    font="Regular;44"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1feel"
-                    position="320,468"
-                    size="600,52"
-                    zPosition="3"
-                    font="Regular;40"
-                    foregroundColor="#0080c0ff"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1wind"
-                    position="320,530"
-                    size="600,52"
-                    zPosition="3"
-                    font="Regular;40"
-                    foregroundColor="#00ffa500"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1rain"
-                    position="320,592"
-                    size="600,52"
-                    zPosition="3"
-                    font="Regular;40"
-                    foregroundColor="#004080ff"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1sun"
-                    position="320,654"
-                    size="600,52"
-                    zPosition="3"
-                    font="Regular;40"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1moon"
-                    position="320,706"
-                    size="600,52"
-                    zPosition="3"
-                    noWrap="1"
-                    font="Regular;40"
-                    foregroundColor="#00c080ff"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1alert"
-                    position="320,772"
-                    size="808,68"
-                    zPosition="3"
-                    font="Regular;48"
-                    foregroundColor="#00ffffff"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1alerticon"
-                    position="216,776"
-                    size="64,64"
-                    zPosition="4"
-                    alphatest="blend"
-                    transparent="1"/>
-
-
-                <!-- ===================== ORT 2 ===================== -->
-
-                <widget name="loc2name"
-                    position="1000,125"
-                    size="880,72"
-                    zPosition="3"
-                    font="Regular;58"
-                    foregroundColor="#000000ff"
-                    backgroundColor="#00202020"
-                    halign="center"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2icon"
-                    position="1100,215"
-                    size="160,160"
-                    zPosition="3"
-                    alphatest="blend"/>
-
-                <widget name="loc2maxtemp"
-                    position="1280,215"
-                    size="380,95"
-                    zPosition="3"
-                    font="Regular;78"
-                    foregroundColor="#0000ff00"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2mintemp"
-                    position="1280,310"
-                    size="600,60"
-                    zPosition="3"
-                    font="Regular;48"
-                    foregroundColor="#0000ff00"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2weertype"
-                    position="1280,400"
-                    size="600,56"
-                    zPosition="3"
-                    font="Regular;44"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2feel"
-                    position="1280,468"
-                    size="600,52"
-                    zPosition="3"
-                    font="Regular;40"
-                    foregroundColor="#0080c0ff"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2wind"
-                    position="1280,530"
-                    size="600,52"
-                    zPosition="3"
-                    font="Regular;40"
-                    foregroundColor="#00ffa500"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2rain"
-                    position="1280,592"
-                    size="600,52"
-                    zPosition="3"
-                    font="Regular;40"
-                    foregroundColor="#004080ff"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2sun"
-                    position="1280,654"
-                    size="600,52"
-                    zPosition="3"
-                    font="Regular;40"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2moon"
-                    position="1280,706"
-                    size="600,52"
-                    zPosition="3"
-                    noWrap="1"
-                    font="Regular;40"
-                    foregroundColor="#00c080ff"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2alert"
-                    position="1280,772"
-                    size="620,68"
-                    zPosition="3"
-                    font="Regular;48"
-                    foregroundColor="#00ffffff"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2alerticon"
-                    position="1176,776"
-                    size="64,64"
-                    zPosition="4"
-                    alphatest="blend"
-                    transparent="1"/>
-
-
-                <widget name="statusmsg"
-                    position="40,850"
-                    size="1840,56"
-                    zPosition="3"
-                    font="Regular;40"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    halign="center"
-                    valign="center"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <ePixmap
-                    pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/buttons/red34.png"
-                    position="192,1022"
-                    size="34,34"
-                    alphatest="blend"/>
-
-                <widget name="key_red"
-                    position="242,1015"
-                    size="370,48"
-                    zPosition="3"
-                    font="Regular;40"
-                    foregroundColor="#00ff0000"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <ePixmap
-                    pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/buttons/yellow34.png"
-                    position="628,1022"
-                    size="34,34"
-                    alphatest="blend"/>
-
-                <widget name="comp"
-                    position="85,45"
-                    size="1085,55"
-                    valign="center"
-                    halign="left"
-                    zPosition="1"
-                    font="Regular;36"
-                    foregroundColor="#000000ff"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="key_yellow"
-                    position="678,1015"
-                    size="600,48"
-                    zPosition="3"
-                    font="Regular;40"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    halign="left"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                </screen>"""
-
-        # =========================================================
-        # SD 1280x720
-        # =========================================================
-
-        else:
-
-            skin = """
-                <screen name="twolocations"
-                    flags="wfNoBorder"
-                    position="center,center"
-                    size="1280,720">
-
-                <ePixmap
-                    pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/borders/smallline2.png"
-                    position="0,88"
-                    size="1280,2"
-                    zPosition="1"/>
-
-                <ePixmap
-                    pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/borders/smallline2.png"
-                    position="0,630"
-                    size="1280,2"
-                    zPosition="1"/>
-
-                <widget source="global.CurrentTime"
-                    render="Label"
-                    position="1090,18"
-                    size="170,40"
-                    transparent="1"
-                    zPosition="3"
-                    font="Regular;30"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    valign="center"
-                    halign="right">
-                    <convert type="ClockToText">Format:%-H:%M:%S</convert>
-                </widget>
-
-                <widget source="global.CurrentTime"
-                    render="Label"
-                    position="940,52"
-                    size="320,34"
-                    transparent="1"
-                    zPosition="3"
-                    font="Regular;20"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    valign="center"
-                    halign="right">
-                    <convert type="ClockToText">Format:%a %d/%m/%y</convert>
-                </widget>
-
-                <!-- ===================== ORT 1 ===================== -->
-
-                <widget name="loc1name"
-                    position="244,95"
-                    size="618,52"
-                    zPosition="3"
-                    font="Regular;42"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1icon"
-                    position="94,143"
-                    size="130,130"
-                    scale="1"
-                    zPosition="3"
-                    alphatest="blend"/>
-
-                <widget name="loc1maxtemp"
-                    position="244,158"
-                    size="470,80"
-                    zPosition="3"
-                    font="Regular;72"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1mintemp"
-                    position="244,238"
-                    size="470,44"
-                    zPosition="3"
-                    font="Regular;36"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1weertype"
-                    position="244,296"
-                    size="474,44"
-                    zPosition="3"
-                    font="Regular;34"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1feel"
-                    position="244,348"
-                    size="474,40"
-                    zPosition="3"
-                    font="Regular;32"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#0080c0ff"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1wind"
-                    position="244,394"
-                    size="474,40"
-                    zPosition="3"
-                    font="Regular;32"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffa500"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1rain"
-                    position="244,440"
-                    size="474,40"
-                    zPosition="3"
-                    font="Regular;32"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#004080ff"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1sun"
-                    position="244,486"
-                    size="474,40"
-                    zPosition="3"
-                    font="Regular;32"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1moon"
-                    position="244,526"
-                    size="474,40"
-                    zPosition="3"
-                    noWrap="1"
-                    font="Regular;32"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00c080ff"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1alert"
-                    position="244,570"
-                    size="576,40"
-                    zPosition="3"
-                    font="Regular;32"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffffff"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc1alerticon"
-                    position="183,570"
-                    size="38,38"
-                    zPosition="4"
-                    alphatest="blend"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"/>
-
-
-                <!-- ===================== ORT 2 ===================== -->
-
-                <widget name="loc2name"
-                    position="842,95"
-                    size="418,52"
-                    zPosition="3"
-                    font="Regular;42"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2icon"
-                    position="692,143"
-                    size="130,130"
-                    scale="1"
-                    zPosition="3"
-                    alphatest="blend"/>
-
-                <widget name="loc2maxtemp"
-                    position="842,158"
-                    size="470,80"
-                    zPosition="3"
-                    font="Regular;72"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2mintemp"
-                    position="842,238"
-                    size="474,44"
-                    zPosition="3"
-                    font="Regular;36"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2weertype"
-                    position="842,296"
-                    size="474,44"
-                    zPosition="3"
-                    font="Regular;34"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2feel"
-                    position="842,348"
-                    size="474,40"
-                    zPosition="3"
-                    font="Regular;32"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#0080c0ff"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2wind"
-                    position="842,394"
-                    size="474,40"
-                    zPosition="3"
-                    font="Regular;32"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffa500"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2rain"
-                    position="842,440"
-                    size="474,40"
-                    zPosition="3"
-                    font="Regular;32"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#004080ff"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2sun"
-                    position="842,486"
-                    size="474,40"
-                    zPosition="3"
-                    font="Regular;32"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2moon"
-                    position="842,526"
-                    size="474,40"
-                    zPosition="3"
-                    noWrap="1"
-                    font="Regular;32"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00c080ff"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2alert"
-                    position="842,570"
-                    size="418,40"
-                    zPosition="3"
-                    font="Regular;32"
-                    halign="left"
-                    valign="center"
-                    foregroundColor="#00ffffff"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="loc2alerticon"
-                    position="781,570"
-                    size="38,38"
-                    zPosition="4"
-                    alphatest="blend"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"/>
-
-
-                <widget name="statusmsg"
-                    position="10,606"
-                    size="1260,24"
-                    zPosition="3"
-                    font="Regular;22"
-                    halign="center"
-                    valign="center"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-
-                <ePixmap
-                    pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/buttons/red26.png"
-                    position="145,663"
-                    size="26,26"
-                    alphatest="blend"/>
-
-                <widget name="key_red"
-                    position="185,663"
-                    size="220,32"
-                    zPosition="1"
-                    font="Regular;24"
-                    halign="left"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <widget name="comp"
-                    position="57,30"
-                    size="723,37"
-                    valign="center"
-                    halign="left"
-                    zPosition="1"
-                    font="Regular;24"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                <ePixmap
-                    pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/buttons/yellow26.png"
-                    position="695,663"
-                    size="26,26"
-                    alphatest="blend"/>
-
-                <widget name="key_yellow"
-                    position="735,663"
-                    size="220,32"
-                    zPosition="1"
-                    font="Regular;24"
-                    halign="left"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"
-                    transparent="1"
-                    shadowColor="black"
-                    shadowOffset="-2,-2"/>
-
-                </screen>"""
+        skin = """
+            <screen name="twolocations"
+                flags="wfNoBorder"
+                position="center,center"
+                size="1920,1080">
+
+            <ePixmap
+                pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/borders/smallline3.png"
+                position="0,112"
+                size="1920,3"
+                zPosition="1"/>
+
+            <ePixmap
+                pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/borders/smallline3.png"
+                position="0,1010"
+                size="1920,3"
+                zPosition="1"/>
+
+            <ePixmap
+                pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/borders/smallline3.png"
+                position="959,116"
+                size="2,781"
+                zPosition="1"/>
+
+            <widget source="global.CurrentTime"
+                render="Label"
+                position="1634,23"
+                size="225,49"
+                transparent="1"
+                zPosition="3"
+                font="Regular;30"
+                foregroundColor="#00ff0000"
+                backgroundColor="#00ff0000"
+                valign="center"
+                halign="right">
+                <convert type="ClockToText">Format:%-H:%M:%S</convert>
+            </widget>
+
+            <widget source="global.CurrentTime"
+                render="Label"
+                position="1409,74"
+                size="450,37"
+                transparent="1"
+                zPosition="3"
+                font="Regular;24"
+                foregroundColor="#00ffff00"
+                backgroundColor="#0000ff00"
+                valign="center"
+                halign="right">
+                <convert type="ClockToText">Format:%a %d/%m/%y</convert>
+            </widget>
+
+            <!-- ===================== ORT 1 ===================== -->
+
+            <widget name="loc1name"
+                position="40,118"
+                size="880,88"
+                zPosition="3"
+                font="Regular;48"
+                foregroundColor="#00ffff00"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc1icon"
+                position="220,230"
+                size="142,142"
+                zPosition="3"
+                alphatest="blend"/>
+
+            <widget name="loc1maxtemp"
+                position="380,228"
+                size="360,87"
+                zPosition="3"
+                font="Regular;72"
+                foregroundColor="#00ff0000"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc1mintemp"
+                position="380,315"
+                size="360,51"
+                zPosition="3"
+                font="Regular;40"
+                foregroundColor="#000000ff"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc1weertype"
+                position="40,383"
+                size="880,88"
+                zPosition="3"
+                font="Regular;38"
+                foregroundColor="#00ffff00"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc1feel"
+                position="40,480"
+                size="880,55"
+                zPosition="3"
+                font="Regular;35"
+                foregroundColor="#0080c0ff"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc1wind"
+                position="40,540"
+                size="880,55"
+                zPosition="3"
+                font="Regular;35"
+                foregroundColor="#00ffa500"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc1rain"
+                position="40,600"
+                size="880,55"
+                zPosition="3"
+                font="Regular;35"
+                foregroundColor="#004080ff"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc1sun"
+                position="40,660"
+                size="880,55"
+                zPosition="3"
+                font="Regular;35"
+                foregroundColor="#00ffff00"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc1moon"
+                position="40,720"
+                size="880,55"
+                zPosition="3"
+                noWrap="1"
+                font="Regular;35"
+                foregroundColor="#00c080ff"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc1alert"
+                position="168,784"
+                size="700,86"
+                zPosition="3"
+                font="Regular;35"
+                foregroundColor="#00ffffff"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc1alerticon"
+                position="108,803"
+                size="48,48"
+                zPosition="4"
+                alphatest="blend"
+                transparent="1"/>
+
+
+            <!-- ===================== ORT 2 ===================== -->
+
+            <widget name="loc2name"
+                position="1000,118"
+                size="880,88"
+                zPosition="3"
+                font="Regular;48"
+                foregroundColor="#000000ff"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc2icon"
+                position="1180,230"
+                size="142,142"
+                zPosition="3"
+                alphatest="blend"/>
+
+            <widget name="loc2maxtemp"
+                position="1340,228"
+                size="360,87"
+                zPosition="3"
+                font="Regular;72"
+                foregroundColor="#0000ff00"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc2mintemp"
+                position="1340,315"
+                size="360,51"
+                zPosition="3"
+                font="Regular;40"
+                foregroundColor="#0000ff00"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc2weertype"
+                position="1000,383"
+                size="880,88"
+                zPosition="3"
+                font="Regular;38"
+                foregroundColor="#00ffff00"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc2feel"
+                position="1000,480"
+                size="880,55"
+                zPosition="3"
+                font="Regular;35"
+                foregroundColor="#0080c0ff"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc2wind"
+                position="1000,540"
+                size="880,55"
+                zPosition="3"
+                font="Regular;35"
+                foregroundColor="#00ffa500"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc2rain"
+                position="1000,600"
+                size="880,55"
+                zPosition="3"
+                font="Regular;35"
+                foregroundColor="#004080ff"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc2sun"
+                position="1000,660"
+                size="880,55"
+                zPosition="3"
+                font="Regular;35"
+                foregroundColor="#00ffff00"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc2moon"
+                position="1000,720"
+                size="880,55"
+                zPosition="3"
+                noWrap="1"
+                font="Regular;35"
+                foregroundColor="#00c080ff"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc2alert"
+                position="1128,784"
+                size="700,86"
+                zPosition="3"
+                font="Regular;35"
+                foregroundColor="#00ffffff"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="loc2alerticon"
+                position="1068,803"
+                size="48,48"
+                zPosition="4"
+                alphatest="blend"
+                transparent="1"/>
+
+
+            <widget name="statusmsg"
+                position="80,903"
+                size="1760,82"
+                zPosition="3"
+                font="Regular;30"
+                foregroundColor="#00ffff00"
+                backgroundColor="#00202020"
+                halign="center"
+                valign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <ePixmap
+                pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/buttons/red34.png"
+                position="359,1027"
+                size="34,34"
+                alphatest="blend"/>
+
+            <widget name="key_red"
+                position="411,1019"
+                size="320,49"
+                zPosition="3"
+                font="Regular;30"
+                foregroundColor="#00ff0000"
+                backgroundColor="#00202020"
+                halign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <ePixmap
+                pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/buttons/yellow34.png"
+                position="959,1027"
+                size="34,34"
+                alphatest="blend"/>
+
+            <widget name="comp"
+                position="520,38"
+                size="880,64"
+                valign="center"
+                halign="center"
+                zPosition="1"
+                font="Regular;42"
+                foregroundColor="#000000ff"
+                backgroundColor="#00202020"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            <widget name="key_yellow"
+                position="1011,1019"
+                size="550,49"
+                zPosition="3"
+                font="Regular;30"
+                foregroundColor="#00ffff00"
+                backgroundColor="#00202020"
+                halign="center"
+                transparent="1"
+                shadowColor="black"
+                shadowOffset="-2,-2"/>
+
+            </screen>"""
 
         self.skin = skin.replace(
             "Format:%a %d/%m/%y",
@@ -16486,7 +15985,7 @@ class twolocations(Screen):
             True
         )
 
-        _preparePluginSkin(self)
+        _preparePluginSkin(self, 1920)
 
     # =============================================================
     # Konfigurierbare Farben

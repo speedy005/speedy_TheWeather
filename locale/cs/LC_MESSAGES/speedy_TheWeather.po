@@ -288,7 +288,7 @@ msgid "Extreme heat!"
 msgstr "Extrémní horko!"
 
 msgid "h"
-msgstr "hod."
+msgstr "h"
 
 msgid "Heavy rain!"
 msgstr "Hustý déšť!"
@@ -1325,3 +1325,93 @@ msgstr "Vyžádáno video"
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "Zobrazit zprávu při používání nejnovější verze"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== Barvy 1. místa ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== Barvy 2. místa ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "Aktuální teplota"
+
+msgid "Datum"
+msgstr "Datum"
+
+msgid "Gefühlte Temperatur"
+msgstr "Pocitová teplota"
+
+msgid "Höchsttemperatur"
+msgstr "Nejvyšší teplota"
+
+msgid "Luftfeuchtigkeit"
+msgstr "Vlhkost vzduchu"
+
+msgid "Mond"
+msgstr "Měsíc"
+
+msgid "Mondaufgang"
+msgstr "Východ Měsíce"
+
+msgid "Monduntergang"
+msgstr "Západ Měsíce"
+
+msgid "Regen"
+msgstr "Déšť"
+
+msgid "Sonne"
+msgstr "Slunce"
+
+msgid "Sonnenaufgang"
+msgstr "Východ slunce"
+
+msgid "Sonnenuntergang"
+msgstr "Západ slunce"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "Pravděpodobnost slunečního svitu"
+
+msgid "Stadt / Ort"
+msgstr "Město / místo"
+
+msgid "Stunde / Uhrzeit"
+msgstr "Hodina / čas"
+
+msgid "Stundentemperatur"
+msgstr "Hodinová teplota"
+
+msgid "Tages-Wettertext"
+msgstr "Popis počasí na den"
+
+msgid "Tiefsttemperatur"
+msgstr "Nejnižší teplota"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "Oddělovač Slunce / Měsíc"
+
+msgid "Uhr"
+msgstr "Hodiny"
+
+msgid "Wetterbeschreibung"
+msgstr "Popis počasí"
+
+msgid "Wetterwarnung"
+msgstr "Výstraha před počasím"
+
+msgid "Wind"
+msgstr "Vítr"
+
+msgid "Windgeschwindigkeit"
+msgstr "Rychlost větru"
+
+msgid "Windrichtung"
+msgstr "Směr větru"
+
+msgid "Wochentag"
+msgstr "Den v týdnu"
+
+msgid "SevenDay Colors"
+msgstr "Barvy sedmidenní předpovědi"
+
+msgid "Two Locations Colors"
+msgstr "Barvy dvou míst"

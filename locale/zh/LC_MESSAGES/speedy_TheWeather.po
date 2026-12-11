@@ -1342,3 +1342,93 @@ msgstr "已请求视频"
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "使用最新版本时显示提示"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== 地点 1 的颜色 ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== 地点 2 的颜色 ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "当前温度"
+
+msgid "Datum"
+msgstr "日期"
+
+msgid "Gefühlte Temperatur"
+msgstr "体感温度"
+
+msgid "Höchsttemperatur"
+msgstr "最高温度"
+
+msgid "Luftfeuchtigkeit"
+msgstr "空气湿度"
+
+msgid "Mond"
+msgstr "月亮"
+
+msgid "Mondaufgang"
+msgstr "月出"
+
+msgid "Monduntergang"
+msgstr "月落"
+
+msgid "Regen"
+msgstr "降雨"
+
+msgid "Sonne"
+msgstr "太阳"
+
+msgid "Sonnenaufgang"
+msgstr "日出"
+
+msgid "Sonnenuntergang"
+msgstr "日落"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "日照概率"
+
+msgid "Stadt / Ort"
+msgstr "城市 / 地点"
+
+msgid "Stunde / Uhrzeit"
+msgstr "小时 / 时间"
+
+msgid "Stundentemperatur"
+msgstr "逐小时温度"
+
+msgid "Tages-Wettertext"
+msgstr "当日天气描述"
+
+msgid "Tiefsttemperatur"
+msgstr "最低温度"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "日月分隔符"
+
+msgid "Uhr"
+msgstr "时钟"
+
+msgid "Wetterbeschreibung"
+msgstr "天气描述"
+
+msgid "Wetterwarnung"
+msgstr "天气预警"
+
+msgid "Wind"
+msgstr "风"
+
+msgid "Windgeschwindigkeit"
+msgstr "风速"
+
+msgid "Windrichtung"
+msgstr "风向"
+
+msgid "Wochentag"
+msgstr "星期"
+
+msgid "SevenDay Colors"
+msgstr "七日预报配色"
+
+msgid "Two Locations Colors"
+msgstr "双地点配色"

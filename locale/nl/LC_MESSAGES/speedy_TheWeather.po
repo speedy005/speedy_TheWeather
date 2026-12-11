@@ -138,7 +138,7 @@ msgid "Help"
 msgstr "Help"
 
 msgid "Km/h"
-msgstr "km/h"
+msgstr "km/u"
 
 msgid "Light cloudy"
 msgstr "Licht bewolkt"
@@ -1342,3 +1342,93 @@ msgstr "Video aangevraagd"
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "Melding tonen als de nieuwste versie is geïnstalleerd"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== Kleuren voor locatie 1 ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== Kleuren voor locatie 2 ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "Huidige temperatuur"
+
+msgid "Datum"
+msgstr "Datum"
+
+msgid "Gefühlte Temperatur"
+msgstr "Gevoelstemperatuur"
+
+msgid "Höchsttemperatur"
+msgstr "Maximumtemperatuur"
+
+msgid "Luftfeuchtigkeit"
+msgstr "Luchtvochtigheid"
+
+msgid "Mond"
+msgstr "Maan"
+
+msgid "Mondaufgang"
+msgstr "Maansopkomst"
+
+msgid "Monduntergang"
+msgstr "Maansondergang"
+
+msgid "Regen"
+msgstr "Regen"
+
+msgid "Sonne"
+msgstr "Zon"
+
+msgid "Sonnenaufgang"
+msgstr "Zonsopkomst"
+
+msgid "Sonnenuntergang"
+msgstr "Zonsondergang"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "Kans op zon"
+
+msgid "Stadt / Ort"
+msgstr "Stad / locatie"
+
+msgid "Stunde / Uhrzeit"
+msgstr "Uur / tijd"
+
+msgid "Stundentemperatur"
+msgstr "Temperatuur per uur"
+
+msgid "Tages-Wettertext"
+msgstr "Weerbeschrijving van de dag"
+
+msgid "Tiefsttemperatur"
+msgstr "Minimumtemperatuur"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "Scheidingsteken zon / maan"
+
+msgid "Uhr"
+msgstr "Klok"
+
+msgid "Wetterbeschreibung"
+msgstr "Weerbeschrijving"
+
+msgid "Wetterwarnung"
+msgstr "Weerwaarschuwing"
+
+msgid "Wind"
+msgstr "Wind"
+
+msgid "Windgeschwindigkeit"
+msgstr "Windsnelheid"
+
+msgid "Windrichtung"
+msgstr "Windrichting"
+
+msgid "Wochentag"
+msgstr "Weekdag"
+
+msgid "SevenDay Colors"
+msgstr "Kleuren van de zevendaagse verwachting"
+
+msgid "Two Locations Colors"
+msgstr "Kleuren voor twee locaties"

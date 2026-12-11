@@ -1342,3 +1342,93 @@ msgstr "Videota pyydetty"
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "Näytä ilmoitus, kun käytössä on uusin versio"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== Sijainnin 1 värit ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== Sijainnin 2 värit ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "Nykyinen lämpötila"
+
+msgid "Datum"
+msgstr "Päivämäärä"
+
+msgid "Gefühlte Temperatur"
+msgstr "Tuntuu kuin"
+
+msgid "Höchsttemperatur"
+msgstr "Ylin lämpötila"
+
+msgid "Luftfeuchtigkeit"
+msgstr "Ilmankosteus"
+
+msgid "Mond"
+msgstr "Kuu"
+
+msgid "Mondaufgang"
+msgstr "Kuunnousu"
+
+msgid "Monduntergang"
+msgstr "Kuunlasku"
+
+msgid "Regen"
+msgstr "Sade"
+
+msgid "Sonne"
+msgstr "Aurinko"
+
+msgid "Sonnenaufgang"
+msgstr "Auringonnousu"
+
+msgid "Sonnenuntergang"
+msgstr "Auringonlasku"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "Auringonpaisteen todennäköisyys"
+
+msgid "Stadt / Ort"
+msgstr "Kaupunki / paikka"
+
+msgid "Stunde / Uhrzeit"
+msgstr "Tunti / aika"
+
+msgid "Stundentemperatur"
+msgstr "Tuntilämpötila"
+
+msgid "Tages-Wettertext"
+msgstr "Päivän sääkuvaus"
+
+msgid "Tiefsttemperatur"
+msgstr "Alin lämpötila"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "Auringon ja kuun erotin"
+
+msgid "Uhr"
+msgstr "Kello"
+
+msgid "Wetterbeschreibung"
+msgstr "Sääkuvaus"
+
+msgid "Wetterwarnung"
+msgstr "Säävaroitus"
+
+msgid "Wind"
+msgstr "Tuuli"
+
+msgid "Windgeschwindigkeit"
+msgstr "Tuulen nopeus"
+
+msgid "Windrichtung"
+msgstr "Tuulen suunta"
+
+msgid "Wochentag"
+msgstr "Viikonpäivä"
+
+msgid "SevenDay Colors"
+msgstr "Seitsemän päivän ennusteen värit"
+
+msgid "Two Locations Colors"
+msgstr "Kahden sijainnin värit"

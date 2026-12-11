@@ -13,3 +13,93 @@ msgstr ""
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "Show message when version is up to date"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== Location 1 colors ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== Location 2 colors ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "Current temperature"
+
+msgid "Datum"
+msgstr "Date"
+
+msgid "Gefühlte Temperatur"
+msgstr "Feels-like temperature"
+
+msgid "Höchsttemperatur"
+msgstr "Maximum temperature"
+
+msgid "Luftfeuchtigkeit"
+msgstr "Humidity"
+
+msgid "Mond"
+msgstr "Moon"
+
+msgid "Mondaufgang"
+msgstr "Moonrise"
+
+msgid "Monduntergang"
+msgstr "Moonset"
+
+msgid "Regen"
+msgstr "Rain"
+
+msgid "Sonne"
+msgstr "Sun"
+
+msgid "Sonnenaufgang"
+msgstr "Sunrise"
+
+msgid "Sonnenuntergang"
+msgstr "Sunset"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "Chance of sunshine"
+
+msgid "Stadt / Ort"
+msgstr "City / location"
+
+msgid "Stunde / Uhrzeit"
+msgstr "Hour / time"
+
+msgid "Stundentemperatur"
+msgstr "Hourly temperature"
+
+msgid "Tages-Wettertext"
+msgstr "Daily weather description"
+
+msgid "Tiefsttemperatur"
+msgstr "Minimum temperature"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "Sun / moon separator"
+
+msgid "Uhr"
+msgstr "Clock"
+
+msgid "Wetterbeschreibung"
+msgstr "Weather description"
+
+msgid "Wetterwarnung"
+msgstr "Weather warning"
+
+msgid "Wind"
+msgstr "Wind"
+
+msgid "Windgeschwindigkeit"
+msgstr "Wind speed"
+
+msgid "Windrichtung"
+msgstr "Wind direction"
+
+msgid "Wochentag"
+msgstr "Day of week"
+
+msgid "SevenDay Colors"
+msgstr "SevenDay Colors"
+
+msgid "Two Locations Colors"
+msgstr "Two Locations Colors"

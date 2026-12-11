@@ -1342,3 +1342,93 @@ msgstr "Videó lekérve"
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "Üzenet megjelenítése, ha a legfrissebb verzió van telepítve"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== Az 1. helyszín színei ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== A 2. helyszín színei ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "Jelenlegi hőmérséklet"
+
+msgid "Datum"
+msgstr "Dátum"
+
+msgid "Gefühlte Temperatur"
+msgstr "Hőérzet"
+
+msgid "Höchsttemperatur"
+msgstr "Legmagasabb hőmérséklet"
+
+msgid "Luftfeuchtigkeit"
+msgstr "Páratartalom"
+
+msgid "Mond"
+msgstr "Hold"
+
+msgid "Mondaufgang"
+msgstr "Holdkelte"
+
+msgid "Monduntergang"
+msgstr "Holdnyugta"
+
+msgid "Regen"
+msgstr "Eső"
+
+msgid "Sonne"
+msgstr "Nap"
+
+msgid "Sonnenaufgang"
+msgstr "Napkelte"
+
+msgid "Sonnenuntergang"
+msgstr "Napnyugta"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "Napsütés valószínűsége"
+
+msgid "Stadt / Ort"
+msgstr "Város / helyszín"
+
+msgid "Stunde / Uhrzeit"
+msgstr "Óra / idő"
+
+msgid "Stundentemperatur"
+msgstr "Óránkénti hőmérséklet"
+
+msgid "Tages-Wettertext"
+msgstr "Napi időjárási leírás"
+
+msgid "Tiefsttemperatur"
+msgstr "Legalacsonyabb hőmérséklet"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "Nap és hold elválasztója"
+
+msgid "Uhr"
+msgstr "Óra"
+
+msgid "Wetterbeschreibung"
+msgstr "Időjárási leírás"
+
+msgid "Wetterwarnung"
+msgstr "Időjárási riasztás"
+
+msgid "Wind"
+msgstr "Szél"
+
+msgid "Windgeschwindigkeit"
+msgstr "Szélsebesség"
+
+msgid "Windrichtung"
+msgstr "Szélirány"
+
+msgid "Wochentag"
+msgstr "A hét napja"
+
+msgid "SevenDay Colors"
+msgstr "A hétnapos előrejelzés színei"
+
+msgid "Two Locations Colors"
+msgstr "A két helyszín színei"

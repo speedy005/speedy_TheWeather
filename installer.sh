@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.2.9
+# Version: 2.3.0
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.2.9"
+VERSION="2.3.0"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,9 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+2.3.0
+• Improved the SevenDay Colors and Two Locations layouts with centered windows and scaled text, spacing and controls in HD, FHD and WQHD.
+
 2.2.9
 • The current-version notification setting now applies to automatic and manual checks. Available updates and errors are still shown.
 
@@ -123,6 +126,9 @@ changelog_EN='
 '
 
 changelog_DE='
+2.3.0
+• SevenDay-Farben und den Vergleich zweier Standorte überarbeitet. Fenster sind zentriert und Texte, Abstände und Bedienelemente für HD, FHD und WQHD skaliert.
+
 2.2.9
 • Die Einstellung für die Meldung bei aktueller Version gilt jetzt für automatische und manuelle Prüfungen. Verfügbare Updates und Fehler werden weiterhin angezeigt.
 
@@ -174,6 +180,9 @@ changelog_DE='
 '
 
 changelog_AR='
+2.3.0
+• تحسين تخطيط ألوان توقعات سبعة أيام ومقارنة الموقعين، مع توسيط النوافذ وضبط النصوص والمسافات والأزرار في HD وFHD وWQHD.
+
 2.2.9
 • ينطبق إعداد إشعار الإصدار الحالي على الفحص التلقائي واليدوي. تظل التحديثات المتاحة والأخطاء ظاهرة.
 
@@ -225,6 +234,9 @@ changelog_AR='
 '
 
 changelog_CS='
+2.3.0
+• Upraveno rozložení barev sedmidenní předpovědi a porovnání dvou míst. Okna jsou vystředěná a texty, mezery i ovládací prvky odpovídají HD, FHD a WQHD.
+
 2.2.9
 • Nastavení oznámení o aktuální verzi platí pro automatické i ruční kontroly. Dostupné aktualizace a chyby se nadále zobrazují.
 
@@ -276,6 +288,9 @@ changelog_CS='
 '
 
 changelog_EL='
+2.3.0
+• Βελτιώθηκε η διάταξη των χρωμάτων της πρόγνωσης επτά ημερών και της σύγκρισης δύο τοποθεσιών. Τα παράθυρα κεντράρονται και τα κείμενα, τα διαστήματα και τα χειριστήρια προσαρμόζονται σε HD, FHD και WQHD.
+
 2.2.9
 • Η ρύθμιση ειδοποίησης για την ενημερωμένη έκδοση ισχύει στον αυτόματο και στον χειροκίνητο έλεγχο. Οι διαθέσιμες ενημερώσεις και τα σφάλματα εξακολουθούν να εμφανίζονται.
 
@@ -327,6 +342,9 @@ changelog_EL='
 '
 
 changelog_FI='
+2.3.0
+• Parannettu seitsemän päivän ennusteen väriasetuksia ja kahden sijainnin vertailua. Ikkunat keskitetään ja tekstit, välit sekä säätimet skaalataan HD-, FHD- ja WQHD-tarkkuuksille.
+
 2.2.9
 • Ajantasaisen version ilmoitusasetus koskee sekä automaattista että manuaalista tarkistusta. Saatavilla olevat päivitykset ja virheet näytetään edelleen.
 
@@ -378,6 +396,9 @@ changelog_FI='
 '
 
 changelog_FR='
+2.3.0
+• Disposition revue pour les couleurs des prévisions à sept jours et la comparaison de deux lieux. Fenêtres centrées et textes, espacements et commandes adaptés en HD, FHD et WQHD.
+
 2.2.9
 • Le réglage de la notification pour une version à jour s’applique aux vérifications automatiques et manuelles. Les mises à jour disponibles et les erreurs restent affichées.
 
@@ -429,6 +450,9 @@ changelog_FR='
 '
 
 changelog_HU='
+2.3.0
+• Javult a hétnapos előrejelzés színbeállításainak és a két helyszín összehasonlításának elrendezése. Az ablakok középre kerülnek, a szöveg, a térközök és a vezérlők igazodnak a HD, FHD és WQHD felbontáshoz.
+
 2.2.9
 • A naprakész verzióról szóló értesítés beállítása automatikus és kézi ellenőrzéskor is érvényes. Az elérhető frissítések és a hibák továbbra is megjelennek.
 
@@ -480,6 +504,9 @@ changelog_HU='
 '
 
 changelog_IT='
+2.3.0
+• Migliorato il layout dei colori delle previsioni a sette giorni e del confronto tra due località. Finestre centrate e ridimensionamento di testi, spazi e comandi in HD, FHD e WQHD.
+
 2.2.9
 • La notifica per la versione già aggiornata rispetta la stessa impostazione nei controlli automatici e manuali. Gli aggiornamenti disponibili e gli errori continuano a essere mostrati.
 
@@ -531,6 +558,9 @@ changelog_IT='
 '
 
 changelog_NL='
+2.3.0
+• De indeling van de kleuren voor de zevendaagse verwachting en de vergelijking van twee locaties is verbeterd. Vensters zijn gecentreerd en tekst, tussenruimte en bediening schalen mee in HD, FHD en WQHD.
+
 2.2.9
 • De instelling voor de melding bij een actuele versie geldt voor automatische en handmatige controles. Beschikbare updates en fouten blijven zichtbaar.
 
@@ -582,6 +612,9 @@ changelog_NL='
 '
 
 changelog_PL='
+2.3.0
+• Poprawiono układ ustawień kolorów prognozy siedmiodniowej i porównania dwóch lokalizacji. Okna są wyśrodkowane, a teksty, odstępy i elementy sterujące dopasowano do HD, FHD i WQHD.
+
 2.2.9
 • Ustawienie powiadomienia o aktualnej wersji działa przy sprawdzaniu automatycznym i ręcznym. Dostępne aktualizacje i błędy są nadal wyświetlane.
 
@@ -633,6 +666,9 @@ changelog_PL='
 '
 
 changelog_RU='
+2.3.0
+• Улучшено оформление цветов семидневного прогноза и сравнения двух мест. Окна центрируются, а текст, интервалы и элементы управления масштабируются для HD, FHD и WQHD.
+
 2.2.9
 • Настройка уведомления об актуальной версии действует при автоматической и ручной проверке. Доступные обновления и ошибки по-прежнему отображаются.
 
@@ -684,6 +720,9 @@ changelog_RU='
 '
 
 changelog_SK='
+2.3.0
+• Upravené rozloženie farieb sedemdňovej predpovede a porovnania dvoch miest. Okná sú vycentrované a texty, medzery aj ovládacie prvky sa prispôsobujú HD, FHD a WQHD.
+
 2.2.9
 • Nastavenie oznámenia o aktuálnej verzii platí pri automatickej aj ručnej kontrole. Dostupné aktualizácie a chyby sa naďalej zobrazujú.
 
@@ -735,6 +774,9 @@ changelog_SK='
 '
 
 changelog_UA='
+2.3.0
+• Удосконалено оформлення кольорів семиденного прогнозу й порівняння двох місць. Вікна центровано, а текст, відступи та елементи керування масштабуються для HD, FHD і WQHD.
+
 2.2.9
 • Налаштування сповіщення про актуальну версію діє під час автоматичної та ручної перевірки. Доступні оновлення й помилки надалі відображаються.
 
@@ -786,6 +828,9 @@ changelog_UA='
 '
 
 changelog_ZH='
+2.3.0
+• 优化七日预报配色设置和双地点对比界面。窗口居中，文字、间距和控件随 HD、FHD 和 WQHD 分辨率缩放。
+
 2.2.9
 • “版本已是最新”通知设置同时适用于自动和手动检查。可用更新及错误仍会显示。
 

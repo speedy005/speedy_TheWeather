@@ -1342,3 +1342,93 @@ msgstr "تم طلب الفيديو"
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "عرض رسالة عند استخدام أحدث إصدار"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== ألوان الموقع الأول ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== ألوان الموقع الثاني ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "درجة الحرارة الحالية"
+
+msgid "Datum"
+msgstr "التاريخ"
+
+msgid "Gefühlte Temperatur"
+msgstr "درجة الحرارة المحسوسة"
+
+msgid "Höchsttemperatur"
+msgstr "أعلى درجة حرارة"
+
+msgid "Luftfeuchtigkeit"
+msgstr "الرطوبة"
+
+msgid "Mond"
+msgstr "القمر"
+
+msgid "Mondaufgang"
+msgstr "شروق القمر"
+
+msgid "Monduntergang"
+msgstr "غروب القمر"
+
+msgid "Regen"
+msgstr "المطر"
+
+msgid "Sonne"
+msgstr "الشمس"
+
+msgid "Sonnenaufgang"
+msgstr "شروق الشمس"
+
+msgid "Sonnenuntergang"
+msgstr "غروب الشمس"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "احتمال سطوع الشمس"
+
+msgid "Stadt / Ort"
+msgstr "المدينة / الموقع"
+
+msgid "Stunde / Uhrzeit"
+msgstr "الساعة / الوقت"
+
+msgid "Stundentemperatur"
+msgstr "درجة الحرارة بالساعة"
+
+msgid "Tages-Wettertext"
+msgstr "وصف طقس اليوم"
+
+msgid "Tiefsttemperatur"
+msgstr "أدنى درجة حرارة"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "فاصل الشمس والقمر"
+
+msgid "Uhr"
+msgstr "الساعة"
+
+msgid "Wetterbeschreibung"
+msgstr "وصف الطقس"
+
+msgid "Wetterwarnung"
+msgstr "تحذير جوي"
+
+msgid "Wind"
+msgstr "الرياح"
+
+msgid "Windgeschwindigkeit"
+msgstr "سرعة الرياح"
+
+msgid "Windrichtung"
+msgstr "اتجاه الرياح"
+
+msgid "Wochentag"
+msgstr "يوم الأسبوع"
+
+msgid "SevenDay Colors"
+msgstr "ألوان توقعات سبعة أيام"
+
+msgid "Two Locations Colors"
+msgstr "ألوان الموقعين"

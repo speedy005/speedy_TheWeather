@@ -156,7 +156,7 @@ msgid "Help"
 msgstr "Справка"
 
 msgid "Km/h"
-msgstr "км/ч"
+msgstr "Км/ч"
 
 msgid "Light cloudy"
 msgstr "Малооблачно"
@@ -306,7 +306,7 @@ msgid "Extreme heat!"
 msgstr "Экстремальная жара!"
 
 msgid "h"
-msgstr "ч."
+msgstr "ч"
 
 msgid "Heavy rain!"
 msgstr "Сильный дождь!"
@@ -1465,3 +1465,93 @@ msgstr "Запрошено видео"
 #: plugin.py:103
 msgid "Show message when version is up to date"
 msgstr "Показывать сообщение, если установлена актуальная версия"
+
+msgid "=== Standort 1 Farben ==="
+msgstr "=== Цвета места 1 ==="
+
+msgid "=== Standort 2 Farben ==="
+msgstr "=== Цвета места 2 ==="
+
+msgid "Aktuelle Temperatur"
+msgstr "Текущая температура"
+
+msgid "Datum"
+msgstr "Дата"
+
+msgid "Gefühlte Temperatur"
+msgstr "Ощущаемая температура"
+
+msgid "Höchsttemperatur"
+msgstr "Максимальная температура"
+
+msgid "Luftfeuchtigkeit"
+msgstr "Влажность воздуха"
+
+msgid "Mond"
+msgstr "Луна"
+
+msgid "Mondaufgang"
+msgstr "Восход луны"
+
+msgid "Monduntergang"
+msgstr "Заход луны"
+
+msgid "Regen"
+msgstr "Дождь"
+
+msgid "Sonne"
+msgstr "Солнце"
+
+msgid "Sonnenaufgang"
+msgstr "Восход солнца"
+
+msgid "Sonnenuntergang"
+msgstr "Заход солнца"
+
+msgid "Sonnenwahrscheinlichkeit"
+msgstr "Вероятность солнечной погоды"
+
+msgid "Stadt / Ort"
+msgstr "Город / место"
+
+msgid "Stunde / Uhrzeit"
+msgstr "Час / время"
+
+msgid "Stundentemperatur"
+msgstr "Почасовая температура"
+
+msgid "Tages-Wettertext"
+msgstr "Описание погоды на день"
+
+msgid "Tiefsttemperatur"
+msgstr "Минимальная температура"
+
+msgid "Trennzeichen Sonne / Mond"
+msgstr "Разделитель солнца и луны"
+
+msgid "Uhr"
+msgstr "Часы"
+
+msgid "Wetterbeschreibung"
+msgstr "Описание погоды"
+
+msgid "Wetterwarnung"
+msgstr "Предупреждение о погоде"
+
+msgid "Wind"
+msgstr "Ветер"
+
+msgid "Windgeschwindigkeit"
+msgstr "Скорость ветра"
+
+msgid "Windrichtung"
+msgstr "Направление ветра"
+
+msgid "Wochentag"
+msgstr "День недели"
+
+msgid "SevenDay Colors"
+msgstr "Цвета прогноза на семь дней"
+
+msgid "Two Locations Colors"
+msgstr "Цвета двух мест"
