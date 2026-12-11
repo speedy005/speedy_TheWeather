@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# v.2.3.0
+# v.2.3.1
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -1463,7 +1463,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.3.0"
+__version__ = "2.3.1"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1535,7 +1535,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.3.0'
+version = '2.3.1'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -15632,8 +15632,9 @@ class twolocations(Screen):
                 shadowOffset="-2,-2"/>
 
             <widget name="loc1alerticon"
-                position="108,803"
-                size="48,48"
+                position="100,795"
+                size="64,64"
+                scale="1"
                 zPosition="4"
                 alphatest="blend"
                 transparent="1"/>
@@ -15779,8 +15780,9 @@ class twolocations(Screen):
                 shadowOffset="-2,-2"/>
 
             <widget name="loc2alerticon"
-                position="1068,803"
-                size="48,48"
+                position="1060,795"
+                size="64,64"
+                scale="1"
                 zPosition="4"
                 alphatest="blend"
                 transparent="1"/>

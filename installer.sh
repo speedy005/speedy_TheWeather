@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.3.0
+# Version: 2.3.1
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.3.0"
+VERSION="2.3.1"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,9 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+2.3.1
+• Fixed clipped rain warning icons in both columns of the Two Locations view. Warning icons now fit in HD, FHD and WQHD.
+
 2.3.0
 • Improved the SevenDay Colors and Two Locations layouts with centered windows and scaled text, spacing and controls in HD, FHD and WQHD.
 
@@ -126,6 +129,9 @@ changelog_EN='
 '
 
 changelog_DE='
+2.3.1
+• Abgeschnittene Regenwarnsymbole in beiden Spalten von „2 Orte vergleichen“ korrigiert. Die Warnsymbole passen jetzt in HD, FHD und WQHD.
+
 2.3.0
 • SevenDay-Farben und den Vergleich zweier Standorte überarbeitet. Fenster sind zentriert und Texte, Abstände und Bedienelemente für HD, FHD und WQHD skaliert.
 
@@ -180,6 +186,9 @@ changelog_DE='
 '
 
 changelog_AR='
+2.3.1
+• إصلاح اقتطاع رموز التحذير من المطر في كلا عمودي مقارنة الموقعين. تظهر رموز التحذير الآن كاملة في HD وFHD وWQHD.
+
 2.3.0
 • تحسين تخطيط ألوان توقعات سبعة أيام ومقارنة الموقعين، مع توسيط النوافذ وضبط النصوص والمسافات والأزرار في HD وFHD وWQHD.
 
@@ -234,6 +243,9 @@ changelog_AR='
 '
 
 changelog_CS='
+2.3.1
+• Opraveno oříznutí ikon varování před deštěm v obou sloupcích porovnání dvou míst. Ikony se nyní zobrazují celé v HD, FHD a WQHD.
+
 2.3.0
 • Upraveno rozložení barev sedmidenní předpovědi a porovnání dvou míst. Okna jsou vystředěná a texty, mezery i ovládací prvky odpovídají HD, FHD a WQHD.
 
@@ -288,6 +300,9 @@ changelog_CS='
 '
 
 changelog_EL='
+2.3.1
+• Διορθώθηκε η περικοπή των εικονιδίων προειδοποίησης βροχής και στις δύο στήλες σύγκρισης τοποθεσιών. Τα εικονίδια εμφανίζονται ολόκληρα σε HD, FHD και WQHD.
+
 2.3.0
 • Βελτιώθηκε η διάταξη των χρωμάτων της πρόγνωσης επτά ημερών και της σύγκρισης δύο τοποθεσιών. Τα παράθυρα κεντράρονται και τα κείμενα, τα διαστήματα και τα χειριστήρια προσαρμόζονται σε HD, FHD και WQHD.
 
@@ -342,6 +357,9 @@ changelog_EL='
 '
 
 changelog_FI='
+2.3.1
+• Korjattu sadevaroituskuvakkeiden leikkautuminen kahden sijainnin vertailun molemmissa sarakkeissa. Varoituskuvakkeet näkyvät nyt kokonaan HD-, FHD- ja WQHD-tarkkuuksilla.
+
 2.3.0
 • Parannettu seitsemän päivän ennusteen väriasetuksia ja kahden sijainnin vertailua. Ikkunat keskitetään ja tekstit, välit sekä säätimet skaalataan HD-, FHD- ja WQHD-tarkkuuksille.
 
@@ -396,6 +414,9 @@ changelog_FI='
 '
 
 changelog_FR='
+2.3.1
+• Correction des icônes de vigilance pluie tronquées dans les deux colonnes de comparaison. Les icônes sont désormais entièrement visibles en HD, FHD et WQHD.
+
 2.3.0
 • Disposition revue pour les couleurs des prévisions à sept jours et la comparaison de deux lieux. Fenêtres centrées et textes, espacements et commandes adaptés en HD, FHD et WQHD.
 
@@ -450,6 +471,9 @@ changelog_FR='
 '
 
 changelog_HU='
+2.3.1
+• Javítva az esőre figyelmeztető ikonok levágása a két helyszín összehasonlításának mindkét oszlopában. Az ikonok teljes egészében láthatók HD, FHD és WQHD felbontásban.
+
 2.3.0
 • Javult a hétnapos előrejelzés színbeállításainak és a két helyszín összehasonlításának elrendezése. Az ablakok középre kerülnek, a szöveg, a térközök és a vezérlők igazodnak a HD, FHD és WQHD felbontáshoz.
 
@@ -504,6 +528,9 @@ changelog_HU='
 '
 
 changelog_IT='
+2.3.1
+• Corretto il ritaglio delle icone di allerta pioggia in entrambe le colonne del confronto tra due località. Le icone sono ora visibili per intero in HD, FHD e WQHD.
+
 2.3.0
 • Migliorato il layout dei colori delle previsioni a sette giorni e del confronto tra due località. Finestre centrate e ridimensionamento di testi, spazi e comandi in HD, FHD e WQHD.
 
@@ -558,6 +585,9 @@ changelog_IT='
 '
 
 changelog_NL='
+2.3.1
+• De afgesneden regenwaarschuwingspictogrammen in beide kolommen van de vergelijking zijn hersteld. De pictogrammen zijn nu volledig zichtbaar in HD, FHD en WQHD.
+
 2.3.0
 • De indeling van de kleuren voor de zevendaagse verwachting en de vergelijking van twee locaties is verbeterd. Vensters zijn gecentreerd en tekst, tussenruimte en bediening schalen mee in HD, FHD en WQHD.
 
@@ -612,6 +642,9 @@ changelog_NL='
 '
 
 changelog_PL='
+2.3.1
+• Poprawiono ucinanie ikon ostrzeżeń przed deszczem w obu kolumnach porównania lokalizacji. Ikony są teraz w całości widoczne w HD, FHD i WQHD.
+
 2.3.0
 • Poprawiono układ ustawień kolorów prognozy siedmiodniowej i porównania dwóch lokalizacji. Okna są wyśrodkowane, a teksty, odstępy i elementy sterujące dopasowano do HD, FHD i WQHD.
 
@@ -666,6 +699,9 @@ changelog_PL='
 '
 
 changelog_RU='
+2.3.1
+• Исправлено обрезание значков предупреждения о дожде в обеих колонках сравнения мест. Значки теперь полностью видны в HD, FHD и WQHD.
+
 2.3.0
 • Улучшено оформление цветов семидневного прогноза и сравнения двух мест. Окна центрируются, а текст, интервалы и элементы управления масштабируются для HD, FHD и WQHD.
 
@@ -720,6 +756,9 @@ changelog_RU='
 '
 
 changelog_SK='
+2.3.1
+• Opravené orezávanie ikon výstrahy pred dažďom v oboch stĺpcoch porovnania dvoch miest. Ikony sa teraz zobrazujú celé v HD, FHD a WQHD.
+
 2.3.0
 • Upravené rozloženie farieb sedemdňovej predpovede a porovnania dvoch miest. Okná sú vycentrované a texty, medzery aj ovládacie prvky sa prispôsobujú HD, FHD a WQHD.
 
@@ -774,6 +813,9 @@ changelog_SK='
 '
 
 changelog_UA='
+2.3.1
+• Виправлено обрізання піктограм попередження про дощ в обох стовпцях порівняння місць. Піктограми тепер повністю видно в HD, FHD і WQHD.
+
 2.3.0
 • Удосконалено оформлення кольорів семиденного прогнозу й порівняння двох місць. Вікна центровано, а текст, відступи та елементи керування масштабуються для HD, FHD і WQHD.
 
@@ -828,6 +870,9 @@ changelog_UA='
 '
 
 changelog_ZH='
+2.3.1
+• 修复双地点对比界面两列的降雨预警图标被裁切的问题。预警图标在 HD、FHD 和 WQHD 下均可完整显示。
+
 2.3.0
 • 优化七日预报配色设置和双地点对比界面。窗口居中，文字、间距和控件随 HD、FHD 和 WQHD 分辨率缩放。
 
