@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# v.2.2.8
+# v.2.2.9
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -1463,7 +1463,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.2.8"
+__version__ = "2.2.9"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1535,7 +1535,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.2.8'
+version = '2.2.9'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -1673,11 +1673,11 @@ UPDATE_SUCCESS_FILE = (
 # ============================================================
 
 _updateStartTimer = None
+_updateStartTimerConn = None
 
 # Einziger Timer für die Queue-Verarbeitung
 _updatePollTimer = None
 _updatePollTimerConn = None
-_updateManualCheckPending = False
 
 # Gemeinsame Update-Queue
 _updateQueue = queue.Queue()
@@ -4625,7 +4625,6 @@ def _update_check_worker():
 
 def _update_poll():
 
-    global _updateManualCheckPending
     global _updatePollTimer
     global _updateInfo
     global _updateInstallInProgress
@@ -4665,10 +4664,6 @@ def _update_poll():
                 "UPDATE QUEUE RESULT: %s"
                 % str(resultType)
             )
-
-            manual_check = _updateManualCheckPending
-            if resultType in ("available", "current", "error"):
-                _updateManualCheckPending = False
 
             # ==============================================================
             # UPDATE AVAILABLE
@@ -4809,7 +4804,7 @@ def _update_poll():
                     )
 
                     if (
-                        (manual_check or config.plugins.speedy_TheWeather.showCurrentVersionMessage.value)
+                        config.plugins.speedy_TheWeather.showCurrentVersionMessage.value
                         and currentVersion
                         and _overlaySession is not None
                     ):
@@ -5034,12 +5029,9 @@ def _update_poll():
 
 def _update_begin_worker(manual=False):
     global _updatePollTimer, _updatePollTimerConn
-    global _updateManualCheckPending, _updateWorkerStarted
+    global _updateWorkerStarted
 
-    if manual:
-        _updateManualCheckPending = True
-
-    # A running worker or an unread result can serve the manual request too.
+    # Let the existing poller deliver any running or queued result.
     if _updateWorkerStarted or not _updateQueue.empty():
         return
 
@@ -5058,7 +5050,6 @@ def _update_begin_worker(manual=False):
         thread.start()
     except Exception as error:
         _updateWorkerStarted = False
-        _updateManualCheckPending = False
         print("[speedy_TheWeather] Could not start update worker: %s" % error)
         if manual and _overlaySession is not None:
             _overlaySession.open(MessageBox, _("Update check failed."), MessageBox.TYPE_ERROR)
@@ -5069,7 +5060,7 @@ def _update_begin_worker(manual=False):
 
 def _update_start_check():
 
-    global _updateStartTimer
+    global _updateStartTimer, _updateStartTimerConn
     global _updateCheckStarted
 
     # ----------------------------------------------------
@@ -5093,7 +5084,7 @@ def _update_start_check():
 
         _updateStartTimer = eTimer()
 
-        safeTimerCallback(
+        _updateStartTimerConn = safeTimerCallback(
             _updateStartTimer,
             _update_begin_worker
         )
@@ -5114,7 +5105,7 @@ def _update_start_check():
     except Exception as e:
 
         _updateStartTimer = None
-
+        _updateStartTimerConn = None
         _updateCheckStarted = False
 
         print(

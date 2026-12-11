@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.2.8
+# Version: 2.2.9
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.2.8"
+VERSION="2.2.9"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,9 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+2.2.9
+• The current-version notification setting now applies to automatic and manual checks. Available updates and errors are still shown.
+
 2.2.8
 • Fixed the manual update check and result delivery during an automatic check. A manual check now also confirms when the installed version is current.
 
@@ -120,6 +123,9 @@ changelog_EN='
 '
 
 changelog_DE='
+2.2.9
+• Die Einstellung für die Meldung bei aktueller Version gilt jetzt für automatische und manuelle Prüfungen. Verfügbare Updates und Fehler werden weiterhin angezeigt.
+
 2.2.8
 • Manuelle Update-Suche und Ergebnisanzeige bei gleichzeitig laufender automatischer Prüfung korrigiert. Die manuelle Suche meldet auch, wenn die installierte Version bereits aktuell ist.
 
@@ -168,6 +174,9 @@ changelog_DE='
 '
 
 changelog_AR='
+2.2.9
+• ينطبق إعداد إشعار الإصدار الحالي على الفحص التلقائي واليدوي. تظل التحديثات المتاحة والأخطاء ظاهرة.
+
 2.2.8
 • تم إصلاح البحث اليدوي عن التحديثات وعرض النتيجة أثناء الفحص التلقائي. يعرض البحث اليدوي رسالة أيضًا عندما يكون الإصدار المثبّت محدّثًا.
 
@@ -216,6 +225,9 @@ changelog_AR='
 '
 
 changelog_CS='
+2.2.9
+• Nastavení oznámení o aktuální verzi platí pro automatické i ruční kontroly. Dostupné aktualizace a chyby se nadále zobrazují.
+
 2.2.8
 • Opraveno ruční vyhledávání aktualizací a zobrazení výsledku při souběžné automatické kontrole. Ruční kontrola také oznámí, že je nainstalována aktuální verze.
 
@@ -264,6 +276,9 @@ changelog_CS='
 '
 
 changelog_EL='
+2.2.9
+• Η ρύθμιση ειδοποίησης για την ενημερωμένη έκδοση ισχύει στον αυτόματο και στον χειροκίνητο έλεγχο. Οι διαθέσιμες ενημερώσεις και τα σφάλματα εξακολουθούν να εμφανίζονται.
+
 2.2.8
 • Διορθώθηκαν ο χειροκίνητος έλεγχος ενημερώσεων και η εμφάνιση του αποτελέσματος κατά τον αυτόματο έλεγχο. Ο χειροκίνητος έλεγχος ενημερώνει επίσης όταν η εγκατεστημένη έκδοση είναι ήδη ενημερωμένη.
 
@@ -312,6 +327,9 @@ changelog_EL='
 '
 
 changelog_FI='
+2.2.9
+• Ajantasaisen version ilmoitusasetus koskee sekä automaattista että manuaalista tarkistusta. Saatavilla olevat päivitykset ja virheet näytetään edelleen.
+
 2.2.8
 • Korjattu manuaalinen päivitystarkistus ja tuloksen näyttäminen automaattisen tarkistuksen aikana. Manuaalinen tarkistus ilmoittaa myös, kun asennettu versio on ajan tasalla.
 
@@ -360,6 +378,9 @@ changelog_FI='
 '
 
 changelog_FR='
+2.2.9
+• Le réglage de la notification pour une version à jour s’applique aux vérifications automatiques et manuelles. Les mises à jour disponibles et les erreurs restent affichées.
+
 2.2.8
 • Correction de la recherche manuelle de mises à jour et de l’affichage du résultat pendant une vérification automatique. La recherche manuelle indique aussi si la version installée est déjà à jour.
 
@@ -408,6 +429,9 @@ changelog_FR='
 '
 
 changelog_HU='
+2.2.9
+• A naprakész verzióról szóló értesítés beállítása automatikus és kézi ellenőrzéskor is érvényes. Az elérhető frissítések és a hibák továbbra is megjelennek.
+
 2.2.8
 • Javítva a kézi frissítéskeresés és az eredmény megjelenítése folyamatban lévő automatikus ellenőrzés közben. A kézi ellenőrzés akkor is jelez, ha a telepített verzió naprakész.
 
@@ -456,6 +480,9 @@ changelog_HU='
 '
 
 changelog_IT='
+2.2.9
+• La notifica per la versione già aggiornata rispetta la stessa impostazione nei controlli automatici e manuali. Gli aggiornamenti disponibili e gli errori continuano a essere mostrati.
+
 2.2.8
 • Corretto il controllo manuale degli aggiornamenti e la visualizzazione del risultato durante un controllo automatico. Il controllo manuale segnala anche quando la versione installata è già aggiornata.
 
@@ -504,6 +531,9 @@ changelog_IT='
 '
 
 changelog_NL='
+2.2.9
+• De instelling voor de melding bij een actuele versie geldt voor automatische en handmatige controles. Beschikbare updates en fouten blijven zichtbaar.
+
 2.2.8
 • De handmatige updatecontrole en de weergave van het resultaat tijdens een automatische controle zijn hersteld. De handmatige controle meldt ook wanneer de geïnstalleerde versie actueel is.
 
@@ -552,6 +582,9 @@ changelog_NL='
 '
 
 changelog_PL='
+2.2.9
+• Ustawienie powiadomienia o aktualnej wersji działa przy sprawdzaniu automatycznym i ręcznym. Dostępne aktualizacje i błędy są nadal wyświetlane.
+
 2.2.8
 • Naprawiono ręczne sprawdzanie aktualizacji i wyświetlanie wyniku w trakcie automatycznego sprawdzania. Ręczne sprawdzanie informuje również, gdy zainstalowana wersja jest aktualna.
 
@@ -600,6 +633,9 @@ changelog_PL='
 '
 
 changelog_RU='
+2.2.9
+• Настройка уведомления об актуальной версии действует при автоматической и ручной проверке. Доступные обновления и ошибки по-прежнему отображаются.
+
 2.2.8
 • Исправлены ручная проверка обновлений и показ результата во время автоматической проверки. При ручной проверке также отображается сообщение, если установлена актуальная версия.
 
@@ -648,6 +684,9 @@ changelog_RU='
 '
 
 changelog_SK='
+2.2.9
+• Nastavenie oznámenia o aktuálnej verzii platí pri automatickej aj ručnej kontrole. Dostupné aktualizácie a chyby sa naďalej zobrazujú.
+
 2.2.8
 • Opravené ručné vyhľadávanie aktualizácií a zobrazenie výsledku počas automatickej kontroly. Ručná kontrola oznámi aj to, že nainštalovaná verzia je aktuálna.
 
@@ -696,6 +735,9 @@ changelog_SK='
 '
 
 changelog_UA='
+2.2.9
+• Налаштування сповіщення про актуальну версію діє під час автоматичної та ручної перевірки. Доступні оновлення й помилки надалі відображаються.
+
 2.2.8
 • Виправлено ручну перевірку оновлень і показ результату під час автоматичної перевірки. Ручна перевірка також повідомляє, якщо встановлена версія актуальна.
 
@@ -744,6 +786,9 @@ changelog_UA='
 '
 
 changelog_ZH='
+2.2.9
+• “版本已是最新”通知设置同时适用于自动和手动检查。可用更新及错误仍会显示。
+
 2.2.8
 • 修复手动检查更新以及自动检查期间的结果显示。手动检查现在也会提示已安装最新版本。
 
