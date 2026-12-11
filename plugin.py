@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# v.2.3.2
+# v.2.4.0
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -150,6 +150,12 @@ config.plugins.speedy_TheWeather.performance = ConfigSelection(
         ("normal", _("Normal"))
     ]
 )
+
+from .satellite_sources import MODES as _SATELLITE_MODES, REGIONS as _SATELLITE_REGIONS
+
+config.plugins.speedy_TheWeather.satelliteRegion = ConfigSelection(list(_SATELLITE_REGIONS), default="Germany")
+config.plugins.speedy_TheWeather.satelliteMode = ConfigSelection(list(_SATELLITE_MODES), default=_SATELLITE_MODES[0])
+config.plugins.speedy_TheWeather.satelliteAuto = ConfigYesNo(default=False)
 
 # Bevorzugte logische Layout-Aufloesung des Plugins.
 # Die HDMI-Ausgabe des Receivers wird dadurch nicht veraendert.
@@ -1463,7 +1469,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.3.2"
+__version__ = "2.4.0"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1535,7 +1541,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.3.2'
+version = '2.4.0'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -13926,6 +13932,7 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
 
         self.autoBackgroundDownloadEntry = ConfigNothing()
         self.liveWebcamsEntry = ConfigNothing()
+        self.satelliteImagesEntry = ConfigNothing()
 
         self.sevenDayColorEntry = ConfigNothing()
         self.twolocationsColorEntry = ConfigNothing()
@@ -14076,6 +14083,7 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
         )
 
         self.list.append(getConfigListEntry(_("Live weather cams"), self.liveWebcamsEntry))
+        self.list.append(getConfigListEntry(_("Satellite images"), self.satelliteImagesEntry))
 
         # ====================================================
         # SEVENDAY FARBEN
@@ -14268,6 +14276,15 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
         # ====================================================
         # AUTO BACKGROUNDS
         # ====================================================
+
+        if entry is getattr(self, "satelliteImagesEntry", None):
+            try:
+                from .satellite_view import SatelliteScreen
+                self.session.open(SatelliteScreen, _, _getConfiguredCanvasSize(), _desktopSize(), safeTimerCallback)
+            except Exception as error:
+                print("[speedy_TheWeather] Satellite: %s" % error)
+                self.session.open(MessageBox, _("Satellite product unavailable"), MessageBox.TYPE_ERROR)
+            return
 
         if entry is self.liveWebcamsEntry:
             try:

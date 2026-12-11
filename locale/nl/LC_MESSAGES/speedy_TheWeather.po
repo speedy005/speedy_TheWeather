@@ -1432,3 +1432,60 @@ msgstr "Kleuren van de zevendaagse verwachting"
 
 msgid "Two Locations Colors"
 msgstr "Kleuren voor twee locaties"
+
+msgid "Satellite images"
+msgstr "Satellietbeelden"
+
+msgid "Play / Pause"
+msgstr "Afspelen / Pauzeren"
+
+msgid "Satellite options"
+msgstr "Satellietopties"
+
+msgid "Satellite product unavailable"
+msgstr "Satellietproduct niet beschikbaar"
+
+msgid "Loading satellite images"
+msgstr "Satellietbeelden worden geladen"
+
+msgid "Satellite images unavailable; last image retained"
+msgstr "Beelden niet beschikbaar. Laatste beeld behouden."
+
+msgid "Satellite region"
+msgstr "Satellietregio"
+
+msgid "Satellite product"
+msgstr "Satellietproduct"
+
+msgid "Automatic refresh"
+msgstr "Automatisch vernieuwen"
+
+msgid "Africa"
+msgstr "Afrika"
+
+msgid "Americas"
+msgstr "Amerika"
+
+msgid "Pacific"
+msgstr "Stille Oceaan"
+
+msgid "East Asia / Oceania"
+msgstr "Oost-Azië / Oceanië"
+
+msgid "Natural colour"
+msgstr "Natuurlijke kleuren"
+
+msgid "Cloud imagery"
+msgstr "Wolkenbeelden"
+
+msgid "Infrared"
+msgstr "Infrarood"
+
+msgid "On"
+msgstr "Aan"
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "Frame"
+msgstr "Beeld"

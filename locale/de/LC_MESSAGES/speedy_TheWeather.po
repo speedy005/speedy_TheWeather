@@ -1444,3 +1444,60 @@ msgstr "SevenDay-Farben"
 
 msgid "Two Locations Colors"
 msgstr "Farben für zwei Standorte"
+
+msgid "Satellite images"
+msgstr "Satellitenbilder"
+
+msgid "Play / Pause"
+msgstr "Wiedergabe / Pause"
+
+msgid "Satellite options"
+msgstr "Satellitenoptionen"
+
+msgid "Satellite product unavailable"
+msgstr "Satellitenprodukt nicht verfügbar"
+
+msgid "Loading satellite images"
+msgstr "Satellitenbilder werden geladen"
+
+msgid "Satellite images unavailable; last image retained"
+msgstr "Satellitenbilder nicht verfügbar. Das letzte Bild bleibt erhalten."
+
+msgid "Satellite region"
+msgstr "Satellitenregion"
+
+msgid "Satellite product"
+msgstr "Satellitenprodukt"
+
+msgid "Automatic refresh"
+msgstr "Automatische Aktualisierung"
+
+msgid "Africa"
+msgstr "Afrika"
+
+msgid "Americas"
+msgstr "Amerika"
+
+msgid "Pacific"
+msgstr "Pazifik"
+
+msgid "East Asia / Oceania"
+msgstr "Ostasien / Ozeanien"
+
+msgid "Natural colour"
+msgstr "Natürliche Farben"
+
+msgid "Cloud imagery"
+msgstr "Wolkenbilder"
+
+msgid "Infrared"
+msgstr "Infrarot"
+
+msgid "On"
+msgstr "Ein"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Frame"
+msgstr "Bild"

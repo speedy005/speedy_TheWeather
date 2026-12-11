@@ -1432,3 +1432,60 @@ msgstr "Seitsemän päivän ennusteen värit"
 
 msgid "Two Locations Colors"
 msgstr "Kahden sijainnin värit"
+
+msgid "Satellite images"
+msgstr "Satelliittikuvat"
+
+msgid "Play / Pause"
+msgstr "Toista / Tauko"
+
+msgid "Satellite options"
+msgstr "Satelliittiasetukset"
+
+msgid "Satellite product unavailable"
+msgstr "Satelliittituote ei ole saatavilla"
+
+msgid "Loading satellite images"
+msgstr "Ladataan satelliittikuvia"
+
+msgid "Satellite images unavailable; last image retained"
+msgstr "Kuvia ei saatavilla. Viimeisin kuva säilytetään."
+
+msgid "Satellite region"
+msgstr "Satelliittialue"
+
+msgid "Satellite product"
+msgstr "Satelliittituote"
+
+msgid "Automatic refresh"
+msgstr "Automaattinen päivitys"
+
+msgid "Africa"
+msgstr "Afrikka"
+
+msgid "Americas"
+msgstr "Amerikka"
+
+msgid "Pacific"
+msgstr "Tyynimeri"
+
+msgid "East Asia / Oceania"
+msgstr "Itä-Aasia / Oseania"
+
+msgid "Natural colour"
+msgstr "Luonnolliset värit"
+
+msgid "Cloud imagery"
+msgstr "Pilvikuvat"
+
+msgid "Infrared"
+msgstr "Infrapuna"
+
+msgid "On"
+msgstr "Käytössä"
+
+msgid "Off"
+msgstr "Pois käytöstä"
+
+msgid "Frame"
+msgstr "Kuva"

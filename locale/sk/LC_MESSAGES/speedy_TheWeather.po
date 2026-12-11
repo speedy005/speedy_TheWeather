@@ -1415,3 +1415,60 @@ msgstr "Farby sedemdňovej predpovede"
 
 msgid "Two Locations Colors"
 msgstr "Farby dvoch miest"
+
+msgid "Satellite images"
+msgstr "Satelitné snímky"
+
+msgid "Play / Pause"
+msgstr "Prehrať / Pozastaviť"
+
+msgid "Satellite options"
+msgstr "Možnosti satelitu"
+
+msgid "Satellite product unavailable"
+msgstr "Satelitný produkt nie je dostupný"
+
+msgid "Loading satellite images"
+msgstr "Načítavanie satelitných snímok"
+
+msgid "Satellite images unavailable; last image retained"
+msgstr "Snímky nie sú dostupné. Posledná snímka zostáva."
+
+msgid "Satellite region"
+msgstr "Satelitná oblasť"
+
+msgid "Satellite product"
+msgstr "Satelitný produkt"
+
+msgid "Automatic refresh"
+msgstr "Automatická aktualizácia"
+
+msgid "Africa"
+msgstr "Afrika"
+
+msgid "Americas"
+msgstr "Amerika"
+
+msgid "Pacific"
+msgstr "Tichomorie"
+
+msgid "East Asia / Oceania"
+msgstr "Východná Ázia / Oceánia"
+
+msgid "Natural colour"
+msgstr "Prirodzené farby"
+
+msgid "Cloud imagery"
+msgstr "Snímky oblačnosti"
+
+msgid "Infrared"
+msgstr "Infračervené"
+
+msgid "On"
+msgstr "Zapnuté"
+
+msgid "Off"
+msgstr "Vypnuté"
+
+msgid "Frame"
+msgstr "Snímka"

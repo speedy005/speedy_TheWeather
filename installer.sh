@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.3.2
+# Version: 2.4.0
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.3.2"
+VERSION="2.4.0"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,9 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+2.4.0
+• Added a satellite viewer with animation, zoom, full screen, manual and automatic refresh, and saved region and imagery type.
+
 2.3.2
 • Fixed a crash when opening the city-entry keyboard on images with three-field language records. The native keyboard layouts and HD, FHD and WQHD scaling are preserved.
 
@@ -132,6 +135,9 @@ changelog_EN='
 '
 
 changelog_DE='
+2.4.0
+• Neue Satellitenansicht mit Animation, Zoom, Vollbild, manueller und automatischer Aktualisierung sowie gespeicherter Region und Bildart.
+
 2.3.2
 • Absturz beim Öffnen der Ortstastatur auf Images mit dreiteiligen Spracheinträgen behoben. Die nativen Tastaturlayouts und die Skalierung für HD, FHD und WQHD bleiben erhalten.
 
@@ -192,6 +198,9 @@ changelog_DE='
 '
 
 changelog_AR='
+2.4.0
+• عرض جديد لصور الأقمار الصناعية مع رسوم متحركة وتكبير وملء الشاشة وتحديث يدوي أو تلقائي وحفظ المنطقة ونوع الصورة.
+
 2.3.2
 • إصلاح تعطل لوحة مفاتيح إدخال المدينة في الأنظمة التي تستخدم سجلات لغة بثلاثة حقول. تظل تخطيطات لوحة المفاتيح الأصلية والتحجيم في HD وFHD وWQHD متاحة.
 
@@ -252,6 +261,9 @@ changelog_AR='
 '
 
 changelog_CS='
+2.4.0
+• Nové satelitní snímky s animací, přiblížením, celou obrazovkou, ručním nebo automatickým obnovením a uložením oblasti a typu snímku.
+
 2.3.2
 • Opraven pád klávesnice pro zadávání města na obrazech se třípoložkovými jazykovými záznamy. Nativní rozložení a škálování v HD, FHD a WQHD zůstávají zachována.
 
@@ -312,6 +324,9 @@ changelog_CS='
 '
 
 changelog_EL='
+2.4.0
+• Νέα προβολή δορυφορικών εικόνων με κίνηση, ζουμ, πλήρη οθόνη, ανανέωση και αποθήκευση περιοχής και τύπου εικόνας.
+
 2.3.2
 • Διορθώθηκε η κατάρρευση κατά το άνοιγμα του πληκτρολογίου εισαγωγής πόλης σε συστήματα με γλωσσικές εγγραφές τριών πεδίων. Διατηρούνται οι εγγενείς διατάξεις και η κλιμάκωση HD, FHD και WQHD.
 
@@ -372,6 +387,9 @@ changelog_EL='
 '
 
 changelog_FI='
+2.4.0
+• Uusi satelliittinäkymä, jossa on animaatio, zoomaus, koko näyttö, päivitys ja alueen sekä kuvatuotteen tallennus.
+
 2.3.2
 • Korjattu kaupungin syöttönäppäimistön kaatuminen järjestelmissä, joissa kielitiedoissa on kolme kenttää. Alkuperäiset näppäimistöasettelut sekä HD-, FHD- ja WQHD-skaalaus säilyvät.
 
@@ -432,6 +450,9 @@ changelog_FI='
 '
 
 changelog_FR='
+2.4.0
+• Nouvelle vue satellite avec animation, zoom, plein écran, actualisation manuelle ou automatique et mémorisation de la région et du type.
+
 2.3.2
 • Correction du plantage à l’ouverture du clavier de saisie de ville sur les images utilisant des entrées de langue à trois champs. Les dispositions natives et la mise à l’échelle HD, FHD et WQHD sont conservées.
 
@@ -492,6 +513,9 @@ changelog_FR='
 '
 
 changelog_HU='
+2.4.0
+• Új műholdnézet animációval, nagyítással, teljes képernyővel, kézi és automatikus frissítéssel, mentett régióval és képtípussal.
+
 2.3.2
 • Javítva a városbeviteli billentyűzet összeomlása a hárommezős nyelvi bejegyzéseket használó rendszereken. A natív kiosztások és a HD, FHD, WQHD méretezés megmaradnak.
 
@@ -552,6 +576,9 @@ changelog_HU='
 '
 
 changelog_IT='
+2.4.0
+• Nuova vista satellitare con animazione, zoom, schermo intero, aggiornamento manuale o automatico e salvataggio di regione e tipo.
+
 2.3.2
 • Corretto un arresto della tastiera per la ricerca della città nelle immagini con record di lingua a tre campi. I layout nativi e la scalatura HD, FHD e WQHD restano disponibili.
 
@@ -612,6 +639,9 @@ changelog_IT='
 '
 
 changelog_NL='
+2.4.0
+• Nieuwe satellietweergave met animatie, zoom, volledig scherm, handmatig en automatisch vernieuwen en opslag van regio en beeldtype.
+
 2.3.2
 • Een crash bij het openen van het toetsenbord voor plaatsinvoer op images met taalrecords van drie velden is verholpen. De oorspronkelijke toetsenbordindelingen en schaling voor HD, FHD en WQHD blijven behouden.
 
@@ -672,6 +702,9 @@ changelog_NL='
 '
 
 changelog_PL='
+2.4.0
+• Nowy widok satelitarny z animacją, powiększeniem, pełnym ekranem, odświeżaniem oraz zapamiętywaniem regionu i typu obrazu.
+
 2.3.2
 • Naprawiono awarię klawiatury wyboru miasta w obrazach z trzypolowymi wpisami językowymi. Zachowano natywne układy i skalowanie w HD, FHD oraz WQHD.
 
@@ -732,6 +765,9 @@ changelog_PL='
 '
 
 changelog_RU='
+2.4.0
+• Новый просмотр спутниковых снимков с анимацией, масштабированием, полноэкранным режимом, обновлением и сохранением региона и типа.
+
 2.3.2
 • Устранён сбой при открытии клавиатуры ввода города в образах с языковыми записями из трёх полей. Сохранены штатные раскладки и масштабирование в HD, FHD и WQHD.
 
@@ -792,6 +828,9 @@ changelog_RU='
 '
 
 changelog_SK='
+2.4.0
+• Nové satelitné snímky s animáciou, priblížením, celou obrazovkou, obnovením a uložením oblasti a typu snímky.
+
 2.3.2
 • Opravený pád klávesnice na zadanie mesta v obrazoch s trojpoložkovými jazykovými záznamami. Pôvodné rozloženia aj škálovanie v HD, FHD a WQHD zostali zachované.
 
@@ -852,6 +891,9 @@ changelog_SK='
 '
 
 changelog_UA='
+2.4.0
+• Новий перегляд супутникових знімків з анімацією, масштабуванням, повноекранним режимом, оновленням і збереженням регіону та типу.
+
 2.3.2
 • Усунено збій під час відкриття клавіатури введення міста в образах із мовними записами з трьох полів. Штатні розкладки та масштабування в HD, FHD і WQHD збережено.
 
@@ -912,6 +954,9 @@ changelog_UA='
 '
 
 changelog_ZH='
+2.4.0
+• 新增卫星图像界面，支持动画、缩放、全屏、手动或自动刷新，并保存区域和图像类型。
+
 2.3.2
 • 修复使用三字段语言记录的系统在打开城市输入键盘时崩溃的问题。保留原生键盘布局以及 HD、FHD 和 WQHD 缩放。
 
@@ -1453,6 +1498,7 @@ validate_webcam_files()
 
 validate_source()
 {
+    local FILE
     echo
     echo "Validating plugin source..."
 
@@ -1474,6 +1520,10 @@ validate_source()
     if [ -d "$SOURCE_PATH/renderer" ]; then
         die "Repository renderer directory was not removed."
     fi
+
+    for FILE in satellite_sources.py satellite_view.py; do
+        [ -s "$SOURCE_PATH/$FILE" ] || die "Missing or empty satellite file: $FILE"
+    done
 
     validate_webcam_files "$SOURCE_PATH" || die "Invalid or incomplete webcam source files."
 

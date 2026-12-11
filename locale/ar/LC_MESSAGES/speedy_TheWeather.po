@@ -1432,3 +1432,60 @@ msgstr "ألوان توقعات سبعة أيام"
 
 msgid "Two Locations Colors"
 msgstr "ألوان الموقعين"
+
+msgid "Satellite images"
+msgstr "صور الأقمار الصناعية"
+
+msgid "Play / Pause"
+msgstr "تشغيل / إيقاف مؤقت"
+
+msgid "Satellite options"
+msgstr "خيارات الأقمار الصناعية"
+
+msgid "Satellite product unavailable"
+msgstr "منتج القمر الصناعي غير متاح"
+
+msgid "Loading satellite images"
+msgstr "جارٍ تحميل صور الأقمار الصناعية"
+
+msgid "Satellite images unavailable; last image retained"
+msgstr "الصور غير متاحة؛ تم الاحتفاظ بآخر صورة"
+
+msgid "Satellite region"
+msgstr "منطقة القمر الصناعي"
+
+msgid "Satellite product"
+msgstr "منتج القمر الصناعي"
+
+msgid "Automatic refresh"
+msgstr "تحديث تلقائي"
+
+msgid "Africa"
+msgstr "أفريقيا"
+
+msgid "Americas"
+msgstr "الأمريكتان"
+
+msgid "Pacific"
+msgstr "المحيط الهادئ"
+
+msgid "East Asia / Oceania"
+msgstr "شرق آسيا / أوقيانوسيا"
+
+msgid "Natural colour"
+msgstr "ألوان طبيعية"
+
+msgid "Cloud imagery"
+msgstr "صور السحب"
+
+msgid "Infrared"
+msgstr "الأشعة تحت الحمراء"
+
+msgid "On"
+msgstr "تشغيل"
+
+msgid "Off"
+msgstr "إيقاف"
+
+msgid "Frame"
+msgstr "الصورة"

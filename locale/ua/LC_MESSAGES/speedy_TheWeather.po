@@ -1432,3 +1432,60 @@ msgstr "Кольори прогнозу на сім днів"
 
 msgid "Two Locations Colors"
 msgstr "Кольори двох місць"
+
+msgid "Satellite images"
+msgstr "Супутникові знімки"
+
+msgid "Play / Pause"
+msgstr "Відтворити / Пауза"
+
+msgid "Satellite options"
+msgstr "Параметри супутника"
+
+msgid "Satellite product unavailable"
+msgstr "Супутниковий продукт недоступний"
+
+msgid "Loading satellite images"
+msgstr "Завантаження супутникових знімків"
+
+msgid "Satellite images unavailable; last image retained"
+msgstr "Знімки недоступні. Останній знімок збережено."
+
+msgid "Satellite region"
+msgstr "Супутниковий регіон"
+
+msgid "Satellite product"
+msgstr "Супутниковий продукт"
+
+msgid "Automatic refresh"
+msgstr "Автоматичне оновлення"
+
+msgid "Africa"
+msgstr "Африка"
+
+msgid "Americas"
+msgstr "Америка"
+
+msgid "Pacific"
+msgstr "Тихий океан"
+
+msgid "East Asia / Oceania"
+msgstr "Східна Азія / Океанія"
+
+msgid "Natural colour"
+msgstr "Природні кольори"
+
+msgid "Cloud imagery"
+msgstr "Знімки хмарності"
+
+msgid "Infrared"
+msgstr "Інфрачервоний"
+
+msgid "On"
+msgstr "Увімкнено"
+
+msgid "Off"
+msgstr "Вимкнено"
+
+msgid "Frame"
+msgstr "Кадр"

@@ -1403,3 +1403,60 @@ msgstr "Χρώματα πρόγνωσης επτά ημερών"
 
 msgid "Two Locations Colors"
 msgstr "Χρώματα δύο τοποθεσιών"
+
+msgid "Satellite images"
+msgstr "Δορυφορικές εικόνες"
+
+msgid "Play / Pause"
+msgstr "Αναπαραγωγή / Παύση"
+
+msgid "Satellite options"
+msgstr "Επιλογές δορυφόρου"
+
+msgid "Satellite product unavailable"
+msgstr "Το δορυφορικό προϊόν δεν είναι διαθέσιμο"
+
+msgid "Loading satellite images"
+msgstr "Φόρτωση δορυφορικών εικόνων"
+
+msgid "Satellite images unavailable; last image retained"
+msgstr "Οι εικόνες δεν είναι διαθέσιμες. Διατηρείται η τελευταία."
+
+msgid "Satellite region"
+msgstr "Δορυφορική περιοχή"
+
+msgid "Satellite product"
+msgstr "Δορυφορικό προϊόν"
+
+msgid "Automatic refresh"
+msgstr "Αυτόματη ανανέωση"
+
+msgid "Africa"
+msgstr "Αφρική"
+
+msgid "Americas"
+msgstr "Αμερική"
+
+msgid "Pacific"
+msgstr "Ειρηνικός"
+
+msgid "East Asia / Oceania"
+msgstr "Ανατολική Ασία / Ωκεανία"
+
+msgid "Natural colour"
+msgstr "Φυσικά χρώματα"
+
+msgid "Cloud imagery"
+msgstr "Εικόνες νεφών"
+
+msgid "Infrared"
+msgstr "Υπέρυθρες"
+
+msgid "On"
+msgstr "Ενεργό"
+
+msgid "Off"
+msgstr "Ανενεργό"
+
+msgid "Frame"
+msgstr "Καρέ"

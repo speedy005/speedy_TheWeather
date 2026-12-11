@@ -24,7 +24,7 @@ import os
 # VERSION / AUTHOR
 # ============================================================================
 
-__version__ = "2.3.2"
+__version__ = "2.4.0"
 VERSION = __version__
 
 _AUTHOR_ = "by speedy005 - 2026"

@@ -1555,3 +1555,60 @@ msgstr "Цвета прогноза на семь дней"
 
 msgid "Two Locations Colors"
 msgstr "Цвета двух мест"
+
+msgid "Satellite images"
+msgstr "Спутниковые снимки"
+
+msgid "Play / Pause"
+msgstr "Воспроизвести / Пауза"
+
+msgid "Satellite options"
+msgstr "Настройки спутника"
+
+msgid "Satellite product unavailable"
+msgstr "Спутниковый продукт недоступен"
+
+msgid "Loading satellite images"
+msgstr "Загрузка спутниковых снимков"
+
+msgid "Satellite images unavailable; last image retained"
+msgstr "Снимки недоступны. Сохранён последний снимок."
+
+msgid "Satellite region"
+msgstr "Регион спутника"
+
+msgid "Satellite product"
+msgstr "Спутниковый продукт"
+
+msgid "Automatic refresh"
+msgstr "Автоматическое обновление"
+
+msgid "Africa"
+msgstr "Африка"
+
+msgid "Americas"
+msgstr "Америка"
+
+msgid "Pacific"
+msgstr "Тихий океан"
+
+msgid "East Asia / Oceania"
+msgstr "Восточная Азия / Океания"
+
+msgid "Natural colour"
+msgstr "Естественные цвета"
+
+msgid "Cloud imagery"
+msgstr "Снимки облачности"
+
+msgid "Infrared"
+msgstr "Инфракрасный"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Off"
+msgstr "Выкл."
+
+msgid "Frame"
+msgstr "Кадр"

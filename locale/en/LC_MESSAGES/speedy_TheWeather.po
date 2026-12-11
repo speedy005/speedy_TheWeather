@@ -103,3 +103,75 @@ msgstr "SevenDay Colors"
 
 msgid "Two Locations Colors"
 msgstr "Two Locations Colors"
+
+msgid "Satellite images"
+msgstr "Satellite images"
+
+msgid "Play / Pause"
+msgstr "Play / Pause"
+
+msgid "Satellite options"
+msgstr "Satellite options"
+
+msgid "Satellite product unavailable"
+msgstr "Satellite product unavailable"
+
+msgid "Loading satellite images"
+msgstr "Loading satellite images"
+
+msgid "Satellite images unavailable; last image retained"
+msgstr "Satellite images unavailable; last image retained"
+
+msgid "Satellite region"
+msgstr "Satellite region"
+
+msgid "Satellite product"
+msgstr "Satellite product"
+
+msgid "Automatic refresh"
+msgstr "Automatic refresh"
+
+msgid "Germany"
+msgstr "Germany"
+
+msgid "Europe"
+msgstr "Europe"
+
+msgid "Africa"
+msgstr "Africa"
+
+msgid "Americas"
+msgstr "Americas"
+
+msgid "Pacific"
+msgstr "Pacific"
+
+msgid "East Asia / Oceania"
+msgstr "East Asia / Oceania"
+
+msgid "Natural colour"
+msgstr "Natural colour"
+
+msgid "Cloud imagery"
+msgstr "Cloud imagery"
+
+msgid "Infrared"
+msgstr "Infrared"
+
+msgid "Back"
+msgstr "Back"
+
+msgid "Refresh"
+msgstr "Refresh"
+
+msgid "On"
+msgstr "On"
+
+msgid "Off"
+msgstr "Off"
+
+msgid "Frame"
+msgstr "Frame"
+
+msgid "Select"
+msgstr "Select"

@@ -1432,3 +1432,60 @@ msgstr "七日预报配色"
 
 msgid "Two Locations Colors"
 msgstr "双地点配色"
+
+msgid "Satellite images"
+msgstr "卫星图像"
+
+msgid "Play / Pause"
+msgstr "播放 / 暂停"
+
+msgid "Satellite options"
+msgstr "卫星选项"
+
+msgid "Satellite product unavailable"
+msgstr "卫星产品不可用"
+
+msgid "Loading satellite images"
+msgstr "正在加载卫星图像"
+
+msgid "Satellite images unavailable; last image retained"
+msgstr "卫星图像不可用，保留上一张图像"
+
+msgid "Satellite region"
+msgstr "卫星区域"
+
+msgid "Satellite product"
+msgstr "卫星产品"
+
+msgid "Automatic refresh"
+msgstr "自动刷新"
+
+msgid "Africa"
+msgstr "非洲"
+
+msgid "Americas"
+msgstr "美洲"
+
+msgid "Pacific"
+msgstr "太平洋"
+
+msgid "East Asia / Oceania"
+msgstr "东亚 / 大洋洲"
+
+msgid "Natural colour"
+msgstr "自然色"
+
+msgid "Cloud imagery"
+msgstr "云图"
+
+msgid "Infrared"
+msgstr "红外"
+
+msgid "On"
+msgstr "开启"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "Frame"
+msgstr "帧"

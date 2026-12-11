@@ -1415,3 +1415,60 @@ msgstr "Couleurs des prévisions à sept jours"
 
 msgid "Two Locations Colors"
 msgstr "Couleurs des deux lieux"
+
+msgid "Satellite images"
+msgstr "Images satellite"
+
+msgid "Play / Pause"
+msgstr "Lecture / Pause"
+
+msgid "Satellite options"
+msgstr "Options satellite"
+
+msgid "Satellite product unavailable"
+msgstr "Produit satellite indisponible"
+
+msgid "Loading satellite images"
+msgstr "Chargement des images satellite"
+
+msgid "Satellite images unavailable; last image retained"
+msgstr "Images indisponibles. Dernière image conservée."
+
+msgid "Satellite region"
+msgstr "Région satellite"
+
+msgid "Satellite product"
+msgstr "Produit satellite"
+
+msgid "Automatic refresh"
+msgstr "Actualisation automatique"
+
+msgid "Africa"
+msgstr "Afrique"
+
+msgid "Americas"
+msgstr "Amériques"
+
+msgid "Pacific"
+msgstr "Pacifique"
+
+msgid "East Asia / Oceania"
+msgstr "Asie de l’Est / Océanie"
+
+msgid "Natural colour"
+msgstr "Couleurs naturelles"
+
+msgid "Cloud imagery"
+msgstr "Images des nuages"
+
+msgid "Infrared"
+msgstr "Infrarouge"
+
+msgid "On"
+msgstr "Activé"
+
+msgid "Off"
+msgstr "Désactivé"
+
+msgid "Frame"
+msgstr "Image"

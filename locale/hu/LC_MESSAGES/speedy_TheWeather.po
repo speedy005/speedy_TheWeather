@@ -1432,3 +1432,60 @@ msgstr "A hétnapos előrejelzés színei"
 
 msgid "Two Locations Colors"
 msgstr "A két helyszín színei"
+
+msgid "Satellite images"
+msgstr "Műholdképek"
+
+msgid "Play / Pause"
+msgstr "Lejátszás / Szünet"
+
+msgid "Satellite options"
+msgstr "Műholdbeállítások"
+
+msgid "Satellite product unavailable"
+msgstr "A műholdas termék nem érhető el"
+
+msgid "Loading satellite images"
+msgstr "Műholdképek betöltése"
+
+msgid "Satellite images unavailable; last image retained"
+msgstr "A képek nem érhetők el. Az utolsó kép megmarad."
+
+msgid "Satellite region"
+msgstr "Műholdas régió"
+
+msgid "Satellite product"
+msgstr "Műholdas termék"
+
+msgid "Automatic refresh"
+msgstr "Automatikus frissítés"
+
+msgid "Africa"
+msgstr "Afrika"
+
+msgid "Americas"
+msgstr "Amerika"
+
+msgid "Pacific"
+msgstr "Csendes-óceán"
+
+msgid "East Asia / Oceania"
+msgstr "Kelet-Ázsia / Óceánia"
+
+msgid "Natural colour"
+msgstr "Természetes színek"
+
+msgid "Cloud imagery"
+msgstr "Felhőképek"
+
+msgid "Infrared"
+msgstr "Infravörös"
+
+msgid "On"
+msgstr "Be"
+
+msgid "Off"
+msgstr "Ki"
+
+msgid "Frame"
+msgstr "Képkocka"
