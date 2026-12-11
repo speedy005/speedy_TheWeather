@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# v.2.3.1
+# v.2.3.2
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -1463,7 +1463,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.3.1"
+__version__ = "2.3.2"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1535,7 +1535,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.3.1'
+version = '2.3.2'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -12304,7 +12304,18 @@ def _cityKeyboardSkin(screen, desktop):
     content_width = panel_width - 2 * edge
     key_font = fonts.get("VirtualKeyboard", fonts.get("VirtualKeyBoard", ("Regular", 28, 45)))
     layouts = [screen.keyList]
-    layouts.extend(keys for keys, _ in getattr(screen, "locales", {}).values())
+    # openATV stores (layout, region); OpenPLi stores (language, region, layout).
+    # Inspect the layout structure so additional locale metadata is harmless.
+    for entry in getattr(screen, "locales", {}).values():
+        if isinstance(entry, (list, tuple)):
+            for keys in entry:
+                if isinstance(keys, (list, tuple)) and keys and all(
+                    isinstance(level, (list, tuple)) and all(
+                        isinstance(row, (list, tuple)) for row in level
+                    ) for level in keys
+                ):
+                    layouts.append(keys)
+                    break
     max_rows = max([6] + [len(level) for layout in layouts for level in layout])
     columns = max([14] + [len(row) for layout in layouts for level in layout for row in level])
     native_width = max(1, int(screen.width))

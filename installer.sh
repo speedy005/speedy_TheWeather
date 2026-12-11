@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.3.1
+# Version: 2.3.2
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.3.1"
+VERSION="2.3.2"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,9 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+2.3.2
+• Fixed a crash when opening the city-entry keyboard on images with three-field language records. The native keyboard layouts and HD, FHD and WQHD scaling are preserved.
+
 2.3.1
 • Fixed clipped rain warning icons in both columns of the Two Locations view. Warning icons now fit in HD, FHD and WQHD.
 
@@ -129,6 +132,9 @@ changelog_EN='
 '
 
 changelog_DE='
+2.3.2
+• Absturz beim Öffnen der Ortstastatur auf Images mit dreiteiligen Spracheinträgen behoben. Die nativen Tastaturlayouts und die Skalierung für HD, FHD und WQHD bleiben erhalten.
+
 2.3.1
 • Abgeschnittene Regenwarnsymbole in beiden Spalten von „2 Orte vergleichen“ korrigiert. Die Warnsymbole passen jetzt in HD, FHD und WQHD.
 
@@ -186,6 +192,9 @@ changelog_DE='
 '
 
 changelog_AR='
+2.3.2
+• إصلاح تعطل لوحة مفاتيح إدخال المدينة في الأنظمة التي تستخدم سجلات لغة بثلاثة حقول. تظل تخطيطات لوحة المفاتيح الأصلية والتحجيم في HD وFHD وWQHD متاحة.
+
 2.3.1
 • إصلاح اقتطاع رموز التحذير من المطر في كلا عمودي مقارنة الموقعين. تظهر رموز التحذير الآن كاملة في HD وFHD وWQHD.
 
@@ -243,6 +252,9 @@ changelog_AR='
 '
 
 changelog_CS='
+2.3.2
+• Opraven pád klávesnice pro zadávání města na obrazech se třípoložkovými jazykovými záznamy. Nativní rozložení a škálování v HD, FHD a WQHD zůstávají zachována.
+
 2.3.1
 • Opraveno oříznutí ikon varování před deštěm v obou sloupcích porovnání dvou míst. Ikony se nyní zobrazují celé v HD, FHD a WQHD.
 
@@ -300,6 +312,9 @@ changelog_CS='
 '
 
 changelog_EL='
+2.3.2
+• Διορθώθηκε η κατάρρευση κατά το άνοιγμα του πληκτρολογίου εισαγωγής πόλης σε συστήματα με γλωσσικές εγγραφές τριών πεδίων. Διατηρούνται οι εγγενείς διατάξεις και η κλιμάκωση HD, FHD και WQHD.
+
 2.3.1
 • Διορθώθηκε η περικοπή των εικονιδίων προειδοποίησης βροχής και στις δύο στήλες σύγκρισης τοποθεσιών. Τα εικονίδια εμφανίζονται ολόκληρα σε HD, FHD και WQHD.
 
@@ -357,6 +372,9 @@ changelog_EL='
 '
 
 changelog_FI='
+2.3.2
+• Korjattu kaupungin syöttönäppäimistön kaatuminen järjestelmissä, joissa kielitiedoissa on kolme kenttää. Alkuperäiset näppäimistöasettelut sekä HD-, FHD- ja WQHD-skaalaus säilyvät.
+
 2.3.1
 • Korjattu sadevaroituskuvakkeiden leikkautuminen kahden sijainnin vertailun molemmissa sarakkeissa. Varoituskuvakkeet näkyvät nyt kokonaan HD-, FHD- ja WQHD-tarkkuuksilla.
 
@@ -414,6 +432,9 @@ changelog_FI='
 '
 
 changelog_FR='
+2.3.2
+• Correction du plantage à l’ouverture du clavier de saisie de ville sur les images utilisant des entrées de langue à trois champs. Les dispositions natives et la mise à l’échelle HD, FHD et WQHD sont conservées.
+
 2.3.1
 • Correction des icônes de vigilance pluie tronquées dans les deux colonnes de comparaison. Les icônes sont désormais entièrement visibles en HD, FHD et WQHD.
 
@@ -471,6 +492,9 @@ changelog_FR='
 '
 
 changelog_HU='
+2.3.2
+• Javítva a városbeviteli billentyűzet összeomlása a hárommezős nyelvi bejegyzéseket használó rendszereken. A natív kiosztások és a HD, FHD, WQHD méretezés megmaradnak.
+
 2.3.1
 • Javítva az esőre figyelmeztető ikonok levágása a két helyszín összehasonlításának mindkét oszlopában. Az ikonok teljes egészében láthatók HD, FHD és WQHD felbontásban.
 
@@ -528,6 +552,9 @@ changelog_HU='
 '
 
 changelog_IT='
+2.3.2
+• Corretto un arresto della tastiera per la ricerca della città nelle immagini con record di lingua a tre campi. I layout nativi e la scalatura HD, FHD e WQHD restano disponibili.
+
 2.3.1
 • Corretto il ritaglio delle icone di allerta pioggia in entrambe le colonne del confronto tra due località. Le icone sono ora visibili per intero in HD, FHD e WQHD.
 
@@ -585,6 +612,9 @@ changelog_IT='
 '
 
 changelog_NL='
+2.3.2
+• Een crash bij het openen van het toetsenbord voor plaatsinvoer op images met taalrecords van drie velden is verholpen. De oorspronkelijke toetsenbordindelingen en schaling voor HD, FHD en WQHD blijven behouden.
+
 2.3.1
 • De afgesneden regenwaarschuwingspictogrammen in beide kolommen van de vergelijking zijn hersteld. De pictogrammen zijn nu volledig zichtbaar in HD, FHD en WQHD.
 
@@ -642,6 +672,9 @@ changelog_NL='
 '
 
 changelog_PL='
+2.3.2
+• Naprawiono awarię klawiatury wyboru miasta w obrazach z trzypolowymi wpisami językowymi. Zachowano natywne układy i skalowanie w HD, FHD oraz WQHD.
+
 2.3.1
 • Poprawiono ucinanie ikon ostrzeżeń przed deszczem w obu kolumnach porównania lokalizacji. Ikony są teraz w całości widoczne w HD, FHD i WQHD.
 
@@ -699,6 +732,9 @@ changelog_PL='
 '
 
 changelog_RU='
+2.3.2
+• Устранён сбой при открытии клавиатуры ввода города в образах с языковыми записями из трёх полей. Сохранены штатные раскладки и масштабирование в HD, FHD и WQHD.
+
 2.3.1
 • Исправлено обрезание значков предупреждения о дожде в обеих колонках сравнения мест. Значки теперь полностью видны в HD, FHD и WQHD.
 
@@ -756,6 +792,9 @@ changelog_RU='
 '
 
 changelog_SK='
+2.3.2
+• Opravený pád klávesnice na zadanie mesta v obrazoch s trojpoložkovými jazykovými záznamami. Pôvodné rozloženia aj škálovanie v HD, FHD a WQHD zostali zachované.
+
 2.3.1
 • Opravené orezávanie ikon výstrahy pred dažďom v oboch stĺpcoch porovnania dvoch miest. Ikony sa teraz zobrazujú celé v HD, FHD a WQHD.
 
@@ -813,6 +852,9 @@ changelog_SK='
 '
 
 changelog_UA='
+2.3.2
+• Усунено збій під час відкриття клавіатури введення міста в образах із мовними записами з трьох полів. Штатні розкладки та масштабування в HD, FHD і WQHD збережено.
+
 2.3.1
 • Виправлено обрізання піктограм попередження про дощ в обох стовпцях порівняння місць. Піктограми тепер повністю видно в HD, FHD і WQHD.
 
@@ -870,6 +912,9 @@ changelog_UA='
 '
 
 changelog_ZH='
+2.3.2
+• 修复使用三字段语言记录的系统在打开城市输入键盘时崩溃的问题。保留原生键盘布局以及 HD、FHD 和 WQHD 缩放。
+
 2.3.1
 • 修复双地点对比界面两列的降雨预警图标被裁切的问题。预警图标在 HD、FHD 和 WQHD 下均可完整显示。
 
@@ -1361,6 +1406,11 @@ remove_repository_files()
         "$SOURCE_PATH/README" \
         "$SOURCE_PATH/installer.sh" \
         "$SOURCE_PATH/version.txt"
+
+    rm -f \
+        "$SOURCE_PATH/speedy_TheWeather-banner.png" \
+        "$SOURCE_PATH/speedy_TheWeather-banner.svg" || \
+        die "Could not remove the README banners."
 
     find "$SOURCE_PATH" \
         -type f \
