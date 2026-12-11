@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.2.5
+# Version: 2.2.6
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.2.5"
+VERSION="2.2.6"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,9 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+2.2.6
+• Scaled and centered the city-entry keyboard, input field, labels and color buttons in HD, FHD and WQHD.
+
 2.2.5
 • Complete support for HD, FHD and WQHD (2560 × 1440) across plugin windows and webcam views, with consistent automatic scaling of layouts, lists, fonts, icons and images.
 • Fixed live webcam refresh on openATV 8.1.0. Refresh now restarts the current HLS or MP4 stream.
@@ -111,6 +114,9 @@ changelog_EN='
 '
 
 changelog_DE='
+2.2.6
+• Virtuelle Tastatur, Eingabefeld, Beschriftungen und Farbtasten der Ortseingabe für HD, FHD und WQHD skaliert und zentriert.
+
 2.2.5
 • Vollständige Unterstützung für HD, FHD und WQHD (2560 × 1440) in den Plugin-Fenstern und Webcam-Ansichten. Layouts, Listen, Schriften, Symbole und Bilder skalieren im Auto-Modus einheitlich.
 • Aktualisierung von Live-Webcams unter openATV 8.1.0 korrigiert. Beim Aktualisieren wird der laufende HLS- oder MP4-Stream neu gestartet.
@@ -150,6 +156,9 @@ changelog_DE='
 '
 
 changelog_AR='
+2.2.6
+• تحجيم لوحة مفاتيح إدخال المدينة وحقل الإدخال والتسميات والأزرار الملونة وتوسيطها بدقات HD وFHD وWQHD.
+
 2.2.5
 • دعم كامل لدقات HD وFHD وWQHD ‏(2560 × 1440) في نوافذ الإضافة وعروض كاميرات الويب، مع تحجيم تلقائي موحّد للتخطيطات والقوائم والخطوط والأيقونات والصور.
 • تم إصلاح تحديث البث المباشر لكاميرات الويب في openATV 8.1.0. يعيد التحديث الآن تشغيل بث HLS أو MP4 الحالي.
@@ -189,6 +198,9 @@ changelog_AR='
 '
 
 changelog_CS='
+2.2.6
+• Virtuální klávesnice pro zadání města, vstupní pole, popisky a barevná tlačítka se přizpůsobují a centrují v HD, FHD a WQHD.
+
 2.2.5
 • Plná podpora rozlišení HD, FHD a WQHD (2560 × 1440) v oknech pluginu a náhledech webkamer s jednotným automatickým škálováním rozvržení, seznamů, písem, ikon a obrázků.
 • Opraveno obnovení živého obrazu webkamer na openATV 8.1.0. Obnovení nyní znovu spustí aktuální stream HLS nebo MP4.
@@ -228,6 +240,9 @@ changelog_CS='
 '
 
 changelog_EL='
+2.2.6
+• Προσαρμογή κλίμακας και κεντράρισμα του πληκτρολογίου πόλης, του πεδίου εισαγωγής, των ετικετών και των έγχρωμων κουμπιών σε HD, FHD και WQHD.
+
 2.2.5
 • Πλήρης υποστήριξη HD, FHD και WQHD (2560 × 1440) στα παράθυρα του πρόσθετου και στις προβολές κάμερας, με ενιαία αυτόματη κλιμάκωση για διατάξεις, λίστες, γραμματοσειρές, εικονίδια και εικόνες.
 • Διορθώθηκε η ανανέωση ζωντανής εικόνας κάμερας στο openATV 8.1.0. Η ανανέωση επανεκκινεί πλέον την τρέχουσα ροή HLS ή MP4.
@@ -267,6 +282,9 @@ changelog_EL='
 '
 
 changelog_FI='
+2.2.6
+• Paikkakunnan näppäimistö, syöttökenttä, tekstit ja väripainikkeet skaalautuvat ja keskitetään HD-, FHD- ja WQHD-tiloissa.
+
 2.2.5
 • Täysi HD-, FHD- ja WQHD-tuki (2560 × 1440) laajennuksen ikkunoissa ja webkameranäkymissä. Asettelut, luettelot, fontit, kuvakkeet ja kuvat skaalautuvat automaattisesti yhtenäisellä tavalla.
 • Korjattu suoran webkamerakuvan päivitys openATV 8.1.0:ssa. Päivitys käynnistää nykyisen HLS- tai MP4-virran uudelleen.
@@ -306,6 +324,9 @@ changelog_FI='
 '
 
 changelog_FR='
+2.2.6
+• Clavier de saisie de la ville, champ de saisie, libellés et touches de couleur redimensionnés et centrés en HD, FHD et WQHD.
+
 2.2.5
 • Prise en charge complète des résolutions HD, FHD et WQHD (2560 × 1440) dans les fenêtres du plugin et les vues des webcams, avec mise à l’échelle automatique cohérente des mises en page, listes, polices, icônes et images.
 • Correction de l’actualisation des webcams en direct sous openATV 8.1.0. L’actualisation redémarre désormais le flux HLS ou MP4 en cours.
@@ -345,6 +366,9 @@ changelog_FR='
 '
 
 changelog_HU='
+2.2.6
+• A településbeviteli billentyűzet, a beviteli mező, a feliratok és a színes gombok méretezése és középre igazítása HD, FHD és WQHD módban.
+
 2.2.5
 • Teljes HD-, FHD- és WQHD-támogatás (2560 × 1440) a bővítmény ablakaiban és a webkamera-nézetekben, az elrendezések, listák, betűtípusok, ikonok és képek egységes automatikus méretezésével.
 • Javítva az élő webkamerák frissítése openATV 8.1.0 alatt. Frissítéskor az aktuális HLS- vagy MP4-adatfolyam újraindul.
@@ -384,6 +408,9 @@ changelog_HU='
 '
 
 changelog_IT='
+2.2.6
+• Tastiera per la città, campo di testo, etichette e tasti colorati ridimensionati e centrati in HD, FHD e WQHD.
+
 2.2.5
 • Supporto completo per HD, FHD e WQHD (2560 × 1440) nelle finestre del plugin e nelle viste delle webcam, con ridimensionamento automatico uniforme di layout, elenchi, caratteri, icone e immagini.
 • Corretto l’aggiornamento delle webcam in diretta su openATV 8.1.0. L’aggiornamento riavvia ora il flusso HLS o MP4 in corso.
@@ -423,6 +450,9 @@ changelog_IT='
 '
 
 changelog_NL='
+2.2.6
+• Het toetsenbord voor plaatsinvoer, het invoerveld, de labels en de kleurknoppen worden geschaald en gecentreerd in HD, FHD en WQHD.
+
 2.2.5
 • Volledige ondersteuning voor HD, FHD en WQHD (2560 × 1440) in plug-invensters en webcamweergaven, met uniforme automatische schaling van indelingen, lijsten, lettertypen, pictogrammen en afbeeldingen.
 • Vernieuwen van livewebcams opgelost op openATV 8.1.0. Vernieuwen start de huidige HLS- of MP4-stream opnieuw.
@@ -462,6 +492,9 @@ changelog_NL='
 '
 
 changelog_PL='
+2.2.6
+• Dostosowano skalę i wyśrodkowano klawiaturę wyboru miasta, pole tekstowe, etykiety i kolorowe przyciski w trybach HD, FHD i WQHD.
+
 2.2.5
 • Pełna obsługa HD, FHD i WQHD (2560 × 1440) w oknach wtyczki oraz widokach kamer internetowych, z jednolitym automatycznym skalowaniem układów, list, czcionek, ikon i obrazów.
 • Naprawiono odświeżanie transmisji na żywo z kamer w openATV 8.1.0. Odświeżenie ponownie uruchamia bieżący strumień HLS lub MP4.
@@ -501,6 +534,9 @@ changelog_PL='
 '
 
 changelog_RU='
+2.2.6
+• Клавиатура ввода города, поле ввода, подписи и цветные кнопки масштабируются и центрируются в HD, FHD и WQHD.
+
 2.2.5
 • Полная поддержка HD, FHD и WQHD (2560 × 1440) в окнах плагина и на экранах веб-камер с единым автоматическим масштабированием макетов, списков, шрифтов, значков и изображений.
 • Исправлено обновление прямых трансляций веб-камер в openATV 8.1.0. При обновлении текущий поток HLS или MP4 запускается заново.
@@ -540,6 +576,9 @@ changelog_RU='
 '
 
 changelog_SK='
+2.2.6
+• Virtuálna klávesnica na zadanie mesta, vstupné pole, popisy a farebné tlačidlá sa prispôsobujú a centrujú v HD, FHD a WQHD.
+
 2.2.5
 • Plná podpora rozlíšení HD, FHD a WQHD (2560 × 1440) v oknách doplnku a zobrazeniach webkamier s jednotným automatickým prispôsobením rozloženia, zoznamov, písiem, ikon a obrázkov.
 • Opravené obnovenie živého obrazu webkamier v openATV 8.1.0. Obnovenie teraz znova spustí aktuálny stream HLS alebo MP4.
@@ -579,6 +618,9 @@ changelog_SK='
 '
 
 changelog_UA='
+2.2.6
+• Клавіатура введення міста, поле введення, підписи й кольорові кнопки масштабуються та центруються в HD, FHD і WQHD.
+
 2.2.5
 • Повна підтримка HD, FHD та WQHD (2560 × 1440) у вікнах плагіна й режимах перегляду вебкамер, з єдиним автоматичним масштабуванням макетів, списків, шрифтів, піктограм і зображень.
 • Виправлено оновлення прямих трансляцій вебкамер в openATV 8.1.0. Оновлення тепер перезапускає поточний потік HLS або MP4.
@@ -618,6 +660,9 @@ changelog_UA='
 '
 
 changelog_ZH='
+2.2.6
+• 城市输入键盘、输入框、文字和颜色按键在 HD、FHD 和 WQHD 下按比例缩放并居中。
+
 2.2.5
 • 插件窗口和网络摄像头界面全面支持 HD、FHD 和 WQHD（2560 × 1440），布局、列表、字体、图标和图片采用统一的自动缩放。
 • 修复 openATV 8.1.0 上的网络摄像头直播刷新问题。刷新时会重新启动当前的 HLS 或 MP4 视频流。

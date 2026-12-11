@@ -1462,7 +1462,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.2.5"
+__version__ = "2.2.6"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1534,7 +1534,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.2.5'
+version = '2.2.6'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -6487,9 +6487,6 @@ def _preparePluginSkin(screen, base_width=None):
         return
     if name == "speedy_TheWeatherSetup" or panel == tuple(round(v * factor) for v in (base, base * 9 / 16)):
         skin = skin.replace(root_tag, re.sub(r'\bposition="[^"]+"', 'position="center,center"', root_tag), 1)
-    if name == "CitySearchKeyBoard":
-        skin = _fitCityKeyboard(screen, skin, panel, desktop)
-        panel = geometry(re.search(r'<screen\b[^>]*?\bsize="([^"]+)"', skin)[1])
 
     def fit_widget(match):
         tag = match[0]
@@ -6523,25 +6520,6 @@ def _preparePluginSkin(screen, base_width=None):
     skin = re.sub(r'<(?:widget|ePixmap|eLabel)\b[^>]*>', fit_widget, skin)
     screen.skin = _nativeScreen(skin, desktop)
     screen._speedy_layout_factor = factor
-
-
-def _fitCityKeyboard(screen, skin, panel, desktop):
-    """Leave room for the native keyboard's own key images and cell size."""
-    import re
-
-    def numbers(value):
-        return tuple(map(int, value.split(",")))
-
-    tag = re.search(r'<widget name="list"[^>]+>', skin)[0]
-    x, y = numbers(re.search(r'position="([^"]+)"', tag)[1])
-    width, height = numbers(re.search(r'size="([^"]+)"', tag)[1])
-    extra_w = max(0, min(desktop[0] - panel[0], 14 * getattr(screen, "width", 0) - width))
-    extra_h = max(0, min(desktop[1] - panel[1], 6 * getattr(screen, "height", 0) - height))
-    skin = skin.replace(tag, re.sub(r'size="[^"]+"', 'size="%d,%d"' % (width + extra_w, height + extra_h), tag), 1)
-    skin = re.sub(r'(<screen[^>]*?size=")[^"]+', lambda m: m[1] + "%d,%d" % (panel[0] + extra_w, panel[1] + extra_h), skin, count=1)
-    return re.sub(r'position="(\d+),(\d+)"',
-                  lambda m: 'position="%s,%d"' % (m[1], int(m[2]) + (extra_h if int(m[2]) >= y + height else 0)),
-                  skin)
 
 
 weatherData = []
@@ -12350,51 +12328,106 @@ class fourteen(Screen):
     def cancel(self):
         self.close()
 
+def _scaledCityKeyRows(rows, scale_x, scale_y):
+    """Scale Enigma2 multicontent rectangles without changing the native keymap."""
+    from enigma import BT_SCALE, eListboxPythonMultiContent as MultiContent
+
+    pixmaps = (MultiContent.TYPE_PIXMAP, MultiContent.TYPE_PIXMAP_ALPHATEST,
+               MultiContent.TYPE_PIXMAP_ALPHABLEND)
+    scaled_rows = []
+    for row in rows:
+        scaled = list(row[:1])
+        for entry in row[1:]:
+            if entry is None:
+                scaled.append(None)
+                continue
+            kind, x, y, width, height = entry[:5]
+            left, top = round(x * scale_x), round(y * scale_y)
+            item = list(entry)
+            item[1:5] = [left, top, max(1, round((x + width) * scale_x) - left),
+                         max(1, round((y + height) * scale_y) - top)]
+            if kind in pixmaps:
+                item[8] = (item[8] or 0) | BT_SCALE
+            scaled.append(tuple(item))
+        scaled_rows.append(scaled)
+    return scaled_rows
+
+
+def _cityKeyboardSkin(screen, desktop):
+    from enigma import gFont
+    from skin import fonts
+    from xml.sax.saxutils import quoteattr
+
+    canvas = _getConfiguredCanvasSize(desktop)
+    scale = _canvasScale(canvas)
+    panel_width, panel_height = (_pixelSize(value, scale) for value in (1440, 836))
+    edge = _pixelSize(24, scale)
+    content_width = panel_width - 2 * edge
+    key_font = fonts.get("VirtualKeyboard", fonts.get("VirtualKeyBoard", ("Regular", 28, 45)))
+    layouts = [screen.keyList]
+    layouts.extend(keys for keys, _ in getattr(screen, "locales", {}).values())
+    max_rows = max([6] + [len(level) for layout in layouts for level in layout])
+    columns = max([14] + [len(row) for layout in layouts for level in layout for row in level])
+    native_width = max(1, int(screen.width))
+    native_height = max(1, int(screen.height), int(key_font[2]))
+    board_width = min(content_width, _pixelSize(1320, scale))
+    row_height = max(1, _pixelSize(414, scale) // max_rows)
+    scale_x = board_width / (columns * native_width)
+    scale_y = row_height / native_height
+    font_scale = min(scale_x, scale_y)
+    board = screen["list"]
+    native_set_list = board.setList
+
+    def set_scaled_list(rows):
+        native_set_list(_scaledCityKeyRows(rows, scale_x, scale_y))
+
+    def apply_keyboard_metrics():
+        board.l.setItemHeight(row_height)
+        board.l.setFont(0, gFont(key_font[0], _pixelSize(key_font[1], font_scale)))
+        board.l.setFont(1, gFont(key_font[0], _pixelSize(key_font[1] * 5 // 9, font_scale)))
+        if getattr(screen, "nativeKeys", False):
+            family, size = fonts.get("VirtualKeyboardIcons", ("enigma2icons", key_font[1]))
+            board.l.setFont(2, gFont(family, _pixelSize(size, font_scale)))
+
+    board.setList = set_scaled_list
+    screen.onLayoutFinish.insert(0, apply_keyboard_metrics)
+
+    def label(name, y, height, size, color="#00ffff00", *, x=edge, width=content_width):
+        binding = ('source="%s" render="Label"' if isinstance(screen[name], StaticText)
+                   else 'name="%s"') % name
+        return ('<widget %s position="%d,%d" size="%d,%d" font="Regular;%d" '
+                'foregroundColor="%s" transparent="1" halign="center" valign="center" />'
+                % (binding, x, _pixelSize(y, scale), width, _pixelSize(height, scale),
+                   _pixelSize(size, scale), color))
+
+    parts = ['<screen name="CitySearchKeyBoard" position="center,center" size="%d,%d" '
+             'flags="wfNoBorder" backgroundColor="#00202020" title=%s>'
+             % (panel_width, panel_height, quoteattr(_("City / Location")))]
+    parts.extend((label("prompt", 10, 52, 28), label("text", 67, 59, 38)))
+    parts.append('<widget name="list" position="%d,%d" size="%d,%d" transparent="1" />'
+                 % ((panel_width - board_width) // 2, _pixelSize(138, scale),
+                    board_width, row_height * max_rows))
+    parts.extend((label("locale", 559, 44, 22), label("suggestions", 608, 148, 26)))
+    gap = _pixelSize(8, scale)
+    width = (content_width - 3 * gap) // 4
+    for index, (color, foreground) in enumerate((
+        ("red", "#00ff6464"), ("green", "#0068ed83"), ("yellow", "#00ffe36e"), ("blue", "#0078b9ff"),
+    )):
+        parts.append(label("key_" + color, 767, 52, 24, foreground,
+                           x=edge + index * (width + gap), width=width))
+    parts.append("</screen>")
+    return _nativeScreen("".join(parts), desktop)
+
+
 class CitySearchKeyBoard(VirtualKeyBoard):
-    def __init__(self, session, title=_("Enter cityname e.g. london"), text=""):
+    def __init__(self, session, title=_("City / Location"), text=""):
         VirtualKeyBoard.__init__(self, session, title=title, text=text)
-        self._speedy_canvas = _getConfiguredCanvasSize()
         self.skinName = ["CitySearchKeyBoard"]
         for wname in ("prompt", "locale", "key_red", "key_green", "key_yellow", "key_blue"):
             try:
                 self[wname]
             except KeyError:
                 self[wname] = Label("")
-
-        if _legacyWidth(self._speedy_canvas) == 1920:
-            self.skin = """
-                <screen name="CitySearchKeyBoard" position="center,center" size="1200,790" flags="wfNoBorder" title="Virtual keyboard">
-                <widget name="prompt" position="15,10" size="1170,30" font="Regular;24" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
-                <widget name="text" position="15,45" size="1170,50" font="Regular;34" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
-                <widget name="list" position="15,105" size="1170,420" transparent="1"/>
-                <widget name="locale" position="15,535" size="900,25" font="Regular;18" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
-                <widget name="suggestions" position="15,565" size="1170,180" font="Regular;28" foregroundColor="#00ffff00" backgroundColor="#00202020"/>
-                <widget name="key_red" position="15,750" size="200,30" font="Regular;20" foregroundColor="#00ff0000" backgroundColor="#00202020" transparent="1"/>
-                <widget name="key_green" position="230,750" size="200,30" font="Regular;20" foregroundColor="#0000ff00" backgroundColor="#00202020" transparent="1"/>
-                <widget name="key_yellow" position="445,750" size="200,30" font="Regular;20" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
-                <widget name="key_blue" position="660,750" size="200,30" font="Regular;20" foregroundColor="#000000ff" backgroundColor="#00202020" transparent="1"/>
-                </screen>"""
-        else:
-            self.skin = """
-                <screen name="CitySearchKeyBoard" position="center,center" size="800,530" flags="wfNoBorder" title="Virtual keyboard">
-                <widget name="prompt" position="10,7" size="780,20" font="Regular;16" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
-                <widget name="text" position="10,30" size="780,33" font="Regular;22" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
-                <widget name="list" position="10,70" size="780,280" transparent="1"/>
-                <widget name="locale" position="10,357" size="600,17" font="Regular;12" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
-                <widget name="suggestions" position="10,377" size="780,120" font="Regular;18" foregroundColor="#00ffff00" backgroundColor="#00202020"/>
-                <widget name="key_red" position="10,500" size="133,20" font="Regular;14" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
-                <widget name="key_green" position="153,500" size="133,20" font="Regular;14" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
-                <widget name="key_yellow" position="297,500" size="133,20" font="Regular;14" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
-                <widget name="key_blue" position="440,500" size="133,20" font="Regular;14" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1"/>
-                </screen>"""
-
-        # OpenATV versions use either Label widgets or StaticText sources here.
-        for color in ("red", "green", "yellow", "blue"):
-            name = "key_" + color
-            if isinstance(self[name], StaticText):
-                self.skin = self.skin.replace(
-                    'name="%s"' % name, 'source="%s" render="Label"' % name
-                )
 
         self["suggestions"] = Label("")
         self.lastCheckedText = text
@@ -12404,7 +12437,7 @@ class CitySearchKeyBoard(VirtualKeyBoard):
         self._suggestTimerConn = safeTimerCallback(self.suggestTimer, self.checkTextChanged)
         self.suggestTimer.start(400, False)
 
-        _preparePluginSkin(self)
+        self.skin = _cityKeyboardSkin(self, _desktopSize())
 
 
     def processSelect(self):
@@ -12616,7 +12649,7 @@ class localcityscreen(Screen):
         self["helpinfo"].setText(self.helpInfoDefault)
 
     def addLoc(self):
-        self.session.openWithCallback(self.onCityTyped, CitySearchKeyBoard, title=_("Enter cityname e.g. london"), text="")
+        self.session.openWithCallback(self.onCityTyped, CitySearchKeyBoard, title=_("City / Location"), text="")
 
     def removeLoc(self):
         if not SavedLokaleWeer:
