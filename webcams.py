@@ -546,7 +546,10 @@ class WebcamSelection(Screen):
         self.skin = _nativeScreen(self.skin, desktop)
         self.setTitle(title)
         self['heading'] = Label(title)
+        # Screen.callback belongs to the Enigma2 session.
         self._webcam_select_callback = callback
+        self._webcam_closing = False
+        self.onClose.append(self._clear_selection_callback)
         self.entries = entries
         rows = []
         for entry in entries:
@@ -572,7 +575,7 @@ class WebcamSelection(Screen):
         self['list'] = MenuList(rows, True, eListboxPythonMultiContent)
         self.apply_menu_font()
         self.onLayoutFinish.append(self.apply_menu_font)
-        actions = {'ok': self.choose, 'green': self.choose, 'cancel': self.close, 'red': self.close}
+        actions = {'ok': self.choose, 'green': self.choose, 'cancel': self.cancel_selection, 'red': self.cancel_selection}
         if extra_actions: actions.update(extra_actions)
         if help_items:
             for color, label in help_items: self['key_'+color] = Label(label)
@@ -585,10 +588,22 @@ class WebcamSelection(Screen):
             self['list'].l.setFont(0, gFont("Regular", self._menu_font))
         self['list'].l.setItemHeight(self._menu_row)
 
+    def _clear_selection_callback(self):
+        self._webcam_closing = True
+        self._webcam_select_callback = None
+
+    def cancel_selection(self):
+        if not getattr(self, '_webcam_closing', True):
+            self._clear_selection_callback()
+            self.close()
+
     def choose(self):
+        callback = getattr(self, '_webcam_select_callback', None)
+        if not callable(callback) or not getattr(self, 'execing', False):
+            return
         index = self['list'].getSelectedIndex()
-        if 0 <= index < len(self.entries) and callable(self._webcam_select_callback):
-            self._webcam_select_callback(self.entries[index][1])
+        if index is not None and 0 <= index < len(self.entries):
+            callback(self.entries[index][1])
 
 class WebcamCountries(WebcamSelection):
     def __init__(self, session, tr):
