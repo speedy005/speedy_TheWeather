@@ -1,10 +1,12 @@
 ![speedy_TheWeather - Weather Without Limits](speedy_TheWeather-banner.png)
 
-# 🌤️ speedy_TheWeather
+# 🌤️ speedy_TheWeather v2.4.0
+
+### 🛰️ Satellite Weather Edition
 
 **speedy_TheWeather** ist ein umfangreiches Wetter-Plugin für **Enigma2-Receiver**.
 
-Das Plugin bietet aktuelle Wetterdaten, Mehrtagesvorhersagen, stündliche Prognosen, Sonnen- und Monddaten sowie ein integriertes animiertes Regenradar.
+Das Plugin bietet aktuelle Wetterdaten, Mehrtagesvorhersagen, stündliche Prognosen, Sonnen- und Monddaten sowie ein integriertes animiertes Regenradar und weltweite Satellitenbilder.
 
 Das Projekt basiert auf der ursprünglichen Arbeit von **Caught** und wurde von **speedy005** weiterentwickelt, modernisiert und optimiert.
 
@@ -31,6 +33,11 @@ Das Projekt basiert auf der ursprünglichen Arbeit von **Caught** und wurde von 
 | 🐍 **Python**              | Kompatibel mit Python 2 und Python 3                               |
 | 🔄 **Auto-Update**         | Automatische Updateprüfung über GitHub                             |
 | 🛠️ **Installer**          | Integrierter Konsolen-Installer                                    |
+| 🛰️ **Satellitenwetter** | Aktuelle Satellitenbilder für sechs Regionen weltweit |
+| 🎬 **Satellitenanimation** | Bis zu 12 verfügbare Bilder der letzten drei Stunden |
+| 🔍 **Zoom & Vollbild** | Vergrößern, Verschieben und Vollbildansicht |
+| 🖥️ **Auflösungen** | HD, FHD, WQHD und Auto |
+| 🌐 **Sprachen** | 15 Sprachen |
 
 ### 🌅 Sonnen- & Monddaten
 
@@ -44,6 +51,44 @@ Das Plugin zeigt jetzt direkt im Wetter-Screen:
 * 💡 Mondbeleuchtung
 
 Die Farben für **Sonnenaufgang, Sonnenuntergang, Mondaufgang und Monduntergang** können individuell im **Plugin-Menü** eingestellt werden.
+
+---
+
+## 🛰️ Neu in v2.4.0 – Satellite Weather Edition
+
+Satellitenwetter direkt über die Speedy-Wettereinstellungen öffnen – ohne API-Schlüssel.
+
+- 🌍 Deutschland, Europa, Afrika, Amerika, Pazifik sowie Ostasien/Ozeanien.
+- ☁️ Naturfarben, Wolkenbilder und Infrarot (je nach Region verfügbar).
+- 🎬 Animation mit bis zu 12 verfügbaren Bildern der letzten drei Stunden.
+- 🔍 Zoom, Verschieben und Vollbild.
+- 🔄 Automatische und manuelle Aktualisierung.
+- 📊 Grüner Ladefortschrittsbalken mit Prozentanzeige; erstes gültiges Bild wird bereits während des Ladens angezeigt.
+- 🎨 Eigene Speedy-Auswahldialoge; Region und Bildtyp werden gespeichert.
+- 🕒 Datenquelle, UTC-Bildzeit und Zoomstufe werden angezeigt.
+- ⚡ Asynchrones Laden, begrenzter Bildcache und Prüfung ungültiger Bilder.
+
+| Taste | Funktion |
+| --- | --- |
+| 🔴 Rot / EXIT | Zurück / Abbrechen |
+| 🟢 Grün | Animation starten / pausieren |
+| 🟡 Gelb | Bilder aktualisieren |
+| 🔵 Blau | Satellitenoptionen |
+| OK | Vollbild umschalten |
+
+### 📡 Satellitendaten & Nutzungsrechte
+
+Die Bilder werden direkt von [EUMETSAT EUMETView](https://view.eumetsat.int/) und [NASA GIBS](https://www.earthdata.nasa.gov/data/tools/gibs) abgerufen. Das Update-ZIP enthält keine Satellitenbilder.
+
+- EUMETSAT GeoColour: EUMETSAT / NASA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- EUMETSAT Cloud Type RGB: persönliche, nicht kommerzielle Nutzung; eine allgemeine Weiterverbreitungsfreigabe ist nicht bestätigt.
+- NASA GIBS: Quellenangaben gemäß Bildprodukt, einschließlich NOAA/CIRA bei entsprechenden GeoColor-Produkten.
+
+Die jeweiligen Nutzungsbedingungen der Datenanbieter gelten unabhängig vom Plugin-Copyright. Die Verfügbarkeit der Bilder hängt von den Datenanbietern ab.
+
+### ✅ Technische Abnahme
+
+17 Live-Bildkombinationen, vier Installationstests und 720 Updater-Szenarien erfolgreich geprüft. Nativer Receiver-Test auf Gigablue Quad 4K Pro mit openATV 8.1.0 erfolgreich. Installationstests unter openATV, OpenViX und OpenPLi bestanden.
 
 ---
 
@@ -611,7 +656,7 @@ Moonset
 # 📋 Anforderungen
 
 * Enigma2-basierter Receiver
-* OpenATV, OpenPLi, VTi oder vergleichbare Images
+* OpenATV, OpenPLi, OpenViX, VTi oder vergleichbare Images
 * Aktive Internetverbindung
 * Python 2 **oder** Python 3
 * Ausreichend freier Speicherplatz für Plugin und Wetterdaten
@@ -639,11 +684,13 @@ Alle Rechte vorbehalten.
 
 # 🌍 English
 
-## speedy_TheWeather
+## speedy_TheWeather v2.4.0
+
+### 🛰️ Satellite Weather Edition
 
 **speedy_TheWeather** is a feature-rich weather plugin for **Enigma2 receivers**.
 
-It provides detailed current weather information, multi-day forecasts, hourly weather data, sun and moon information, and an integrated animated rain radar.
+It provides detailed current weather information, multi-day forecasts, hourly weather data, sun and moon information, an integrated animated rain radar, and worldwide satellite imagery.
 
 The plugin is based on the original work by **Caught** and has been further developed, modernized, and optimized by **speedy005**.
 
@@ -671,6 +718,11 @@ The plugin is based on the original work by **Caught** and has been further deve
 | 🐍 **Python**           | Python 2 and Python 3 compatible                            |
 | 🔄 **Auto Update**      | GitHub-based update system                                  |
 | 🛠️ **Installer**       | Integrated console installer                                |
+| 🛰️ **Satellite Weather** | Current satellite imagery for six worldwide regions |
+| 🎬 **Satellite Animation** | Up to 12 available frames from the last three hours |
+| 🔍 **Zoom & Fullscreen** | Zoom, pan and fullscreen view |
+| 🖥️ **Resolutions** | HD, FHD, WQHD and Auto |
+| 🌐 **Languages** | 15 languages |
 
 ### 🌅 Sun & Moon Information
 
@@ -684,6 +736,44 @@ The plugin now displays:
 * 💡 Moon illumination
 
 The colors for **sunrise, sunset, moonrise and moonset** can be individually configured directly in the **plugin menu**.
+
+---
+
+## 🛰️ New in v2.4.0 – Satellite Weather Edition
+
+Open Satellite Weather directly from the Speedy weather settings – no API key required.
+
+- 🌍 Germany, Europe, Africa, the Americas, Pacific, and East Asia/Oceania.
+- ☁️ Natural-color, cloud and infrared imagery (availability varies by region).
+- 🎬 Animation of up to 12 available frames from the last three hours.
+- 🔍 Zoom, pan and fullscreen mode.
+- 🔄 Automatic and manual refresh.
+- 📊 Green graphical loading progress bar with percentage display; the first valid image appears while loading continues.
+- 🎨 Custom Speedy selection dialogs with saved region and image type.
+- 🕒 Data source, UTC image timestamp and zoom level displayed.
+- ⚡ Asynchronous loading, bounded image cache and invalid-image validation.
+
+| Remote button | Function |
+| --- | --- |
+| 🔴 Red / EXIT | Back / Cancel |
+| 🟢 Green | Play / pause animation |
+| 🟡 Yellow | Refresh images |
+| 🔵 Blue | Satellite options |
+| OK | Toggle fullscreen |
+
+### 📡 Satellite Data & Usage Rights
+
+Images are retrieved directly from [EUMETSAT EUMETView](https://view.eumetsat.int/) and [NASA GIBS](https://www.earthdata.nasa.gov/data/tools/gibs). No satellite images are included in the update ZIP.
+
+- EUMETSAT GeoColour: EUMETSAT / NASA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- EUMETSAT Cloud Type RGB: personal, non-commercial use; general redistribution permission has not been confirmed.
+- NASA GIBS: product-specific attribution, including NOAA/CIRA for applicable GeoColor products.
+
+The respective data providers’ terms apply independently of the plugin copyright. Image availability depends on the data providers.
+
+### ✅ Technical Validation
+
+17 live satellite image combinations, four installation tests and 720 updater scenarios successfully tested. Native receiver testing on the Gigablue Quad 4K Pro with openATV 8.1.0 was successful. Installation tests on openATV, OpenViX and OpenPLi passed.
 
 ---
 
@@ -784,7 +874,7 @@ Moonset
 # 📋 Requirements
 
 * Enigma2-based receiver
-* OpenATV, OpenPLi, VTi or similar image
+* OpenATV, OpenPLi, OpenViX, VTi or similar image
 * Active internet connection
 * Python 2 or Python 3
 * Sufficient free storage space for the plugin and weather data
@@ -804,4 +894,4 @@ Moonset
 ```text
 Copyright © Caught / speedy005
 All rights reserved.
-
+```
