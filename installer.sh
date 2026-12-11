@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.2.6
+# Version: 2.2.7
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.2.6"
+VERSION="2.2.7"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,9 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+2.2.7
+• The city-entry keyboard opens again. HD, FHD and WQHD scaling is retained. The webcam selection callback fix is included.
+
 2.2.6
 • Scaled and centered the city-entry keyboard, input field, labels and color buttons in HD, FHD and WQHD.
 
@@ -114,6 +117,9 @@ changelog_EN='
 '
 
 changelog_DE='
+2.2.7
+• Die Tastatur zur Ortseingabe lässt sich wieder öffnen. Die Skalierung für HD, FHD und WQHD bleibt erhalten. Der Absturz bei der Webcam-Auswahl ist behoben.
+
 2.2.6
 • Virtuelle Tastatur, Eingabefeld, Beschriftungen und Farbtasten der Ortseingabe für HD, FHD und WQHD skaliert und zentriert.
 
@@ -156,6 +162,9 @@ changelog_DE='
 '
 
 changelog_AR='
+2.2.7
+• تفتح لوحة مفاتيح إدخال المدينة مجددًا، مع الحفاظ على التحجيم في HD وFHD وWQHD. تم إصلاح التعطل عند اختيار كاميرا الويب.
+
 2.2.6
 • تحجيم لوحة مفاتيح إدخال المدينة وحقل الإدخال والتسميات والأزرار الملونة وتوسيطها بدقات HD وFHD وWQHD.
 
@@ -198,6 +207,9 @@ changelog_AR='
 '
 
 changelog_CS='
+2.2.7
+• Klávesnice pro zadání města se opět otevírá. Škálování pro HD, FHD a WQHD zůstává zachováno. Opraven pád při výběru webkamery.
+
 2.2.6
 • Virtuální klávesnice pro zadání města, vstupní pole, popisky a barevná tlačítka se přizpůsobují a centrují v HD, FHD a WQHD.
 
@@ -240,6 +252,9 @@ changelog_CS='
 '
 
 changelog_EL='
+2.2.7
+• Το πληκτρολόγιο εισαγωγής πόλης ανοίγει ξανά. Η κλιμάκωση σε HD, FHD και WQHD διατηρείται. Διορθώθηκε το σφάλμα κατά την επιλογή κάμερας.
+
 2.2.6
 • Προσαρμογή κλίμακας και κεντράρισμα του πληκτρολογίου πόλης, του πεδίου εισαγωγής, των ετικετών και των έγχρωμων κουμπιών σε HD, FHD και WQHD.
 
@@ -282,6 +297,9 @@ changelog_EL='
 '
 
 changelog_FI='
+2.2.7
+• Paikkakunnan syöttönäppäimistö avautuu jälleen. HD-, FHD- ja WQHD-skaalaus säilyy. Verkkokameran valinnan kaatuminen on korjattu.
+
 2.2.6
 • Paikkakunnan näppäimistö, syöttökenttä, tekstit ja väripainikkeet skaalautuvat ja keskitetään HD-, FHD- ja WQHD-tiloissa.
 
@@ -324,6 +342,9 @@ changelog_FI='
 '
 
 changelog_FR='
+2.2.7
+• Le clavier de saisie de la ville s’ouvre de nouveau. La mise à l’échelle en HD, FHD et WQHD est conservée. Le plantage lors de la sélection d’une webcam est corrigé.
+
 2.2.6
 • Clavier de saisie de la ville, champ de saisie, libellés et touches de couleur redimensionnés et centrés en HD, FHD et WQHD.
 
@@ -366,6 +387,9 @@ changelog_FR='
 '
 
 changelog_HU='
+2.2.7
+• A település megadására szolgáló billentyűzet ismét megnyitható. A HD, FHD és WQHD méretezés megmaradt. Javítva a webkamera kiválasztásakor fellépő összeomlás.
+
 2.2.6
 • A településbeviteli billentyűzet, a beviteli mező, a feliratok és a színes gombok méretezése és középre igazítása HD, FHD és WQHD módban.
 
@@ -408,6 +432,9 @@ changelog_HU='
 '
 
 changelog_IT='
+2.2.7
+• La tastiera per inserire la località si apre di nuovo. Il ridimensionamento in HD, FHD e WQHD è confermato. Corretto il blocco durante la selezione della webcam.
+
 2.2.6
 • Tastiera per la città, campo di testo, etichette e tasti colorati ridimensionati e centrati in HD, FHD e WQHD.
 
@@ -450,6 +477,9 @@ changelog_IT='
 '
 
 changelog_NL='
+2.2.7
+• Het toetsenbord voor plaatsinvoer opent weer. Schaling voor HD, FHD en WQHD blijft behouden. De crash bij het kiezen van een webcam is opgelost.
+
 2.2.6
 • Het toetsenbord voor plaatsinvoer, het invoerveld, de labels en de kleurknoppen worden geschaald en gecentreerd in HD, FHD en WQHD.
 
@@ -492,6 +522,9 @@ changelog_NL='
 '
 
 changelog_PL='
+2.2.7
+• Klawiatura do wpisywania miejscowości ponownie się otwiera. Zachowano skalowanie w HD, FHD i WQHD. Usunięto awarię przy wyborze kamery.
+
 2.2.6
 • Dostosowano skalę i wyśrodkowano klawiaturę wyboru miasta, pole tekstowe, etykiety i kolorowe przyciski w trybach HD, FHD i WQHD.
 
@@ -534,6 +567,9 @@ changelog_PL='
 '
 
 changelog_RU='
+2.2.7
+• Клавиатура для ввода города снова открывается. Масштабирование в HD, FHD и WQHD сохранено. Исправлен сбой при выборе веб-камеры.
+
 2.2.6
 • Клавиатура ввода города, поле ввода, подписи и цветные кнопки масштабируются и центрируются в HD, FHD и WQHD.
 
@@ -576,6 +612,9 @@ changelog_RU='
 '
 
 changelog_SK='
+2.2.7
+• Klávesnica na zadanie mesta sa opäť otvára. Škálovanie pre HD, FHD a WQHD je zachované. Opravený pád pri výbere webkamery.
+
 2.2.6
 • Virtuálna klávesnica na zadanie mesta, vstupné pole, popisy a farebné tlačidlá sa prispôsobujú a centrujú v HD, FHD a WQHD.
 
@@ -618,6 +657,9 @@ changelog_SK='
 '
 
 changelog_UA='
+2.2.7
+• Клавіатура для введення міста знову відкривається. Масштабування в HD, FHD і WQHD збережено. Виправлено збій під час вибору вебкамери.
+
 2.2.6
 • Клавіатура введення міста, поле введення, підписи й кольорові кнопки масштабуються та центруються в HD, FHD і WQHD.
 
@@ -660,6 +702,9 @@ changelog_UA='
 '
 
 changelog_ZH='
+2.2.7
+• 修复了输入城市时无法打开键盘的问题，保留 HD、FHD 和 WQHD 缩放。修复了选择网络摄像头时的崩溃。
+
 2.2.6
 • 城市输入键盘、输入框、文字和颜色按键在 HD、FHD 和 WQHD 下按比例缩放并居中。
 

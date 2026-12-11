@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# v.2.2.5
+# v.2.2.7
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -1462,7 +1462,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.2.6"
+__version__ = "2.2.7"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1534,7 +1534,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.2.6'
+version = '2.2.7'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -12354,7 +12354,6 @@ def _scaledCityKeyRows(rows, scale_x, scale_y):
 
 
 def _cityKeyboardSkin(screen, desktop):
-    from enigma import gFont
     from skin import fonts
     from xml.sax.saxutils import quoteattr
 
@@ -12381,16 +12380,8 @@ def _cityKeyboardSkin(screen, desktop):
     def set_scaled_list(rows):
         native_set_list(_scaledCityKeyRows(rows, scale_x, scale_y))
 
-    def apply_keyboard_metrics():
-        board.l.setItemHeight(row_height)
-        board.l.setFont(0, gFont(key_font[0], _pixelSize(key_font[1], font_scale)))
-        board.l.setFont(1, gFont(key_font[0], _pixelSize(key_font[1] * 5 // 9, font_scale)))
-        if getattr(screen, "nativeKeys", False):
-            family, size = fonts.get("VirtualKeyboardIcons", ("enigma2icons", key_font[1]))
-            board.l.setFont(2, gFont(family, _pixelSize(size, font_scale)))
-
     board.setList = set_scaled_list
-    screen.onLayoutFinish.insert(0, apply_keyboard_metrics)
+    screen._city_keyboard_metrics = row_height, key_font, font_scale
 
     def label(name, y, height, size, color="#00ffff00", *, x=edge, width=content_width):
         binding = ('source="%s" render="Label"' if isinstance(screen[name], StaticText)
@@ -12438,7 +12429,21 @@ class CitySearchKeyBoard(VirtualKeyBoard):
         self.suggestTimer.start(400, False)
 
         self.skin = _cityKeyboardSkin(self, _desktopSize())
+        # Enigma2 executes non-method layout hooks as compiled skin applets.
+        self.onLayoutFinish.insert(0, self._apply_city_keyboard_metrics)
 
+    def _apply_city_keyboard_metrics(self):
+        from enigma import gFont
+        from skin import fonts
+
+        row_height, key_font, font_scale = self._city_keyboard_metrics
+        content = self["list"].l
+        content.setItemHeight(row_height)
+        content.setFont(0, gFont(key_font[0], _pixelSize(key_font[1], font_scale)))
+        content.setFont(1, gFont(key_font[0], _pixelSize(key_font[1] * 5 // 9, font_scale)))
+        if getattr(self, "nativeKeys", False):
+            family, size = fonts.get("VirtualKeyboardIcons", ("enigma2icons", key_font[1]))
+            content.setFont(2, gFont(family, _pixelSize(size, font_scale)))
 
     def processSelect(self):
         VirtualKeyBoard.processSelect(self)
