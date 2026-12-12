@@ -12,6 +12,7 @@ from Screens.Screen import Screen
 from Screens.MessageBox import MessageBox
 from Components.MenuList import MenuList
 from Components.MultiContent import MultiContentEntryText
+from . import language_code
 from .plugin import VERSION, _canvasScale, _desktopSize, _getConfiguredCanvasSize, _nativeScreen, _LIST_TEXT_FLAGS
 from Components.ActionMap import ActionMap
 from Components.Label import Label
@@ -19,9 +20,8 @@ from Components.Pixmap import Pixmap
 from enigma import eTimer, ePicLoad, gFont, eListboxPythonMultiContent, RT_HALIGN_LEFT
 
 def countries(tr):
-    from Components.Language import language
-    lang = language.getLanguage()[:2]
-    lang = 'uk' if lang == 'ua' else lang
+    code = language_code()
+    lang = "uk" if code == "ua" else code
     names = _COUNTRY_NAMES.get(lang, _COUNTRY_NAMES['en'])
     result = {key: tr(key) for key in names}
     for key in names:
@@ -626,7 +626,7 @@ class WebcamCountries(WebcamSelection):
         self.open_cams(cams)
 
     def open_cams(self, cams):
-        self.session.open(WebcamSelection, self.tr('Select webcam'), [(x['name'] + ({'hls': ' [LIVE]', 'mp4': ' [VIDEO]'}.get(x.get('type'), ' [FOTO]')), x) for x in cams], lambda cam: self.open_camera(cam, cams))
+        self.session.open(WebcamSelection, self.tr('Select webcam'), [(x['name'] + (' [%s]' % self.tr({'hls': 'Live', 'mp4': 'Video'}.get(x.get('type'), 'Photo'))), x) for x in cams], lambda cam: self.open_camera(cam, cams))
 
     def open_camera(self, cam, cams):
         if cam.get("type") in ("hls", "mp4"):
@@ -778,7 +778,7 @@ class WebcamLiveViewer(Screen):
         self.cam, self.tr, self.prefs = cam, tr, prefs
         self.previous = session.nav.getCurrentlyPlayingServiceReference()
         self.stream_ref = None
-        self['heading'] = Label(cam['name']+(' [VIDEO] - ' if cam.get('type') == 'mp4' else ' [LIVE] - ')+tr('Source')+': '+cam['source'])
+        self['heading'] = Label(cam['name']+(' [%s] - ' % tr('Video' if cam.get('type') == 'mp4' else 'Live'))+tr('Source')+': '+cam['source'])
         self['status'] = Label('')
         self['key_red'] = Label(tr('Favorite'))
         self['key_green'] = Label(tr('Refresh'))

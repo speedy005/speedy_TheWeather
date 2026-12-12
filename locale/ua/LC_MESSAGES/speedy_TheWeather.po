@@ -1489,3 +1489,531 @@ msgstr "Вимкнено"
 
 msgid "Frame"
 msgstr "Кадр"
+
+msgid "7-Tage-Wetter"
+msgstr "Прогноз на 7 днів"
+
+msgid "Acid Green"
+msgstr "Кислотний Зелений"
+
+msgid "Aktiviert automatisch passende Wetterhintergründe."
+msgstr "Автоматично вибирає відповідне тло за погодою."
+
+msgid "Aktiviert oder deaktiviert Wetterwarnungen."
+msgstr "Увімкнення або вимкнення сповіщень про погоду."
+
+msgid "Amethyst"
+msgstr "Аметистовий"
+
+msgid "Apfelgrün"
+msgstr "Яблучний Зелений"
+
+msgid "Aprikose"
+msgstr "Абрикосовий"
+
+msgid "Aquamarin"
+msgstr "Аквамарин"
+
+msgid "Arctic Blue"
+msgstr "Арктичний Синій"
+
+msgid "Azure"
+msgstr "Лазуровий"
+
+msgid "Bayern"
+msgstr "Баварія"
+
+msgid "Beerenton"
+msgstr "Ягідний"
+
+msgid "Beige"
+msgstr "Бежевий"
+
+msgid "Bernstein"
+msgstr "Бурштиновий"
+
+msgid "Bestimmt das Format der Datumsanzeige."
+msgstr "Задає формат дати."
+
+msgid "Bestimmt die Leistungseinstellungen des Plugins."
+msgstr "Налаштовує продуктивність плагіна."
+
+msgid "Blau"
+msgstr "Синій"
+
+msgid "Bordeaux"
+msgstr "Бордовий"
+
+msgid "Braun"
+msgstr "Коричневий"
+
+msgid "Bronze"
+msgstr "Бронзовий"
+
+msgid "Bubblegum"
+msgstr "Жувальна гумка Яскраво-рожевий"
+
+msgid "Candy Pink"
+msgstr "Цукерковий Яскраво-рожевий"
+
+msgid "Candy Purple"
+msgstr "Цукерковий Фіолетовий"
+
+msgid "Cosmic Violet"
+msgstr "Космічний Фіолетовий"
+
+msgid "Could not open the SevenDay color settings."
+msgstr "Не вдалося відкрити кольори прогнозу на сім днів."
+
+msgid "Could not open the Two Locations color settings."
+msgstr "Не вдалося відкрити кольори двох місць."
+
+msgid "Creme"
+msgstr "Кремовий"
+
+msgid "Cyan"
+msgstr "Ціан"
+
+msgid "Cyber Pink"
+msgstr "Кібер Яскраво-рожевий"
+
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.YYYY"
+
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"
+
+msgid "Deep Electric Blue"
+msgstr "Глибокий Електричний Синій"
+
+msgid "Deep Purple"
+msgstr "Глибокий Фіолетовий"
+
+msgid "Dunkelblau"
+msgstr "Темний Синій"
+
+msgid "Dunkelgrau"
+msgstr "Темний Сірий"
+
+msgid "Dunkelgrün"
+msgstr "Темний Зелений"
+
+msgid "Dunkelorange"
+msgstr "Темний Помаранчевий"
+
+msgid "Dunkelrot"
+msgstr "Темний Червоний"
+
+msgid "Dunkelviolett"
+msgstr "Темний Фіолетовий"
+
+msgid "Einstellungen für Feiertags-Hintergründe und das Bundesland."
+msgstr "Налаштовує святкові тла й регіон."
+
+msgid "Electric Blue"
+msgstr "Електричний Синій"
+
+msgid "Electric Violet"
+msgstr "Електричний Фіолетовий"
+
+msgid "Emerald Glow"
+msgstr "Сяйливий Смарагдовий"
+
+msgid "Flieder"
+msgstr "Бузковий"
+
+msgid "Fuchsia"
+msgstr "Фуксія"
+
+msgid "Für diese Einstellung sind keine weiteren Informationen vorhanden."
+msgstr "Для цього параметра немає додаткової інформації."
+
+msgid "Galaxy Purple"
+msgstr "Галактичний Фіолетовий"
+
+msgid "Gelb"
+msgstr "Жовтий"
+
+msgid "Gelbgrün"
+msgstr "Зелений / Жовтий"
+
+msgid "Gold"
+msgstr "Золотий"
+
+msgid "Golden Amber"
+msgstr "Золотистий Бурштиновий"
+
+msgid "Goldgelb"
+msgstr "Жовтий / Золотий"
+
+msgid "Grasgrün"
+msgstr "Трав’яний Зелений"
+
+msgid "Grau"
+msgstr "Сірий"
+
+msgid "Grün"
+msgstr "Зелений"
+
+msgid "Hellblau"
+msgstr "Світлий Синій"
+
+msgid "Hellbraun"
+msgstr "Світлий Коричневий"
+
+msgid "Hellcyan"
+msgstr "Світлий Ціан"
+
+msgid "Hellgrau"
+msgstr "Світлий Сірий"
+
+msgid "Hellgrün"
+msgstr "Світлий Зелений"
+
+msgid "Hellpink"
+msgstr "Світлий Яскраво-рожевий"
+
+msgid "Hellrot"
+msgstr "Світлий Червоний"
+
+msgid "Hellviolett"
+msgstr "Світлий Фіолетовий"
+
+msgid "Hessen"
+msgstr "Гессен"
+
+msgid "Himbeerrot"
+msgstr "Малиновий"
+
+msgid "Himmelblau"
+msgstr "Небесний Синій"
+
+msgid "Holographic Cyan"
+msgstr "Голографічний Ціан"
+
+msgid "Honig"
+msgstr "Медовий"
+
+msgid "Hot Coral"
+msgstr "Гарячий Кораловий"
+
+msgid "Indigo"
+msgstr "Індиго"
+
+msgid "Informationen zu Mondaufgang, Monduntergang und Mondphase."
+msgstr "Показує схід, захід і фазу місяця."
+
+msgid "Informationen zu Sonnenaufgang und Sonnenuntergang."
+msgstr "Показує схід і захід сонця."
+
+msgid "Jadegrün"
+msgstr "Нефритовий"
+
+msgid "Karamell"
+msgstr "Карамельний"
+
+msgid "Kein Bundesland"
+msgstr "Без федеральної землі"
+
+msgid "Kirschrot"
+msgstr "Вишневий"
+
+msgid "Kobaltblau"
+msgstr "Кобальтовий"
+
+msgid "Korallenrot"
+msgstr "Червоний / Кораловий"
+
+msgid "Lagune"
+msgstr "Лагунний Синьо-зелений"
+
+msgid "Laser Blue"
+msgstr "Лазерний Синій"
+
+msgid "Lavendel"
+msgstr "Лавандовий"
+
+msgid "Legt die Einheit der Windgeschwindigkeit fest."
+msgstr "Задає одиницю швидкості вітру."
+
+msgid "Legt die Regenwahrscheinlichkeit für eine Warnung fest."
+msgstr "Задає поріг імовірності дощу для сповіщення."
+
+msgid "Legt die Standard-Vergrößerung des Regenradars fest."
+msgstr "Задає початковий масштаб радара опадів."
+
+msgid "Legt fest, wie oft die Wetterdaten aktualisiert werden."
+msgstr "Задає інтервал оновлення погоди."
+
+msgid "Lime Neon"
+msgstr "Неоновий Лаймовий"
+
+msgid "Limette"
+msgstr "Лаймовий"
+
+msgid "Lädt die Wetterhintergründe herunter."
+msgstr "Завантажує додаткові погодні тла."
+
+msgid "Lädt zusätzliche Wetterhintergründe herunter."
+msgstr "Завантажує додаткові погодні тла."
+
+msgid "Magenta"
+msgstr "Пурпуровий"
+
+msgid "Mandarine"
+msgstr "Мандариновий"
+
+msgid "Marineblau"
+msgstr "Флотський Синій"
+
+msgid "Mecklenburg-Vorpommern"
+msgstr "Мекленбург-Передня Померанія"
+
+msgid "Meeresgrün"
+msgstr "Морський Зелений"
+
+msgid "Mint"
+msgstr "М’ятний"
+
+msgid "Mintgrün"
+msgstr "М’ятний"
+
+msgid "Mittelblau"
+msgstr "Середній Синій"
+
+msgid "Mittelgrün"
+msgstr "Середній Зелений"
+
+msgid "Mittelviolett"
+msgstr "Середній Фіолетовий"
+
+msgid "Mystic Lavender"
+msgstr "Містичний Лавандовий"
+
+msgid "Nachtblau"
+msgstr "Нічний Синій"
+
+msgid "Neon Cyan"
+msgstr "Неоновий Ціан"
+
+msgid "Neonblau"
+msgstr "Неоновий Синій"
+
+msgid "Neoncyan"
+msgstr "Неоновий Ціан"
+
+msgid "Neongrün"
+msgstr "Неоновий Зелений"
+
+msgid "Neonorange"
+msgstr "Неоновий Помаранчевий"
+
+msgid "Neonpink"
+msgstr "Неоновий Яскраво-рожевий"
+
+msgid "Neonviolett"
+msgstr "Неоновий Фіолетовий"
+
+msgid "Niedersachsen"
+msgstr "Нижня Саксонія"
+
+msgid "No radar coordinates for this location.\nRemove and re-add it to enable radar."
+msgstr "Немає координат для радара. Видаліть місце й знову додайте його через пошук."
+
+msgid "No radar coordinates for this location.\nRemove and re-add it via search to enable radar."
+msgstr "Немає координат для радара. Видаліть місце й знову додайте його через пошук."
+
+msgid "Nordrhein-Westfalen"
+msgstr "Північний Рейн-Вестфалія"
+
+msgid "Normal"
+msgstr "Звичайний"
+
+msgid "Oliv"
+msgstr "Оливковий"
+
+msgid "Orange"
+msgstr "Помаранчевий"
+
+msgid "Ozeanblau"
+msgstr "Морський Синій"
+
+msgid "Pastellblau"
+msgstr "Пастельний Синій"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Petrol"
+msgstr "Синьо-зелений"
+
+msgid "Pfirsich"
+msgstr "Персиковий"
+
+msgid "Pflaume"
+msgstr "Сливовий"
+
+msgid "Pink"
+msgstr "Яскраво-рожевий"
+
+msgid "Pinkviolett"
+msgstr "Фіолетовий / Яскраво-рожевий"
+
+msgid "Play"
+msgstr "Відтворити"
+
+msgid "Radar: %s"
+msgstr "Радар: %s"
+
+msgid "Rheinland-Pfalz"
+msgstr "Рейнланд-Пфальц"
+
+msgid "Rosa"
+msgstr "Рожевий"
+
+msgid "Rot"
+msgstr "Червоний"
+
+msgid "Royal Purple"
+msgstr "Королівський Фіолетовий"
+
+msgid "Royalblau"
+msgstr "Королівський Синій"
+
+msgid "Rubinrot"
+msgstr "Рубіновий"
+
+msgid "Sachsen"
+msgstr "Саксонія"
+
+msgid "Sachsen-Anhalt"
+msgstr "Саксонія-Ангальт"
+
+msgid "Safran"
+msgstr "Шафрановий"
+
+msgid "Saphirblau"
+msgstr "Сапфіровий"
+
+msgid "Schwarz"
+msgstr "Чорний"
+
+msgid "Sehr dunkelgrün"
+msgstr "Дуже темний Зелений"
+
+msgid "Sehr hellgrau"
+msgstr "Дуже світлий Сірий"
+
+msgid "SevenDay Farben einstellen:"
+msgstr "Налаштувати кольори прогнозу на сім днів:"
+
+msgid "Smaragdgrün"
+msgstr "Смарагдовий"
+
+msgid "Solar Orange"
+msgstr "Сонячний Помаранчевий"
+
+msgid "Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang."
+msgstr "Налаштовує тло сходу та заходу сонця."
+
+msgid "Sucht nach einer neuen Plugin-Version."
+msgstr "Шукає нову версію Speedy TheWeather."
+
+msgid "Sucht nach einer neuen Version von Speedy TheWeather."
+msgstr "Шукає нову версію Speedy TheWeather."
+
+msgid "Sun / Moon Colors"
+msgstr "Кольори сонця й місяця"
+
+msgid "Sunset Pink"
+msgstr "Захід сонця Яскраво-рожевий"
+
+msgid "Tannengrün"
+msgstr "Хвойний Зелений"
+
+msgid "Teal"
+msgstr "Синьо-зелений"
+
+msgid "Terrakotta"
+msgstr "Теракотовий"
+
+msgid "Thüringen"
+msgstr "Тюрингія"
+
+msgid "Tiefblau"
+msgstr "Глибокий Синій"
+
+msgid "Toxic Mint"
+msgstr "Отруйний М’ятний"
+
+msgid "Two Locations Farben einstellen:"
+msgstr "Налаштувати кольори двох місць:"
+
+msgid "Türkisgrün"
+msgstr "Зелений / Бірюзовий"
+
+msgid "Unknown location"
+msgstr "Невідоме місце"
+
+msgid "Violett"
+msgstr "Фіолетовий"
+
+msgid "Violettblau"
+msgstr "Синій / Фіолетовий"
+
+msgid "Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert."
+msgstr "Задає розмір інтерфейсу. Авто використовує роздільність приймача без зміни виходу HDMI."
+
+msgid "Waldgrün"
+msgstr "Лісовий Зелений"
+
+msgid "Weather data by RainViewer"
+msgstr "Дані про погоду: RainViewer"
+
+msgid "Weather information"
+msgstr "Інформація про погоду"
+
+msgid "Weinrot"
+msgstr "Бордовий"
+
+msgid "Weiß"
+msgstr "Білий"
+
+msgid "Wähle eine Einstellung aus, um Informationen zu erhalten."
+msgstr "Виберіть параметр, щоб переглянути подробиці."
+
+msgid "Wählt das Bundesland für regionale Feiertage."
+msgstr "Вибирає федеральну землю для регіональних свят."
+
+msgid "Zitronengelb"
+msgstr "Лимонний"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "speedy_TheWeather was updated successfully.\n\nDo you want to restart the GUI now?"
+msgstr "speedy_TheWeather оновлено. Перезапустити інтерфейс зараз?"
+
+msgid "Öffnet die Einstellungen für Mondzeiten."
+msgstr "Показує схід, захід і фазу місяця."
+
+msgid "Öffnet die Einstellungen für Sonnenzeiten."
+msgstr "Показує схід і захід сонця."
+
+msgid "Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau."
+msgstr "Відкриває кольори прогнозу на сім днів."
+
+msgid "Öffnet die Farbeinstellungen für zwei Standorte."
+msgstr "Відкриває кольори порівняння двох місць."
+
+msgid "Live"
+msgstr "Наживо"
+
+msgid "Video"
+msgstr "Відео"
+
+msgid "Photo"
+msgstr "Фото"

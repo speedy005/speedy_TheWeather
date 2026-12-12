@@ -2,7 +2,7 @@
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.4.0
+# Version: 2.4.1
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +14,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.4.0"
+VERSION="2.4.1"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -72,6 +72,9 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+2.4.1
+• Completed translations for colours, menus, settings and help. Fixed Ukrainian language detection and language switching.
+
 2.4.0
 • Added a satellite viewer with animation, zoom, full screen, manual and automatic refresh, and saved region and imagery type.
 
@@ -135,6 +138,9 @@ changelog_EN='
 '
 
 changelog_DE='
+2.4.1
+• Farbnamen, Menüs, Einstellungen und Hilfe in allen 15 Sprachen ergänzt. Ukrainische Spracherkennung und Sprachwechsel korrigiert.
+
 2.4.0
 • Neue Satellitenansicht mit Animation, Zoom, Vollbild, manueller und automatischer Aktualisierung sowie gespeicherter Region und Bildart.
 
@@ -198,6 +204,9 @@ changelog_DE='
 '
 
 changelog_AR='
+2.4.1
+• استكمال ترجمات الألوان والقوائم والإعدادات والمساعدة، وتصحيح اختيار اللغة الأوكرانية وتبديل اللغة.
+
 2.4.0
 • عرض جديد لصور الأقمار الصناعية مع رسوم متحركة وتكبير وملء الشاشة وتحديث يدوي أو تلقائي وحفظ المنطقة ونوع الصورة.
 
@@ -261,6 +270,9 @@ changelog_AR='
 '
 
 changelog_CS='
+2.4.1
+• Doplněny překlady barev, nabídek, nastavení a nápovědy. Opraven výběr ukrajinštiny a přepínání jazyka.
+
 2.4.0
 • Nové satelitní snímky s animací, přiblížením, celou obrazovkou, ručním nebo automatickým obnovením a uložením oblasti a typu snímku.
 
@@ -324,6 +336,9 @@ changelog_CS='
 '
 
 changelog_EL='
+2.4.1
+• Συμπληρώθηκαν οι μεταφράσεις χρωμάτων, μενού, ρυθμίσεων και βοήθειας. Διορθώθηκε η επιλογή ουκρανικών και η αλλαγή γλώσσας.
+
 2.4.0
 • Νέα προβολή δορυφορικών εικόνων με κίνηση, ζουμ, πλήρη οθόνη, ανανέωση και αποθήκευση περιοχής και τύπου εικόνας.
 
@@ -387,6 +402,9 @@ changelog_EL='
 '
 
 changelog_FI='
+2.4.1
+• Täydennetty värien, valikoiden, asetusten ja ohjeiden käännökset. Korjattu ukrainan tunnistus ja kielen vaihto.
+
 2.4.0
 • Uusi satelliittinäkymä, jossa on animaatio, zoomaus, koko näyttö, päivitys ja alueen sekä kuvatuotteen tallennus.
 
@@ -450,6 +468,9 @@ changelog_FI='
 '
 
 changelog_FR='
+2.4.1
+• Traductions des couleurs, menus, réglages et de l’aide complétées. Détection de l’ukrainien et changement de langue corrigés.
+
 2.4.0
 • Nouvelle vue satellite avec animation, zoom, plein écran, actualisation manuelle ou automatique et mémorisation de la région et du type.
 
@@ -513,6 +534,9 @@ changelog_FR='
 '
 
 changelog_HU='
+2.4.1
+• Kiegészültek a színek, menük, beállítások és súgó fordításai. Javítva az ukrán nyelv felismerése és a nyelvváltás.
+
 2.4.0
 • Új műholdnézet animációval, nagyítással, teljes képernyővel, kézi és automatikus frissítéssel, mentett régióval és képtípussal.
 
@@ -576,6 +600,9 @@ changelog_HU='
 '
 
 changelog_IT='
+2.4.1
+• Completate le traduzioni di colori, menu, impostazioni e guida. Corretti il rilevamento della lingua ucraina e il cambio lingua.
+
 2.4.0
 • Nuova vista satellitare con animazione, zoom, schermo intero, aggiornamento manuale o automatico e salvataggio di regione e tipo.
 
@@ -639,6 +666,9 @@ changelog_IT='
 '
 
 changelog_NL='
+2.4.1
+• Vertalingen van kleuren, menu’s, instellingen en hulp aangevuld. Oekraïense taaldetectie en taalwisseling gecorrigeerd.
+
 2.4.0
 • Nieuwe satellietweergave met animatie, zoom, volledig scherm, handmatig en automatisch vernieuwen en opslag van regio en beeldtype.
 
@@ -702,6 +732,9 @@ changelog_NL='
 '
 
 changelog_PL='
+2.4.1
+• Uzupełniono tłumaczenia kolorów, menu, ustawień i pomocy. Poprawiono rozpoznawanie języka ukraińskiego i zmianę języka.
+
 2.4.0
 • Nowy widok satelitarny z animacją, powiększeniem, pełnym ekranem, odświeżaniem oraz zapamiętywaniem regionu i typu obrazu.
 
@@ -765,6 +798,9 @@ changelog_PL='
 '
 
 changelog_RU='
+2.4.1
+• Дополнены переводы цветов, меню, настроек и справки. Исправлено определение украинского языка и переключение языка.
+
 2.4.0
 • Новый просмотр спутниковых снимков с анимацией, масштабированием, полноэкранным режимом, обновлением и сохранением региона и типа.
 
@@ -828,6 +864,9 @@ changelog_RU='
 '
 
 changelog_SK='
+2.4.1
+• Doplnené preklady farieb, ponúk, nastavení a pomocníka. Opravený výber ukrajinčiny a prepínanie jazyka.
+
 2.4.0
 • Nové satelitné snímky s animáciou, priblížením, celou obrazovkou, obnovením a uložením oblasti a typu snímky.
 
@@ -891,6 +930,9 @@ changelog_SK='
 '
 
 changelog_UA='
+2.4.1
+• Доповнено переклади кольорів, меню, параметрів і довідки. Виправлено визначення української та перемикання мови.
+
 2.4.0
 • Новий перегляд супутникових знімків з анімацією, масштабуванням, повноекранним режимом, оновленням і збереженням регіону та типу.
 
@@ -954,6 +996,9 @@ changelog_UA='
 '
 
 changelog_ZH='
+2.4.1
+• 补齐颜色、菜单、设置及帮助翻译，修复乌克兰语识别和语言切换。
+
 2.4.0
 • 新增卫星图像界面，支持动画、缩放、全屏、手动或自动刷新，并保存区域和图像类型。
 

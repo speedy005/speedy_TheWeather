@@ -1501,3 +1501,531 @@ msgstr "Aus"
 
 msgid "Frame"
 msgstr "Bild"
+
+msgid "7-Tage-Wetter"
+msgstr "7-Tage-Wetter"
+
+msgid "Acid Green"
+msgstr "Säure Grün"
+
+msgid "Aktiviert automatisch passende Wetterhintergründe."
+msgstr "Wählt passende Wetterhintergründe automatisch."
+
+msgid "Aktiviert oder deaktiviert Wetterwarnungen."
+msgstr "Schaltet Wetterwarnungen ein oder aus."
+
+msgid "Amethyst"
+msgstr "Amethyst"
+
+msgid "Apfelgrün"
+msgstr "Apfelgrün"
+
+msgid "Aprikose"
+msgstr "Aprikose"
+
+msgid "Aquamarin"
+msgstr "Aquamarin"
+
+msgid "Arctic Blue"
+msgstr "Arktisch Blau"
+
+msgid "Azure"
+msgstr "Azur"
+
+msgid "Bayern"
+msgstr "Bayern"
+
+msgid "Beerenton"
+msgstr "Beerenton"
+
+msgid "Beige"
+msgstr "Beige"
+
+msgid "Bernstein"
+msgstr "Bernstein"
+
+msgid "Bestimmt das Format der Datumsanzeige."
+msgstr "Bestimmt das Datumsformat."
+
+msgid "Bestimmt die Leistungseinstellungen des Plugins."
+msgstr "Legt die Leistungseinstellungen fest."
+
+msgid "Blau"
+msgstr "Blau"
+
+msgid "Bordeaux"
+msgstr "Bordeaux"
+
+msgid "Braun"
+msgstr "Braun"
+
+msgid "Bronze"
+msgstr "Bronze"
+
+msgid "Bubblegum"
+msgstr "Kaugummi Pink"
+
+msgid "Candy Pink"
+msgstr "Bonbon Pink"
+
+msgid "Candy Purple"
+msgstr "Bonbon Violett"
+
+msgid "Cosmic Violet"
+msgstr "Kosmisch Violett"
+
+msgid "Could not open the SevenDay color settings."
+msgstr "Die SevenDay-Farbeinstellungen konnten nicht geöffnet werden."
+
+msgid "Could not open the Two Locations color settings."
+msgstr "Die Farbeinstellungen für zwei Orte konnten nicht geöffnet werden."
+
+msgid "Creme"
+msgstr "Creme"
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Cyber Pink"
+msgstr "Cyber Pink"
+
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.YYYY"
+
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"
+
+msgid "Deep Electric Blue"
+msgstr "Tief Elektrisch Blau"
+
+msgid "Deep Purple"
+msgstr "Tief Violett"
+
+msgid "Dunkelblau"
+msgstr "Dunkelblau"
+
+msgid "Dunkelgrau"
+msgstr "Dunkelgrau"
+
+msgid "Dunkelgrün"
+msgstr "Dunkelgrün"
+
+msgid "Dunkelorange"
+msgstr "Dunkelorange"
+
+msgid "Dunkelrot"
+msgstr "Dunkelrot"
+
+msgid "Dunkelviolett"
+msgstr "Dunkelviolett"
+
+msgid "Einstellungen für Feiertags-Hintergründe und das Bundesland."
+msgstr "Steuert Feiertagshintergründe und regionale Einstellungen."
+
+msgid "Electric Blue"
+msgstr "Elektrisch Blau"
+
+msgid "Electric Violet"
+msgstr "Elektrisch Violett"
+
+msgid "Emerald Glow"
+msgstr "Leuchtend Smaragd"
+
+msgid "Flieder"
+msgstr "Flieder"
+
+msgid "Fuchsia"
+msgstr "Fuchsia"
+
+msgid "Für diese Einstellung sind keine weiteren Informationen vorhanden."
+msgstr "Für diese Einstellung sind keine weiteren Informationen vorhanden."
+
+msgid "Galaxy Purple"
+msgstr "Galaxie Violett"
+
+msgid "Gelb"
+msgstr "Gelb"
+
+msgid "Gelbgrün"
+msgstr "Gelbgrün"
+
+msgid "Gold"
+msgstr "Gold"
+
+msgid "Golden Amber"
+msgstr "Golden Bernstein"
+
+msgid "Goldgelb"
+msgstr "Goldgelb"
+
+msgid "Grasgrün"
+msgstr "Grasgrün"
+
+msgid "Grau"
+msgstr "Grau"
+
+msgid "Grün"
+msgstr "Grün"
+
+msgid "Hellblau"
+msgstr "Hellblau"
+
+msgid "Hellbraun"
+msgstr "Hellbraun"
+
+msgid "Hellcyan"
+msgstr "Hellcyan"
+
+msgid "Hellgrau"
+msgstr "Hellgrau"
+
+msgid "Hellgrün"
+msgstr "Hellgrün"
+
+msgid "Hellpink"
+msgstr "Hellpink"
+
+msgid "Hellrot"
+msgstr "Hellrot"
+
+msgid "Hellviolett"
+msgstr "Hellviolett"
+
+msgid "Hessen"
+msgstr "Hessen"
+
+msgid "Himbeerrot"
+msgstr "Himbeerrot"
+
+msgid "Himmelblau"
+msgstr "Himmelblau"
+
+msgid "Holographic Cyan"
+msgstr "Holografisch Cyan"
+
+msgid "Honig"
+msgstr "Honig"
+
+msgid "Hot Coral"
+msgstr "Heiß Koralle"
+
+msgid "Indigo"
+msgstr "Indigo"
+
+msgid "Informationen zu Mondaufgang, Monduntergang und Mondphase."
+msgstr "Zeigt Mondaufgang, Monduntergang und Mondphase."
+
+msgid "Informationen zu Sonnenaufgang und Sonnenuntergang."
+msgstr "Zeigt Zeiten für Sonnenaufgang und Sonnenuntergang."
+
+msgid "Jadegrün"
+msgstr "Jadegrün"
+
+msgid "Karamell"
+msgstr "Karamell"
+
+msgid "Kein Bundesland"
+msgstr "Kein Bundesland"
+
+msgid "Kirschrot"
+msgstr "Kirschrot"
+
+msgid "Kobaltblau"
+msgstr "Kobaltblau"
+
+msgid "Korallenrot"
+msgstr "Korallenrot"
+
+msgid "Lagune"
+msgstr "Lagune"
+
+msgid "Laser Blue"
+msgstr "Laser Blau"
+
+msgid "Lavendel"
+msgstr "Lavendel"
+
+msgid "Legt die Einheit der Windgeschwindigkeit fest."
+msgstr "Legt die Einheit der Windgeschwindigkeit fest."
+
+msgid "Legt die Regenwahrscheinlichkeit für eine Warnung fest."
+msgstr "Legt die Regenwahrscheinlichkeit für eine Warnung fest."
+
+msgid "Legt die Standard-Vergrößerung des Regenradars fest."
+msgstr "Legt den Standardzoom des Regenradars fest."
+
+msgid "Legt fest, wie oft die Wetterdaten aktualisiert werden."
+msgstr "Legt das Aktualisierungsintervall fest."
+
+msgid "Lime Neon"
+msgstr "Neon Limette"
+
+msgid "Limette"
+msgstr "Limette"
+
+msgid "Lädt die Wetterhintergründe herunter."
+msgstr "Lädt zusätzliche Wetterhintergründe herunter."
+
+msgid "Lädt zusätzliche Wetterhintergründe herunter."
+msgstr "Lädt zusätzliche Wetterhintergründe herunter."
+
+msgid "Magenta"
+msgstr "Magenta"
+
+msgid "Mandarine"
+msgstr "Mandarine"
+
+msgid "Marineblau"
+msgstr "Marineblau"
+
+msgid "Mecklenburg-Vorpommern"
+msgstr "Mecklenburg-Vorpommern"
+
+msgid "Meeresgrün"
+msgstr "Meeresgrün"
+
+msgid "Mint"
+msgstr "Mint"
+
+msgid "Mintgrün"
+msgstr "Mintgrün"
+
+msgid "Mittelblau"
+msgstr "Mittelblau"
+
+msgid "Mittelgrün"
+msgstr "Mittelgrün"
+
+msgid "Mittelviolett"
+msgstr "Mittelviolett"
+
+msgid "Mystic Lavender"
+msgstr "Mystisch Lavendel"
+
+msgid "Nachtblau"
+msgstr "Nachtblau"
+
+msgid "Neon Cyan"
+msgstr "Neon Cyan"
+
+msgid "Neonblau"
+msgstr "Neonblau"
+
+msgid "Neoncyan"
+msgstr "Neoncyan"
+
+msgid "Neongrün"
+msgstr "Neongrün"
+
+msgid "Neonorange"
+msgstr "Neonorange"
+
+msgid "Neonpink"
+msgstr "Neonpink"
+
+msgid "Neonviolett"
+msgstr "Neonviolett"
+
+msgid "Niedersachsen"
+msgstr "Niedersachsen"
+
+msgid "No radar coordinates for this location.\nRemove and re-add it to enable radar."
+msgstr "Für diesen Ort fehlen Radarkoordinaten. Entferne den Ort und füge ihn über die Suche erneut hinzu."
+
+msgid "No radar coordinates for this location.\nRemove and re-add it via search to enable radar."
+msgstr "Für diesen Ort fehlen Radarkoordinaten. Entferne den Ort und füge ihn über die Suche erneut hinzu."
+
+msgid "Nordrhein-Westfalen"
+msgstr "Nordrhein-Westfalen"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Oliv"
+msgstr "Oliv"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Ozeanblau"
+msgstr "Ozeanblau"
+
+msgid "Pastellblau"
+msgstr "Pastellblau"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Petrol"
+msgstr "Petrol"
+
+msgid "Pfirsich"
+msgstr "Pfirsich"
+
+msgid "Pflaume"
+msgstr "Pflaume"
+
+msgid "Pink"
+msgstr "Pink"
+
+msgid "Pinkviolett"
+msgstr "Pinkviolett"
+
+msgid "Play"
+msgstr "Wiedergabe"
+
+msgid "Radar: %s"
+msgstr "Radar: %s"
+
+msgid "Rheinland-Pfalz"
+msgstr "Rheinland-Pfalz"
+
+msgid "Rosa"
+msgstr "Rosa"
+
+msgid "Rot"
+msgstr "Rot"
+
+msgid "Royal Purple"
+msgstr "Königs Violett"
+
+msgid "Royalblau"
+msgstr "Royalblau"
+
+msgid "Rubinrot"
+msgstr "Rubinrot"
+
+msgid "Sachsen"
+msgstr "Sachsen"
+
+msgid "Sachsen-Anhalt"
+msgstr "Sachsen-Anhalt"
+
+msgid "Safran"
+msgstr "Safran"
+
+msgid "Saphirblau"
+msgstr "Saphirblau"
+
+msgid "Schwarz"
+msgstr "Schwarz"
+
+msgid "Sehr dunkelgrün"
+msgstr "Sehr dunkelgrün"
+
+msgid "Sehr hellgrau"
+msgstr "Sehr hellgrau"
+
+msgid "SevenDay Farben einstellen:"
+msgstr "SevenDay-Farben einstellen:"
+
+msgid "Smaragdgrün"
+msgstr "Smaragdgrün"
+
+msgid "Solar Orange"
+msgstr "Solar Orange"
+
+msgid "Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang."
+msgstr "Steuert Hintergründe für Sonnenaufgang und Sonnenuntergang."
+
+msgid "Sucht nach einer neuen Plugin-Version."
+msgstr "Sucht nach einer neuen Version von Speedy TheWeather."
+
+msgid "Sucht nach einer neuen Version von Speedy TheWeather."
+msgstr "Sucht nach einer neuen Version von Speedy TheWeather."
+
+msgid "Sun / Moon Colors"
+msgstr "Sonne / Mond Farben"
+
+msgid "Sunset Pink"
+msgstr "Abendrot Pink"
+
+msgid "Tannengrün"
+msgstr "Tannengrün"
+
+msgid "Teal"
+msgstr "Petrol"
+
+msgid "Terrakotta"
+msgstr "Terrakotta"
+
+msgid "Thüringen"
+msgstr "Thüringen"
+
+msgid "Tiefblau"
+msgstr "Tiefblau"
+
+msgid "Toxic Mint"
+msgstr "Gift Mint"
+
+msgid "Two Locations Farben einstellen:"
+msgstr "Farben für zwei Standorte einstellen:"
+
+msgid "Türkisgrün"
+msgstr "Türkisgrün"
+
+msgid "Unknown location"
+msgstr "Unbekannter Ort"
+
+msgid "Violett"
+msgstr "Violett"
+
+msgid "Violettblau"
+msgstr "Violettblau"
+
+msgid "Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert."
+msgstr "Legt die Layout-Auflösung fest. Auto nutzt die Receiver-Auflösung. Die HDMI-Ausgabe bleibt gleich."
+
+msgid "Waldgrün"
+msgstr "Waldgrün"
+
+msgid "Weather data by RainViewer"
+msgstr "Wetterdaten von RainViewer"
+
+msgid "Weather information"
+msgstr "Wetterinformationen"
+
+msgid "Weinrot"
+msgstr "Weinrot"
+
+msgid "Weiß"
+msgstr "Weiß"
+
+msgid "Wähle eine Einstellung aus, um Informationen zu erhalten."
+msgstr "Wähle eine Einstellung aus, um Informationen zu erhalten."
+
+msgid "Wählt das Bundesland für regionale Feiertage."
+msgstr "Wählt das Bundesland für regionale Feiertage."
+
+msgid "Zitronengelb"
+msgstr "Zitronengelb"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "speedy_TheWeather was updated successfully.\n\nDo you want to restart the GUI now?"
+msgstr "speedy_TheWeather wurde aktualisiert. Soll die GUI jetzt neu gestartet werden?"
+
+msgid "Öffnet die Einstellungen für Mondzeiten."
+msgstr "Zeigt Mondaufgang, Monduntergang und Mondphase."
+
+msgid "Öffnet die Einstellungen für Sonnenzeiten."
+msgstr "Zeigt Zeiten für Sonnenaufgang und Sonnenuntergang."
+
+msgid "Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau."
+msgstr "Öffnet die Farben für die Sieben-Tage-Vorschau."
+
+msgid "Öffnet die Farbeinstellungen für zwei Standorte."
+msgstr "Öffnet die Farben für den Vergleich zweier Orte."
+
+msgid "Live"
+msgstr "Live"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Photo"
+msgstr "Foto"

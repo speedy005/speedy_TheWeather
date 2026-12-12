@@ -1489,3 +1489,531 @@ msgstr "Pois käytöstä"
 
 msgid "Frame"
 msgstr "Kuva"
+
+msgid "7-Tage-Wetter"
+msgstr "7 päivän ennuste"
+
+msgid "Acid Green"
+msgstr "Hapan Vihreä"
+
+msgid "Aktiviert automatisch passende Wetterhintergründe."
+msgstr "Valitsee sopivat säätaustat automaattisesti."
+
+msgid "Aktiviert oder deaktiviert Wetterwarnungen."
+msgstr "Ottaa säävaroitukset käyttöön tai pois käytöstä."
+
+msgid "Amethyst"
+msgstr "Ametisti"
+
+msgid "Apfelgrün"
+msgstr "Omena Vihreä"
+
+msgid "Aprikose"
+msgstr "Aprikoosi"
+
+msgid "Aquamarin"
+msgstr "Akvamariini"
+
+msgid "Arctic Blue"
+msgstr "Arktinen Sininen"
+
+msgid "Azure"
+msgstr "Taivaansininen"
+
+msgid "Bayern"
+msgstr "Baijeri"
+
+msgid "Beerenton"
+msgstr "Marja"
+
+msgid "Beige"
+msgstr "Beige"
+
+msgid "Bernstein"
+msgstr "Meripihka"
+
+msgid "Bestimmt das Format der Datumsanzeige."
+msgstr "Asettaa päivämäärän muodon."
+
+msgid "Bestimmt die Leistungseinstellungen des Plugins."
+msgstr "Säätää lisäosan suorituskykyä."
+
+msgid "Blau"
+msgstr "Sininen"
+
+msgid "Bordeaux"
+msgstr "Viininpunainen"
+
+msgid "Braun"
+msgstr "Ruskea"
+
+msgid "Bronze"
+msgstr "Pronssi"
+
+msgid "Bubblegum"
+msgstr "Purukumi Pinkki"
+
+msgid "Candy Pink"
+msgstr "Karkki Pinkki"
+
+msgid "Candy Purple"
+msgstr "Karkki Violetti"
+
+msgid "Cosmic Violet"
+msgstr "Kosminen Violetti"
+
+msgid "Could not open the SevenDay color settings."
+msgstr "Seitsemän päivän värejä ei voitu avata."
+
+msgid "Could not open the Two Locations color settings."
+msgstr "Kahden paikan värejä ei voitu avata."
+
+msgid "Creme"
+msgstr "Kerma"
+
+msgid "Cyan"
+msgstr "Syaani"
+
+msgid "Cyber Pink"
+msgstr "Kyber Pinkki"
+
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.YYYY"
+
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"
+
+msgid "Deep Electric Blue"
+msgstr "Syvä Sähköinen Sininen"
+
+msgid "Deep Purple"
+msgstr "Syvä Violetti"
+
+msgid "Dunkelblau"
+msgstr "Tumma Sininen"
+
+msgid "Dunkelgrau"
+msgstr "Tumma Harmaa"
+
+msgid "Dunkelgrün"
+msgstr "Tumma Vihreä"
+
+msgid "Dunkelorange"
+msgstr "Tumma Oranssi"
+
+msgid "Dunkelrot"
+msgstr "Tumma Punainen"
+
+msgid "Dunkelviolett"
+msgstr "Tumma Violetti"
+
+msgid "Einstellungen für Feiertags-Hintergründe und das Bundesland."
+msgstr "Säätää juhlapäivätaustoja ja aluetta."
+
+msgid "Electric Blue"
+msgstr "Sähköinen Sininen"
+
+msgid "Electric Violet"
+msgstr "Sähköinen Violetti"
+
+msgid "Emerald Glow"
+msgstr "Hehkuva Smaragdi"
+
+msgid "Flieder"
+msgstr "Syreeni"
+
+msgid "Fuchsia"
+msgstr "Fuksia"
+
+msgid "Für diese Einstellung sind keine weiteren Informationen vorhanden."
+msgstr "Tästä asetuksesta ei ole lisätietoja."
+
+msgid "Galaxy Purple"
+msgstr "Galaktinen Violetti"
+
+msgid "Gelb"
+msgstr "Keltainen"
+
+msgid "Gelbgrün"
+msgstr "Vihreä / Keltainen"
+
+msgid "Gold"
+msgstr "Kulta"
+
+msgid "Golden Amber"
+msgstr "Kultainen Meripihka"
+
+msgid "Goldgelb"
+msgstr "Keltainen / Kulta"
+
+msgid "Grasgrün"
+msgstr "Ruoho Vihreä"
+
+msgid "Grau"
+msgstr "Harmaa"
+
+msgid "Grün"
+msgstr "Vihreä"
+
+msgid "Hellblau"
+msgstr "Vaalea Sininen"
+
+msgid "Hellbraun"
+msgstr "Vaalea Ruskea"
+
+msgid "Hellcyan"
+msgstr "Vaalea Syaani"
+
+msgid "Hellgrau"
+msgstr "Vaalea Harmaa"
+
+msgid "Hellgrün"
+msgstr "Vaalea Vihreä"
+
+msgid "Hellpink"
+msgstr "Vaalea Pinkki"
+
+msgid "Hellrot"
+msgstr "Vaalea Punainen"
+
+msgid "Hellviolett"
+msgstr "Vaalea Violetti"
+
+msgid "Hessen"
+msgstr "Hessen"
+
+msgid "Himbeerrot"
+msgstr "Vadelma"
+
+msgid "Himmelblau"
+msgstr "Taivas Sininen"
+
+msgid "Holographic Cyan"
+msgstr "Holografinen Syaani"
+
+msgid "Honig"
+msgstr "Hunaja"
+
+msgid "Hot Coral"
+msgstr "Kuuma Koralli"
+
+msgid "Indigo"
+msgstr "Indigo"
+
+msgid "Informationen zu Mondaufgang, Monduntergang und Mondphase."
+msgstr "Näyttää kuunnousun, kuunlaskun ja kuun vaiheen."
+
+msgid "Informationen zu Sonnenaufgang und Sonnenuntergang."
+msgstr "Näyttää auringonnousun ja -laskun."
+
+msgid "Jadegrün"
+msgstr "Jade"
+
+msgid "Karamell"
+msgstr "Karamelli"
+
+msgid "Kein Bundesland"
+msgstr "Ei osavaltiota"
+
+msgid "Kirschrot"
+msgstr "Kirsikka"
+
+msgid "Kobaltblau"
+msgstr "Koboltti"
+
+msgid "Korallenrot"
+msgstr "Punainen / Koralli"
+
+msgid "Lagune"
+msgstr "Laguuni Sinivihreä"
+
+msgid "Laser Blue"
+msgstr "Laser Sininen"
+
+msgid "Lavendel"
+msgstr "Laventeli"
+
+msgid "Legt die Einheit der Windgeschwindigkeit fest."
+msgstr "Asettaa tuulen nopeuden yksikön."
+
+msgid "Legt die Regenwahrscheinlichkeit für eine Warnung fest."
+msgstr "Asettaa varoituksen sateen todennäköisyysrajan."
+
+msgid "Legt die Standard-Vergrößerung des Regenradars fest."
+msgstr "Asettaa sadetutkan oletuszoomauksen."
+
+msgid "Legt fest, wie oft die Wetterdaten aktualisiert werden."
+msgstr "Asettaa säätietojen päivitysvälin."
+
+msgid "Lime Neon"
+msgstr "Neon Limetti"
+
+msgid "Limette"
+msgstr "Limetti"
+
+msgid "Lädt die Wetterhintergründe herunter."
+msgstr "Lataa lisää säätaustoja."
+
+msgid "Lädt zusätzliche Wetterhintergründe herunter."
+msgstr "Lataa lisää säätaustoja."
+
+msgid "Magenta"
+msgstr "Magenta"
+
+msgid "Mandarine"
+msgstr "Mandariini"
+
+msgid "Marineblau"
+msgstr "Laivasto Sininen"
+
+msgid "Mecklenburg-Vorpommern"
+msgstr "Mecklenburg-Etu-Pommeri"
+
+msgid "Meeresgrün"
+msgstr "Meri Vihreä"
+
+msgid "Mint"
+msgstr "Minttu"
+
+msgid "Mintgrün"
+msgstr "Minttu"
+
+msgid "Mittelblau"
+msgstr "Keskisävyinen Sininen"
+
+msgid "Mittelgrün"
+msgstr "Keskisävyinen Vihreä"
+
+msgid "Mittelviolett"
+msgstr "Keskisävyinen Violetti"
+
+msgid "Mystic Lavender"
+msgstr "Mystinen Laventeli"
+
+msgid "Nachtblau"
+msgstr "Yö Sininen"
+
+msgid "Neon Cyan"
+msgstr "Neon Syaani"
+
+msgid "Neonblau"
+msgstr "Neon Sininen"
+
+msgid "Neoncyan"
+msgstr "Neon Syaani"
+
+msgid "Neongrün"
+msgstr "Neon Vihreä"
+
+msgid "Neonorange"
+msgstr "Neon Oranssi"
+
+msgid "Neonpink"
+msgstr "Neon Pinkki"
+
+msgid "Neonviolett"
+msgstr "Neon Violetti"
+
+msgid "Niedersachsen"
+msgstr "Ala-Saksi"
+
+msgid "No radar coordinates for this location.\nRemove and re-add it to enable radar."
+msgstr "Tutkakoordinaatit puuttuvat. Poista paikka ja lisää se uudelleen haulla."
+
+msgid "No radar coordinates for this location.\nRemove and re-add it via search to enable radar."
+msgstr "Tutkakoordinaatit puuttuvat. Poista paikka ja lisää se uudelleen haulla."
+
+msgid "Nordrhein-Westfalen"
+msgstr "Nordrhein-Westfalen"
+
+msgid "Normal"
+msgstr "Normaali"
+
+msgid "Oliv"
+msgstr "Oliivi"
+
+msgid "Orange"
+msgstr "Oranssi"
+
+msgid "Ozeanblau"
+msgstr "Meri Sininen"
+
+msgid "Pastellblau"
+msgstr "Pastelli Sininen"
+
+msgid "Pause"
+msgstr "Tauko"
+
+msgid "Petrol"
+msgstr "Sinivihreä"
+
+msgid "Pfirsich"
+msgstr "Persikka"
+
+msgid "Pflaume"
+msgstr "Luumu"
+
+msgid "Pink"
+msgstr "Pinkki"
+
+msgid "Pinkviolett"
+msgstr "Violetti / Pinkki"
+
+msgid "Play"
+msgstr "Toista"
+
+msgid "Radar: %s"
+msgstr "Tutka: %s"
+
+msgid "Rheinland-Pfalz"
+msgstr "Rheinland-Pfalz"
+
+msgid "Rosa"
+msgstr "Roosa"
+
+msgid "Rot"
+msgstr "Punainen"
+
+msgid "Royal Purple"
+msgstr "Kuninkaallinen Violetti"
+
+msgid "Royalblau"
+msgstr "Kuninkaallinen Sininen"
+
+msgid "Rubinrot"
+msgstr "Rubiini"
+
+msgid "Sachsen"
+msgstr "Saksi"
+
+msgid "Sachsen-Anhalt"
+msgstr "Saksi-Anhalt"
+
+msgid "Safran"
+msgstr "Sahrami"
+
+msgid "Saphirblau"
+msgstr "Safiiri"
+
+msgid "Schwarz"
+msgstr "Musta"
+
+msgid "Sehr dunkelgrün"
+msgstr "Erittäin tumma Vihreä"
+
+msgid "Sehr hellgrau"
+msgstr "Erittäin vaalea Harmaa"
+
+msgid "SevenDay Farben einstellen:"
+msgstr "Aseta seitsemän päivän värit:"
+
+msgid "Smaragdgrün"
+msgstr "Smaragdi"
+
+msgid "Solar Orange"
+msgstr "Aurinko Oranssi"
+
+msgid "Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang."
+msgstr "Säätää auringonnousun ja -laskun taustoja."
+
+msgid "Sucht nach einer neuen Plugin-Version."
+msgstr "Etsii uudempaa Speedy TheWeather -versiota."
+
+msgid "Sucht nach einer neuen Version von Speedy TheWeather."
+msgstr "Etsii uudempaa Speedy TheWeather -versiota."
+
+msgid "Sun / Moon Colors"
+msgstr "Auringon ja kuun värit"
+
+msgid "Sunset Pink"
+msgstr "Auringonlasku Pinkki"
+
+msgid "Tannengrün"
+msgstr "Mänty Vihreä"
+
+msgid "Teal"
+msgstr "Sinivihreä"
+
+msgid "Terrakotta"
+msgstr "Terrakotta"
+
+msgid "Thüringen"
+msgstr "Thüringen"
+
+msgid "Tiefblau"
+msgstr "Syvä Sininen"
+
+msgid "Toxic Mint"
+msgstr "Myrkyllinen Minttu"
+
+msgid "Two Locations Farben einstellen:"
+msgstr "Aseta kahden paikan värit:"
+
+msgid "Türkisgrün"
+msgstr "Vihreä / Turkoosi"
+
+msgid "Unknown location"
+msgstr "Tuntematon paikka"
+
+msgid "Violett"
+msgstr "Violetti"
+
+msgid "Violettblau"
+msgstr "Sininen / Violetti"
+
+msgid "Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert."
+msgstr "Asettaa näkymän koon. Auto käyttää vastaanottimen tarkkuutta muuttamatta HDMI-lähtöä."
+
+msgid "Waldgrün"
+msgstr "Metsä Vihreä"
+
+msgid "Weather data by RainViewer"
+msgstr "Säätiedot: RainViewer"
+
+msgid "Weather information"
+msgstr "Säätiedot"
+
+msgid "Weinrot"
+msgstr "Viininpunainen"
+
+msgid "Weiß"
+msgstr "Valkoinen"
+
+msgid "Wähle eine Einstellung aus, um Informationen zu erhalten."
+msgstr "Katso lisätiedot valitsemalla asetus."
+
+msgid "Wählt das Bundesland für regionale Feiertage."
+msgstr "Valitsee osavaltion alueellisia juhlapäiviä varten."
+
+msgid "Zitronengelb"
+msgstr "Sitruuna"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "speedy_TheWeather was updated successfully.\n\nDo you want to restart the GUI now?"
+msgstr "speedy_TheWeather päivitettiin. Käynnistetäänkö käyttöliittymä uudelleen nyt?"
+
+msgid "Öffnet die Einstellungen für Mondzeiten."
+msgstr "Näyttää kuunnousun, kuunlaskun ja kuun vaiheen."
+
+msgid "Öffnet die Einstellungen für Sonnenzeiten."
+msgstr "Näyttää auringonnousun ja -laskun."
+
+msgid "Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau."
+msgstr "Avaa seitsemän päivän ennusteen värit."
+
+msgid "Öffnet die Farbeinstellungen für zwei Standorte."
+msgstr "Avaa kahden paikan vertailun värit."
+
+msgid "Live"
+msgstr "Suora lähetys"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Photo"
+msgstr "Kuva"

@@ -10,7 +10,7 @@ from os.path import exists, join, dirname
 from enigma import getDesktop, gRGB, quitMainloop
 from skin import parseColor
 
-from os import makedirs, environ, rmdir, walk, remove
+from os import makedirs, rmdir, walk, remove
 
 import gettext
 import codecs
@@ -24,7 +24,7 @@ import os
 # VERSION / AUTHOR
 # ============================================================================
 
-__version__ = "2.4.0"
+__version__ = "2.4.1"
 VERSION = __version__
 
 _AUTHOR_ = "by speedy005 - 2026"
@@ -435,60 +435,24 @@ if not exists(TEMP_DIR):
 # ============================================================================
 
 PluginLanguageDomain = "speedy_TheWeather"
-
-PluginLanguagePath = (
-    "Extensions/speedy_TheWeather/locale"
-)
+PluginLanguagePath = resolveFilename(SCOPE_PLUGINS, "Extensions/speedy_TheWeather/locale")
+_catalogs = {}
 
 
-def localeInit():
-
-    lang = language.getLanguage()[:2]
-
-    environ["LANGUAGE"] = lang
-
-    if PluginLanguageDomain and PluginLanguagePath:
-
-        gettext.bindtextdomain(
-            PluginLanguageDomain,
-            resolveFilename(
-                SCOPE_PLUGINS,
-                PluginLanguagePath
-            ),
-        )
+def language_code():
+    code = (language.getLanguage() or "en").replace("-", "_").split("_", 1)[0].lower()
+    return "ua" if code == "uk" else code
 
 
-def _(txt):
-
-    if not txt:
-
+def _(text):
+    if not text:
         return ""
-
-    translated = gettext.dgettext(
-        PluginLanguageDomain,
-        txt
-    )
-
-    if translated and translated != txt:
-
-        return translated
-
-    print(
-        "[%s] fallback to default translation for %s"
-        % (
-            PluginLanguageDomain,
-            txt
+    code = language_code()
+    if code not in _catalogs:
+        _catalogs[code] = gettext.translation(
+            PluginLanguageDomain, PluginLanguagePath, languages=[code, "en"], fallback=True
         )
-    )
-
-    return gettext.gettext(txt)
-
-
-localeInit()
-
-language.addCallback(
-    localeInit
-)
+    return _catalogs[code].gettext(text)
 
 
 # ============================================================================

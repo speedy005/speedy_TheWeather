@@ -1489,3 +1489,531 @@ msgstr "Uit"
 
 msgid "Frame"
 msgstr "Beeld"
+
+msgid "7-Tage-Wetter"
+msgstr "7-daagse voorspelling"
+
+msgid "Acid Green"
+msgstr "Zuur Groen"
+
+msgid "Aktiviert automatisch passende Wetterhintergründe."
+msgstr "Kiest automatisch passende weerachtergronden."
+
+msgid "Aktiviert oder deaktiviert Wetterwarnungen."
+msgstr "Schakelt weerwaarschuwingen in of uit."
+
+msgid "Amethyst"
+msgstr "Amethist"
+
+msgid "Apfelgrün"
+msgstr "Appel Groen"
+
+msgid "Aprikose"
+msgstr "Abrikoos"
+
+msgid "Aquamarin"
+msgstr "Aquamarijn"
+
+msgid "Arctic Blue"
+msgstr "Arctisch Blauw"
+
+msgid "Azure"
+msgstr "Azuur"
+
+msgid "Bayern"
+msgstr "Beieren"
+
+msgid "Beerenton"
+msgstr "Bes"
+
+msgid "Beige"
+msgstr "Beige"
+
+msgid "Bernstein"
+msgstr "Amber"
+
+msgid "Bestimmt das Format der Datumsanzeige."
+msgstr "Stelt de datumnotatie in."
+
+msgid "Bestimmt die Leistungseinstellungen des Plugins."
+msgstr "Stelt de prestaties van de plug-in in."
+
+msgid "Blau"
+msgstr "Blauw"
+
+msgid "Bordeaux"
+msgstr "Bordeaux"
+
+msgid "Braun"
+msgstr "Bruin"
+
+msgid "Bronze"
+msgstr "Brons"
+
+msgid "Bubblegum"
+msgstr "Kauwgom Felroze"
+
+msgid "Candy Pink"
+msgstr "Snoep Felroze"
+
+msgid "Candy Purple"
+msgstr "Snoep Violet"
+
+msgid "Cosmic Violet"
+msgstr "Kosmisch Violet"
+
+msgid "Could not open the SevenDay color settings."
+msgstr "Kan de kleuren voor zeven dagen niet openen."
+
+msgid "Could not open the Two Locations color settings."
+msgstr "Kan de kleuren voor twee locaties niet openen."
+
+msgid "Creme"
+msgstr "Crème"
+
+msgid "Cyan"
+msgstr "Cyaan"
+
+msgid "Cyber Pink"
+msgstr "Cyber Felroze"
+
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.YYYY"
+
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"
+
+msgid "Deep Electric Blue"
+msgstr "Diep Elektrisch Blauw"
+
+msgid "Deep Purple"
+msgstr "Diep Violet"
+
+msgid "Dunkelblau"
+msgstr "Donker Blauw"
+
+msgid "Dunkelgrau"
+msgstr "Donker Grijs"
+
+msgid "Dunkelgrün"
+msgstr "Donker Groen"
+
+msgid "Dunkelorange"
+msgstr "Donker Oranje"
+
+msgid "Dunkelrot"
+msgstr "Donker Rood"
+
+msgid "Dunkelviolett"
+msgstr "Donker Violet"
+
+msgid "Einstellungen für Feiertags-Hintergründe und das Bundesland."
+msgstr "Regelt feestdagachtergronden en regio."
+
+msgid "Electric Blue"
+msgstr "Elektrisch Blauw"
+
+msgid "Electric Violet"
+msgstr "Elektrisch Violet"
+
+msgid "Emerald Glow"
+msgstr "Gloeiend Smaragd"
+
+msgid "Flieder"
+msgstr "Sering"
+
+msgid "Fuchsia"
+msgstr "Fuchsia"
+
+msgid "Für diese Einstellung sind keine weiteren Informationen vorhanden."
+msgstr "Geen extra informatie voor deze instelling."
+
+msgid "Galaxy Purple"
+msgstr "Melkweg Violet"
+
+msgid "Gelb"
+msgstr "Geel"
+
+msgid "Gelbgrün"
+msgstr "Groen / Geel"
+
+msgid "Gold"
+msgstr "Goud"
+
+msgid "Golden Amber"
+msgstr "Goud Amber"
+
+msgid "Goldgelb"
+msgstr "Geel / Goud"
+
+msgid "Grasgrün"
+msgstr "Gras Groen"
+
+msgid "Grau"
+msgstr "Grijs"
+
+msgid "Grün"
+msgstr "Groen"
+
+msgid "Hellblau"
+msgstr "Licht Blauw"
+
+msgid "Hellbraun"
+msgstr "Licht Bruin"
+
+msgid "Hellcyan"
+msgstr "Licht Cyaan"
+
+msgid "Hellgrau"
+msgstr "Licht Grijs"
+
+msgid "Hellgrün"
+msgstr "Licht Groen"
+
+msgid "Hellpink"
+msgstr "Licht Felroze"
+
+msgid "Hellrot"
+msgstr "Licht Rood"
+
+msgid "Hellviolett"
+msgstr "Licht Violet"
+
+msgid "Hessen"
+msgstr "Hessen"
+
+msgid "Himbeerrot"
+msgstr "Framboos"
+
+msgid "Himmelblau"
+msgstr "Hemel Blauw"
+
+msgid "Holographic Cyan"
+msgstr "Holografisch Cyaan"
+
+msgid "Honig"
+msgstr "Honing"
+
+msgid "Hot Coral"
+msgstr "Heet Koraal"
+
+msgid "Indigo"
+msgstr "Indigo"
+
+msgid "Informationen zu Mondaufgang, Monduntergang und Mondphase."
+msgstr "Toont maanopkomst, maanondergang en maanfase."
+
+msgid "Informationen zu Sonnenaufgang und Sonnenuntergang."
+msgstr "Toont zonsopkomst en zonsondergang."
+
+msgid "Jadegrün"
+msgstr "Jade"
+
+msgid "Karamell"
+msgstr "Karamel"
+
+msgid "Kein Bundesland"
+msgstr "Geen deelstaat"
+
+msgid "Kirschrot"
+msgstr "Kers"
+
+msgid "Kobaltblau"
+msgstr "Kobalt"
+
+msgid "Korallenrot"
+msgstr "Rood / Koraal"
+
+msgid "Lagune"
+msgstr "Lagune Petrol"
+
+msgid "Laser Blue"
+msgstr "Laser Blauw"
+
+msgid "Lavendel"
+msgstr "Lavendel"
+
+msgid "Legt die Einheit der Windgeschwindigkeit fest."
+msgstr "Stelt de eenheid voor windsnelheid in."
+
+msgid "Legt die Regenwahrscheinlichkeit für eine Warnung fest."
+msgstr "Stelt de regenkans voor een waarschuwing in."
+
+msgid "Legt die Standard-Vergrößerung des Regenradars fest."
+msgstr "Stelt de standaardzoom van de regenradar in."
+
+msgid "Legt fest, wie oft die Wetterdaten aktualisiert werden."
+msgstr "Stelt in hoe vaak weergegevens worden vernieuwd."
+
+msgid "Lime Neon"
+msgstr "Neon Limoen"
+
+msgid "Limette"
+msgstr "Limoen"
+
+msgid "Lädt die Wetterhintergründe herunter."
+msgstr "Downloadt extra weerachtergronden."
+
+msgid "Lädt zusätzliche Wetterhintergründe herunter."
+msgstr "Downloadt extra weerachtergronden."
+
+msgid "Magenta"
+msgstr "Magenta"
+
+msgid "Mandarine"
+msgstr "Mandarijn"
+
+msgid "Marineblau"
+msgstr "Marine Blauw"
+
+msgid "Mecklenburg-Vorpommern"
+msgstr "Mecklenburg-Voor-Pommeren"
+
+msgid "Meeresgrün"
+msgstr "Zee Groen"
+
+msgid "Mint"
+msgstr "Mint"
+
+msgid "Mintgrün"
+msgstr "Mint"
+
+msgid "Mittelblau"
+msgstr "Midden Blauw"
+
+msgid "Mittelgrün"
+msgstr "Midden Groen"
+
+msgid "Mittelviolett"
+msgstr "Midden Violet"
+
+msgid "Mystic Lavender"
+msgstr "Mystiek Lavendel"
+
+msgid "Nachtblau"
+msgstr "Nacht Blauw"
+
+msgid "Neon Cyan"
+msgstr "Neon Cyaan"
+
+msgid "Neonblau"
+msgstr "Neon Blauw"
+
+msgid "Neoncyan"
+msgstr "Neon Cyaan"
+
+msgid "Neongrün"
+msgstr "Neon Groen"
+
+msgid "Neonorange"
+msgstr "Neon Oranje"
+
+msgid "Neonpink"
+msgstr "Neon Felroze"
+
+msgid "Neonviolett"
+msgstr "Neon Violet"
+
+msgid "Niedersachsen"
+msgstr "Nedersaksen"
+
+msgid "No radar coordinates for this location.\nRemove and re-add it to enable radar."
+msgstr "Radarcoördinaten ontbreken. Verwijder deze locatie en voeg haar opnieuw toe via zoeken."
+
+msgid "No radar coordinates for this location.\nRemove and re-add it via search to enable radar."
+msgstr "Radarcoördinaten ontbreken. Verwijder deze locatie en voeg haar opnieuw toe via zoeken."
+
+msgid "Nordrhein-Westfalen"
+msgstr "Noordrijn-Westfalen"
+
+msgid "Normal"
+msgstr "Normaal"
+
+msgid "Oliv"
+msgstr "Olijf"
+
+msgid "Orange"
+msgstr "Oranje"
+
+msgid "Ozeanblau"
+msgstr "Zee Blauw"
+
+msgid "Pastellblau"
+msgstr "Pastel Blauw"
+
+msgid "Pause"
+msgstr "Pauze"
+
+msgid "Petrol"
+msgstr "Petrol"
+
+msgid "Pfirsich"
+msgstr "Perzik"
+
+msgid "Pflaume"
+msgstr "Pruim"
+
+msgid "Pink"
+msgstr "Felroze"
+
+msgid "Pinkviolett"
+msgstr "Violet / Felroze"
+
+msgid "Play"
+msgstr "Afspelen"
+
+msgid "Radar: %s"
+msgstr "Radar: %s"
+
+msgid "Rheinland-Pfalz"
+msgstr "Rijnland-Palts"
+
+msgid "Rosa"
+msgstr "Roze"
+
+msgid "Rot"
+msgstr "Rood"
+
+msgid "Royal Purple"
+msgstr "Konings Violet"
+
+msgid "Royalblau"
+msgstr "Konings Blauw"
+
+msgid "Rubinrot"
+msgstr "Robijn"
+
+msgid "Sachsen"
+msgstr "Saksen"
+
+msgid "Sachsen-Anhalt"
+msgstr "Saksen-Anhalt"
+
+msgid "Safran"
+msgstr "Saffraan"
+
+msgid "Saphirblau"
+msgstr "Saffier"
+
+msgid "Schwarz"
+msgstr "Zwart"
+
+msgid "Sehr dunkelgrün"
+msgstr "Zeer donker Groen"
+
+msgid "Sehr hellgrau"
+msgstr "Zeer licht Grijs"
+
+msgid "SevenDay Farben einstellen:"
+msgstr "Kleuren voor zeven dagen instellen:"
+
+msgid "Smaragdgrün"
+msgstr "Smaragd"
+
+msgid "Solar Orange"
+msgstr "Zon Oranje"
+
+msgid "Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang."
+msgstr "Regelt achtergronden voor zonsopkomst en zonsondergang."
+
+msgid "Sucht nach einer neuen Plugin-Version."
+msgstr "Zoekt naar een nieuwe versie van Speedy TheWeather."
+
+msgid "Sucht nach einer neuen Version von Speedy TheWeather."
+msgstr "Zoekt naar een nieuwe versie van Speedy TheWeather."
+
+msgid "Sun / Moon Colors"
+msgstr "Kleuren voor zon en maan"
+
+msgid "Sunset Pink"
+msgstr "Zonsondergang Felroze"
+
+msgid "Tannengrün"
+msgstr "Dennen Groen"
+
+msgid "Teal"
+msgstr "Petrol"
+
+msgid "Terrakotta"
+msgstr "Terracotta"
+
+msgid "Thüringen"
+msgstr "Thüringen"
+
+msgid "Tiefblau"
+msgstr "Diep Blauw"
+
+msgid "Toxic Mint"
+msgstr "Giftig Mint"
+
+msgid "Two Locations Farben einstellen:"
+msgstr "Kleuren voor twee locaties instellen:"
+
+msgid "Türkisgrün"
+msgstr "Groen / Turkoois"
+
+msgid "Unknown location"
+msgstr "Onbekende locatie"
+
+msgid "Violett"
+msgstr "Violet"
+
+msgid "Violettblau"
+msgstr "Blauw / Violet"
+
+msgid "Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert."
+msgstr "Stelt de weergavegrootte in. Auto gebruikt de ontvangerresolutie en laat de HDMI-uitvoer intact."
+
+msgid "Waldgrün"
+msgstr "Bos Groen"
+
+msgid "Weather data by RainViewer"
+msgstr "Weergegevens van RainViewer"
+
+msgid "Weather information"
+msgstr "Weerinformatie"
+
+msgid "Weinrot"
+msgstr "Bordeaux"
+
+msgid "Weiß"
+msgstr "Wit"
+
+msgid "Wähle eine Einstellung aus, um Informationen zu erhalten."
+msgstr "Kies een instelling voor meer informatie."
+
+msgid "Wählt das Bundesland für regionale Feiertage."
+msgstr "Kiest de deelstaat voor regionale feestdagen."
+
+msgid "Zitronengelb"
+msgstr "Citroen"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "speedy_TheWeather was updated successfully.\n\nDo you want to restart the GUI now?"
+msgstr "speedy_TheWeather is bijgewerkt. De interface nu herstarten?"
+
+msgid "Öffnet die Einstellungen für Mondzeiten."
+msgstr "Toont maanopkomst, maanondergang en maanfase."
+
+msgid "Öffnet die Einstellungen für Sonnenzeiten."
+msgstr "Toont zonsopkomst en zonsondergang."
+
+msgid "Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau."
+msgstr "Opent kleuren voor de zevendaagse voorspelling."
+
+msgid "Öffnet die Farbeinstellungen für zwei Standorte."
+msgstr "Opent kleuren voor de weergave van twee locaties."
+
+msgid "Live"
+msgstr "Live"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Photo"
+msgstr "Foto"

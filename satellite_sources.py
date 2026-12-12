@@ -53,7 +53,7 @@ class PublicRedirect(HTTPRedirectHandler):
 
 def fetch(url, limit, cancelled, response=None):
     deadline = time.monotonic() + 18
-    request = Request(url, headers={"User-Agent": "speedy_TheWeather/2.4.0"})
+    request = Request(url, headers={"User-Agent": "speedy_TheWeather/2.4.1"})
     with build_opener(PublicRedirect()).open(request, timeout=7) as reply:
         if response is not None:
             response.update(status=reply.status, url=reply.geturl(), headers=dict(reply.headers.items()))

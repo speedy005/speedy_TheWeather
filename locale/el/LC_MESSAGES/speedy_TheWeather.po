@@ -1460,3 +1460,531 @@ msgstr "Ανενεργό"
 
 msgid "Frame"
 msgstr "Καρέ"
+
+msgid "7-Tage-Wetter"
+msgstr "Πρόγνωση 7 ημερών"
+
+msgid "Acid Green"
+msgstr "Πράσινο όξινο"
+
+msgid "Aktiviert automatisch passende Wetterhintergründe."
+msgstr "Επιλέγει αυτόματα κατάλληλο φόντο καιρού."
+
+msgid "Aktiviert oder deaktiviert Wetterwarnungen."
+msgstr "Ενεργοποιεί ή απενεργοποιεί τις ειδοποιήσεις καιρού."
+
+msgid "Amethyst"
+msgstr "Αμέθυστος"
+
+msgid "Apfelgrün"
+msgstr "Πράσινο μήλου"
+
+msgid "Aprikose"
+msgstr "Βερίκοκο"
+
+msgid "Aquamarin"
+msgstr "Ακουαμαρίνα"
+
+msgid "Arctic Blue"
+msgstr "Μπλε αρκτικό"
+
+msgid "Azure"
+msgstr "Γαλανό"
+
+msgid "Bayern"
+msgstr "Βαυαρία"
+
+msgid "Beerenton"
+msgstr "Μούρο"
+
+msgid "Beige"
+msgstr "Μπεζ"
+
+msgid "Bernstein"
+msgstr "Κεχριμπάρι"
+
+msgid "Bestimmt das Format der Datumsanzeige."
+msgstr "Ρυθμίζει τη μορφή ημερομηνίας."
+
+msgid "Bestimmt die Leistungseinstellungen des Plugins."
+msgstr "Ρυθμίζει την απόδοση του πρόσθετου."
+
+msgid "Blau"
+msgstr "Μπλε"
+
+msgid "Bordeaux"
+msgstr "Μπορντό"
+
+msgid "Braun"
+msgstr "Καφέ"
+
+msgid "Bronze"
+msgstr "Μπρονζέ"
+
+msgid "Bubblegum"
+msgstr "Έντονο ροζ τσίχλας"
+
+msgid "Candy Pink"
+msgstr "Έντονο ροζ καραμέλας"
+
+msgid "Candy Purple"
+msgstr "Μοβ καραμέλας"
+
+msgid "Cosmic Violet"
+msgstr "Μοβ κοσμικό"
+
+msgid "Could not open the SevenDay color settings."
+msgstr "Δεν άνοιξαν τα χρώματα της επταήμερης πρόγνωσης."
+
+msgid "Could not open the Two Locations color settings."
+msgstr "Δεν άνοιξαν τα χρώματα των δύο τοποθεσιών."
+
+msgid "Creme"
+msgstr "Κρεμ"
+
+msgid "Cyan"
+msgstr "Κυανό"
+
+msgid "Cyber Pink"
+msgstr "Έντονο ροζ κυβερνοχώρου"
+
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.YYYY"
+
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"
+
+msgid "Deep Electric Blue"
+msgstr "Μπλε ηλεκτρικό βαθύ"
+
+msgid "Deep Purple"
+msgstr "Μοβ βαθύ"
+
+msgid "Dunkelblau"
+msgstr "Μπλε σκούρο"
+
+msgid "Dunkelgrau"
+msgstr "Γκρι σκούρο"
+
+msgid "Dunkelgrün"
+msgstr "Πράσινο σκούρο"
+
+msgid "Dunkelorange"
+msgstr "Πορτοκαλί σκούρο"
+
+msgid "Dunkelrot"
+msgstr "Κόκκινο σκούρο"
+
+msgid "Dunkelviolett"
+msgstr "Μοβ σκούρο"
+
+msgid "Einstellungen für Feiertags-Hintergründe und das Bundesland."
+msgstr "Ρυθμίζει τα φόντα αργιών και την περιοχή."
+
+msgid "Electric Blue"
+msgstr "Μπλε ηλεκτρικό"
+
+msgid "Electric Violet"
+msgstr "Μοβ ηλεκτρικό"
+
+msgid "Emerald Glow"
+msgstr "Σμαραγδί λαμπερό"
+
+msgid "Flieder"
+msgstr "Πασχαλιά"
+
+msgid "Fuchsia"
+msgstr "Φούξια"
+
+msgid "Für diese Einstellung sind keine weiteren Informationen vorhanden."
+msgstr "Δεν υπάρχουν πρόσθετες πληροφορίες για αυτή τη ρύθμιση."
+
+msgid "Galaxy Purple"
+msgstr "Μοβ γαλαξιακό"
+
+msgid "Gelb"
+msgstr "Κίτρινο"
+
+msgid "Gelbgrün"
+msgstr "Πράσινο / Κίτρινο"
+
+msgid "Gold"
+msgstr "Χρυσό"
+
+msgid "Golden Amber"
+msgstr "Κεχριμπάρι χρυσαφί"
+
+msgid "Goldgelb"
+msgstr "Κίτρινο / Χρυσό"
+
+msgid "Grasgrün"
+msgstr "Πράσινο γρασιδιού"
+
+msgid "Grau"
+msgstr "Γκρι"
+
+msgid "Grün"
+msgstr "Πράσινο"
+
+msgid "Hellblau"
+msgstr "Μπλε ανοιχτό"
+
+msgid "Hellbraun"
+msgstr "Καφέ ανοιχτό"
+
+msgid "Hellcyan"
+msgstr "Κυανό ανοιχτό"
+
+msgid "Hellgrau"
+msgstr "Γκρι ανοιχτό"
+
+msgid "Hellgrün"
+msgstr "Πράσινο ανοιχτό"
+
+msgid "Hellpink"
+msgstr "Έντονο ροζ ανοιχτό"
+
+msgid "Hellrot"
+msgstr "Κόκκινο ανοιχτό"
+
+msgid "Hellviolett"
+msgstr "Μοβ ανοιχτό"
+
+msgid "Hessen"
+msgstr "Έσση"
+
+msgid "Himbeerrot"
+msgstr "Σμέουρο"
+
+msgid "Himmelblau"
+msgstr "Μπλε ουρανού"
+
+msgid "Holographic Cyan"
+msgstr "Κυανό ολογραφικό"
+
+msgid "Honig"
+msgstr "Μελί"
+
+msgid "Hot Coral"
+msgstr "Κοραλλί θερμό"
+
+msgid "Indigo"
+msgstr "Λουλακί"
+
+msgid "Informationen zu Mondaufgang, Monduntergang und Mondphase."
+msgstr "Δείχνει την ανατολή, τη δύση και τη φάση της σελήνης."
+
+msgid "Informationen zu Sonnenaufgang und Sonnenuntergang."
+msgstr "Δείχνει την ανατολή και τη δύση του ήλιου."
+
+msgid "Jadegrün"
+msgstr "Νεφρίτης"
+
+msgid "Karamell"
+msgstr "Καραμέλα"
+
+msgid "Kein Bundesland"
+msgstr "Χωρίς ομόσπονδο κρατίδιο"
+
+msgid "Kirschrot"
+msgstr "Κερασί"
+
+msgid "Kobaltblau"
+msgstr "Κοβάλτιο"
+
+msgid "Korallenrot"
+msgstr "Κόκκινο / Κοραλλί"
+
+msgid "Lagune"
+msgstr "Πετρόλ λιμνοθάλασσας"
+
+msgid "Laser Blue"
+msgstr "Μπλε λέιζερ"
+
+msgid "Lavendel"
+msgstr "Λεβάντα"
+
+msgid "Legt die Einheit der Windgeschwindigkeit fest."
+msgstr "Ρυθμίζει τη μονάδα ταχύτητας ανέμου."
+
+msgid "Legt die Regenwahrscheinlichkeit für eine Warnung fest."
+msgstr "Ρυθμίζει το όριο πιθανότητας βροχής για ειδοποίηση."
+
+msgid "Legt die Standard-Vergrößerung des Regenradars fest."
+msgstr "Ρυθμίζει το προεπιλεγμένο ζουμ του ραντάρ βροχής."
+
+msgid "Legt fest, wie oft die Wetterdaten aktualisiert werden."
+msgstr "Ρυθμίζει το διάστημα ενημέρωσης του καιρού."
+
+msgid "Lime Neon"
+msgstr "Λάιμ νέον"
+
+msgid "Limette"
+msgstr "Λάιμ"
+
+msgid "Lädt die Wetterhintergründe herunter."
+msgstr "Κατεβάζει πρόσθετα φόντα καιρού."
+
+msgid "Lädt zusätzliche Wetterhintergründe herunter."
+msgstr "Κατεβάζει πρόσθετα φόντα καιρού."
+
+msgid "Magenta"
+msgstr "Ματζέντα"
+
+msgid "Mandarine"
+msgstr "Μανταρίνι"
+
+msgid "Marineblau"
+msgstr "Μπλε ναυτικό"
+
+msgid "Mecklenburg-Vorpommern"
+msgstr "Μεκλεμβούργο-Δυτική Πομερανία"
+
+msgid "Meeresgrün"
+msgstr "Πράσινο θάλασσας"
+
+msgid "Mint"
+msgstr "Μέντα"
+
+msgid "Mintgrün"
+msgstr "Μέντα"
+
+msgid "Mittelblau"
+msgstr "Μπλε μεσαίο"
+
+msgid "Mittelgrün"
+msgstr "Πράσινο μεσαίο"
+
+msgid "Mittelviolett"
+msgstr "Μοβ μεσαίο"
+
+msgid "Mystic Lavender"
+msgstr "Λεβάντα μυστικιστικό"
+
+msgid "Nachtblau"
+msgstr "Μπλε νύχτας"
+
+msgid "Neon Cyan"
+msgstr "Κυανό νέον"
+
+msgid "Neonblau"
+msgstr "Μπλε νέον"
+
+msgid "Neoncyan"
+msgstr "Κυανό νέον"
+
+msgid "Neongrün"
+msgstr "Πράσινο νέον"
+
+msgid "Neonorange"
+msgstr "Πορτοκαλί νέον"
+
+msgid "Neonpink"
+msgstr "Έντονο ροζ νέον"
+
+msgid "Neonviolett"
+msgstr "Μοβ νέον"
+
+msgid "Niedersachsen"
+msgstr "Κάτω Σαξονία"
+
+msgid "No radar coordinates for this location.\nRemove and re-add it to enable radar."
+msgstr "Λείπουν οι συντεταγμένες ραντάρ. Αφαιρέστε την τοποθεσία και προσθέστε την ξανά μέσω αναζήτησης."
+
+msgid "No radar coordinates for this location.\nRemove and re-add it via search to enable radar."
+msgstr "Λείπουν οι συντεταγμένες ραντάρ. Αφαιρέστε την τοποθεσία και προσθέστε την ξανά μέσω αναζήτησης."
+
+msgid "Nordrhein-Westfalen"
+msgstr "Βόρεια Ρηνανία-Βεστφαλία"
+
+msgid "Normal"
+msgstr "Κανονική"
+
+msgid "Oliv"
+msgstr "Λαδί"
+
+msgid "Orange"
+msgstr "Πορτοκαλί"
+
+msgid "Ozeanblau"
+msgstr "Μπλε θάλασσας"
+
+msgid "Pastellblau"
+msgstr "Μπλε παστέλ"
+
+msgid "Pause"
+msgstr "Παύση"
+
+msgid "Petrol"
+msgstr "Πετρόλ"
+
+msgid "Pfirsich"
+msgstr "Ροδακινί"
+
+msgid "Pflaume"
+msgstr "Δαμασκηνί"
+
+msgid "Pink"
+msgstr "Έντονο ροζ"
+
+msgid "Pinkviolett"
+msgstr "Μοβ / Έντονο ροζ"
+
+msgid "Play"
+msgstr "Αναπαραγωγή"
+
+msgid "Radar: %s"
+msgstr "Ραντάρ: %s"
+
+msgid "Rheinland-Pfalz"
+msgstr "Ρηνανία-Παλατινάτο"
+
+msgid "Rosa"
+msgstr "Ροζ"
+
+msgid "Rot"
+msgstr "Κόκκινο"
+
+msgid "Royal Purple"
+msgstr "Μοβ βασιλικό"
+
+msgid "Royalblau"
+msgstr "Μπλε βασιλικό"
+
+msgid "Rubinrot"
+msgstr "Ρουμπινί"
+
+msgid "Sachsen"
+msgstr "Σαξονία"
+
+msgid "Sachsen-Anhalt"
+msgstr "Σαξονία-Άνχαλτ"
+
+msgid "Safran"
+msgstr "Σαφράν"
+
+msgid "Saphirblau"
+msgstr "Ζαφειρί"
+
+msgid "Schwarz"
+msgstr "Μαύρο"
+
+msgid "Sehr dunkelgrün"
+msgstr "Πράσινο πολύ σκούρο"
+
+msgid "Sehr hellgrau"
+msgstr "Γκρι πολύ ανοιχτό"
+
+msgid "SevenDay Farben einstellen:"
+msgstr "Ρύθμιση χρωμάτων επταήμερης πρόγνωσης:"
+
+msgid "Smaragdgrün"
+msgstr "Σμαραγδί"
+
+msgid "Solar Orange"
+msgstr "Πορτοκαλί ηλιακό"
+
+msgid "Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang."
+msgstr "Ρυθμίζει τα φόντα ανατολής και δύσης ήλιου."
+
+msgid "Sucht nach einer neuen Plugin-Version."
+msgstr "Αναζητά νεότερη έκδοση του Speedy TheWeather."
+
+msgid "Sucht nach einer neuen Version von Speedy TheWeather."
+msgstr "Αναζητά νεότερη έκδοση του Speedy TheWeather."
+
+msgid "Sun / Moon Colors"
+msgstr "Χρώματα ήλιου και σελήνης"
+
+msgid "Sunset Pink"
+msgstr "Έντονο ροζ ηλιοβασιλέματος"
+
+msgid "Tannengrün"
+msgstr "Πράσινο πεύκου"
+
+msgid "Teal"
+msgstr "Πετρόλ"
+
+msgid "Terrakotta"
+msgstr "Τερακότα"
+
+msgid "Thüringen"
+msgstr "Θουριγγία"
+
+msgid "Tiefblau"
+msgstr "Μπλε βαθύ"
+
+msgid "Toxic Mint"
+msgstr "Μέντα τοξικό"
+
+msgid "Two Locations Farben einstellen:"
+msgstr "Ρύθμιση χρωμάτων δύο τοποθεσιών:"
+
+msgid "Türkisgrün"
+msgstr "Πράσινο / Τιρκουάζ"
+
+msgid "Unknown location"
+msgstr "Άγνωστη τοποθεσία"
+
+msgid "Violett"
+msgstr "Μοβ"
+
+msgid "Violettblau"
+msgstr "Μπλε / Μοβ"
+
+msgid "Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert."
+msgstr "Ρυθμίζει το μέγεθος διεπαφής. Η αυτόματη επιλογή χρησιμοποιεί την ανάλυση του δέκτη χωρίς αλλαγή HDMI."
+
+msgid "Waldgrün"
+msgstr "Πράσινο δάσους"
+
+msgid "Weather data by RainViewer"
+msgstr "Δεδομένα καιρού από το RainViewer"
+
+msgid "Weather information"
+msgstr "Πληροφορίες καιρού"
+
+msgid "Weinrot"
+msgstr "Μπορντό"
+
+msgid "Weiß"
+msgstr "Λευκό"
+
+msgid "Wähle eine Einstellung aus, um Informationen zu erhalten."
+msgstr "Επιλέξτε μια ρύθμιση για λεπτομέρειες."
+
+msgid "Wählt das Bundesland für regionale Feiertage."
+msgstr "Επιλέγει κρατίδιο για τις περιφερειακές αργίες."
+
+msgid "Zitronengelb"
+msgstr "Λεμονί"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "speedy_TheWeather was updated successfully.\n\nDo you want to restart the GUI now?"
+msgstr "Το speedy_TheWeather ενημερώθηκε. Να επανεκκινηθεί τώρα η διεπαφή;"
+
+msgid "Öffnet die Einstellungen für Mondzeiten."
+msgstr "Δείχνει την ανατολή, τη δύση και τη φάση της σελήνης."
+
+msgid "Öffnet die Einstellungen für Sonnenzeiten."
+msgstr "Δείχνει την ανατολή και τη δύση του ήλιου."
+
+msgid "Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau."
+msgstr "Ανοίγει τα χρώματα της επταήμερης πρόγνωσης."
+
+msgid "Öffnet die Farbeinstellungen für zwei Standorte."
+msgstr "Ανοίγει τα χρώματα σύγκρισης δύο τοποθεσιών."
+
+msgid "Live"
+msgstr "Ζωντανά"
+
+msgid "Video"
+msgstr "Βίντεο"
+
+msgid "Photo"
+msgstr "Φωτογραφία"

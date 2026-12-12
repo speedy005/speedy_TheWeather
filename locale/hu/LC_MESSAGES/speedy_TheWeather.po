@@ -1489,3 +1489,531 @@ msgstr "Ki"
 
 msgid "Frame"
 msgstr "Képkocka"
+
+msgid "7-Tage-Wetter"
+msgstr "7 napos előrejelzés"
+
+msgid "Acid Green"
+msgstr "Savas Zöld"
+
+msgid "Aktiviert automatisch passende Wetterhintergründe."
+msgstr "Automatikusan kiválasztja a megfelelő időjárási hátteret."
+
+msgid "Aktiviert oder deaktiviert Wetterwarnungen."
+msgstr "Be- vagy kikapcsolja az időjárási riasztásokat."
+
+msgid "Amethyst"
+msgstr "Ametiszt"
+
+msgid "Apfelgrün"
+msgstr "Alma Zöld"
+
+msgid "Aprikose"
+msgstr "Sárgabarack"
+
+msgid "Aquamarin"
+msgstr "Akvamarin"
+
+msgid "Arctic Blue"
+msgstr "Sarkvidéki Kék"
+
+msgid "Azure"
+msgstr "Azúr"
+
+msgid "Bayern"
+msgstr "Bajorország"
+
+msgid "Beerenton"
+msgstr "Bogyószín"
+
+msgid "Beige"
+msgstr "Bézs"
+
+msgid "Bernstein"
+msgstr "Borostyán"
+
+msgid "Bestimmt das Format der Datumsanzeige."
+msgstr "Beállítja a dátumformátumot."
+
+msgid "Bestimmt die Leistungseinstellungen des Plugins."
+msgstr "Szabályozza a bővítmény teljesítményét."
+
+msgid "Blau"
+msgstr "Kék"
+
+msgid "Bordeaux"
+msgstr "Bordó"
+
+msgid "Braun"
+msgstr "Barna"
+
+msgid "Bronze"
+msgstr "Bronz"
+
+msgid "Bubblegum"
+msgstr "Rágógumi Élénkrózsaszín"
+
+msgid "Candy Pink"
+msgstr "Cukorka Élénkrózsaszín"
+
+msgid "Candy Purple"
+msgstr "Cukorka Ibolya"
+
+msgid "Cosmic Violet"
+msgstr "Kozmikus Ibolya"
+
+msgid "Could not open the SevenDay color settings."
+msgstr "A hétnapos színbeállítások nem nyithatók meg."
+
+msgid "Could not open the Two Locations color settings."
+msgstr "A két hely színbeállításai nem nyithatók meg."
+
+msgid "Creme"
+msgstr "Krém"
+
+msgid "Cyan"
+msgstr "Cián"
+
+msgid "Cyber Pink"
+msgstr "Kiber Élénkrózsaszín"
+
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.YYYY"
+
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"
+
+msgid "Deep Electric Blue"
+msgstr "Mély Elektromos Kék"
+
+msgid "Deep Purple"
+msgstr "Mély Ibolya"
+
+msgid "Dunkelblau"
+msgstr "Sötét Kék"
+
+msgid "Dunkelgrau"
+msgstr "Sötét Szürke"
+
+msgid "Dunkelgrün"
+msgstr "Sötét Zöld"
+
+msgid "Dunkelorange"
+msgstr "Sötét Narancs"
+
+msgid "Dunkelrot"
+msgstr "Sötét Piros"
+
+msgid "Dunkelviolett"
+msgstr "Sötét Ibolya"
+
+msgid "Einstellungen für Feiertags-Hintergründe und das Bundesland."
+msgstr "Beállítja az ünnepi háttereket és a régiót."
+
+msgid "Electric Blue"
+msgstr "Elektromos Kék"
+
+msgid "Electric Violet"
+msgstr "Elektromos Ibolya"
+
+msgid "Emerald Glow"
+msgstr "Ragyogó Smaragd"
+
+msgid "Flieder"
+msgstr "Orgona"
+
+msgid "Fuchsia"
+msgstr "Fukszia"
+
+msgid "Für diese Einstellung sind keine weiteren Informationen vorhanden."
+msgstr "Ehhez a beállításhoz nincs további információ."
+
+msgid "Galaxy Purple"
+msgstr "Galaktikus Ibolya"
+
+msgid "Gelb"
+msgstr "Sárga"
+
+msgid "Gelbgrün"
+msgstr "Zöld / Sárga"
+
+msgid "Gold"
+msgstr "Arany"
+
+msgid "Golden Amber"
+msgstr "Aranyló Borostyán"
+
+msgid "Goldgelb"
+msgstr "Sárga / Arany"
+
+msgid "Grasgrün"
+msgstr "Fű Zöld"
+
+msgid "Grau"
+msgstr "Szürke"
+
+msgid "Grün"
+msgstr "Zöld"
+
+msgid "Hellblau"
+msgstr "Világos Kék"
+
+msgid "Hellbraun"
+msgstr "Világos Barna"
+
+msgid "Hellcyan"
+msgstr "Világos Cián"
+
+msgid "Hellgrau"
+msgstr "Világos Szürke"
+
+msgid "Hellgrün"
+msgstr "Világos Zöld"
+
+msgid "Hellpink"
+msgstr "Világos Élénkrózsaszín"
+
+msgid "Hellrot"
+msgstr "Világos Piros"
+
+msgid "Hellviolett"
+msgstr "Világos Ibolya"
+
+msgid "Hessen"
+msgstr "Hessen"
+
+msgid "Himbeerrot"
+msgstr "Málna"
+
+msgid "Himmelblau"
+msgstr "Ég Kék"
+
+msgid "Holographic Cyan"
+msgstr "Holografikus Cián"
+
+msgid "Honig"
+msgstr "Méz"
+
+msgid "Hot Coral"
+msgstr "Forró Korall"
+
+msgid "Indigo"
+msgstr "Indigó"
+
+msgid "Informationen zu Mondaufgang, Monduntergang und Mondphase."
+msgstr "Megjeleníti a holdkeltét, a holdnyugtát és a holdfázist."
+
+msgid "Informationen zu Sonnenaufgang und Sonnenuntergang."
+msgstr "Megjeleníti a napkeltét és a napnyugtát."
+
+msgid "Jadegrün"
+msgstr "Jáde"
+
+msgid "Karamell"
+msgstr "Karamell"
+
+msgid "Kein Bundesland"
+msgstr "Nincs tartomány"
+
+msgid "Kirschrot"
+msgstr "Cseresznye"
+
+msgid "Kobaltblau"
+msgstr "Kobalt"
+
+msgid "Korallenrot"
+msgstr "Piros / Korall"
+
+msgid "Lagune"
+msgstr "Lagúna Petrolkék"
+
+msgid "Laser Blue"
+msgstr "Lézer Kék"
+
+msgid "Lavendel"
+msgstr "Levendula"
+
+msgid "Legt die Einheit der Windgeschwindigkeit fest."
+msgstr "Beállítja a szélsebesség mértékegységét."
+
+msgid "Legt die Regenwahrscheinlichkeit für eine Warnung fest."
+msgstr "Beállítja az esőriasztás valószínűségi küszöbét."
+
+msgid "Legt die Standard-Vergrößerung des Regenradars fest."
+msgstr "Beállítja az esőradar alapértelmezett nagyítását."
+
+msgid "Legt fest, wie oft die Wetterdaten aktualisiert werden."
+msgstr "Beállítja az időjárási adatok frissítési időközét."
+
+msgid "Lime Neon"
+msgstr "Neon Lime"
+
+msgid "Limette"
+msgstr "Lime"
+
+msgid "Lädt die Wetterhintergründe herunter."
+msgstr "További időjárási háttereket tölt le."
+
+msgid "Lädt zusätzliche Wetterhintergründe herunter."
+msgstr "További időjárási háttereket tölt le."
+
+msgid "Magenta"
+msgstr "Bíbor"
+
+msgid "Mandarine"
+msgstr "Mandarin"
+
+msgid "Marineblau"
+msgstr "Tengerész Kék"
+
+msgid "Mecklenburg-Vorpommern"
+msgstr "Mecklenburg-Elő-Pomeránia"
+
+msgid "Meeresgrün"
+msgstr "Tenger Zöld"
+
+msgid "Mint"
+msgstr "Menta"
+
+msgid "Mintgrün"
+msgstr "Menta"
+
+msgid "Mittelblau"
+msgstr "Közepes Kék"
+
+msgid "Mittelgrün"
+msgstr "Közepes Zöld"
+
+msgid "Mittelviolett"
+msgstr "Közepes Ibolya"
+
+msgid "Mystic Lavender"
+msgstr "Misztikus Levendula"
+
+msgid "Nachtblau"
+msgstr "Éj Kék"
+
+msgid "Neon Cyan"
+msgstr "Neon Cián"
+
+msgid "Neonblau"
+msgstr "Neon Kék"
+
+msgid "Neoncyan"
+msgstr "Neon Cián"
+
+msgid "Neongrün"
+msgstr "Neon Zöld"
+
+msgid "Neonorange"
+msgstr "Neon Narancs"
+
+msgid "Neonpink"
+msgstr "Neon Élénkrózsaszín"
+
+msgid "Neonviolett"
+msgstr "Neon Ibolya"
+
+msgid "Niedersachsen"
+msgstr "Alsó-Szászország"
+
+msgid "No radar coordinates for this location.\nRemove and re-add it to enable radar."
+msgstr "Hiányoznak a radarkoordináták. Törölje a helyet, majd keresse meg és adja hozzá újra."
+
+msgid "No radar coordinates for this location.\nRemove and re-add it via search to enable radar."
+msgstr "Hiányoznak a radarkoordináták. Törölje a helyet, majd keresse meg és adja hozzá újra."
+
+msgid "Nordrhein-Westfalen"
+msgstr "Észak-Rajna-Vesztfália"
+
+msgid "Normal"
+msgstr "Normál"
+
+msgid "Oliv"
+msgstr "Olíva"
+
+msgid "Orange"
+msgstr "Narancs"
+
+msgid "Ozeanblau"
+msgstr "Tenger Kék"
+
+msgid "Pastellblau"
+msgstr "Pasztell Kék"
+
+msgid "Pause"
+msgstr "Szünet"
+
+msgid "Petrol"
+msgstr "Petrolkék"
+
+msgid "Pfirsich"
+msgstr "Őszibarack"
+
+msgid "Pflaume"
+msgstr "Szilva"
+
+msgid "Pink"
+msgstr "Élénkrózsaszín"
+
+msgid "Pinkviolett"
+msgstr "Ibolya / Élénkrózsaszín"
+
+msgid "Play"
+msgstr "Lejátszás"
+
+msgid "Radar: %s"
+msgstr "Radar: %s"
+
+msgid "Rheinland-Pfalz"
+msgstr "Rajna-vidék-Pfalz"
+
+msgid "Rosa"
+msgstr "Rózsaszín"
+
+msgid "Rot"
+msgstr "Piros"
+
+msgid "Royal Purple"
+msgstr "Királyi Ibolya"
+
+msgid "Royalblau"
+msgstr "Királyi Kék"
+
+msgid "Rubinrot"
+msgstr "Rubin"
+
+msgid "Sachsen"
+msgstr "Szászország"
+
+msgid "Sachsen-Anhalt"
+msgstr "Szász-Anhalt"
+
+msgid "Safran"
+msgstr "Sáfrány"
+
+msgid "Saphirblau"
+msgstr "Zafír"
+
+msgid "Schwarz"
+msgstr "Fekete"
+
+msgid "Sehr dunkelgrün"
+msgstr "Nagyon sötét Zöld"
+
+msgid "Sehr hellgrau"
+msgstr "Nagyon világos Szürke"
+
+msgid "SevenDay Farben einstellen:"
+msgstr "Hétnapos színek beállítása:"
+
+msgid "Smaragdgrün"
+msgstr "Smaragd"
+
+msgid "Solar Orange"
+msgstr "Nap Narancs"
+
+msgid "Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang."
+msgstr "Szabályozza a napkelte és napnyugta hátterét."
+
+msgid "Sucht nach einer neuen Plugin-Version."
+msgstr "Új Speedy TheWeather-verziót keres."
+
+msgid "Sucht nach einer neuen Version von Speedy TheWeather."
+msgstr "Új Speedy TheWeather-verziót keres."
+
+msgid "Sun / Moon Colors"
+msgstr "Nap és hold színei"
+
+msgid "Sunset Pink"
+msgstr "Naplemente Élénkrózsaszín"
+
+msgid "Tannengrün"
+msgstr "Fenyő Zöld"
+
+msgid "Teal"
+msgstr "Petrolkék"
+
+msgid "Terrakotta"
+msgstr "Terrakotta"
+
+msgid "Thüringen"
+msgstr "Türingia"
+
+msgid "Tiefblau"
+msgstr "Mély Kék"
+
+msgid "Toxic Mint"
+msgstr "Mérgező Menta"
+
+msgid "Two Locations Farben einstellen:"
+msgstr "Két hely színeinek beállítása:"
+
+msgid "Türkisgrün"
+msgstr "Zöld / Türkiz"
+
+msgid "Unknown location"
+msgstr "Ismeretlen hely"
+
+msgid "Violett"
+msgstr "Ibolya"
+
+msgid "Violettblau"
+msgstr "Kék / Ibolya"
+
+msgid "Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert."
+msgstr "Beállítja a felület méretét. Az Auto a vevő felbontását használja, a HDMI-kimenet változatlan."
+
+msgid "Waldgrün"
+msgstr "Erdő Zöld"
+
+msgid "Weather data by RainViewer"
+msgstr "Időjárási adatok: RainViewer"
+
+msgid "Weather information"
+msgstr "Időjárási adatok"
+
+msgid "Weinrot"
+msgstr "Bordó"
+
+msgid "Weiß"
+msgstr "Fehér"
+
+msgid "Wähle eine Einstellung aus, um Informationen zu erhalten."
+msgstr "Válasszon egy beállítást a részletekhez."
+
+msgid "Wählt das Bundesland für regionale Feiertage."
+msgstr "Kiválasztja a tartományt a helyi ünnepekhez."
+
+msgid "Zitronengelb"
+msgstr "Citrom"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "speedy_TheWeather was updated successfully.\n\nDo you want to restart the GUI now?"
+msgstr "A speedy_TheWeather frissült. Újraindítja most a kezelőfelületet?"
+
+msgid "Öffnet die Einstellungen für Mondzeiten."
+msgstr "Megjeleníti a holdkeltét, a holdnyugtát és a holdfázist."
+
+msgid "Öffnet die Einstellungen für Sonnenzeiten."
+msgstr "Megjeleníti a napkeltét és a napnyugtát."
+
+msgid "Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau."
+msgstr "Megnyitja a hétnapos előrejelzés színeit."
+
+msgid "Öffnet die Farbeinstellungen für zwei Standorte."
+msgstr "Megnyitja a két hely összehasonlításának színeit."
+
+msgid "Live"
+msgstr "Élő"
+
+msgid "Video"
+msgstr "Videó"
+
+msgid "Photo"
+msgstr "Fénykép"

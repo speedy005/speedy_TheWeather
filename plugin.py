@@ -1,5 +1,5 @@
 #-----------------------------------------------------------------------------
-# v.2.4.0
+# v.2.4.1
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -14,7 +14,6 @@ import calendar
 import json
 import math
 import shutil
-import gettext
 import datetime
 import threading
 import tempfile
@@ -66,89 +65,44 @@ try:
 except ImportError:
     _LIST_TEXT_FLAGS = 0
 from Components.ActionMap import ActionMap, HelpableActionMap
-from Tools.Directories import resolveFilename, SCOPE_CONFIG, SCOPE_PLUGINS, SCOPE_LANGUAGE
+from Tools.Directories import resolveFilename, SCOPE_CONFIG, SCOPE_PLUGINS
 from enigma import eListboxPythonMultiContent, loadPNG, gFont, RT_HALIGN_LEFT, RT_HALIGN_RIGHT, RT_HALIGN_CENTER
 from Components.ConfigList import ConfigListScreen
-PluginLanguageDomain = "speedy_TheWeather"
-PluginLanguagePath = os.path.join(resolveFilename(SCOPE_PLUGINS), "Extensions", "speedy_TheWeather", "locale")
+from . import _, language_code
 
-def localeInit():
-    lang = language.getLanguage()[:2]
-    os.environ["LANGUAGE"] = lang
-    gettext.bindtextdomain(PluginLanguageDomain, PluginLanguagePath)
-
-localeInit()
-language.addCallback(localeInit)
 _weatherFetchTime = None
-_translation_cache = {}
-_translation_cache_lang = None
-
-def _(txt):
-    """Fast translation helper; cache the gettext catalog per language."""
-    global _translation_cache_lang
-    if not txt:
-        return ""
-    try:
-        lang = language.getLanguage()[:2]
-        lang = "ua" if lang == "uk" else lang
-        translation = _translation_cache.get(lang)
-        if translation is None:
-            translation = gettext.translation(
-                PluginLanguageDomain,
-                PluginLanguagePath,
-                languages=[lang],
-                fallback=True
-            )
-            _translation_cache[lang] = translation
-        _translation_cache_lang = lang
-        return translation.gettext(txt)
-    except Exception:
-        return txt
 
 def _current_version_setting_label():
-    text = "Show message when version is up to date"
-    translated = _(text)
-    if translated != text:
-        return translated
-    return {
-        "ar": "عرض رسالة عند استخدام أحدث إصدار",
-        "cs": "Zobrazit zprávu při používání nejnovější verze",
-        "de": "Meldung bei aktueller Version anzeigen",
-        "el": "Εμφάνιση μηνύματος όταν χρησιμοποιείται η πιο πρόσφατη έκδοση",
-        "fi": "Näytä ilmoitus, kun käytössä on uusin versio",
-        "fr": "Afficher un message si la version est à jour",
-        "hu": "Üzenet megjelenítése, ha a legfrissebb verzió van telepítve",
-        "it": "Mostra un messaggio se la versione è aggiornata",
-        "nl": "Melding tonen als de nieuwste versie is geïnstalleerd",
-        "pl": "Pokaż komunikat, gdy jest zainstalowana najnowsza wersja",
-        "ru": "Показывать сообщение, если установлена актуальная версия",
-        "sk": "Zobraziť správu pri používaní najnovšej verzie",
-        "ua": "Показувати повідомлення, якщо встановлено найновішу версію",
-        "uk": "Показувати повідомлення, якщо встановлено найновішу версію",
-        "zh": "使用最新版本时显示提示",
-    }.get(language.getLanguage()[:2], text)
+    return _("Show message when version is up to date")
 
 
 OAWeather = resolveFilename(SCOPE_PLUGINS, "Extensions/{}".format('OAWeather'))
 
 # 1. Konfigurations-Variablen definieren
+def _translated_choices(choices):
+    return [(value, _(label)) for value, label in choices]
+
+
 config.plugins.speedy_TheWeather = ConfigSubsection()
+_windunit_choices = [("kmh", "km/h"), ("ms", "m/s")]
 config.plugins.speedy_TheWeather.windunit = ConfigSelection(
     default="kmh",
-    choices=[("kmh", _("km/h")), ("ms", _("m/s"))]
+    choices=_translated_choices(_windunit_choices)
 )
+_dateformat_choices = [("slash", "DD/MM/YYYY"), ("dot", "DD.MM.YYYY")]
 config.plugins.speedy_TheWeather.dateformat = ConfigSelection(
     default="slash",
-    choices=[("slash", _("DD/MM/YYYY")), ("dot", _("DD.MM.YYYY"))]
+    choices=_translated_choices(_dateformat_choices)
 )
+_performance_choices = [
+        ("auto", "Auto"),
+        ("ultra", "Ultra Low-End"),
+        ("low", "Low-End"),
+        ("normal", "Normal")
+    ]
 config.plugins.speedy_TheWeather.performance = ConfigSelection(
     default="auto",
-    choices=[
-        ("auto", _("Auto")),
-        ("ultra", _("Ultra Low-End")),
-        ("low", _("Low-End")),
-        ("normal", _("Normal"))
-    ]
+    choices=_translated_choices(_performance_choices)
 )
 
 from .satellite_sources import MODES as _SATELLITE_MODES, REGIONS as _SATELLITE_REGIONS
@@ -159,14 +113,15 @@ config.plugins.speedy_TheWeather.satelliteAuto = ConfigYesNo(default=False)
 
 # Bevorzugte logische Layout-Aufloesung des Plugins.
 # Die HDMI-Ausgabe des Receivers wird dadurch nicht veraendert.
-config.plugins.speedy_TheWeather.layoutResolution = ConfigSelection(
-    default="auto",
-    choices=[
-        ("auto", _("Automatic (receiver resolution)")),
+_layoutResolution_choices = [
+        ("auto", "Automatic (receiver resolution)"),
         ("hd", "HD (1280 x 720)"),
         ("fhd", "FHD (1920 x 1080)"),
         ("wqhd", "WQHD (2560 x 1440)")
     ]
+config.plugins.speedy_TheWeather.layoutResolution = ConfigSelection(
+    default="auto",
+    choices=_translated_choices(_layoutResolution_choices)
 )
 
 config.plugins.speedy_TheWeather.autoBackgrounds = ConfigYesNo(
@@ -174,14 +129,15 @@ config.plugins.speedy_TheWeather.autoBackgrounds = ConfigYesNo(
 )
 
 # Automatisches Aktualisierungsintervall (Minuten).
+_refreshInterval_choices = [
+        ("15", "15 minutes"),
+        ("30", "30 minutes"),
+        ("60", "60 minutes"),
+        ("120", "120 minutes")
+    ]
 config.plugins.speedy_TheWeather.refreshInterval = ConfigSelection(
     default="30",
-    choices=[
-        ("15", _("15 minutes")),
-        ("30", _("30 minutes")),
-        ("60", _("60 minutes")),
-        ("120", _("120 minutes"))
-    ]
+    choices=_translated_choices(_refreshInterval_choices)
 )
 
 # Lokale Regen- und Unwetterhinweise.
@@ -208,27 +164,28 @@ config.plugins.speedy_TheWeather.holidayBackgrounds = ConfigYesNo(
 # Bundesland für gesetzliche Feiertage in den Feiertagshintergründen.
 # "none" deaktiviert ausschließlich gesetzliche Feiertage; saisonale
 # Hintergründe (z. B. Halloween und Weihnachten) bleiben aktiv.
+_holidayState_choices = [
+        ("none", "Kein Bundesland"),
+        ("bw", "Baden-Württemberg"),
+        ("by", "Bayern"),
+        ("be", "Berlin"),
+        ("bb", "Brandenburg"),
+        ("hb", "Bremen"),
+        ("hh", "Hamburg"),
+        ("he", "Hessen"),
+        ("mv", "Mecklenburg-Vorpommern"),
+        ("ni", "Niedersachsen"),
+        ("nw", "Nordrhein-Westfalen"),
+        ("rp", "Rheinland-Pfalz"),
+        ("sl", "Saarland"),
+        ("sn", "Sachsen"),
+        ("st", "Sachsen-Anhalt"),
+        ("sh", "Schleswig-Holstein"),
+        ("th", "Thüringen"),
+    ]
 config.plugins.speedy_TheWeather.holidayState = ConfigSelection(
     default="nw",
-    choices=[
-        ("none", _("Kein Bundesland")),
-        ("bw", _("Baden-Württemberg")),
-        ("by", _("Bayern")),
-        ("be", _("Berlin")),
-        ("bb", _("Brandenburg")),
-        ("hb", _("Bremen")),
-        ("hh", _("Hamburg")),
-        ("he", _("Hessen")),
-        ("mv", _("Mecklenburg-Vorpommern")),
-        ("ni", _("Niedersachsen")),
-        ("nw", _("Nordrhein-Westfalen")),
-        ("rp", _("Rheinland-Pfalz")),
-        ("sl", _("Saarland")),
-        ("sn", _("Sachsen")),
-        ("st", _("Sachsen-Anhalt")),
-        ("sh", _("Schleswig-Holstein")),
-        ("th", _("Thüringen")),
-    ]
+    choices=_translated_choices(_holidayState_choices)
 )
 # ---------------------------------------------------------------------------
 # SevenDay Farbpalette
@@ -236,153 +193,154 @@ config.plugins.speedy_TheWeather.holidayState = ConfigSelection(
 # Enigma2 nutzt hier 8-stellige ARGB-Werte. Die Palette ist bewusst als
 # ConfigSelection aufgebaut: kein externer ColorPicker, keine Zusatz-Plugins
 # und damit auch auf schwachen Boxen sehr leichtgewichtig.
-SEVENDAY_COLOR_CHOICES = [
+_COLOR_CHOICE_KEYS = [
     # =========================
     # ORIGINAL-FARBEN (51)
     # =========================
-    ("#00ff0000", _("Rot")),
-    ("#0000ff00", _("Grün")),
-    ("#000000ff", _("Blau")),
-    ("#00ffff00", _("Gelb")),
-    ("#0000ffff", _("Cyan")),
-    ("#00ff00ff", _("Magenta")),
-    ("#00ffffff", _("Weiß")),
-    ("#00000000", _("Schwarz")),
-    ("#00ff8000", _("Orange")),
-    ("#00ff4000", _("Dunkelorange")),
-    ("#00ffc000", _("Gold")),
-    ("#00ffd700", _("Goldgelb")),
-    ("#00808000", _("Oliv")),
-    ("#0080ff00", _("Limette")),
-    ("#0000ff80", _("Türkisgrün")),
-    ("#00008080", _("Petrol")),
-    ("#004080ff", _("Mittelblau")),
-    ("#000080ff", _("Himmelblau")),
-    ("#000040ff", _("Tiefblau")),
-    ("#004000ff", _("Violettblau")),
-    ("#008000ff", _("Violett")),
-    ("#00c000ff", _("Pinkviolett")),
-    ("#00ff0080", _("Pink")),
-    ("#00ff4080", _("Hellpink")),
-    ("#00ff80c0", _("Rosa")),
-    ("#00ff8080", _("Hellrot")),
-    ("#00ff4040", _("Korallenrot")),
-    ("#00c00000", _("Dunkelrot")),
-    ("#00800000", _("Weinrot")),
-    ("#00804000", _("Braun")),
-    ("#00c08040", _("Hellbraun")),
-    ("#00e0c080", _("Beige")),
-    ("#00ffe0c0", _("Creme")),
-    ("#0080ff80", _("Hellgrün")),
-    ("#0040c040", _("Mittelgrün")),
-    ("#00008000", _("Dunkelgrün")),
-    ("#00004000", _("Sehr dunkelgrün")),
-    ("#00c0ff80", _("Gelbgrün")),
-    ("#0080c000", _("Grasgrün")),
-    ("#0080ffff", _("Hellcyan")),
-    ("#0040c0ff", _("Hellblau")),
-    ("#0080c0ff", _("Pastellblau")),
-    ("#00004080", _("Dunkelblau")),
-    ("#00002040", _("Marineblau")),
-    ("#00c080ff", _("Hellviolett")),
-    ("#008040c0", _("Mittelviolett")),
-    ("#00400080", _("Dunkelviolett")),
-    ("#00808080", _("Grau")),
-    ("#00c0c0c0", _("Hellgrau")),
-    ("#00404040", _("Dunkelgrau")),
-    ("#00e0e0e0", _("Sehr hellgrau")),
+    ("#00ff0000", "Rot"),
+    ("#0000ff00", "Grün"),
+    ("#000000ff", "Blau"),
+    ("#00ffff00", "Gelb"),
+    ("#0000ffff", "Cyan"),
+    ("#00ff00ff", "Magenta"),
+    ("#00ffffff", "Weiß"),
+    ("#00000000", "Schwarz"),
+    ("#00ff8000", "Orange"),
+    ("#00ff4000", "Dunkelorange"),
+    ("#00ffc000", "Gold"),
+    ("#00ffd700", "Goldgelb"),
+    ("#00808000", "Oliv"),
+    ("#0080ff00", "Limette"),
+    ("#0000ff80", "Türkisgrün"),
+    ("#00008080", "Petrol"),
+    ("#004080ff", "Mittelblau"),
+    ("#000080ff", "Himmelblau"),
+    ("#000040ff", "Tiefblau"),
+    ("#004000ff", "Violettblau"),
+    ("#008000ff", "Violett"),
+    ("#00c000ff", "Pinkviolett"),
+    ("#00ff0080", "Pink"),
+    ("#00ff4080", "Hellpink"),
+    ("#00ff80c0", "Rosa"),
+    ("#00ff8080", "Hellrot"),
+    ("#00ff4040", "Korallenrot"),
+    ("#00c00000", "Dunkelrot"),
+    ("#00800000", "Weinrot"),
+    ("#00804000", "Braun"),
+    ("#00c08040", "Hellbraun"),
+    ("#00e0c080", "Beige"),
+    ("#00ffe0c0", "Creme"),
+    ("#0080ff80", "Hellgrün"),
+    ("#0040c040", "Mittelgrün"),
+    ("#00008000", "Dunkelgrün"),
+    ("#00004000", "Sehr dunkelgrün"),
+    ("#00c0ff80", "Gelbgrün"),
+    ("#0080c000", "Grasgrün"),
+    ("#0080ffff", "Hellcyan"),
+    ("#0040c0ff", "Hellblau"),
+    ("#0080c0ff", "Pastellblau"),
+    ("#00004080", "Dunkelblau"),
+    ("#00002040", "Marineblau"),
+    ("#00c080ff", "Hellviolett"),
+    ("#008040c0", "Mittelviolett"),
+    ("#00400080", "Dunkelviolett"),
+    ("#00808080", "Grau"),
+    ("#00c0c0c0", "Hellgrau"),
+    ("#00404040", "Dunkelgrau"),
+    ("#00e0e0e0", "Sehr hellgrau"),
 
     # =========================
     # NEUE FARBEN (49)
     # =========================
 
     # Rot / Pink
-    ("#00e02020", _("Kirschrot")),
-    ("#00e04040", _("Rubinrot")),
-    ("#00a00020", _("Bordeaux")),
-    ("#00c02040", _("Himbeerrot")),
-    ("#00ff2060", _("Neonpink")),
-    ("#00e02080", _("Fuchsia")),
-    ("#00c04080", _("Beerenton")),
-    ("#00ff60a0", _("Candy Pink")),
+    ("#00e02020", "Kirschrot"),
+    ("#00e04040", "Rubinrot"),
+    ("#00a00020", "Bordeaux"),
+    ("#00c02040", "Himbeerrot"),
+    ("#00ff2060", "Neonpink"),
+    ("#00e02080", "Fuchsia"),
+    ("#00c04080", "Beerenton"),
+    ("#00ff60a0", "Candy Pink"),
 
     # Orange / Gelb
-    ("#00e06020", _("Mandarine")),
-    ("#00ff6020", _("Aprikose")),
-    ("#00e08040", _("Pfirsich")),
-    ("#00e0a020", _("Bernstein")),
-    ("#00ffc040", _("Safran")),
-    ("#00ffe040", _("Zitronengelb")),
-    ("#00e0c040", _("Honig")),
-    ("#00ffb020", _("Neonorange")),
+    ("#00e06020", "Mandarine"),
+    ("#00ff6020", "Aprikose"),
+    ("#00e08040", "Pfirsich"),
+    ("#00e0a020", "Bernstein"),
+    ("#00ffc040", "Safran"),
+    ("#00ffe040", "Zitronengelb"),
+    ("#00e0c040", "Honig"),
+    ("#00ffb020", "Neonorange"),
 
     # Grün
-    ("#0040a040", _("Waldgrün")),
-    ("#0060a040", _("Smaragdgrün")),
-    ("#0020c080", _("Jadegrün")),
-    ("#00408040", _("Tannengrün")),
-    ("#00a0c060", _("Mintgrün")),
-    ("#0060e080", _("Mint")),
-    ("#0020ff40", _("Neongrün")),
-    ("#0080e040", _("Apfelgrün")),
+    ("#0040a040", "Waldgrün"),
+    ("#0060a040", "Smaragdgrün"),
+    ("#0020c080", "Jadegrün"),
+    ("#00408040", "Tannengrün"),
+    ("#00a0c060", "Mintgrün"),
+    ("#0060e080", "Mint"),
+    ("#0020ff40", "Neongrün"),
+    ("#0080e040", "Apfelgrün"),
 
     # Cyan / Türkis
-    ("#0040c0c0", _("Teal")),
-    ("#0060d0d0", _("Aquamarin")),
-    ("#0020e0e0", _("Neoncyan")),
-    ("#00a0e0c0", _("Meeresgrün")),
-    ("#0060a0a0", _("Lagune")),
+    ("#0040c0c0", "Teal"),
+    ("#0060d0d0", "Aquamarin"),
+    ("#0020e0e0", "Neoncyan"),
+    ("#00a0e0c0", "Meeresgrün"),
+    ("#0060a0a0", "Lagune"),
 
     # Blau
-    ("#0040a0ff", _("Kobaltblau")),
-    ("#0000a0ff", _("Royalblau")),
-    ("#0020e0ff", _("Electric Blue")),
-    ("#0060ffff", _("Neonblau")),
-    ("#0080e0ff", _("Azure")),
-    ("#0060a0ff", _("Saphirblau")),
-    ("#002080ff", _("Ozeanblau")),
-    ("#00206080", _("Nachtblau")),
+    ("#0040a0ff", "Kobaltblau"),
+    ("#0000a0ff", "Royalblau"),
+    ("#0020e0ff", "Electric Blue"),
+    ("#0060ffff", "Neonblau"),
+    ("#0080e0ff", "Azure"),
+    ("#0060a0ff", "Saphirblau"),
+    ("#002080ff", "Ozeanblau"),
+    ("#00206080", "Nachtblau"),
 
     # Violett / Lila
-    ("#006020ff", _("Indigo")),
-    ("#006040ff", _("Deep Purple")),
-    ("#00a020ff", _("Royal Purple")),
-    ("#00c040ff", _("Amethyst")),
-    ("#00a060ff", _("Lavendel")),
-    ("#00d080ff", _("Flieder")),
-    ("#00e020ff", _("Neonviolett")),
-    ("#008060ff", _("Pflaume")),
+    ("#006020ff", "Indigo"),
+    ("#006040ff", "Deep Purple"),
+    ("#00a020ff", "Royal Purple"),
+    ("#00c040ff", "Amethyst"),
+    ("#00a060ff", "Lavendel"),
+    ("#00d080ff", "Flieder"),
+    ("#00e020ff", "Neonviolett"),
+    ("#008060ff", "Pflaume"),
 
     # Braun / Metallic / besondere Farben
-    ("#00a06020", _("Karamell")),
-    ("#00c06020", _("Terrakotta")),
-    ("#00a08040", _("Bronze")),
+    ("#00a06020", "Karamell"),
+    ("#00c06020", "Terrakotta"),
+    ("#00a08040", "Bronze"),
    
 	# =========================
 	# 20 WEITERE COOLE FARBEN
 	# =========================
 
-	("##00ff1493", _("Cyber Pink")),
-	("##00b026ff", _("Galaxy Purple")),
-	("##005c00ff", _("Cosmic Violet")),
-	("##0000d9ff", _("Deep Electric Blue")),
-	("##0000f5ff", _("Laser Blue")),
-	("##0000ffc0", _("Holographic Cyan")),
-	("##00ff00c0", _("Neon Cyan")),
-	("##00b0ff40", _("Toxic Mint")),
-	("##0020ff80", _("Acid Green")),
-	("##00c0ff20", _("Lime Neon")),
-	("##00ff6000", _("Solar Orange")),
-	("##00ff2060", _("Sunset Pink")),
-	("##00ff4060", _("Hot Coral")),
-	("##00ff80e0", _("Bubblegum")),
-	("##00e060e0", _("Candy Purple")),
-	("##00a020e0", _("Electric Violet")),
-	("##0040e0a0", _("Emerald Glow")),
-	("##00e0a040", _("Golden Amber")),
-	("##00c080ff", _("Mystic Lavender")),
-	("##0040ffff", _("Arctic Blue")),
+	("##00ff1493", "Cyber Pink"),
+	("##00b026ff", "Galaxy Purple"),
+	("##005c00ff", "Cosmic Violet"),
+	("##0000d9ff", "Deep Electric Blue"),
+	("##0000f5ff", "Laser Blue"),
+	("##0000ffc0", "Holographic Cyan"),
+	("##00ff00c0", "Neon Cyan"),
+	("##00b0ff40", "Toxic Mint"),
+	("##0020ff80", "Acid Green"),
+	("##00c0ff20", "Lime Neon"),
+	("##00ff6000", "Solar Orange"),
+	("##00ff2060", "Sunset Pink"),
+	("##00ff4060", "Hot Coral"),
+	("##00ff80e0", "Bubblegum"),
+	("##00e060e0", "Candy Purple"),
+	("##00a020e0", "Electric Violet"),
+	("##0040e0a0", "Emerald Glow"),
+	("##00e0a040", "Golden Amber"),
+	("##00c080ff", "Mystic Lavender"),
+	("##0040ffff", "Arctic Blue"),
 ]
+SEVENDAY_COLOR_CHOICES = _translated_choices(_COLOR_CHOICE_KEYS)
 
 _SEVENDAY_COLOR_DEFAULTS = {
     "city": "#0000ff00",
@@ -559,6 +517,45 @@ else:
     import urllib2
     import cookielib
 # add speedy005 end
+
+def _refresh_localized_choices():
+    settings = config.plugins.speedy_TheWeather
+
+    def refresh(element, choices):
+        value = element.value
+        element.setChoices(choices, default=element.default)
+        if element.value != value:
+            element.value = value
+
+    for name, choices in (
+        ("windunit", _windunit_choices),
+        ("dateformat", _dateformat_choices),
+        ("performance", _performance_choices),
+        ("layoutResolution", _layoutResolution_choices),
+        ("refreshInterval", _refreshInterval_choices),
+        ("holidayState", _holidayState_choices),
+    ):
+        refresh(getattr(settings, name), _translated_choices(choices))
+
+    colors = _translated_choices(_COLOR_CHOICE_KEYS)
+    for prefix, defaults in (
+        ("sevenday_color_", _SEVENDAY_COLOR_DEFAULTS),
+        ("twoloc_color_", _TWOLocations_LEGACY_COLOR_DEFAULTS),
+        ("twoloc_loc1_color_", _TWOLOCATIONS_COLOR_DEFAULTS),
+        ("twoloc_loc2_color_", _TWOLOCATIONS_COLOR_DEFAULTS),
+    ):
+        for name in defaults:
+            refresh(getattr(settings, prefix + name), colors)
+
+    for name in _SOLAR_LUNAR_COLOR_DEFAULTS:
+        prefix, suffix = name.split("_", 1)
+        element = getattr(settings, ("solartimes_" if prefix == "solar" else "lunartimes_") + suffix)
+        choices = colors if any(value == element.default for value, _label in colors) else colors + [(element.default, _("Standard"))]
+        refresh(element, choices)
+
+
+language.addCallback(_refresh_localized_choices)
+
 
 def safeStr(value):
     if value is None:
@@ -1469,7 +1466,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.4.0"
+__version__ = "2.4.1"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1541,7 +1538,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.4.0'
+version = '2.4.1'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -4399,11 +4396,11 @@ def _update_check_worker():
 
                     try:
 
-                        language_code = language.getLanguage()[:2].lower()
+                        locale_code = language_code()
                         installer_info = (
                             _update_extract_installer_info(
                                 installer_source,
-                                language={"uk": "UA"}.get(language_code, language_code.upper())
+                                language=locale_code.upper()
                             )
                         )
 
@@ -12057,14 +12054,7 @@ class fourteen(Screen):
                         ).timetuple()
                     )
 
-                    info1 = _(
-                        str(
-                            strftime(
-                                "%A",
-                                localtime(unixtimecode)
-                            )
-                        ).title()[:2]
-                    )
+                    info1 = _(("Mo", "Tu", "We", "Th", "Fr", "Sa", "Su")[localtime(unixtimecode).tm_wday])
 
                     info2 = str(
                         strftime(
@@ -12248,7 +12238,7 @@ class fourteen(Screen):
                     mydate = dagenbefore["date"][:-9]
                     unixtimecode = time.mktime(datetime.datetime(int(mydate[:4]), int(mydate[5:][:2]), int(mydate[8:][:2])).timetuple())
                     unixtimecode = unixtimecode
-                    info1 = _(str(strftime("%A", localtime(unixtimecode))).title()[:2])
+                    info1 = _(("Mo", "Tu", "We", "Th", "Fr", "Sa", "Su")[localtime(unixtimecode).tm_wday])
                     info2 = str(strftime("%d-%m", localtime(unixtimecode)))
 
                 self["bigWeerIcon1" + str(day)] = Pixmap()
@@ -14147,26 +14137,30 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
         )
 
         # SPEEDY_SETUP_INFO_PATCH
-        self.setupInfoTexts = [
-            (("wind",), _("Legt die Einheit der Windgeschwindigkeit fest.")),
-            (("date",), _("Bestimmt das Format der Datumsanzeige.")),
-            (("sun times", "sonnen"), _("Informationen zu Sonnenaufgang und Sonnenuntergang.")),
-            (("moon times", "mond"), _("Informationen zu Mondaufgang, Monduntergang und Mondphase.")),
-            (("radar", "zoom"), _("Legt die Standard-Vergrößerung des Regenradars fest.")),
-            (("performance", "leistung"), _("Bestimmt die Leistungseinstellungen des Plugins.")),
-            (("layout resolution", "layout-aufloesung", "layout-auflösung"), _("Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert.")),
-            (("refresh", "aktualisierung"), _("Legt fest, wie oft die Wetterdaten aktualisiert werden.")),
-            (("weather warnings", "wetterwarn"), _("Aktiviert oder deaktiviert Wetterwarnungen.")),
-            (("rain warning", "regen"), _("Legt die Regenwahrscheinlichkeit für eine Warnung fest.")),
-            (("auto weather backgrounds", "automatische wetter"), _("Aktiviert automatisch passende Wetterhintergründe.")),
-            (("sunrise", "sunset", "sonnenaufgang"), _("Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang.")),
-            (("holiday", "feiertag"), _("Einstellungen für Feiertags-Hintergründe und das Bundesland.")),
-            (("federal state", "bundesland"), _("Wählt das Bundesland für regionale Feiertage.")),
-            (("download weather backgrounds", "hintergründe herunterladen"), _("Lädt zusätzliche Wetterhintergründe herunter.")),
-            (("sevenday", "seven day"), _("Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau.")),
-            (("two locations", "zwei standorte"), _("Öffnet die Farbeinstellungen für zwei Standorte.")),
-            (("update", "aktualisierung suchen"), _("Sucht nach einer neuen Version von Speedy TheWeather.")),
-        ]
+        settings = config.plugins.speedy_TheWeather
+        self.setupInfoTexts = dict((
+            (id(settings.windunit), "Legt die Einheit der Windgeschwindigkeit fest."),
+            (id(settings.dateformat), "Bestimmt das Format der Datumsanzeige."),
+            (id(self.sunTimesEntry), "Informationen zu Sonnenaufgang und Sonnenuntergang."),
+            (id(self.moonTimesEntry), "Informationen zu Mondaufgang, Monduntergang und Mondphase."),
+            (id(settings.defaultzoom), "Legt die Standard-Vergrößerung des Regenradars fest."),
+            (id(settings.performance), "Bestimmt die Leistungseinstellungen des Plugins."),
+            (id(settings.layoutResolution), "Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert."),
+            (id(settings.refreshInterval), "Legt fest, wie oft die Wetterdaten aktualisiert werden."),
+            (id(settings.weatherAlerts), "Aktiviert oder deaktiviert Wetterwarnungen."),
+            (id(settings.rainAlertThreshold), "Legt die Regenwahrscheinlichkeit für eine Warnung fest."),
+            (id(settings.autoBackgrounds), "Aktiviert automatisch passende Wetterhintergründe."),
+            (id(settings.twilightBackgrounds), "Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang."),
+            (id(settings.holidayBackgrounds), "Einstellungen für Feiertags-Hintergründe und das Bundesland."),
+            (id(settings.holidayState), "Wählt das Bundesland für regionale Feiertage."),
+            (id(self.autoBackgroundDownloadEntry), "Lädt zusätzliche Wetterhintergründe herunter."),
+            (id(self.sevenDayColorEntry), "Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau."),
+            (id(self.twolocationsColorEntry), "Öffnet die Farbeinstellungen für zwei Standorte."),
+            (id(self.updateEntry), "Sucht nach einer neuen Version von Speedy TheWeather."),
+            (id(self.liveWebcamsEntry), "Open international live weather cams."),
+            (id(self.satelliteImagesEntry), "Satellite images"),
+            (id(self.sunMoonColorsEntry), "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."),
+        ))
 
         self["config"].onSelectionChanged.append(self.updateSetupInfo)
         self.updateSetupInfo()
@@ -14210,35 +14204,9 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
         if not current:
             return
 
-        # Spezielle Einträge über ihre Config-Objekte erkennen
         entry = current[1] if len(current) > 1 else None
-
-        if entry is self.sunTimesEntry:
-            info = _("Öffnet die Einstellungen für Sonnenzeiten.")
-        elif entry is self.moonTimesEntry:
-            info = _("Öffnet die Einstellungen für Mondzeiten.")
-        elif entry is self.liveWebcamsEntry:
-            info = _("Open international live weather cams.")
-        elif entry is self.autoBackgroundDownloadEntry:
-            info = _("Lädt die Wetterhintergründe herunter.")
-        elif entry is self.sevenDayColorEntry:
-            info = _("Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau.")
-        elif entry is self.twolocationsColorEntry:
-            info = _("Öffnet die Farbeinstellungen für zwei Standorte.")
-        elif entry is self.sunMoonColorsEntry:
-            info = _("Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten.")
-        elif entry is self.updateEntry:
-            info = _("Sucht nach einer neuen Plugin-Version.")
-        else:
-            name = str(current[0]).lower()
-            info = _("Für diese Einstellung sind keine weiteren Informationen vorhanden.")
-
-            for keywords, description in self.setupInfoTexts:
-                if any(word in name for word in keywords):
-                    info = description
-                    break
-
-        self["setupInfo"].setText(info)
+        message = self.setupInfoTexts.get(id(entry), "Für diese Einstellung sind keine weiteren Informationen vorhanden.")
+        self["setupInfo"].setText(_(message))
 
     def handleOk(self):
 
@@ -14939,7 +14907,7 @@ class sunMoonTimesColorSetup(ConfigListScreen, Screen):
     <screen name="sunMoonTimesColorSetup"
         position="center,center"
         size="1100,700"
-        title="Sonne / Mond Farben">
+        >
 
         <widget name="config"
             position="4,4"
@@ -15007,6 +14975,7 @@ class sunMoonTimesColorSetup(ConfigListScreen, Screen):
     def __init__(self, session):
 
         Screen.__init__(self, session)
+        self.setTitle(_("Sun / Moon Colors"))
         self.session = session
 
         self["key_red"] = Label(_("Cancel"))
@@ -15407,7 +15376,7 @@ class CityPickerScreen(Screen):
             self["list"].l.setFont(0, gFont("Regular", max(1, int(round(33 * factor)))))
         self["list"].show()
         self["2elocation"] = Label(_("Choose 2nd location:"))
-        self["key_red"] = Label("Exit")
+        self["key_red"] = Label(_("Exit"))
         self["actions"] = ActionMap(["WizardActions", "MenuActions"], {
             "ok": self.selecteer,
             "back": self.annuleer,
@@ -20438,7 +20407,7 @@ def Plugins(
 
         PluginDescriptor(
             name="speedy_TheWeather",
-            description="WeatherInfo",
+            description=_("Weather information"),
             icon="Images/weerinfo.png",
             where=[
                 PluginDescriptor.WHERE_EXTENSIONSMENU,

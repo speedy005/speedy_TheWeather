@@ -175,3 +175,1146 @@ msgstr "Frame"
 
 msgid "Select"
 msgstr "Select"
+
+msgid "- Press Menu for RainRadar"
+msgstr "- Press Menu for RainRadar"
+
+msgid "- Press Ok for Weather info"
+msgstr "- Press Ok for Weather info"
+
+msgid "120 minutes"
+msgstr "120 minutes"
+
+msgid "15 minutes"
+msgstr "15 minutes"
+
+msgid "30 minutes"
+msgstr "30 minutes"
+
+msgid "60 minutes"
+msgstr "60 minutes"
+
+msgid "7-Tage-Wetter"
+msgstr "7-day forecast"
+
+msgid "A new version of speedy_TheWeather is available."
+msgstr "A new version of speedy_TheWeather is available."
+
+msgid "Acid Green"
+msgstr "Acid Green"
+
+msgid "Aktiviert automatisch passende Wetterhintergründe."
+msgstr "Selects matching weather backgrounds automatically."
+
+msgid "Aktiviert oder deaktiviert Wetterwarnungen."
+msgstr "Enables or disables weather alerts."
+
+msgid "Amethyst"
+msgstr "Amethyst"
+
+msgid "Apfelgrün"
+msgstr "Apple Green"
+
+msgid "Appearance"
+msgstr "Appearance"
+
+msgid "Aprikose"
+msgstr "Apricot"
+
+msgid "Aquamarin"
+msgstr "Aquamarine"
+
+msgid "Arctic Blue"
+msgstr "Arctic Blue"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Auto weather backgrounds:"
+msgstr "Auto weather backgrounds:"
+
+msgid "Automatic (receiver resolution)"
+msgstr "Automatic (receiver resolution)"
+
+msgid "Azure"
+msgstr "Azure"
+
+msgid "Background"
+msgstr "Background"
+
+msgid "Background reset to standard."
+msgstr "Background reset to standard."
+
+msgid "Baden-Württemberg"
+msgstr "Baden-Württemberg"
+
+msgid "Bayern"
+msgstr "Bavaria"
+
+msgid "Beerenton"
+msgstr "Berry"
+
+msgid "Beige"
+msgstr "Beige"
+
+msgid "Berlin"
+msgstr "Berlin"
+
+msgid "Bernstein"
+msgstr "Amber"
+
+msgid "Bestimmt das Format der Datumsanzeige."
+msgstr "Sets the date format."
+
+msgid "Bestimmt die Leistungseinstellungen des Plugins."
+msgstr "Controls plugin performance settings."
+
+msgid "Blau"
+msgstr "Blue"
+
+msgid "Bordeaux"
+msgstr "Burgundy"
+
+msgid "Brandenburg"
+msgstr "Brandenburg"
+
+msgid "Braun"
+msgstr "Brown"
+
+msgid "Bremen"
+msgstr "Bremen"
+
+msgid "Bronze"
+msgstr "Bronze"
+
+msgid "Bubblegum"
+msgstr "Bubblegum Pink"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Candy Pink"
+msgstr "Candy Pink"
+
+msgid "Candy Purple"
+msgstr "Candy Violet"
+
+msgid "Cannot save webcam settings"
+msgstr "Cannot save webcam settings"
+
+msgid "Changeable and chance of mist"
+msgstr "Changeable and chance of mist"
+
+msgid "Changeable cloudy light snowfall"
+msgstr "Changeable cloudy light snowfall"
+
+msgid "Changes:"
+msgstr "Changes:"
+
+msgid "Choose 2nd location"
+msgstr "Choose 2nd location"
+
+msgid "Choose 2nd location:"
+msgstr "Choose 2nd location:"
+
+msgid "Choose a match:"
+msgstr "Choose a match:"
+
+msgid "Choose background:"
+msgstr "Choose background:"
+
+msgid "City / Location"
+msgstr "City / Location"
+
+msgid "City not found. Press YELLOW to change."
+msgstr "City not found. Press YELLOW to change."
+
+msgid "Clear and chance of mist"
+msgstr "Clear and chance of mist"
+
+msgid "Clear night"
+msgstr "Clear night"
+
+msgid "Cloudy"
+msgstr "Cloudy"
+
+msgid "Cloudy and chance of showers"
+msgstr "Cloudy and chance of showers"
+
+msgid "Compare Locations"
+msgstr "Compare Locations"
+
+msgid "Compare Two Locations"
+msgstr "Compare Two Locations"
+
+msgid "Cosmic Violet"
+msgstr "Cosmic Violet"
+
+msgid "Could not open the SevenDay color settings."
+msgstr "Could not open the seven-day colour settings."
+
+msgid "Could not open the Two Locations color settings."
+msgstr "Could not open the two-location colour settings."
+
+msgid "Could not open the sun/moon color settings."
+msgstr "Could not open the sun/moon color settings."
+
+msgid "Could not save the selected location."
+msgstr "Could not save the selected location."
+
+msgid "Creme"
+msgstr "Cream"
+
+msgid "Cyan"
+msgstr "Cyan"
+
+msgid "Cyber Pink"
+msgstr "Cyber Pink"
+
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.YYYY"
+
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"
+
+msgid "Data error"
+msgstr "Data error"
+
+msgid "Date format:"
+msgstr "Date format:"
+
+msgid "Deep Electric Blue"
+msgstr "Deep Electric Blue"
+
+msgid "Deep Purple"
+msgstr "Deep Violet"
+
+msgid "Default colors"
+msgstr "Default colors"
+
+msgid "Do you want to download the weather backgrounds now?"
+msgstr "Do you want to download the weather backgrounds now?"
+
+msgid "Do you want to install the update?"
+msgstr "Do you want to install the update?"
+
+msgid "Download error: No response try again"
+msgstr "Download error: No response try again"
+
+msgid "Download weather backgrounds"
+msgstr "Download weather backgrounds"
+
+msgid "Dunkelblau"
+msgstr "Dark Blue"
+
+msgid "Dunkelgrau"
+msgstr "Dark Grey"
+
+msgid "Dunkelgrün"
+msgstr "Dark Green"
+
+msgid "Dunkelorange"
+msgstr "Dark Orange"
+
+msgid "Dunkelrot"
+msgstr "Dark Red"
+
+msgid "Dunkelviolett"
+msgstr "Dark Violet"
+
+msgid "E"
+msgstr "E"
+
+msgid "EXIT: Close"
+msgstr "EXIT: Close"
+
+msgid "Einstellungen für Feiertags-Hintergründe und das Bundesland."
+msgstr "Controls holiday backgrounds and regional settings."
+
+msgid "Electric Blue"
+msgstr "Electric Blue"
+
+msgid "Electric Violet"
+msgstr "Electric Violet"
+
+msgid "Emerald Glow"
+msgstr "Glow Emerald"
+
+msgid "Error fetching data."
+msgstr "Error fetching data."
+
+msgid "Error loading"
+msgstr "Error loading"
+
+msgid "Exit"
+msgstr "Exit"
+
+msgid "Extra Icons "
+msgstr "Extra Icons "
+
+msgid "Extreme cold!"
+msgstr "Extreme cold!"
+
+msgid "Extreme heat!"
+msgstr "Extreme heat!"
+
+msgid "Favorite"
+msgstr "Favorite"
+
+msgid "Favorite Locations"
+msgstr "Favorite Locations"
+
+msgid "Favorites"
+msgstr "Favorites"
+
+msgid "Federal state for holiday backgrounds:"
+msgstr "Federal state for holiday backgrounds:"
+
+msgid "Feels Like: "
+msgstr "Feels Like: "
+
+msgid "First quarter"
+msgstr "First quarter"
+
+msgid "Flieder"
+msgstr "Lilac"
+
+msgid "Fuchsia"
+msgstr "Fuchsia"
+
+msgid "Full moon"
+msgstr "Full moon"
+
+msgid "Für diese Einstellung sind keine weiteren Informationen vorhanden."
+msgstr "No additional information is available for this setting."
+
+msgid "Galaxy Purple"
+msgstr "Galaxy Violet"
+
+msgid "Gelb"
+msgstr "Yellow"
+
+msgid "Gelbgrün"
+msgstr "Green / Yellow"
+
+msgid "Gold"
+msgstr "Gold"
+
+msgid "Golden Amber"
+msgstr "Golden Amber"
+
+msgid "Goldgelb"
+msgstr "Yellow / Gold"
+
+msgid "Grasgrün"
+msgstr "Grass Green"
+
+msgid "Grau"
+msgstr "Grey"
+
+msgid "Grün"
+msgstr "Green"
+
+msgid "Hamburg"
+msgstr "Hamburg"
+
+msgid "Heavy clouds"
+msgstr "Heavy clouds"
+
+msgid "Heavy clouds  heavy showers"
+msgstr "Heavy clouds  heavy showers"
+
+msgid "Heavy clouds  thundershowers"
+msgstr "Heavy clouds  thundershowers"
+
+msgid "Heavy clouds and heavy snowfall"
+msgstr "Heavy clouds and heavy snowfall"
+
+msgid "Heavy clouds light snowfall"
+msgstr "Heavy clouds light snowfall"
+
+msgid "Heavy clouds showers possible"
+msgstr "Heavy clouds showers possible"
+
+msgid "Heavy clouds winter rainfall"
+msgstr "Heavy clouds winter rainfall"
+
+msgid "Heavy rain!"
+msgstr "Heavy rain!"
+
+msgid "Heavy storm!"
+msgstr "Heavy storm!"
+
+msgid "Hellblau"
+msgstr "Light Blue"
+
+msgid "Hellbraun"
+msgstr "Light Brown"
+
+msgid "Hellcyan"
+msgstr "Light Cyan"
+
+msgid "Hellgrau"
+msgstr "Light Grey"
+
+msgid "Hellgrün"
+msgstr "Light Green"
+
+msgid "Hellpink"
+msgstr "Light Pink"
+
+msgid "Hellrot"
+msgstr "Light Red"
+
+msgid "Hellviolett"
+msgstr "Light Violet"
+
+msgid "Hessen"
+msgstr "Hesse"
+
+msgid "Himbeerrot"
+msgstr "Raspberry"
+
+msgid "Himmelblau"
+msgstr "Sky Blue"
+
+msgid "Holiday backgrounds:"
+msgstr "Holiday backgrounds:"
+
+msgid "Holographic Cyan"
+msgstr "Holographic Cyan"
+
+msgid "Honig"
+msgstr "Honey"
+
+msgid "Hot Coral"
+msgstr "Hot Coral"
+
+msgid "Hours"
+msgstr "Hours"
+
+msgid "Icon pack changed.\nThe plugin will restart..."
+msgstr "Icon pack changed.\nThe plugin will restart..."
+
+msgid "Illumination: %d%%"
+msgstr "Illumination: %d%%"
+
+msgid "Indigo"
+msgstr "Indigo"
+
+msgid "Informationen zu Mondaufgang, Monduntergang und Mondphase."
+msgstr "Shows moonrise, moonset and lunar phase."
+
+msgid "Informationen zu Sonnenaufgang und Sonnenuntergang."
+msgstr "Shows sunrise and sunset times."
+
+msgid "Infoscreen"
+msgstr "Infoscreen"
+
+msgid "Install update"
+msgstr "Install update"
+
+msgid "Installed version: %s"
+msgstr "Installed version: %s"
+
+msgid "Installer version: %s"
+msgstr "Installer version: %s"
+
+msgid "Interval"
+msgstr "Interval"
+
+msgid "Jadegrün"
+msgstr "Jade"
+
+msgid "Karamell"
+msgstr "Caramel"
+
+msgid "Kein Bundesland"
+msgstr "No federal state"
+
+msgid "Kirschrot"
+msgstr "Cherry"
+
+msgid "Kobaltblau"
+msgstr "Cobalt"
+
+msgid "Korallenrot"
+msgstr "Red / Coral"
+
+msgid "Lagune"
+msgstr "Lagoon Teal"
+
+msgid "Laser Blue"
+msgstr "Laser Blue"
+
+msgid "Last quarter"
+msgstr "Last quarter"
+
+msgid "Last updated"
+msgstr "Last updated"
+
+msgid "Lavendel"
+msgstr "Lavender"
+
+msgid "Legt die Einheit der Windgeschwindigkeit fest."
+msgstr "Sets the wind speed unit."
+
+msgid "Legt die Regenwahrscheinlichkeit für eine Warnung fest."
+msgstr "Sets the rain probability needed for an alert."
+
+msgid "Legt die Standard-Vergrößerung des Regenradars fest."
+msgstr "Sets the default rain radar zoom."
+
+msgid "Legt fest, wie oft die Wetterdaten aktualisiert werden."
+msgstr "Sets how often weather data refreshes."
+
+msgid "Light cloudy"
+msgstr "Light cloudy"
+
+msgid "Lime Neon"
+msgstr "Neon Lime"
+
+msgid "Limette"
+msgstr "Lime"
+
+msgid "Live stream test"
+msgstr "Live stream test"
+
+msgid "Live weather cams"
+msgstr "Live weather cams"
+
+msgid "Loading background image, please wait..."
+msgstr "Loading background image, please wait..."
+
+msgid "Loading extra icons, please wait..."
+msgstr "Loading extra icons, please wait..."
+
+msgid "Loading radar..."
+msgstr "Loading radar..."
+
+msgid "Loading standard icons, please wait..."
+msgstr "Loading standard icons, please wait..."
+
+msgid "Loading webcam..."
+msgstr "Loading webcam..."
+
+msgid "Loading..."
+msgstr "Loading..."
+
+msgid "Location +"
+msgstr "Location +"
+
+msgid "Location -"
+msgstr "Location -"
+
+msgid "Location:"
+msgstr "Location:"
+
+msgid "Low-End"
+msgstr "Low-End"
+
+msgid "Lunar time - Heading"
+msgstr "Lunar time - Heading"
+
+msgid "Lunar time - Hint"
+msgstr "Lunar time - Hint"
+
+msgid "Lunar time - Panel background"
+msgstr "Lunar time - Panel background"
+
+msgid "Lunar time - Text"
+msgstr "Lunar time - Text"
+
+msgid "Lädt die Wetterhintergründe herunter."
+msgstr "Downloads extra weather backgrounds."
+
+msgid "Lädt zusätzliche Wetterhintergründe herunter."
+msgstr "Downloads extra weather backgrounds."
+
+msgid "Magenta"
+msgstr "Magenta"
+
+msgid "Mandarine"
+msgstr "Tangerine"
+
+msgid "Map zoom: %s"
+msgstr "Map zoom: %s"
+
+msgid "Marineblau"
+msgstr "Navy Blue"
+
+msgid "Mecklenburg-Vorpommern"
+msgstr "Mecklenburg-Western Pomerania"
+
+msgid "Meeresgrün"
+msgstr "Sea Green"
+
+msgid "Mint"
+msgstr "Mint"
+
+msgid "Mintgrün"
+msgstr "Mint"
+
+msgid "Mittelblau"
+msgstr "Medium Blue"
+
+msgid "Mittelgrün"
+msgstr "Medium Green"
+
+msgid "Mittelviolett"
+msgstr "Medium Violet"
+
+msgid "Moon :"
+msgstr "Moon :"
+
+msgid "Moon times"
+msgstr "Moon times"
+
+msgid "Moon times (moonrise / moonset)"
+msgstr "Moon times (moonrise / moonset)"
+
+msgid "Moonrise: %s"
+msgstr "Moonrise: %s"
+
+msgid "Moonset: %s"
+msgstr "Moonset: %s"
+
+msgid "Mostly clear"
+msgstr "Mostly clear"
+
+msgid "Mostly sunny"
+msgstr "Mostly sunny"
+
+msgid "Mystic Lavender"
+msgstr "Mystic Lavender"
+
+msgid "N"
+msgstr "N"
+
+msgid "NE"
+msgstr "NE"
+
+msgid "NW"
+msgstr "NW"
+
+msgid "Nachtblau"
+msgstr "Night Blue"
+
+msgid "Neon Cyan"
+msgstr "Neon Cyan"
+
+msgid "Neonblau"
+msgstr "Neon Blue"
+
+msgid "Neoncyan"
+msgstr "Neon Cyan"
+
+msgid "Neongrün"
+msgstr "Neon Green"
+
+msgid "Neonorange"
+msgstr "Neon Orange"
+
+msgid "Neonpink"
+msgstr "Neon Pink"
+
+msgid "Neonviolett"
+msgstr "Neon Violet"
+
+msgid "New moon"
+msgstr "New moon"
+
+msgid "New version: %s"
+msgstr "New version: %s"
+
+msgid "Niedersachsen"
+msgstr "Lower Saxony"
+
+msgid "No 2nd location"
+msgstr "No 2nd location"
+
+msgid "No changes available."
+msgstr "No changes available."
+
+msgid "No favorites yet"
+msgstr "No favorites yet"
+
+msgid "No info"
+msgstr "No info"
+
+msgid "No matching cities found."
+msgstr "No matching cities found."
+
+msgid "No radar coordinates for this location.\nRemove and re-add it to enable radar."
+msgstr "No radar coordinates for this location. Remove it and add it again using search."
+
+msgid "No radar coordinates for this location.\nRemove and re-add it via search to enable radar."
+msgstr "No radar coordinates for this location. Remove it and add it again using search."
+
+msgid "No saved cities found.\nFirst add cities via the location screen."
+msgstr "No saved cities found.\nFirst add cities via the location screen."
+
+msgid "Nordrhein-Westfalen"
+msgstr "North Rhine-Westphalia"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Not found"
+msgstr "Not found"
+
+msgid "OFF"
+msgstr "OFF"
+
+msgid "ON"
+msgstr "ON"
+
+msgid "Oliv"
+msgstr "Olive"
+
+msgid "Open international live weather cams."
+msgstr "Open international live weather cams."
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Ozeanblau"
+msgstr "Sea Blue"
+
+msgid "Pastellblau"
+msgstr "Pastel Blue"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Performance:"
+msgstr "Performance:"
+
+msgid "Petrol"
+msgstr "Teal"
+
+msgid "Pfirsich"
+msgstr "Peach"
+
+msgid "Pflaume"
+msgstr "Plum"
+
+msgid "Pink"
+msgstr "Pink"
+
+msgid "Pinkviolett"
+msgstr "Violet / Pink"
+
+msgid "Play"
+msgstr "Play"
+
+msgid "Please wait..."
+msgstr "Please wait..."
+
+msgid "Plugin layout resolution:"
+msgstr "Plugin layout resolution:"
+
+msgid "Press YELLOW to choose a 2nd location."
+msgstr "Press YELLOW to choose a 2nd location."
+
+msgid "Radar"
+msgstr "Radar"
+
+msgid "Radar default zoom:"
+msgstr "Radar default zoom:"
+
+msgid "Radar: %s"
+msgstr "Radar: %s"
+
+msgid "Rain expected soon!"
+msgstr "Rain expected soon!"
+
+msgid "Rain warning from probability:"
+msgstr "Rain warning from probability:"
+
+msgid "Rain: "
+msgstr "Rain: "
+
+msgid "RainViewer"
+msgstr "RainViewer"
+
+msgid "Refresh interval"
+msgstr "Refresh interval"
+
+msgid "Rheinland-Pfalz"
+msgstr "Rhineland-Palatinate"
+
+msgid "Rosa"
+msgstr "Rose"
+
+msgid "Rot"
+msgstr "Red"
+
+msgid "Royal Purple"
+msgstr "Royal Violet"
+
+msgid "Royalblau"
+msgstr "Royal Blue"
+
+msgid "Rubinrot"
+msgstr "Ruby"
+
+msgid "S"
+msgstr "S"
+
+msgid "SE"
+msgstr "SE"
+
+msgid "SW"
+msgstr "SW"
+
+msgid "Saarland"
+msgstr "Saarland"
+
+msgid "Sachsen"
+msgstr "Saxony"
+
+msgid "Sachsen-Anhalt"
+msgstr "Saxony-Anhalt"
+
+msgid "Safran"
+msgstr "Saffron"
+
+msgid "Saphirblau"
+msgstr "Sapphire"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Save & exit"
+msgstr "Save & exit"
+
+msgid "Schleswig-Holstein"
+msgstr "Schleswig-Holstein"
+
+msgid "Schwarz"
+msgstr "Black"
+
+msgid "Search for update"
+msgstr "Search for update"
+
+msgid "Sehr dunkelgrün"
+msgstr "Very dark Green"
+
+msgid "Sehr hellgrau"
+msgstr "Very light Grey"
+
+msgid "Select city and:"
+msgstr "Select city and:"
+
+msgid "Select country"
+msgstr "Select country"
+
+msgid "Select webcam"
+msgstr "Select webcam"
+
+msgid "Selected location: %s"
+msgstr "Selected location: %s"
+
+msgid "Settings"
+msgstr "Settings"
+
+msgid "SevenDay Farben einstellen:"
+msgstr "Set seven-day colours:"
+
+msgid "Severe cold!"
+msgstr "Severe cold!"
+
+msgid "Show 2 locations"
+msgstr "Show 2 locations"
+
+msgid "Showers and chance of thunder"
+msgstr "Showers and chance of thunder"
+
+msgid "Slideshow"
+msgstr "Slideshow"
+
+msgid "Smaragdgrün"
+msgstr "Emerald"
+
+msgid "Solar Orange"
+msgstr "Solar Orange"
+
+msgid "Solar time - Heading"
+msgstr "Solar time - Heading"
+
+msgid "Solar time - Hint"
+msgstr "Solar time - Hint"
+
+msgid "Solar time - Panel background"
+msgstr "Solar time - Panel background"
+
+msgid "Solar time - Text"
+msgstr "Solar time - Text"
+
+msgid "Sonne / Mond Farben einstellen:"
+msgstr "Sonne / Mond Farben einstellen:"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Standard Icons"
+msgstr "Standard Icons"
+
+msgid "Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang."
+msgstr "Controls sunrise and sunset backgrounds."
+
+msgid "Strong wind!"
+msgstr "Strong wind!"
+
+msgid "Sucht nach einer neuen Plugin-Version."
+msgstr "Checks for a newer version of Speedy TheWeather."
+
+msgid "Sucht nach einer neuen Version von Speedy TheWeather."
+msgstr "Checks for a newer version of Speedy TheWeather."
+
+msgid "Sun / Moon Colors"
+msgstr "Sun / Moon Colors"
+
+msgid "Sun :"
+msgstr "Sun :"
+
+msgid "Sun times"
+msgstr "Sun times"
+
+msgid "Sun times (sunrise / sunset)"
+msgstr "Sun times (sunrise / sunset)"
+
+msgid "Sunny / Clear"
+msgstr "Sunny / Clear"
+
+msgid "Sunny and chance of mist"
+msgstr "Sunny and chance of mist"
+
+msgid "Sunny and chance of showers"
+msgstr "Sunny and chance of showers"
+
+msgid "Sunny and chance of thundershowers"
+msgstr "Sunny and chance of thundershowers"
+
+msgid "Sunny few clouds"
+msgstr "Sunny few clouds"
+
+msgid "Sunrise / sunset backgrounds:"
+msgstr "Sunrise / sunset backgrounds:"
+
+msgid "Sunrise: %s"
+msgstr "Sunrise: %s"
+
+msgid "Sunset Pink"
+msgstr "Sunset Pink"
+
+msgid "Sunset: %s"
+msgstr "Sunset: %s"
+
+msgid "Tannengrün"
+msgstr "Pine Green"
+
+msgid "Teal"
+msgstr "Teal"
+
+msgid "Terrakotta"
+msgstr "Terracotta"
+
+msgid "The update could not be installed.\n\nPlease check the Internet connection and try again."
+msgstr "The update could not be installed.\n\nPlease check the Internet connection and try again."
+
+msgid "The update has been installed successfully.\n\nWould you like to restart the Enigma2 GUI now?"
+msgstr "The update has been installed successfully.\n\nWould you like to restart the Enigma2 GUI now?"
+
+msgid "The update is being installed.\n\nPlease wait."
+msgstr "The update is being installed.\n\nPlease wait."
+
+msgid "The weather backgrounds could not be downloaded."
+msgstr "The weather backgrounds could not be downloaded."
+
+msgid "The weather backgrounds were downloaded successfully."
+msgstr "The weather backgrounds were downloaded successfully."
+
+msgid "TheWeather update"
+msgstr "TheWeather update"
+
+msgid "Thüringen"
+msgstr "Thuringia"
+
+msgid "Tiefblau"
+msgstr "Deep Blue"
+
+msgid "Tip!\nPress the hidden Yellow button in the main menu to open the RainRadar.\n\nPress the hidden Green button in the main menu to change the hour interval.\n\nPress the hidden Blue button in the main menu to compare two cities.\n\nPress OK here to toggle the temperature overlay: %s"
+msgstr "Tip!\nPress the hidden Yellow button in the main menu to open the RainRadar.\n\nPress the hidden Green button in the main menu to change the hour interval.\n\nPress the hidden Blue button in the main menu to compare two cities.\n\nPress OK here to toggle the temperature overlay: %s"
+
+msgid "Toxic Mint"
+msgstr "Toxic Mint"
+
+msgid "Two Locations Farben einstellen:"
+msgstr "Set two-location colours:"
+
+msgid "Türkisgrün"
+msgstr "Green / Turquoise"
+
+msgid "Ultra Low-End"
+msgstr "Ultra Low-End"
+
+msgid "Unknown location"
+msgstr "Unknown location"
+
+msgid "Update check failed."
+msgstr "Update check failed."
+
+msgid "Update information is incomplete."
+msgstr "Update information is incomplete."
+
+msgid "Updated: "
+msgstr "Updated: "
+
+msgid "Updated: --:--"
+msgstr "Updated: --:--"
+
+msgid "Updating..."
+msgstr "Updating..."
+
+msgid "Very heavy rain!"
+msgstr "Very heavy rain!"
+
+msgid "Violett"
+msgstr "Violet"
+
+msgid "Violettblau"
+msgstr "Blue / Violet"
+
+msgid "W"
+msgstr "W"
+
+msgid "Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert."
+msgstr "Sets the layout size. Auto uses the receiver resolution and leaves HDMI output unchanged."
+
+msgid "Waldgrün"
+msgstr "Forest Green"
+
+msgid "Waning crescent"
+msgstr "Waning crescent"
+
+msgid "Waning gibbous"
+msgstr "Waning gibbous"
+
+msgid "Warm weather!"
+msgstr "Warm weather!"
+
+msgid "Waxing crescent"
+msgstr "Waxing crescent"
+
+msgid "Waxing gibbous"
+msgstr "Waxing gibbous"
+
+msgid "Weather data by RainViewer"
+msgstr "Weather data by RainViewer"
+
+msgid "Weather information"
+msgstr "Weather information"
+
+msgid "Weather refresh interval:"
+msgstr "Weather refresh interval:"
+
+msgid "Weather warnings:"
+msgstr "Weather warnings:"
+
+msgid "Webcam module unavailable"
+msgstr "Webcam module unavailable"
+
+msgid "Webcam unavailable"
+msgstr "Webcam unavailable"
+
+msgid "Weinrot"
+msgstr "Burgundy"
+
+msgid "Weiß"
+msgstr "White"
+
+msgid "Wind direction: "
+msgstr "Wind direction: "
+
+msgid "Wind speed:"
+msgstr "Wind speed:"
+
+msgid "Wind: "
+msgstr "Wind: "
+
+msgid "Wähle eine Einstellung aus, um Informationen zu erhalten."
+msgstr "Select a setting to see details."
+
+msgid "Wählt das Bundesland für regionale Feiertage."
+msgstr "Selects the federal state for regional holidays."
+
+msgid "You are already using the latest version (%s)."
+msgstr "You are already using the latest version (%s)."
+
+msgid "Zitronengelb"
+msgstr "Lemon"
+
+msgid "h"
+msgstr "h"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "speedy_TheWeather Settings"
+msgstr "speedy_TheWeather Settings"
+
+msgid "speedy_TheWeather was updated successfully.\n\nDo you want to restart the GUI now?"
+msgstr "speedy_TheWeather was updated successfully. Restart the GUI now?"
+
+msgid "Öffnet die Einstellungen für Mondzeiten."
+msgstr "Shows moonrise, moonset and lunar phase."
+
+msgid "Öffnet die Einstellungen für Sonnenzeiten."
+msgstr "Shows sunrise and sunset times."
+
+msgid "Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau."
+msgstr "Opens colours for the seven-day forecast."
+
+msgid "Öffnet die Farbeinstellungen für zwei Standorte."
+msgstr "Opens colours for the two-location view."
+
+msgid "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."
+msgstr "Opens shared colours for sun and moon times."
+
+msgid "Live"
+msgstr "Live"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Photo"
+msgstr "Photo"
+
+msgid "Mo"
+msgstr "Mon"
+
+msgid "Tu"
+msgstr "Tue"
+
+msgid "We"
+msgstr "Wed"
+
+msgid "Th"
+msgstr "Thu"
+
+msgid "Fr"
+msgstr "Fri"
+
+msgid "Sa"
+msgstr "Sat"
+
+msgid "Su"
+msgstr "Sun"

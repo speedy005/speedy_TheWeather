@@ -1472,3 +1472,531 @@ msgstr "Vypnuto"
 
 msgid "Frame"
 msgstr "Snímek"
+
+msgid "7-Tage-Wetter"
+msgstr "Předpověď na 7 dní"
+
+msgid "Acid Green"
+msgstr "Kyselá Zelená"
+
+msgid "Aktiviert automatisch passende Wetterhintergründe."
+msgstr "Automaticky vybírá odpovídající pozadí počasí."
+
+msgid "Aktiviert oder deaktiviert Wetterwarnungen."
+msgstr "Zapíná nebo vypíná výstrahy před počasím."
+
+msgid "Amethyst"
+msgstr "Ametystová"
+
+msgid "Apfelgrün"
+msgstr "Jablková Zelená"
+
+msgid "Aprikose"
+msgstr "Meruňková"
+
+msgid "Aquamarin"
+msgstr "Akvamarínová"
+
+msgid "Arctic Blue"
+msgstr "Arktická Modrá"
+
+msgid "Azure"
+msgstr "Nebesky modrá"
+
+msgid "Bayern"
+msgstr "Bavorsko"
+
+msgid "Beerenton"
+msgstr "Bobulová"
+
+msgid "Beige"
+msgstr "Béžová"
+
+msgid "Bernstein"
+msgstr "Jantarová"
+
+msgid "Bestimmt das Format der Datumsanzeige."
+msgstr "Nastavuje formát data."
+
+msgid "Bestimmt die Leistungseinstellungen des Plugins."
+msgstr "Nastavuje výkon doplňku."
+
+msgid "Blau"
+msgstr "Modrá"
+
+msgid "Bordeaux"
+msgstr "Vínová"
+
+msgid "Braun"
+msgstr "Hnědá"
+
+msgid "Bronze"
+msgstr "Bronzová"
+
+msgid "Bubblegum"
+msgstr "Žvýkačková Sytě růžová"
+
+msgid "Candy Pink"
+msgstr "Cukrová Sytě růžová"
+
+msgid "Candy Purple"
+msgstr "Cukrová Fialová"
+
+msgid "Cosmic Violet"
+msgstr "Kosmická Fialová"
+
+msgid "Could not open the SevenDay color settings."
+msgstr "Barvy sedmidenní předpovědi nelze otevřít."
+
+msgid "Could not open the Two Locations color settings."
+msgstr "Barvy dvou míst nelze otevřít."
+
+msgid "Creme"
+msgstr "Krémová"
+
+msgid "Cyan"
+msgstr "Azurová"
+
+msgid "Cyber Pink"
+msgstr "Kybernetická Sytě růžová"
+
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.YYYY"
+
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"
+
+msgid "Deep Electric Blue"
+msgstr "Sytá Elektrická Modrá"
+
+msgid "Deep Purple"
+msgstr "Sytá Fialová"
+
+msgid "Dunkelblau"
+msgstr "Tmavá Modrá"
+
+msgid "Dunkelgrau"
+msgstr "Tmavá Šedá"
+
+msgid "Dunkelgrün"
+msgstr "Tmavá Zelená"
+
+msgid "Dunkelorange"
+msgstr "Tmavá Oranžová"
+
+msgid "Dunkelrot"
+msgstr "Tmavá Červená"
+
+msgid "Dunkelviolett"
+msgstr "Tmavá Fialová"
+
+msgid "Einstellungen für Feiertags-Hintergründe und das Bundesland."
+msgstr "Nastavuje sváteční pozadí a oblast."
+
+msgid "Electric Blue"
+msgstr "Elektrická Modrá"
+
+msgid "Electric Violet"
+msgstr "Elektrická Fialová"
+
+msgid "Emerald Glow"
+msgstr "Zářivá Smaragdová"
+
+msgid "Flieder"
+msgstr "Šeříková"
+
+msgid "Fuchsia"
+msgstr "Fuchsiová"
+
+msgid "Für diese Einstellung sind keine weiteren Informationen vorhanden."
+msgstr "Pro toto nastavení nejsou další informace."
+
+msgid "Galaxy Purple"
+msgstr "Galaktická Fialová"
+
+msgid "Gelb"
+msgstr "Žlutá"
+
+msgid "Gelbgrün"
+msgstr "Zelená / Žlutá"
+
+msgid "Gold"
+msgstr "Zlatá"
+
+msgid "Golden Amber"
+msgstr "Zlatavá Jantarová"
+
+msgid "Goldgelb"
+msgstr "Žlutá / Zlatá"
+
+msgid "Grasgrün"
+msgstr "Travní Zelená"
+
+msgid "Grau"
+msgstr "Šedá"
+
+msgid "Grün"
+msgstr "Zelená"
+
+msgid "Hellblau"
+msgstr "Světlá Modrá"
+
+msgid "Hellbraun"
+msgstr "Světlá Hnědá"
+
+msgid "Hellcyan"
+msgstr "Světlá Azurová"
+
+msgid "Hellgrau"
+msgstr "Světlá Šedá"
+
+msgid "Hellgrün"
+msgstr "Světlá Zelená"
+
+msgid "Hellpink"
+msgstr "Světlá Sytě růžová"
+
+msgid "Hellrot"
+msgstr "Světlá Červená"
+
+msgid "Hellviolett"
+msgstr "Světlá Fialová"
+
+msgid "Hessen"
+msgstr "Hesensko"
+
+msgid "Himbeerrot"
+msgstr "Malinová"
+
+msgid "Himmelblau"
+msgstr "Nebeská Modrá"
+
+msgid "Holographic Cyan"
+msgstr "Holografická Azurová"
+
+msgid "Honig"
+msgstr "Medová"
+
+msgid "Hot Coral"
+msgstr "Žhavá Korálová"
+
+msgid "Indigo"
+msgstr "Indigová"
+
+msgid "Informationen zu Mondaufgang, Monduntergang und Mondphase."
+msgstr "Zobrazuje východ, západ a fázi měsíce."
+
+msgid "Informationen zu Sonnenaufgang und Sonnenuntergang."
+msgstr "Zobrazuje východ a západ slunce."
+
+msgid "Jadegrün"
+msgstr "Nefritová"
+
+msgid "Karamell"
+msgstr "Karamelová"
+
+msgid "Kein Bundesland"
+msgstr "Žádná spolková země"
+
+msgid "Kirschrot"
+msgstr "Třešňová"
+
+msgid "Kobaltblau"
+msgstr "Kobaltová"
+
+msgid "Korallenrot"
+msgstr "Červená / Korálová"
+
+msgid "Lagune"
+msgstr "Lagunová Petrolejová"
+
+msgid "Laser Blue"
+msgstr "Laserová Modrá"
+
+msgid "Lavendel"
+msgstr "Levandulová"
+
+msgid "Legt die Einheit der Windgeschwindigkeit fest."
+msgstr "Nastavuje jednotku rychlosti větru."
+
+msgid "Legt die Regenwahrscheinlichkeit für eine Warnung fest."
+msgstr "Nastavuje pravděpodobnost deště pro výstrahu."
+
+msgid "Legt die Standard-Vergrößerung des Regenradars fest."
+msgstr "Nastavuje výchozí přiblížení srážkového radaru."
+
+msgid "Legt fest, wie oft die Wetterdaten aktualisiert werden."
+msgstr "Nastavuje interval aktualizace počasí."
+
+msgid "Lime Neon"
+msgstr "Neonová Limetková"
+
+msgid "Limette"
+msgstr "Limetková"
+
+msgid "Lädt die Wetterhintergründe herunter."
+msgstr "Stahuje další pozadí počasí."
+
+msgid "Lädt zusätzliche Wetterhintergründe herunter."
+msgstr "Stahuje další pozadí počasí."
+
+msgid "Magenta"
+msgstr "Purpurová"
+
+msgid "Mandarine"
+msgstr "Mandarinková"
+
+msgid "Marineblau"
+msgstr "Námořnická Modrá"
+
+msgid "Mecklenburg-Vorpommern"
+msgstr "Meklenbursko-Přední Pomořansko"
+
+msgid "Meeresgrün"
+msgstr "Mořská Zelená"
+
+msgid "Mint"
+msgstr "Mátová"
+
+msgid "Mintgrün"
+msgstr "Mátová"
+
+msgid "Mittelblau"
+msgstr "Střední Modrá"
+
+msgid "Mittelgrün"
+msgstr "Střední Zelená"
+
+msgid "Mittelviolett"
+msgstr "Střední Fialová"
+
+msgid "Mystic Lavender"
+msgstr "Mystická Levandulová"
+
+msgid "Nachtblau"
+msgstr "Noční Modrá"
+
+msgid "Neon Cyan"
+msgstr "Neonová Azurová"
+
+msgid "Neonblau"
+msgstr "Neonová Modrá"
+
+msgid "Neoncyan"
+msgstr "Neonová Azurová"
+
+msgid "Neongrün"
+msgstr "Neonová Zelená"
+
+msgid "Neonorange"
+msgstr "Neonová Oranžová"
+
+msgid "Neonpink"
+msgstr "Neonová Sytě růžová"
+
+msgid "Neonviolett"
+msgstr "Neonová Fialová"
+
+msgid "Niedersachsen"
+msgstr "Dolní Sasko"
+
+msgid "No radar coordinates for this location.\nRemove and re-add it to enable radar."
+msgstr "Chybí radarové souřadnice. Odeberte místo a znovu je přidejte pomocí vyhledávání."
+
+msgid "No radar coordinates for this location.\nRemove and re-add it via search to enable radar."
+msgstr "Chybí radarové souřadnice. Odeberte místo a znovu je přidejte pomocí vyhledávání."
+
+msgid "Nordrhein-Westfalen"
+msgstr "Severní Porýní-Vestfálsko"
+
+msgid "Normal"
+msgstr "Normální"
+
+msgid "Oliv"
+msgstr "Olivová"
+
+msgid "Orange"
+msgstr "Oranžová"
+
+msgid "Ozeanblau"
+msgstr "Mořská Modrá"
+
+msgid "Pastellblau"
+msgstr "Pastelová Modrá"
+
+msgid "Pause"
+msgstr "Pozastavit"
+
+msgid "Petrol"
+msgstr "Petrolejová"
+
+msgid "Pfirsich"
+msgstr "Broskvová"
+
+msgid "Pflaume"
+msgstr "Švestková"
+
+msgid "Pink"
+msgstr "Sytě růžová"
+
+msgid "Pinkviolett"
+msgstr "Fialová / Sytě růžová"
+
+msgid "Play"
+msgstr "Přehrát"
+
+msgid "Radar: %s"
+msgstr "Radar: %s"
+
+msgid "Rheinland-Pfalz"
+msgstr "Porýní-Falc"
+
+msgid "Rosa"
+msgstr "Růžová"
+
+msgid "Rot"
+msgstr "Červená"
+
+msgid "Royal Purple"
+msgstr "Královská Fialová"
+
+msgid "Royalblau"
+msgstr "Královská Modrá"
+
+msgid "Rubinrot"
+msgstr "Rubínová"
+
+msgid "Sachsen"
+msgstr "Sasko"
+
+msgid "Sachsen-Anhalt"
+msgstr "Sasko-Anhaltsko"
+
+msgid "Safran"
+msgstr "Šafránová"
+
+msgid "Saphirblau"
+msgstr "Safírová"
+
+msgid "Schwarz"
+msgstr "Černá"
+
+msgid "Sehr dunkelgrün"
+msgstr "Velmi tmavá Zelená"
+
+msgid "Sehr hellgrau"
+msgstr "Velmi světlá Šedá"
+
+msgid "SevenDay Farben einstellen:"
+msgstr "Nastavit barvy sedmidenní předpovědi:"
+
+msgid "Smaragdgrün"
+msgstr "Smaragdová"
+
+msgid "Solar Orange"
+msgstr "Sluneční Oranžová"
+
+msgid "Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang."
+msgstr "Nastavuje pozadí východu a západu slunce."
+
+msgid "Sucht nach einer neuen Plugin-Version."
+msgstr "Vyhledá novou verzi Speedy TheWeather."
+
+msgid "Sucht nach einer neuen Version von Speedy TheWeather."
+msgstr "Vyhledá novou verzi Speedy TheWeather."
+
+msgid "Sun / Moon Colors"
+msgstr "Barvy slunce a měsíce"
+
+msgid "Sunset Pink"
+msgstr "Západ slunce Sytě růžová"
+
+msgid "Tannengrün"
+msgstr "Borovicová Zelená"
+
+msgid "Teal"
+msgstr "Petrolejová"
+
+msgid "Terrakotta"
+msgstr "Terakotová"
+
+msgid "Thüringen"
+msgstr "Durynsko"
+
+msgid "Tiefblau"
+msgstr "Sytá Modrá"
+
+msgid "Toxic Mint"
+msgstr "Jedová Mátová"
+
+msgid "Two Locations Farben einstellen:"
+msgstr "Nastavit barvy dvou míst:"
+
+msgid "Türkisgrün"
+msgstr "Zelená / Tyrkysová"
+
+msgid "Unknown location"
+msgstr "Neznámé místo"
+
+msgid "Violett"
+msgstr "Fialová"
+
+msgid "Violettblau"
+msgstr "Modrá / Fialová"
+
+msgid "Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert."
+msgstr "Nastavuje velikost rozhraní. Auto použije rozlišení přijímače a výstup HDMI nezmění."
+
+msgid "Waldgrün"
+msgstr "Lesní Zelená"
+
+msgid "Weather data by RainViewer"
+msgstr "Údaje o počasí: RainViewer"
+
+msgid "Weather information"
+msgstr "Informace o počasí"
+
+msgid "Weinrot"
+msgstr "Vínová"
+
+msgid "Weiß"
+msgstr "Bílá"
+
+msgid "Wähle eine Einstellung aus, um Informationen zu erhalten."
+msgstr "Vyberte nastavení a zobrazte podrobnosti."
+
+msgid "Wählt das Bundesland für regionale Feiertage."
+msgstr "Vybírá spolkovou zemi pro regionální svátky."
+
+msgid "Zitronengelb"
+msgstr "Citronová"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "speedy_TheWeather was updated successfully.\n\nDo you want to restart the GUI now?"
+msgstr "speedy_TheWeather byl aktualizován. Restartovat nyní rozhraní?"
+
+msgid "Öffnet die Einstellungen für Mondzeiten."
+msgstr "Zobrazuje východ, západ a fázi měsíce."
+
+msgid "Öffnet die Einstellungen für Sonnenzeiten."
+msgstr "Zobrazuje východ a západ slunce."
+
+msgid "Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau."
+msgstr "Otevírá barvy sedmidenní předpovědi."
+
+msgid "Öffnet die Farbeinstellungen für zwei Standorte."
+msgstr "Otevírá barvy porovnání dvou míst."
+
+msgid "Live"
+msgstr "Živě"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Photo"
+msgstr "Fotografie"

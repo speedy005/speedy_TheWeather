@@ -1489,3 +1489,531 @@ msgstr "关闭"
 
 msgid "Frame"
 msgstr "帧"
+
+msgid "7-Tage-Wetter"
+msgstr "7 天预报"
+
+msgid "Acid Green"
+msgstr "酸性绿色"
+
+msgid "Aktiviert automatisch passende Wetterhintergründe."
+msgstr "自动选择合适的天气背景。"
+
+msgid "Aktiviert oder deaktiviert Wetterwarnungen."
+msgstr "开启或关闭天气预警。"
+
+msgid "Amethyst"
+msgstr "紫水晶色"
+
+msgid "Apfelgrün"
+msgstr "苹果绿色"
+
+msgid "Aprikose"
+msgstr "杏色"
+
+msgid "Aquamarin"
+msgstr "海蓝宝色"
+
+msgid "Arctic Blue"
+msgstr "北极蓝色"
+
+msgid "Azure"
+msgstr "蔚蓝色"
+
+msgid "Bayern"
+msgstr "巴伐利亚州"
+
+msgid "Beerenton"
+msgstr "浆果色"
+
+msgid "Beige"
+msgstr "米色"
+
+msgid "Bernstein"
+msgstr "琥珀色"
+
+msgid "Bestimmt das Format der Datumsanzeige."
+msgstr "设置日期格式。"
+
+msgid "Bestimmt die Leistungseinstellungen des Plugins."
+msgstr "调整插件性能设置。"
+
+msgid "Blau"
+msgstr "蓝色"
+
+msgid "Bordeaux"
+msgstr "酒红色"
+
+msgid "Braun"
+msgstr "棕色"
+
+msgid "Bronze"
+msgstr "青铜色"
+
+msgid "Bubblegum"
+msgstr "泡泡糖亮粉色"
+
+msgid "Candy Pink"
+msgstr "糖果亮粉色"
+
+msgid "Candy Purple"
+msgstr "糖果紫色"
+
+msgid "Cosmic Violet"
+msgstr "宇宙紫色"
+
+msgid "Could not open the SevenDay color settings."
+msgstr "无法打开七天预报颜色设置。"
+
+msgid "Could not open the Two Locations color settings."
+msgstr "无法打开双地点颜色设置。"
+
+msgid "Creme"
+msgstr "奶油色"
+
+msgid "Cyan"
+msgstr "青色"
+
+msgid "Cyber Pink"
+msgstr "赛博亮粉色"
+
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.YYYY"
+
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"
+
+msgid "Deep Electric Blue"
+msgstr "电光浓蓝色"
+
+msgid "Deep Purple"
+msgstr "浓紫色"
+
+msgid "Dunkelblau"
+msgstr "深蓝色"
+
+msgid "Dunkelgrau"
+msgstr "深灰色"
+
+msgid "Dunkelgrün"
+msgstr "深绿色"
+
+msgid "Dunkelorange"
+msgstr "深橙色"
+
+msgid "Dunkelrot"
+msgstr "深红色"
+
+msgid "Dunkelviolett"
+msgstr "深紫色"
+
+msgid "Einstellungen für Feiertags-Hintergründe und das Bundesland."
+msgstr "设置节日背景及地区。"
+
+msgid "Electric Blue"
+msgstr "电光蓝色"
+
+msgid "Electric Violet"
+msgstr "电光紫色"
+
+msgid "Emerald Glow"
+msgstr "亮翡翠色"
+
+msgid "Flieder"
+msgstr "丁香色"
+
+msgid "Fuchsia"
+msgstr "紫红色"
+
+msgid "Für diese Einstellung sind keine weiteren Informationen vorhanden."
+msgstr "此设置没有更多信息。"
+
+msgid "Galaxy Purple"
+msgstr "银河紫色"
+
+msgid "Gelb"
+msgstr "黄色"
+
+msgid "Gelbgrün"
+msgstr "绿色 / 黄色"
+
+msgid "Gold"
+msgstr "金色"
+
+msgid "Golden Amber"
+msgstr "金琥珀色"
+
+msgid "Goldgelb"
+msgstr "黄色 / 金色"
+
+msgid "Grasgrün"
+msgstr "草绿色"
+
+msgid "Grau"
+msgstr "灰色"
+
+msgid "Grün"
+msgstr "绿色"
+
+msgid "Hellblau"
+msgstr "浅蓝色"
+
+msgid "Hellbraun"
+msgstr "浅棕色"
+
+msgid "Hellcyan"
+msgstr "浅青色"
+
+msgid "Hellgrau"
+msgstr "浅灰色"
+
+msgid "Hellgrün"
+msgstr "浅绿色"
+
+msgid "Hellpink"
+msgstr "浅亮粉色"
+
+msgid "Hellrot"
+msgstr "浅红色"
+
+msgid "Hellviolett"
+msgstr "浅紫色"
+
+msgid "Hessen"
+msgstr "黑森州"
+
+msgid "Himbeerrot"
+msgstr "覆盆子色"
+
+msgid "Himmelblau"
+msgstr "天空蓝色"
+
+msgid "Holographic Cyan"
+msgstr "全息青色"
+
+msgid "Honig"
+msgstr "蜂蜜色"
+
+msgid "Hot Coral"
+msgstr "热珊瑚色"
+
+msgid "Indigo"
+msgstr "靛蓝色"
+
+msgid "Informationen zu Mondaufgang, Monduntergang und Mondphase."
+msgstr "显示月出、月落和月相。"
+
+msgid "Informationen zu Sonnenaufgang und Sonnenuntergang."
+msgstr "显示日出和日落时间。"
+
+msgid "Jadegrün"
+msgstr "玉色"
+
+msgid "Karamell"
+msgstr "焦糖色"
+
+msgid "Kein Bundesland"
+msgstr "不选联邦州"
+
+msgid "Kirschrot"
+msgstr "樱桃色"
+
+msgid "Kobaltblau"
+msgstr "钴色"
+
+msgid "Korallenrot"
+msgstr "红色 / 珊瑚色"
+
+msgid "Lagune"
+msgstr "潟湖深青色"
+
+msgid "Laser Blue"
+msgstr "激光蓝色"
+
+msgid "Lavendel"
+msgstr "薰衣草色"
+
+msgid "Legt die Einheit der Windgeschwindigkeit fest."
+msgstr "设置风速单位。"
+
+msgid "Legt die Regenwahrscheinlichkeit für eine Warnung fest."
+msgstr "设置触发预警的降雨概率阈值。"
+
+msgid "Legt die Standard-Vergrößerung des Regenradars fest."
+msgstr "设置降雨雷达的默认缩放级别。"
+
+msgid "Legt fest, wie oft die Wetterdaten aktualisiert werden."
+msgstr "设置天气数据刷新间隔。"
+
+msgid "Lime Neon"
+msgstr "霓虹酸橙色"
+
+msgid "Limette"
+msgstr "酸橙色"
+
+msgid "Lädt die Wetterhintergründe herunter."
+msgstr "下载额外的天气背景。"
+
+msgid "Lädt zusätzliche Wetterhintergründe herunter."
+msgstr "下载额外的天气背景。"
+
+msgid "Magenta"
+msgstr "品红"
+
+msgid "Mandarine"
+msgstr "橘色"
+
+msgid "Marineblau"
+msgstr "海军蓝色"
+
+msgid "Mecklenburg-Vorpommern"
+msgstr "梅克伦堡-前波美拉尼亚州"
+
+msgid "Meeresgrün"
+msgstr "海洋绿色"
+
+msgid "Mint"
+msgstr "薄荷色"
+
+msgid "Mintgrün"
+msgstr "薄荷色"
+
+msgid "Mittelblau"
+msgstr "中蓝色"
+
+msgid "Mittelgrün"
+msgstr "中绿色"
+
+msgid "Mittelviolett"
+msgstr "中紫色"
+
+msgid "Mystic Lavender"
+msgstr "神秘薰衣草色"
+
+msgid "Nachtblau"
+msgstr "夜蓝色"
+
+msgid "Neon Cyan"
+msgstr "霓虹青色"
+
+msgid "Neonblau"
+msgstr "霓虹蓝色"
+
+msgid "Neoncyan"
+msgstr "霓虹青色"
+
+msgid "Neongrün"
+msgstr "霓虹绿色"
+
+msgid "Neonorange"
+msgstr "霓虹橙色"
+
+msgid "Neonpink"
+msgstr "霓虹亮粉色"
+
+msgid "Neonviolett"
+msgstr "霓虹紫色"
+
+msgid "Niedersachsen"
+msgstr "下萨克森州"
+
+msgid "No radar coordinates for this location.\nRemove and re-add it to enable radar."
+msgstr "该地点没有雷达坐标。请删除后通过搜索重新添加。"
+
+msgid "No radar coordinates for this location.\nRemove and re-add it via search to enable radar."
+msgstr "该地点没有雷达坐标。请删除后通过搜索重新添加。"
+
+msgid "Nordrhein-Westfalen"
+msgstr "北莱茵-威斯特法伦州"
+
+msgid "Normal"
+msgstr "标准"
+
+msgid "Oliv"
+msgstr "橄榄色"
+
+msgid "Orange"
+msgstr "橙色"
+
+msgid "Ozeanblau"
+msgstr "海洋蓝色"
+
+msgid "Pastellblau"
+msgstr "柔和蓝色"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Petrol"
+msgstr "深青色"
+
+msgid "Pfirsich"
+msgstr "桃色"
+
+msgid "Pflaume"
+msgstr "李子色"
+
+msgid "Pink"
+msgstr "亮粉色"
+
+msgid "Pinkviolett"
+msgstr "紫色 / 亮粉色"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "Radar: %s"
+msgstr "雷达: %s"
+
+msgid "Rheinland-Pfalz"
+msgstr "莱茵兰-普法尔茨州"
+
+msgid "Rosa"
+msgstr "粉红色"
+
+msgid "Rot"
+msgstr "红色"
+
+msgid "Royal Purple"
+msgstr "皇家紫色"
+
+msgid "Royalblau"
+msgstr "皇家蓝色"
+
+msgid "Rubinrot"
+msgstr "宝石红"
+
+msgid "Sachsen"
+msgstr "萨克森州"
+
+msgid "Sachsen-Anhalt"
+msgstr "萨克森-安哈尔特州"
+
+msgid "Safran"
+msgstr "藏红花色"
+
+msgid "Saphirblau"
+msgstr "蓝宝石色"
+
+msgid "Schwarz"
+msgstr "黑色"
+
+msgid "Sehr dunkelgrün"
+msgstr "极深绿色"
+
+msgid "Sehr hellgrau"
+msgstr "极浅灰色"
+
+msgid "SevenDay Farben einstellen:"
+msgstr "设置七天预报颜色："
+
+msgid "Smaragdgrün"
+msgstr "翡翠色"
+
+msgid "Solar Orange"
+msgstr "太阳橙色"
+
+msgid "Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang."
+msgstr "设置日出和日落背景。"
+
+msgid "Sucht nach einer neuen Plugin-Version."
+msgstr "检查 Speedy TheWeather 是否有新版本。"
+
+msgid "Sucht nach einer neuen Version von Speedy TheWeather."
+msgstr "检查 Speedy TheWeather 是否有新版本。"
+
+msgid "Sun / Moon Colors"
+msgstr "太阳 / 月亮颜色"
+
+msgid "Sunset Pink"
+msgstr "日落亮粉色"
+
+msgid "Tannengrün"
+msgstr "松林绿色"
+
+msgid "Teal"
+msgstr "深青色"
+
+msgid "Terrakotta"
+msgstr "陶土色"
+
+msgid "Thüringen"
+msgstr "图林根州"
+
+msgid "Tiefblau"
+msgstr "浓蓝色"
+
+msgid "Toxic Mint"
+msgstr "剧毒薄荷色"
+
+msgid "Two Locations Farben einstellen:"
+msgstr "设置双地点颜色："
+
+msgid "Türkisgrün"
+msgstr "绿色 / 绿松石色"
+
+msgid "Unknown location"
+msgstr "未知地点"
+
+msgid "Violett"
+msgstr "紫色"
+
+msgid "Violettblau"
+msgstr "蓝色 / 紫色"
+
+msgid "Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert."
+msgstr "设置界面尺寸。自动模式使用接收机分辨率，保持 HDMI 输出不变。"
+
+msgid "Waldgrün"
+msgstr "森林绿色"
+
+msgid "Weather data by RainViewer"
+msgstr "天气数据由 RainViewer 提供"
+
+msgid "Weather information"
+msgstr "天气信息"
+
+msgid "Weinrot"
+msgstr "酒红色"
+
+msgid "Weiß"
+msgstr "白色"
+
+msgid "Wähle eine Einstellung aus, um Informationen zu erhalten."
+msgstr "请选择设置以查看详情。"
+
+msgid "Wählt das Bundesland für regionale Feiertage."
+msgstr "选择适用地区节日的联邦州。"
+
+msgid "Zitronengelb"
+msgstr "柠檬色"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "speedy_TheWeather was updated successfully.\n\nDo you want to restart the GUI now?"
+msgstr "speedy_TheWeather 已更新。是否立即重启界面？"
+
+msgid "Öffnet die Einstellungen für Mondzeiten."
+msgstr "显示月出、月落和月相。"
+
+msgid "Öffnet die Einstellungen für Sonnenzeiten."
+msgstr "显示日出和日落时间。"
+
+msgid "Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau."
+msgstr "打开七天预报颜色设置。"
+
+msgid "Öffnet die Farbeinstellungen für zwei Standorte."
+msgstr "打开双地点对比颜色设置。"
+
+msgid "Live"
+msgstr "直播"
+
+msgid "Video"
+msgstr "视频"
+
+msgid "Photo"
+msgstr "照片"

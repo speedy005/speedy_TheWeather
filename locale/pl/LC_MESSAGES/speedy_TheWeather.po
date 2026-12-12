@@ -1489,3 +1489,531 @@ msgstr "Wył."
 
 msgid "Frame"
 msgstr "Klatka"
+
+msgid "7-Tage-Wetter"
+msgstr "Prognoza na 7 dni"
+
+msgid "Acid Green"
+msgstr "Zieleń kwaśna"
+
+msgid "Aktiviert automatisch passende Wetterhintergründe."
+msgstr "Automatycznie wybiera pasujące tła pogodowe."
+
+msgid "Aktiviert oder deaktiviert Wetterwarnungen."
+msgstr "Włącza lub wyłącza ostrzeżenia pogodowe."
+
+msgid "Amethyst"
+msgstr "Ametyst"
+
+msgid "Apfelgrün"
+msgstr "Zieleń jabłko"
+
+msgid "Aprikose"
+msgstr "Morela"
+
+msgid "Aquamarin"
+msgstr "Akwamaryna"
+
+msgid "Arctic Blue"
+msgstr "Błękit arktyczna"
+
+msgid "Azure"
+msgstr "Azur"
+
+msgid "Bayern"
+msgstr "Bawaria"
+
+msgid "Beerenton"
+msgstr "Jagoda"
+
+msgid "Beige"
+msgstr "Beż"
+
+msgid "Bernstein"
+msgstr "Bursztyn"
+
+msgid "Bestimmt das Format der Datumsanzeige."
+msgstr "Ustawia format daty."
+
+msgid "Bestimmt die Leistungseinstellungen des Plugins."
+msgstr "Ustawia wydajność wtyczki."
+
+msgid "Blau"
+msgstr "Błękit"
+
+msgid "Bordeaux"
+msgstr "Bordo"
+
+msgid "Braun"
+msgstr "Brąz"
+
+msgid "Bronze"
+msgstr "Brąz metaliczny"
+
+msgid "Bubblegum"
+msgstr "Róż jaskrawy guma balonowa"
+
+msgid "Candy Pink"
+msgstr "Róż jaskrawy cukierek"
+
+msgid "Candy Purple"
+msgstr "Fiolet cukierek"
+
+msgid "Cosmic Violet"
+msgstr "Fiolet kosmos"
+
+msgid "Could not open the SevenDay color settings."
+msgstr "Nie można otworzyć kolorów prognozy siedmiodniowej."
+
+msgid "Could not open the Two Locations color settings."
+msgstr "Nie można otworzyć kolorów dwóch lokalizacji."
+
+msgid "Creme"
+msgstr "Krem"
+
+msgid "Cyan"
+msgstr "Cyjan"
+
+msgid "Cyber Pink"
+msgstr "Róż jaskrawy cyber"
+
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.YYYY"
+
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"
+
+msgid "Deep Electric Blue"
+msgstr "Błękit elektryczna głęboka"
+
+msgid "Deep Purple"
+msgstr "Fiolet głęboka"
+
+msgid "Dunkelblau"
+msgstr "Błękit ciemna"
+
+msgid "Dunkelgrau"
+msgstr "Szarość ciemna"
+
+msgid "Dunkelgrün"
+msgstr "Zieleń ciemna"
+
+msgid "Dunkelorange"
+msgstr "Pomarańcz ciemna"
+
+msgid "Dunkelrot"
+msgstr "Czerwień ciemna"
+
+msgid "Dunkelviolett"
+msgstr "Fiolet ciemna"
+
+msgid "Einstellungen für Feiertags-Hintergründe und das Bundesland."
+msgstr "Ustawia tła świąteczne i region."
+
+msgid "Electric Blue"
+msgstr "Błękit elektryczna"
+
+msgid "Electric Violet"
+msgstr "Fiolet elektryczna"
+
+msgid "Emerald Glow"
+msgstr "Szmaragd świetlista"
+
+msgid "Flieder"
+msgstr "Bez"
+
+msgid "Fuchsia"
+msgstr "Fuksja"
+
+msgid "Für diese Einstellung sind keine weiteren Informationen vorhanden."
+msgstr "Brak dodatkowych informacji o ustawieniu."
+
+msgid "Galaxy Purple"
+msgstr "Fiolet galaktyka"
+
+msgid "Gelb"
+msgstr "Żółć"
+
+msgid "Gelbgrün"
+msgstr "Zieleń / Żółć"
+
+msgid "Gold"
+msgstr "Złoto"
+
+msgid "Golden Amber"
+msgstr "Bursztyn złocista"
+
+msgid "Goldgelb"
+msgstr "Żółć / Złoto"
+
+msgid "Grasgrün"
+msgstr "Zieleń trawa"
+
+msgid "Grau"
+msgstr "Szarość"
+
+msgid "Grün"
+msgstr "Zieleń"
+
+msgid "Hellblau"
+msgstr "Błękit jasna"
+
+msgid "Hellbraun"
+msgstr "Brąz jasna"
+
+msgid "Hellcyan"
+msgstr "Cyjan jasna"
+
+msgid "Hellgrau"
+msgstr "Szarość jasna"
+
+msgid "Hellgrün"
+msgstr "Zieleń jasna"
+
+msgid "Hellpink"
+msgstr "Róż jaskrawy jasna"
+
+msgid "Hellrot"
+msgstr "Czerwień jasna"
+
+msgid "Hellviolett"
+msgstr "Fiolet jasna"
+
+msgid "Hessen"
+msgstr "Hesja"
+
+msgid "Himbeerrot"
+msgstr "Malina"
+
+msgid "Himmelblau"
+msgstr "Błękit niebo"
+
+msgid "Holographic Cyan"
+msgstr "Cyjan hologram"
+
+msgid "Honig"
+msgstr "Miód"
+
+msgid "Hot Coral"
+msgstr "Koral gorąca"
+
+msgid "Indigo"
+msgstr "Indygo"
+
+msgid "Informationen zu Mondaufgang, Monduntergang und Mondphase."
+msgstr "Pokazuje wschód, zachód i fazę księżyca."
+
+msgid "Informationen zu Sonnenaufgang und Sonnenuntergang."
+msgstr "Pokazuje wschód i zachód słońca."
+
+msgid "Jadegrün"
+msgstr "Jadeit"
+
+msgid "Karamell"
+msgstr "Karmel"
+
+msgid "Kein Bundesland"
+msgstr "Brak kraju związkowego"
+
+msgid "Kirschrot"
+msgstr "Wiśnia"
+
+msgid "Kobaltblau"
+msgstr "Kobalt"
+
+msgid "Korallenrot"
+msgstr "Czerwień / Koral"
+
+msgid "Lagune"
+msgstr "Morski laguna"
+
+msgid "Laser Blue"
+msgstr "Błękit laser"
+
+msgid "Lavendel"
+msgstr "Lawenda"
+
+msgid "Legt die Einheit der Windgeschwindigkeit fest."
+msgstr "Ustawia jednostkę prędkości wiatru."
+
+msgid "Legt die Regenwahrscheinlichkeit für eine Warnung fest."
+msgstr "Ustawia próg prawdopodobieństwa deszczu dla ostrzeżenia."
+
+msgid "Legt die Standard-Vergrößerung des Regenradars fest."
+msgstr "Ustawia domyślne powiększenie radaru opadów."
+
+msgid "Legt fest, wie oft die Wetterdaten aktualisiert werden."
+msgstr "Ustawia częstotliwość odświeżania pogody."
+
+msgid "Lime Neon"
+msgstr "Limonka neonowa"
+
+msgid "Limette"
+msgstr "Limonka"
+
+msgid "Lädt die Wetterhintergründe herunter."
+msgstr "Pobiera dodatkowe tła pogodowe."
+
+msgid "Lädt zusätzliche Wetterhintergründe herunter."
+msgstr "Pobiera dodatkowe tła pogodowe."
+
+msgid "Magenta"
+msgstr "Magenta"
+
+msgid "Mandarine"
+msgstr "Mandarynka"
+
+msgid "Marineblau"
+msgstr "Błękit marynarka"
+
+msgid "Mecklenburg-Vorpommern"
+msgstr "Meklemburgia-Pomorze Przednie"
+
+msgid "Meeresgrün"
+msgstr "Zieleń morze"
+
+msgid "Mint"
+msgstr "Mięta"
+
+msgid "Mintgrün"
+msgstr "Mięta"
+
+msgid "Mittelblau"
+msgstr "Błękit średnia"
+
+msgid "Mittelgrün"
+msgstr "Zieleń średnia"
+
+msgid "Mittelviolett"
+msgstr "Fiolet średnia"
+
+msgid "Mystic Lavender"
+msgstr "Lawenda mistyczna"
+
+msgid "Nachtblau"
+msgstr "Błękit noc"
+
+msgid "Neon Cyan"
+msgstr "Cyjan neonowa"
+
+msgid "Neonblau"
+msgstr "Błękit neonowa"
+
+msgid "Neoncyan"
+msgstr "Cyjan neonowa"
+
+msgid "Neongrün"
+msgstr "Zieleń neonowa"
+
+msgid "Neonorange"
+msgstr "Pomarańcz neonowa"
+
+msgid "Neonpink"
+msgstr "Róż jaskrawy neonowa"
+
+msgid "Neonviolett"
+msgstr "Fiolet neonowa"
+
+msgid "Niedersachsen"
+msgstr "Dolna Saksonia"
+
+msgid "No radar coordinates for this location.\nRemove and re-add it to enable radar."
+msgstr "Brak współrzędnych radaru. Usuń lokalizację i dodaj ją ponownie przez wyszukiwanie."
+
+msgid "No radar coordinates for this location.\nRemove and re-add it via search to enable radar."
+msgstr "Brak współrzędnych radaru. Usuń lokalizację i dodaj ją ponownie przez wyszukiwanie."
+
+msgid "Nordrhein-Westfalen"
+msgstr "Nadrenia Północna-Westfalia"
+
+msgid "Normal"
+msgstr "Normalna"
+
+msgid "Oliv"
+msgstr "Oliwka"
+
+msgid "Orange"
+msgstr "Pomarańcz"
+
+msgid "Ozeanblau"
+msgstr "Błękit morze"
+
+msgid "Pastellblau"
+msgstr "Błękit pastelowa"
+
+msgid "Pause"
+msgstr "Pauza"
+
+msgid "Petrol"
+msgstr "Morski"
+
+msgid "Pfirsich"
+msgstr "Brzoskwinia"
+
+msgid "Pflaume"
+msgstr "Śliwka"
+
+msgid "Pink"
+msgstr "Róż jaskrawy"
+
+msgid "Pinkviolett"
+msgstr "Fiolet / Róż jaskrawy"
+
+msgid "Play"
+msgstr "Odtwórz"
+
+msgid "Radar: %s"
+msgstr "Radar: %s"
+
+msgid "Rheinland-Pfalz"
+msgstr "Nadrenia-Palatynat"
+
+msgid "Rosa"
+msgstr "Róż"
+
+msgid "Rot"
+msgstr "Czerwień"
+
+msgid "Royal Purple"
+msgstr "Fiolet królewska"
+
+msgid "Royalblau"
+msgstr "Błękit królewska"
+
+msgid "Rubinrot"
+msgstr "Rubin"
+
+msgid "Sachsen"
+msgstr "Saksonia"
+
+msgid "Sachsen-Anhalt"
+msgstr "Saksonia-Anhalt"
+
+msgid "Safran"
+msgstr "Szafran"
+
+msgid "Saphirblau"
+msgstr "Szafir"
+
+msgid "Schwarz"
+msgstr "Czerń"
+
+msgid "Sehr dunkelgrün"
+msgstr "Zieleń bardzo ciemna"
+
+msgid "Sehr hellgrau"
+msgstr "Szarość bardzo jasna"
+
+msgid "SevenDay Farben einstellen:"
+msgstr "Ustaw kolory prognozy siedmiodniowej:"
+
+msgid "Smaragdgrün"
+msgstr "Szmaragd"
+
+msgid "Solar Orange"
+msgstr "Pomarańcz słoneczna"
+
+msgid "Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang."
+msgstr "Ustawia tła wschodu i zachodu słońca."
+
+msgid "Sucht nach einer neuen Plugin-Version."
+msgstr "Sprawdza dostępność nowej wersji Speedy TheWeather."
+
+msgid "Sucht nach einer neuen Version von Speedy TheWeather."
+msgstr "Sprawdza dostępność nowej wersji Speedy TheWeather."
+
+msgid "Sun / Moon Colors"
+msgstr "Kolory słońca i księżyca"
+
+msgid "Sunset Pink"
+msgstr "Róż jaskrawy zachód słońca"
+
+msgid "Tannengrün"
+msgstr "Zieleń sosna"
+
+msgid "Teal"
+msgstr "Morski"
+
+msgid "Terrakotta"
+msgstr "Terakota"
+
+msgid "Thüringen"
+msgstr "Turyngia"
+
+msgid "Tiefblau"
+msgstr "Błękit głęboka"
+
+msgid "Toxic Mint"
+msgstr "Mięta toksyczna"
+
+msgid "Two Locations Farben einstellen:"
+msgstr "Ustaw kolory dwóch lokalizacji:"
+
+msgid "Türkisgrün"
+msgstr "Zieleń / Turkus"
+
+msgid "Unknown location"
+msgstr "Nieznana lokalizacja"
+
+msgid "Violett"
+msgstr "Fiolet"
+
+msgid "Violettblau"
+msgstr "Błękit / Fiolet"
+
+msgid "Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert."
+msgstr "Ustawia rozmiar interfejsu. Auto używa rozdzielczości odbiornika i nie zmienia wyjścia HDMI."
+
+msgid "Waldgrün"
+msgstr "Zieleń las"
+
+msgid "Weather data by RainViewer"
+msgstr "Dane pogodowe: RainViewer"
+
+msgid "Weather information"
+msgstr "Informacje pogodowe"
+
+msgid "Weinrot"
+msgstr "Bordo"
+
+msgid "Weiß"
+msgstr "Biel"
+
+msgid "Wähle eine Einstellung aus, um Informationen zu erhalten."
+msgstr "Wybierz ustawienie, aby zobaczyć szczegóły."
+
+msgid "Wählt das Bundesland für regionale Feiertage."
+msgstr "Wybiera kraj związkowy dla świąt regionalnych."
+
+msgid "Zitronengelb"
+msgstr "Cytryna"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "speedy_TheWeather was updated successfully.\n\nDo you want to restart the GUI now?"
+msgstr "Zaktualizowano speedy_TheWeather. Uruchomić ponownie interfejs?"
+
+msgid "Öffnet die Einstellungen für Mondzeiten."
+msgstr "Pokazuje wschód, zachód i fazę księżyca."
+
+msgid "Öffnet die Einstellungen für Sonnenzeiten."
+msgstr "Pokazuje wschód i zachód słońca."
+
+msgid "Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau."
+msgstr "Otwiera kolory prognozy siedmiodniowej."
+
+msgid "Öffnet die Farbeinstellungen für zwei Standorte."
+msgstr "Otwiera kolory porównania dwóch lokalizacji."
+
+msgid "Live"
+msgstr "Na żywo"
+
+msgid "Video"
+msgstr "Wideo"
+
+msgid "Photo"
+msgstr "Zdjęcie"

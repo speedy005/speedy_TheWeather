@@ -1489,3 +1489,531 @@ msgstr "إيقاف"
 
 msgid "Frame"
 msgstr "الصورة"
+
+msgid "7-Tage-Wetter"
+msgstr "توقعات 7 أيام"
+
+msgid "Acid Green"
+msgstr "أخضر حمضي"
+
+msgid "Aktiviert automatisch passende Wetterhintergründe."
+msgstr "يختار خلفية طقس مناسبة تلقائيًا."
+
+msgid "Aktiviert oder deaktiviert Wetterwarnungen."
+msgstr "يشغّل تنبيهات الطقس أو يوقفها."
+
+msgid "Amethyst"
+msgstr "جمشتي"
+
+msgid "Apfelgrün"
+msgstr "أخضر تفاحي"
+
+msgid "Aprikose"
+msgstr "مشمشي"
+
+msgid "Aquamarin"
+msgstr "زبرجدي"
+
+msgid "Arctic Blue"
+msgstr "أزرق قطبي"
+
+msgid "Azure"
+msgstr "لازوردي"
+
+msgid "Bayern"
+msgstr "بافاريا"
+
+msgid "Beerenton"
+msgstr "توتي"
+
+msgid "Beige"
+msgstr "بيج"
+
+msgid "Bernstein"
+msgstr "كهرماني"
+
+msgid "Bestimmt das Format der Datumsanzeige."
+msgstr "يضبط تنسيق التاريخ."
+
+msgid "Bestimmt die Leistungseinstellungen des Plugins."
+msgstr "يضبط أداء الملحق."
+
+msgid "Blau"
+msgstr "أزرق"
+
+msgid "Bordeaux"
+msgstr "خمري"
+
+msgid "Braun"
+msgstr "بني"
+
+msgid "Bronze"
+msgstr "برونزي"
+
+msgid "Bubblegum"
+msgstr "وردي زاهٍ علكة"
+
+msgid "Candy Pink"
+msgstr "وردي زاهٍ حلوى"
+
+msgid "Candy Purple"
+msgstr "بنفسجي حلوى"
+
+msgid "Cosmic Violet"
+msgstr "بنفسجي كوني"
+
+msgid "Could not open the SevenDay color settings."
+msgstr "تعذّر فتح إعدادات ألوان توقعات الأيام السبعة."
+
+msgid "Could not open the Two Locations color settings."
+msgstr "تعذّر فتح إعدادات ألوان الموقعين."
+
+msgid "Creme"
+msgstr "كريمي"
+
+msgid "Cyan"
+msgstr "سماوي"
+
+msgid "Cyber Pink"
+msgstr "وردي زاهٍ سيبراني"
+
+msgid "DD.MM.YYYY"
+msgstr "DD.MM.YYYY"
+
+msgid "DD/MM/YYYY"
+msgstr "DD/MM/YYYY"
+
+msgid "Deep Electric Blue"
+msgstr "أزرق كهربائي عميق"
+
+msgid "Deep Purple"
+msgstr "بنفسجي عميق"
+
+msgid "Dunkelblau"
+msgstr "أزرق داكن"
+
+msgid "Dunkelgrau"
+msgstr "رمادي داكن"
+
+msgid "Dunkelgrün"
+msgstr "أخضر داكن"
+
+msgid "Dunkelorange"
+msgstr "برتقالي داكن"
+
+msgid "Dunkelrot"
+msgstr "أحمر داكن"
+
+msgid "Dunkelviolett"
+msgstr "بنفسجي داكن"
+
+msgid "Einstellungen für Feiertags-Hintergründe und das Bundesland."
+msgstr "يضبط خلفيات العطلات والمنطقة."
+
+msgid "Electric Blue"
+msgstr "أزرق كهربائي"
+
+msgid "Electric Violet"
+msgstr "بنفسجي كهربائي"
+
+msgid "Emerald Glow"
+msgstr "زمردي متوهج"
+
+msgid "Flieder"
+msgstr "ليلكي"
+
+msgid "Fuchsia"
+msgstr "فوشيا"
+
+msgid "Für diese Einstellung sind keine weiteren Informationen vorhanden."
+msgstr "لا توجد معلومات إضافية عن هذا الإعداد."
+
+msgid "Galaxy Purple"
+msgstr "بنفسجي مجري"
+
+msgid "Gelb"
+msgstr "أصفر"
+
+msgid "Gelbgrün"
+msgstr "أخضر / أصفر"
+
+msgid "Gold"
+msgstr "ذهبي"
+
+msgid "Golden Amber"
+msgstr "كهرماني ذهبي"
+
+msgid "Goldgelb"
+msgstr "أصفر / ذهبي"
+
+msgid "Grasgrün"
+msgstr "أخضر عشبي"
+
+msgid "Grau"
+msgstr "رمادي"
+
+msgid "Grün"
+msgstr "أخضر"
+
+msgid "Hellblau"
+msgstr "أزرق فاتح"
+
+msgid "Hellbraun"
+msgstr "بني فاتح"
+
+msgid "Hellcyan"
+msgstr "سماوي فاتح"
+
+msgid "Hellgrau"
+msgstr "رمادي فاتح"
+
+msgid "Hellgrün"
+msgstr "أخضر فاتح"
+
+msgid "Hellpink"
+msgstr "وردي زاهٍ فاتح"
+
+msgid "Hellrot"
+msgstr "أحمر فاتح"
+
+msgid "Hellviolett"
+msgstr "بنفسجي فاتح"
+
+msgid "Hessen"
+msgstr "هسن"
+
+msgid "Himbeerrot"
+msgstr "توت العليق"
+
+msgid "Himmelblau"
+msgstr "أزرق سماوي"
+
+msgid "Holographic Cyan"
+msgstr "سماوي هولوغرافي"
+
+msgid "Honig"
+msgstr "عسلي"
+
+msgid "Hot Coral"
+msgstr "مرجاني حار"
+
+msgid "Indigo"
+msgstr "نيلي"
+
+msgid "Informationen zu Mondaufgang, Monduntergang und Mondphase."
+msgstr "يعرض شروق القمر وغروبه وطورَه."
+
+msgid "Informationen zu Sonnenaufgang und Sonnenuntergang."
+msgstr "يعرض وقتي شروق الشمس وغروبها."
+
+msgid "Jadegrün"
+msgstr "يشمي"
+
+msgid "Karamell"
+msgstr "كراميل"
+
+msgid "Kein Bundesland"
+msgstr "بلا ولاية اتحادية"
+
+msgid "Kirschrot"
+msgstr "كرزي"
+
+msgid "Kobaltblau"
+msgstr "كوبالتي"
+
+msgid "Korallenrot"
+msgstr "أحمر / مرجاني"
+
+msgid "Lagune"
+msgstr "بترولي بحيرة"
+
+msgid "Laser Blue"
+msgstr "أزرق ليزر"
+
+msgid "Lavendel"
+msgstr "خزامي"
+
+msgid "Legt die Einheit der Windgeschwindigkeit fest."
+msgstr "يضبط وحدة سرعة الرياح."
+
+msgid "Legt die Regenwahrscheinlichkeit für eine Warnung fest."
+msgstr "يضبط حد احتمال المطر لإظهار التنبيه."
+
+msgid "Legt die Standard-Vergrößerung des Regenradars fest."
+msgstr "يضبط التكبير الافتراضي لرادار المطر."
+
+msgid "Legt fest, wie oft die Wetterdaten aktualisiert werden."
+msgstr "يضبط الفاصل بين تحديثات بيانات الطقس."
+
+msgid "Lime Neon"
+msgstr "ليموني أخضر نيوني"
+
+msgid "Limette"
+msgstr "ليموني أخضر"
+
+msgid "Lädt die Wetterhintergründe herunter."
+msgstr "ينزّل خلفيات طقس إضافية."
+
+msgid "Lädt zusätzliche Wetterhintergründe herunter."
+msgstr "ينزّل خلفيات طقس إضافية."
+
+msgid "Magenta"
+msgstr "أرجواني"
+
+msgid "Mandarine"
+msgstr "يوسفي"
+
+msgid "Marineblau"
+msgstr "أزرق بحري"
+
+msgid "Mecklenburg-Vorpommern"
+msgstr "مكلنبورغ-فوربومرن"
+
+msgid "Meeresgrün"
+msgstr "أخضر بحري"
+
+msgid "Mint"
+msgstr "نعناعي"
+
+msgid "Mintgrün"
+msgstr "نعناعي"
+
+msgid "Mittelblau"
+msgstr "أزرق متوسط"
+
+msgid "Mittelgrün"
+msgstr "أخضر متوسط"
+
+msgid "Mittelviolett"
+msgstr "بنفسجي متوسط"
+
+msgid "Mystic Lavender"
+msgstr "خزامي غامض"
+
+msgid "Nachtblau"
+msgstr "أزرق ليلي"
+
+msgid "Neon Cyan"
+msgstr "سماوي نيوني"
+
+msgid "Neonblau"
+msgstr "أزرق نيوني"
+
+msgid "Neoncyan"
+msgstr "سماوي نيوني"
+
+msgid "Neongrün"
+msgstr "أخضر نيوني"
+
+msgid "Neonorange"
+msgstr "برتقالي نيوني"
+
+msgid "Neonpink"
+msgstr "وردي زاهٍ نيوني"
+
+msgid "Neonviolett"
+msgstr "بنفسجي نيوني"
+
+msgid "Niedersachsen"
+msgstr "ساكسونيا السفلى"
+
+msgid "No radar coordinates for this location.\nRemove and re-add it to enable radar."
+msgstr "لا توجد إحداثيات للرادار. احذف الموقع وأضفه مجددًا عبر البحث."
+
+msgid "No radar coordinates for this location.\nRemove and re-add it via search to enable radar."
+msgstr "لا توجد إحداثيات للرادار. احذف الموقع وأضفه مجددًا عبر البحث."
+
+msgid "Nordrhein-Westfalen"
+msgstr "شمال الراين-وستفاليا"
+
+msgid "Normal"
+msgstr "عادي"
+
+msgid "Oliv"
+msgstr "زيتوني"
+
+msgid "Orange"
+msgstr "برتقالي"
+
+msgid "Ozeanblau"
+msgstr "أزرق بحري"
+
+msgid "Pastellblau"
+msgstr "أزرق باستيل"
+
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+msgid "Petrol"
+msgstr "بترولي"
+
+msgid "Pfirsich"
+msgstr "خوخي"
+
+msgid "Pflaume"
+msgstr "برقوقي"
+
+msgid "Pink"
+msgstr "وردي زاهٍ"
+
+msgid "Pinkviolett"
+msgstr "بنفسجي / وردي زاهٍ"
+
+msgid "Play"
+msgstr "تشغيل"
+
+msgid "Radar: %s"
+msgstr "الرادار: %s"
+
+msgid "Rheinland-Pfalz"
+msgstr "راينلاند-بفالتس"
+
+msgid "Rosa"
+msgstr "وردي"
+
+msgid "Rot"
+msgstr "أحمر"
+
+msgid "Royal Purple"
+msgstr "بنفسجي ملكي"
+
+msgid "Royalblau"
+msgstr "أزرق ملكي"
+
+msgid "Rubinrot"
+msgstr "ياقوتي"
+
+msgid "Sachsen"
+msgstr "ساكسونيا"
+
+msgid "Sachsen-Anhalt"
+msgstr "ساكسونيا-أنهالت"
+
+msgid "Safran"
+msgstr "زعفراني"
+
+msgid "Saphirblau"
+msgstr "ياقوت أزرق"
+
+msgid "Schwarz"
+msgstr "أسود"
+
+msgid "Sehr dunkelgrün"
+msgstr "أخضر داكن جدًا"
+
+msgid "Sehr hellgrau"
+msgstr "رمادي فاتح جدًا"
+
+msgid "SevenDay Farben einstellen:"
+msgstr "ضبط ألوان توقعات الأيام السبعة:"
+
+msgid "Smaragdgrün"
+msgstr "زمردي"
+
+msgid "Solar Orange"
+msgstr "برتقالي شمسي"
+
+msgid "Steuert die Hintergründe für Sonnenaufgang und Sonnenuntergang."
+msgstr "يضبط خلفيات الشروق والغروب."
+
+msgid "Sucht nach einer neuen Plugin-Version."
+msgstr "يبحث عن إصدار أحدث من Speedy TheWeather."
+
+msgid "Sucht nach einer neuen Version von Speedy TheWeather."
+msgstr "يبحث عن إصدار أحدث من Speedy TheWeather."
+
+msgid "Sun / Moon Colors"
+msgstr "ألوان الشمس والقمر"
+
+msgid "Sunset Pink"
+msgstr "وردي زاهٍ غروب"
+
+msgid "Tannengrün"
+msgstr "أخضر صنوبري"
+
+msgid "Teal"
+msgstr "بترولي"
+
+msgid "Terrakotta"
+msgstr "طيني"
+
+msgid "Thüringen"
+msgstr "تورينغن"
+
+msgid "Tiefblau"
+msgstr "أزرق عميق"
+
+msgid "Toxic Mint"
+msgstr "نعناعي سام"
+
+msgid "Two Locations Farben einstellen:"
+msgstr "ضبط ألوان الموقعين:"
+
+msgid "Türkisgrün"
+msgstr "أخضر / فيروزي"
+
+msgid "Unknown location"
+msgstr "موقع غير معروف"
+
+msgid "Violett"
+msgstr "بنفسجي"
+
+msgid "Violettblau"
+msgstr "أزرق / بنفسجي"
+
+msgid "Waehlt die logische Layout-Aufloesung. Auto verwendet die Receiver-Aufloesung; die HDMI-Ausgabe wird nicht geaendert."
+msgstr "يضبط حجم الواجهة. يستخدم الوضع التلقائي دقة جهاز الاستقبال دون تغيير خرج HDMI."
+
+msgid "Waldgrün"
+msgstr "أخضر غابي"
+
+msgid "Weather data by RainViewer"
+msgstr "بيانات الطقس من RainViewer"
+
+msgid "Weather information"
+msgstr "معلومات الطقس"
+
+msgid "Weinrot"
+msgstr "خمري"
+
+msgid "Weiß"
+msgstr "أبيض"
+
+msgid "Wähle eine Einstellung aus, um Informationen zu erhalten."
+msgstr "اختر إعدادًا لعرض تفاصيله."
+
+msgid "Wählt das Bundesland für regionale Feiertage."
+msgstr "يختار الولاية للعطلات الإقليمية."
+
+msgid "Zitronengelb"
+msgstr "ليموني"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "speedy_TheWeather was updated successfully.\n\nDo you want to restart the GUI now?"
+msgstr "تم تحديث speedy_TheWeather. هل تريد إعادة تشغيل الواجهة الآن؟"
+
+msgid "Öffnet die Einstellungen für Mondzeiten."
+msgstr "يعرض شروق القمر وغروبه وطورَه."
+
+msgid "Öffnet die Einstellungen für Sonnenzeiten."
+msgstr "يعرض وقتي شروق الشمس وغروبها."
+
+msgid "Öffnet die Farbeinstellungen der Sieben-Tage-Vorschau."
+msgstr "يفتح ألوان توقعات الأيام السبعة."
+
+msgid "Öffnet die Farbeinstellungen für zwei Standorte."
+msgstr "يفتح ألوان مقارنة الموقعين."
+
+msgid "Live"
+msgstr "مباشر"
+
+msgid "Video"
+msgstr "فيديو"
+
+msgid "Photo"
+msgstr "صورة"
