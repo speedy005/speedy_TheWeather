@@ -31,7 +31,7 @@ import os
 # VERSION / AUTHOR
 # ============================================================================
 
-__version__ = "2.4.2"
+__version__ = "2.4.3"
 VERSION = __version__
 
 _AUTHOR_ = "by speedy005 - 2026"
@@ -288,7 +288,7 @@ HEADERS = {
 
 OSM_HEADERS = {
     "User-Agent": (
-        "speedy_TheWeather/2.4.2 "
+        "speedy_TheWeather/2.4.3 "
         "(Enigma2; OpenStreetMap; non-commercial; "
         "+https://github.com/speedy005/speedy_TheWeather)"
     ),
