@@ -46,6 +46,7 @@ FINISH_DELAY=5
 
 changelog_EN='
 2.4.2
+• Adapted the installer for DreamOS 2.6 on Dreambox One and Two. It checks the Python version, modules and installation path. Testing on both receivers is pending.
 • Aligned Umbra settings fonts and fixed timers. Installation and updates use installer.sh exclusively.
 • Safer background loading and complete wind arrows in the seven-day forecast.
 
@@ -116,6 +117,7 @@ changelog_EN='
 
 changelog_DE='
 2.4.2
+• Installer für DreamOS 2.6 auf Dreambox One und Two angepasst. Er prüft Python-Version, Module und Installationspfad. Die Abnahme auf beiden Geräten steht aus.
 • Schriftgrößen in den Umbra-Einstellungen angeglichen und Timer korrigiert. Installation und Updates erfolgen ausschließlich über installer.sh.
 • Hintergrundbilder in der Sieben-Tage-Ansicht sicherer geladen und fehlende Windpfeile ergänzt.
 
@@ -186,6 +188,7 @@ changelog_DE='
 
 changelog_AR='
 2.4.2
+• تم تكييف برنامج التثبيت مع DreamOS 2.6 على جهازي Dreambox One وTwo. يتحقق من إصدار Python والوحدات ومسار التثبيت. لا يزال الاختبار على الجهازين مطلوبًا.
 • توحيد حجم الخط في إعدادات Umbra وإصلاح المؤقتات. يتم التثبيت والتحديث عبر installer.sh فقط.
 • تحسين أمان تحميل الخلفيات وإضافة أسهم اتجاه الرياح المفقودة في توقعات الأيام السبعة.
 
@@ -256,6 +259,7 @@ changelog_AR='
 
 changelog_CS='
 2.4.2
+• Instalátor je upraven pro DreamOS 2.6 na přijímačích Dreambox One a Two. Kontroluje verzi Pythonu, moduly a cestu instalace. Ověření na obou přijímačích zatím chybí.
 • Sjednoceny velikosti písma v nastavení Umbra a opraveny časovače. Instalace a aktualizace probíhají výhradně přes installer.sh.
 • Bezpečnější načítání pozadí a doplnění chybějících šipek směru větru v předpovědi na sedm dní.
 
@@ -326,6 +330,7 @@ changelog_CS='
 
 changelog_EL='
 2.4.2
+• Το πρόγραμμα εγκατάστασης προσαρμόστηκε για το DreamOS 2.6 στα Dreambox One και Two. Ελέγχει την έκδοση της Python, τις μονάδες και τη διαδρομή εγκατάστασης. Εκκρεμεί η δοκιμή και στους δύο δέκτες.
 • Ενοποίηση μεγεθών γραμματοσειράς στις ρυθμίσεις Umbra και διόρθωση χρονομέτρων. Εγκατάσταση και ενημερώσεις αποκλειστικά μέσω installer.sh.
 • Ασφαλέστερη φόρτωση φόντου και προσθήκη των βελών ανέμου που έλειπαν στην πρόγνωση επτά ημερών.
 
@@ -396,6 +401,7 @@ changelog_EL='
 
 changelog_FI='
 2.4.2
+• Asennusohjelma on mukautettu Dreambox One- ja Two-vastaanottimien DreamOS 2.6 -järjestelmälle. Se tarkistaa Python-version, moduulit ja asennuspolun. Testaus molemmilla vastaanottimilla on vielä tekemättä.
 • Umbra-asetusten fonttikoot yhtenäistetty ja ajastimet korjattu. Asennus ja päivitykset tehdään vain installer.sh-komentosarjalla.
 • Seitsemän päivän ennusteen taustakuvien latausta parannettu ja puuttuvat tuulinuolet lisätty.
 
@@ -466,6 +472,7 @@ changelog_FI='
 
 changelog_FR='
 2.4.2
+• Adaptation du programme d’installation à DreamOS 2.6 sur Dreambox One et Two. Il vérifie la version de Python, les modules et le chemin d’installation. Les essais sur les deux récepteurs restent à effectuer.
 • Tailles de police harmonisées dans les réglages Umbra et minuteries corrigées. Installation et mises à jour uniquement via installer.sh.
 • Chargement des arrière-plans sécurisé et ajout des flèches de vent manquantes dans les prévisions à sept jours.
 
@@ -536,6 +543,7 @@ changelog_FR='
 
 changelog_HU='
 2.4.2
+• A telepítőt a Dreambox One és Two készülékeken futó DreamOS 2.6 rendszerhez igazítottuk. Ellenőrzi a Python verzióját, a modulokat és a telepítési útvonalat. A tesztelés mindkét készüléken még hátravan.
 • Egységes betűméretek az Umbra beállításaiban és javított időzítők. Telepítés és frissítés kizárólag az installer.sh használatával.
 • Biztonságosabb háttérbetöltés és a hiányzó szélirányjelző nyilak pótlása a hétnapos előrejelzésben.
 
@@ -606,6 +614,7 @@ changelog_HU='
 
 changelog_IT='
 2.4.2
+• Programma di installazione adattato a DreamOS 2.6 su Dreambox One e Two. Verifica la versione di Python, i moduli e il percorso di installazione. Le prove su entrambi i ricevitori sono ancora da effettuare.
 • Uniformate le dimensioni dei caratteri nelle impostazioni Umbra e corretti i timer. Installazione e aggiornamenti solo tramite installer.sh.
 • Caricamento degli sfondi più sicuro e aggiunta delle frecce del vento mancanti nelle previsioni a sette giorni.
 
@@ -676,6 +685,7 @@ changelog_IT='
 
 changelog_NL='
 2.4.2
+• Het installatieprogramma is aangepast voor DreamOS 2.6 op Dreambox One en Two. Het controleert de Python-versie, modules en het installatiepad. Tests op beide ontvangers moeten nog plaatsvinden.
 • Lettergroottes in de Umbra-instellingen gelijkgetrokken en timers hersteld. Installatie en updates verlopen uitsluitend via installer.sh.
 • Veiliger laden van achtergronden en ontbrekende windpijlen toegevoegd aan de zevendaagse verwachting.
 
@@ -746,6 +756,7 @@ changelog_NL='
 
 changelog_PL='
 2.4.2
+• Dostosowano instalator do DreamOS 2.6 na odbiornikach Dreambox One i Two. Sprawdza wersję Pythona, moduły i ścieżkę instalacji. Testy na obu odbiornikach są jeszcze przed nami.
 • Ujednolicono rozmiary czcionek w ustawieniach Umbra i poprawiono timery. Instalacja i aktualizacje wyłącznie przez installer.sh.
 • Bezpieczniejsze wczytywanie tła i uzupełnienie brakujących strzałek wiatru w prognozie siedmiodniowej.
 
@@ -816,6 +827,7 @@ changelog_PL='
 
 changelog_RU='
 2.4.2
+• Установщик адаптирован для DreamOS 2.6 на Dreambox One и Two. Он проверяет версию Python, модули и путь установки. Испытания на обоих ресиверах ещё предстоят.
 • Выровнены размеры шрифта в настройках Umbra и исправлены таймеры. Установка и обновления выполняются только через installer.sh.
 • Улучшена загрузка фона и добавлены недостающие стрелки направления ветра в прогнозе на семь дней.
 
@@ -886,6 +898,7 @@ changelog_RU='
 
 changelog_SK='
 2.4.2
+• Inštalátor je upravený pre DreamOS 2.6 na prijímačoch Dreambox One a Two. Kontroluje verziu Pythonu, moduly a cestu inštalácie. Testy na oboch prijímačoch ešte neprebehli.
 • Zjednotené veľkosti písma v nastaveniach Umbra a opravené časovače. Inštalácia a aktualizácie výhradne cez installer.sh.
 • Bezpečnejšie načítanie pozadia a doplnenie chýbajúcich šípok smeru vetra v predpovedi na sedem dní.
 
@@ -956,6 +969,7 @@ changelog_SK='
 
 changelog_UA='
 2.4.2
+• Інсталятор адаптовано до DreamOS 2.6 на Dreambox One і Two. Він перевіряє версію Python, модулі та шлях встановлення. Перевірка на обох приймачах ще попереду.
 • Уніфіковано розміри шрифту в налаштуваннях Umbra та виправлено таймери. Встановлення й оновлення лише через installer.sh.
 • Поліпшено завантаження тла й додано відсутні стрілки напрямку вітру в прогнозі на сім днів.
 
@@ -1026,6 +1040,7 @@ changelog_UA='
 
 changelog_ZH='
 2.4.2
+• 安装程序已适配 Dreambox One 和 Two 上的 DreamOS 2.6，可检查 Python 版本、模块和安装路径。两款接收机均待实机验证。
 • 统一了 Umbra 设置中的字号并修复了定时器。安装和更新仅通过 installer.sh 进行。
 • 改进了七天天气预报中的背景图加载方式，并补齐了缺失的风向箭头。
 
@@ -1291,6 +1306,91 @@ die() {
     exit 1
 }
 
+# On DreamOS 2.6 (One/Two) and openATV the Python in PATH may differ
+# from Enigma2. Check both running and stopped receivers without calling
+# a package manager. Trust only explicit Enigma2 dependencies, not the
+# model name or unrelated Python packages.
+enigma_python()
+{
+    "$1" -E -s -B -S - "$PY_MAJOR" "$TEST_ROOT" <<'PROBE'
+from __future__ import print_function
+import glob, os, re, sys
+requested, root = sys.argv[1:]
+if root:
+    if (not root.startswith("/tmp/") or os.path.realpath(root) != root or
+            not os.path.isfile(os.path.join(root, ".weather-installer-test"))):
+        sys.exit("Unsafe test root")
+else:
+    root = "/"
+hints = []
+def add(version, source):
+    v = version.decode("ascii")
+    if v.split(".")[0] not in ("2", "3") or (v.startswith("2.") and v != "2.7"):
+        sys.exit("Unsupported Enigma2 Python %s (%s)" % (v, source))
+    hints.append((v, source))
+if requested:
+    add(requested.encode("ascii"), "--python-major")
+for proc in glob.glob(os.path.join(root, "proc/[0-9]*/comm")):
+    try:
+        with open(proc, "rb") as f:
+            if f.read().strip() != b"enigma2":
+                continue
+    except IOError:
+        continue
+    with open(os.path.join(os.path.dirname(proc), "maps"), "rb") as f:
+        for line in f:
+            m = re.search(br"/libpython([0-9]+(?:\.[0-9]+)?)[a-z]*\.so(?:\.|\s|$)", line)
+            if m:
+                add(m.group(1), "running Enigma2")
+
+def check_package(fields, path):
+    if fields.get(b"Package") != b"enigma2":
+        return
+    status = fields.get(b"Status", b"").split()
+    if not status or status[-1] != b"installed":
+        return
+    for field in (b"Depends", b"Pre-Depends"):
+        for dep in fields.get(field, b"").split(b","):
+            if b"|" in dep:
+                continue
+            pkg = re.split(br"[\s:(]", dep.strip(), maxsplit=1)[0]
+            if pkg in (b"python-core", b"python2-core"):
+                add(b"2", path)
+            elif pkg == b"python3-core":
+                add(b"3", path)
+            else:
+                m = re.match(br"^(?:lib)?python([0-9]+\.[0-9]+)(?:-1\.0|-core)?$", pkg)
+                if m:
+                    add(m.group(1), path)
+
+for db in ("var/lib/dpkg", "var/lib/opkg", "usr/lib/opkg", "usr/lib64/opkg"):
+    path = os.path.join(root, db, "status")
+    if not os.path.isfile(path):
+        continue
+    fields, key = {}, None
+    with open(path, "rb") as f:
+        for line in f:
+            if not line.strip():
+                check_package(fields, path)
+                fields, key = {}, None
+            elif line[:1].isspace():
+                if key:
+                    fields[key] += b" " + line.strip()
+            else:
+                key, sep, value = line.partition(b":")
+                if key not in (b"Package", b"Status", b"Depends", b"Pre-Depends"):
+                    key = None
+                if key:
+                    fields[key] = value.strip()
+    check_package(fields, path)
+majors = set(v.split(".")[0] for v, src in hints)
+versions = set(v for v, src in hints if "." in v)
+if len(majors) > 1 or len(versions) > 1:
+    sys.exit("Enigma2 Python mismatch: " + ", ".join("%s from %s" % h for h in sorted(set(hints))))
+print(next(iter(versions or majors), "auto"))
+PROBE
+}
+
 PY_MAJOR=
 LOCAL_FILE=
 LOCAL_SHA=
@@ -1298,11 +1398,14 @@ TEST_ROOT=
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --python-major) [ "$#" -ge 2 ] || die "Missing Python major"
+            [ -z "$PY_MAJOR" ] || die "Duplicate --python-major"
             case "$2" in 2|3) PY_MAJOR=$2 ;; *) die "Expected Python 2 or 3" ;; esac
             shift 2 ;;
         --local) [ "$#" -ge 3 ] && [ -f "$2" ] && [ -n "$3" ] || die "Expected archive and SHA256"
+            [ -z "$LOCAL_FILE" ] || die "Duplicate --local"
             LOCAL_FILE=$2; LOCAL_SHA=$3; shift 3 ;;
         --test-root) [ "$#" -ge 2 ] && [ -n "$2" ] || die "Missing test root"
+            [ -z "$TEST_ROOT" ] || die "Duplicate --test-root"
             TEST_ROOT=$2; FINISH_DELAY=0; shift 2 ;;
         *) die "Unknown argument $1" ;;
     esac
@@ -1311,29 +1414,48 @@ if [ -n "$TEST_ROOT" ]; then
     [ -n "$LOCAL_FILE" ] && [ -n "$PY_MAJOR" ] || die "Tests require a local archive and explicit Python major"
 else
     [ "$(id -u)" = 0 ] || die "Root required on the receiver"
-    for proc in /proc/[0-9]*/comm; do
-        [ -r "$proc" ] && [ "$(cat "$proc" 2>/dev/null)" = enigma2 ] || continue
-        maps=$(dirname "$proc")/maps
-        for major in 2 3; do
-            if grep -q "libpython$major\." "$maps" 2>/dev/null; then
-                [ -z "$PY_MAJOR" ] || [ "$major" = "$PY_MAJOR" ] || die "Enigma2 Python mismatch"
-                PY_MAJOR=$major
-            fi
-        done
-    done
 fi
 PYTHON_BIN=
+required=
 for exe in python3 python2.7 python2 python; do
     command_exists "$exe" || continue
-    major=$("$exe" -E -s -B -S -c 'import sys; print(sys.version_info[0] if sys.version_info[:2] == (2,7) or sys.version_info[0] == 3 else 0)' 2>/dev/null) || continue
-    case "$major" in 2|3) ;; *) continue ;; esac
-    [ -z "$PY_MAJOR" ] || [ "$major" = "$PY_MAJOR" ] || continue
-    if [ -n "$PYTHON_BIN" ] && [ "$major" != "$chosen" ]; then
+    version=$("$exe" -E -s -B -S -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null) || continue
+    case "$version" in 2.7|3.[0-9]|3.[0-9][0-9]) ;; *) continue ;; esac
+    if [ -z "$required" ]; then
+        required=$(enigma_python "$exe") || die "Cannot determine Enigma2 Python safely"
+    fi
+    case "$required" in
+        auto|"$version"|"${version%%.*}") ;;
+        *) continue ;;
+    esac
+    if [ -n "$PYTHON_BIN" ] && [ "$version" != "$chosen" ]; then
         die "Ambiguous interpreter. Specify --python-major matching Enigma2."
     fi
-    if [ -z "$PYTHON_BIN" ]; then PYTHON_BIN=$exe; chosen=$major; fi
+    if [ -z "$PYTHON_BIN" ]; then PYTHON_BIN=$exe; chosen=$version; fi
 done
-[ -n "$PYTHON_BIN" ] || die "Matching Python 2.7 or 3 unavailable"
+[ -n "$PYTHON_BIN" ] || die "Matching Python 2.7 or 3 unavailable (Enigma2 requires ${required:-a supported version})"
+# Split Python feeds may omit modules even if the interpreter starts.
+# Check before fetching data or creating a receiver-side installation lock.
+"$PYTHON_BIN" -E -s -B - "$chosen" <<'MODULES' || die "Python dependency check failed"
+from __future__ import print_function
+import sys
+if "%d.%d" % sys.version_info[:2] != sys.argv[1]:
+    sys.exit("Python interpreter changed")
+common = ("ast calendar codecs collections contextlib datetime email.utils functools "
+          "gettext glob gzip hashlib json math os re shutil signal ssl stat struct "
+          "subprocess tarfile tempfile threading time traceback xml.etree.ElementTree "
+          "xml.sax.saxutils zipfile zlib")
+network = ("Queue cookielib urllib urllib2 urlparse" if sys.version_info[0] == 2 else
+           "queue http.cookiejar urllib.error urllib.parse urllib.request")
+for module in (common + " " + network).split():
+    try:
+        __import__(module)
+    except ImportError as error:
+        sys.exit("Missing Python module %s (%s)" % (module, error))
+from hashlib import sha256
+sha256(b"").hexdigest()
+print("Weather installer: Python %s (%s)" % (sys.version.split()[0], sys.executable))
+MODULES
 umask 077
 TMP_DIR=$(mktemp -d /tmp/speedy_TheWeather.XXXXXXXX) || die "Private workspace unavailable"
 trap 'rm -rf "$TMP_DIR"' EXIT
@@ -1547,19 +1669,29 @@ else:
         for chunk in iter(lambda: stream.read(262144), b""):
             total += len(chunk)
             require(total <= 256*1024**2, "Oversized GitHub archive")
-common = "email.utils ast calendar codecs collections contextlib datetime functools gettext math ssl struct threading time traceback xml.etree.ElementTree xml.sax.saxutils zipfile zlib"
-network = ("Queue cookielib urllib urllib2 urlparse" if sys.version_info[0] == 2 else
-           "queue http.cookiejar urllib.error urllib.parse urllib.request")
-for module in (common + " " + network).split():
-    __import__(module)
 owned = [("/usr/" + lib + "/enigma2/python/Plugins/Extensions/" + name).encode("ascii")
          for lib in ("lib", "lib64")]
 targets = [join(root, "usr", lib, "enigma2/python/Plugins/Extensions", name) for lib in ("lib", "lib64")]
 existing = [p for p in targets if lexists(p)]
 require(len(set(realpath(p) for p in existing)) <= 1, "Multiple Weather installations")
-possible = existing or [p for p in targets if isdir(dirname(p))]
+# ARM64 does not imply /usr/lib64. Keep existing installations in place.
+# For separate trees prefer the one containing the Enigma2 Python modules.
+possible = [p for p in targets if isdir(dirname(p))]
 require(possible, "Missing Enigma2 Extensions directory")
-target = possible[0]
+def enigma_tree(path):
+    plugins = dirname(dirname(path))
+    return any(isfile(join(plugins, "Plugin" + ext)) for ext in (".py", ".pyc", ".pyo"))
+active = [p for p in possible if enigma_tree(p)]
+if existing:
+    target = existing[0]
+    require(not active or realpath(target) in [realpath(p) for p in active],
+            "Weather installation outside active Enigma2 tree")
+else:
+    choices = active or possible
+    require(len(set(realpath(p) for p in choices)) == 1, "Ambiguous Enigma2 Extensions directories")
+    target = choices[0]
+if realpath(target) != realpath(targets[0]):
+    print("Warning: some Weather resources use /usr/lib. Check image paths on this lib64 receiver.", file=sys.stderr)
 parent = dirname(dirname(dirname(dirname(target))))
 if root != "/":
     require(realpath(target).startswith(root + "/") and realpath(parent).startswith(root + "/"), "Test root escape")
