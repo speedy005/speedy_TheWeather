@@ -1,8 +1,11 @@
-#!/bin/bash
+#!/bin/sh
 
 ###############################################################################
 # speedy_TheWeather installer
-# Version: 2.4.1
+# Version: 2.4.2
+# Default: fetch master over HTTPS and verify the pinned runtime SHA256.
+# Offline: --local ARCHIVE SHA256 also verifies the whole local archive.
+# Optional on mixed images: --python-major 2 or --python-major 3.
 #
 # GitHub:
 #   https://github.com/speedy005/speedy_TheWeather
@@ -14,7 +17,7 @@
 # - The installer does NOT automatically restart Enigma2.
 ###############################################################################
 
-VERSION="2.4.1"
+VERSION="2.4.2"
 BRANCH="master"
 
 REPO_OWNER="speedy005"
@@ -33,36 +36,6 @@ PLUGIN_NAME="speedy_TheWeather"
 FINISH_DELAY=5
 
 ###############################################################################
-# Paths
-###############################################################################
-
-PLUGIN_BASE_32="/usr/lib/enigma2/python/Plugins/Extensions"
-PLUGIN_BASE_64="/usr/lib64/enigma2/python/Plugins/Extensions"
-
-PLUGINPATH=""
-
-if [ -d "$PLUGIN_BASE_32" ]; then
-    PLUGINPATH="${PLUGIN_BASE_32}/${PLUGIN_NAME}"
-elif [ -d "$PLUGIN_BASE_64" ]; then
-    PLUGINPATH="${PLUGIN_BASE_64}/${PLUGIN_NAME}"
-else
-    PLUGINPATH="${PLUGIN_BASE_32}/${PLUGIN_NAME}"
-fi
-
-CONFIG_DIR="/etc/enigma2/${PLUGIN_NAME}"
-
-TMP_DIR="/tmp/${PLUGIN_NAME}_installer"
-
-CONFIG_BACKUP="/tmp/${PLUGIN_NAME}_config_backup"
-PLUGIN_BACKUP="/tmp/${PLUGIN_NAME}_plugin_backup"
-AUTO_BACKGROUNDS_BACKUP="/tmp/${PLUGIN_NAME}_auto_backgrounds_backup"
-
-AUTO_BACKGROUNDS_DIR="${PLUGINPATH}/backgrounds/auto"
-
-ARCHIVE_FILE="${TMP_DIR}/${PLUGIN_NAME}.tar.gz"
-EXTRACT_DIR="${TMP_DIR}/extract"
-
-###############################################################################
 # Multilingual changelog
 #
 # IMPORTANT:
@@ -72,6 +45,10 @@ EXTRACT_DIR="${TMP_DIR}/extract"
 
 
 changelog_EN='
+2.4.2
+• Aligned Umbra settings fonts and fixed timers. Installation and updates use installer.sh exclusively.
+• Safer background loading and complete wind arrows in the seven-day forecast.
+
 2.4.1
 • Completed translations for colours, menus, settings and help. Fixed Ukrainian language detection and language switching.
 
@@ -138,6 +115,10 @@ changelog_EN='
 '
 
 changelog_DE='
+2.4.2
+• Schriftgrößen in den Umbra-Einstellungen angeglichen und Timer korrigiert. Installation und Updates erfolgen ausschließlich über installer.sh.
+• Hintergrundbilder in der Sieben-Tage-Ansicht sicherer geladen und fehlende Windpfeile ergänzt.
+
 2.4.1
 • Farbnamen, Menüs, Einstellungen und Hilfe in allen 15 Sprachen ergänzt. Ukrainische Spracherkennung und Sprachwechsel korrigiert.
 
@@ -204,6 +185,10 @@ changelog_DE='
 '
 
 changelog_AR='
+2.4.2
+• توحيد حجم الخط في إعدادات Umbra وإصلاح المؤقتات. يتم التثبيت والتحديث عبر installer.sh فقط.
+• تحسين أمان تحميل الخلفيات وإضافة أسهم اتجاه الرياح المفقودة في توقعات الأيام السبعة.
+
 2.4.1
 • استكمال ترجمات الألوان والقوائم والإعدادات والمساعدة، وتصحيح اختيار اللغة الأوكرانية وتبديل اللغة.
 
@@ -270,6 +255,10 @@ changelog_AR='
 '
 
 changelog_CS='
+2.4.2
+• Sjednoceny velikosti písma v nastavení Umbra a opraveny časovače. Instalace a aktualizace probíhají výhradně přes installer.sh.
+• Bezpečnější načítání pozadí a doplnění chybějících šipek směru větru v předpovědi na sedm dní.
+
 2.4.1
 • Doplněny překlady barev, nabídek, nastavení a nápovědy. Opraven výběr ukrajinštiny a přepínání jazyka.
 
@@ -336,6 +325,10 @@ changelog_CS='
 '
 
 changelog_EL='
+2.4.2
+• Ενοποίηση μεγεθών γραμματοσειράς στις ρυθμίσεις Umbra και διόρθωση χρονομέτρων. Εγκατάσταση και ενημερώσεις αποκλειστικά μέσω installer.sh.
+• Ασφαλέστερη φόρτωση φόντου και προσθήκη των βελών ανέμου που έλειπαν στην πρόγνωση επτά ημερών.
+
 2.4.1
 • Συμπληρώθηκαν οι μεταφράσεις χρωμάτων, μενού, ρυθμίσεων και βοήθειας. Διορθώθηκε η επιλογή ουκρανικών και η αλλαγή γλώσσας.
 
@@ -402,6 +395,10 @@ changelog_EL='
 '
 
 changelog_FI='
+2.4.2
+• Umbra-asetusten fonttikoot yhtenäistetty ja ajastimet korjattu. Asennus ja päivitykset tehdään vain installer.sh-komentosarjalla.
+• Seitsemän päivän ennusteen taustakuvien latausta parannettu ja puuttuvat tuulinuolet lisätty.
+
 2.4.1
 • Täydennetty värien, valikoiden, asetusten ja ohjeiden käännökset. Korjattu ukrainan tunnistus ja kielen vaihto.
 
@@ -468,6 +465,10 @@ changelog_FI='
 '
 
 changelog_FR='
+2.4.2
+• Tailles de police harmonisées dans les réglages Umbra et minuteries corrigées. Installation et mises à jour uniquement via installer.sh.
+• Chargement des arrière-plans sécurisé et ajout des flèches de vent manquantes dans les prévisions à sept jours.
+
 2.4.1
 • Traductions des couleurs, menus, réglages et de l’aide complétées. Détection de l’ukrainien et changement de langue corrigés.
 
@@ -534,6 +535,10 @@ changelog_FR='
 '
 
 changelog_HU='
+2.4.2
+• Egységes betűméretek az Umbra beállításaiban és javított időzítők. Telepítés és frissítés kizárólag az installer.sh használatával.
+• Biztonságosabb háttérbetöltés és a hiányzó szélirányjelző nyilak pótlása a hétnapos előrejelzésben.
+
 2.4.1
 • Kiegészültek a színek, menük, beállítások és súgó fordításai. Javítva az ukrán nyelv felismerése és a nyelvváltás.
 
@@ -600,6 +605,10 @@ changelog_HU='
 '
 
 changelog_IT='
+2.4.2
+• Uniformate le dimensioni dei caratteri nelle impostazioni Umbra e corretti i timer. Installazione e aggiornamenti solo tramite installer.sh.
+• Caricamento degli sfondi più sicuro e aggiunta delle frecce del vento mancanti nelle previsioni a sette giorni.
+
 2.4.1
 • Completate le traduzioni di colori, menu, impostazioni e guida. Corretti il rilevamento della lingua ucraina e il cambio lingua.
 
@@ -666,6 +675,10 @@ changelog_IT='
 '
 
 changelog_NL='
+2.4.2
+• Lettergroottes in de Umbra-instellingen gelijkgetrokken en timers hersteld. Installatie en updates verlopen uitsluitend via installer.sh.
+• Veiliger laden van achtergronden en ontbrekende windpijlen toegevoegd aan de zevendaagse verwachting.
+
 2.4.1
 • Vertalingen van kleuren, menu’s, instellingen en hulp aangevuld. Oekraïense taaldetectie en taalwisseling gecorrigeerd.
 
@@ -732,6 +745,10 @@ changelog_NL='
 '
 
 changelog_PL='
+2.4.2
+• Ujednolicono rozmiary czcionek w ustawieniach Umbra i poprawiono timery. Instalacja i aktualizacje wyłącznie przez installer.sh.
+• Bezpieczniejsze wczytywanie tła i uzupełnienie brakujących strzałek wiatru w prognozie siedmiodniowej.
+
 2.4.1
 • Uzupełniono tłumaczenia kolorów, menu, ustawień i pomocy. Poprawiono rozpoznawanie języka ukraińskiego i zmianę języka.
 
@@ -798,6 +815,10 @@ changelog_PL='
 '
 
 changelog_RU='
+2.4.2
+• Выровнены размеры шрифта в настройках Umbra и исправлены таймеры. Установка и обновления выполняются только через installer.sh.
+• Улучшена загрузка фона и добавлены недостающие стрелки направления ветра в прогнозе на семь дней.
+
 2.4.1
 • Дополнены переводы цветов, меню, настроек и справки. Исправлено определение украинского языка и переключение языка.
 
@@ -864,6 +885,10 @@ changelog_RU='
 '
 
 changelog_SK='
+2.4.2
+• Zjednotené veľkosti písma v nastaveniach Umbra a opravené časovače. Inštalácia a aktualizácie výhradne cez installer.sh.
+• Bezpečnejšie načítanie pozadia a doplnenie chýbajúcich šípok smeru vetra v predpovedi na sedem dní.
+
 2.4.1
 • Doplnené preklady farieb, ponúk, nastavení a pomocníka. Opravený výber ukrajinčiny a prepínanie jazyka.
 
@@ -930,6 +955,10 @@ changelog_SK='
 '
 
 changelog_UA='
+2.4.2
+• Уніфіковано розміри шрифту в налаштуваннях Umbra та виправлено таймери. Встановлення й оновлення лише через installer.sh.
+• Поліпшено завантаження тла й додано відсутні стрілки напрямку вітру в прогнозі на сім днів.
+
 2.4.1
 • Доповнено переклади кольорів, меню, параметрів і довідки. Виправлено визначення української та перемикання мови.
 
@@ -996,6 +1025,10 @@ changelog_UA='
 '
 
 changelog_ZH='
+2.4.2
+• 统一了 Umbra 设置中的字号并修复了定时器。安装和更新仅通过 installer.sh 进行。
+• 改进了七天天气预报中的背景图加载方式，并补齐了缺失的风向箭头。
+
 2.4.1
 • 补齐颜色、菜单、设置及帮助翻译，修复乌克兰语识别和语言切换。
 
@@ -1077,7 +1110,7 @@ show_header()
 
     echo
     echo "========================================================="
-    echo "       speedy_TheWeather installer ${VERSION}"
+    echo "       speedy_TheWeather installer ${VERSION} (GitHub / Vollauswahl-1)"
     echo "========================================================="
     echo
     echo "Repository:"
@@ -1115,11 +1148,6 @@ show_info()
 command_exists()
 {
     command -v "$1" >/dev/null 2>&1
-}
-
-cleanup_temp()
-{
-    rm -rf "$TMP_DIR" >/dev/null 2>&1 || true
 }
 
 ###############################################################################
@@ -1192,153 +1220,6 @@ finish_success()
     console_pause "$FINISH_DELAY"
 }
 
-finish_error()
-{
-    ERROR_MESSAGE="$1"
-
-    echo
-    echo
-    echo "========================================================="
-    echo "              INSTALLATION FAILED"
-    echo "========================================================="
-    echo
-    echo "Error:"
-    echo "  ${ERROR_MESSAGE}"
-    echo
-    echo "The installer has stopped."
-    echo
-    echo "If a previous installation existed, rollback was attempted."
-    echo
-    echo "---------------------------------------------------------"
-
-    console_pause "$FINISH_DELAY"
-}
-
-die()
-{
-    ERROR_MESSAGE="$1"
-
-    finish_error "$ERROR_MESSAGE"
-
-    cleanup_temp
-
-    exit 1
-}
-
-###############################################################################
-# System detection
-###############################################################################
-
-detect_system()
-{
-    echo
-    echo "Detecting system..."
-
-    if [ -f /etc/opkg/version ]; then
-        PACKAGE_MANAGER="opkg"
-        SYSTEM_TYPE="OE/Enigma2"
-    elif command_exists apt-get; then
-        PACKAGE_MANAGER="apt-get"
-        SYSTEM_TYPE="Debian"
-    else
-        PACKAGE_MANAGER=""
-        SYSTEM_TYPE="Unknown"
-    fi
-
-    if command_exists python3; then
-        PYTHON_BIN="python3"
-        PYTHON_VERSION="$(python3 --version 2>&1)"
-    elif command_exists python; then
-        PYTHON_BIN="python"
-        PYTHON_VERSION="$(python --version 2>&1)"
-    else
-        PYTHON_BIN=""
-        PYTHON_VERSION="not found"
-    fi
-
-    if [ -f /etc/image-version ]; then
-        IMAGE_NAME="$(grep -E '^imagename=' /etc/image-version 2>/dev/null | head -n 1 | cut -d '=' -f 2-)"
-        IMAGE_VERSION="$(grep -E '^version=' /etc/image-version 2>/dev/null | head -n 1 | cut -d '=' -f 2-)"
-    else
-        IMAGE_NAME=""
-        IMAGE_VERSION=""
-    fi
-
-    if [ -f /etc/issue ]; then
-        BOX_INFO="$(head -n 1 /etc/issue 2>/dev/null)"
-    else
-        BOX_INFO="$(uname -a 2>/dev/null)"
-    fi
-
-    echo "System type : ${SYSTEM_TYPE}"
-    echo "Package mgr : ${PACKAGE_MANAGER:-not found}"
-    echo "Python      : ${PYTHON_VERSION}"
-    echo "Image       : ${IMAGE_NAME:-unknown}"
-    echo "Image ver.  : ${IMAGE_VERSION:-unknown}"
-    echo "Box         : ${BOX_INFO}"
-    echo
-}
-
-###############################################################################
-# Package installation
-###############################################################################
-
-install_package()
-{
-    PACKAGE="$1"
-
-    [ -z "$PACKAGE_MANAGER" ] && return 1
-
-    echo "Trying to install ${PACKAGE}..."
-
-    if [ "$PACKAGE_MANAGER" = "opkg" ]; then
-        opkg update >/dev/null 2>&1 || true
-        opkg install "$PACKAGE" >/dev/null 2>&1
-    elif [ "$PACKAGE_MANAGER" = "apt-get" ]; then
-        apt-get update >/dev/null 2>&1 || true
-        DEBIAN_FRONTEND=noninteractive apt-get install -y "$PACKAGE" >/dev/null 2>&1
-    else
-        return 1
-    fi
-}
-
-find_download_tool()
-{
-    if command_exists curl; then
-        DOWNLOAD_TOOL="curl"
-        return 0
-    fi
-
-    if command_exists wget; then
-        DOWNLOAD_TOOL="wget"
-        return 0
-    fi
-
-    echo "curl/wget not found."
-
-    if [ "$PACKAGE_MANAGER" = "opkg" ]; then
-        install_package curl || install_package wget || true
-    elif [ "$PACKAGE_MANAGER" = "apt-get" ]; then
-        install_package curl || install_package wget || true
-    fi
-
-    if command_exists curl; then
-        DOWNLOAD_TOOL="curl"
-        return 0
-    fi
-
-    if command_exists wget; then
-        DOWNLOAD_TOOL="wget"
-        return 0
-    fi
-
-    return 1
-}
-
-###############################################################################
-# Download
-###############################################################################
-
 download_file()
 {
     URL="$1"
@@ -1350,8 +1231,8 @@ download_file()
     echo
 
     if [ "$DOWNLOAD_TOOL" = "curl" ]; then
-        curl \
-            -L \
+        curl -q --max-filesize 201326592 \
+            --proto "=https" --proto-redir "=https" -L \
             --fail \
             --silent \
             --show-error \
@@ -1361,7 +1242,7 @@ download_file()
             "$URL"
     elif [ "$DOWNLOAD_TOOL" = "wget" ]; then
         wget \
-            -q \
+            --https-only --max-redirect=0 --no-hsts -e check_certificate=on -q \
             --timeout=20 \
             --tries=3 \
             -O "$OUTPUT" \
@@ -1397,504 +1278,343 @@ download_archive()
 
         ATTEMPT=$((ATTEMPT + 1))
 
-        sleep 2
+        if [ "$ATTEMPT" -le "$MAX_ATTEMPTS" ]; then sleep 2; fi
     done
 
     return 1
 }
 
-###############################################################################
-# Archive validation
-###############################################################################
 
-validate_archive()
-{
-    echo
-    echo "Validating downloaded archive..."
-
-    [ -f "$ARCHIVE_FILE" ] || \
-        die "Downloaded archive does not exist."
-
-    if command_exists gzip; then
-        gzip -t "$ARCHIVE_FILE" >/dev/null 2>&1 || \
-            die "Downloaded file is not a valid gzip archive."
-    fi
-
-    if ! tar -tzf "$ARCHIVE_FILE" >/dev/null 2>&1; then
-        die "Downloaded file is not a valid tar.gz archive."
-    fi
-
-    if ! tar -tzf "$ARCHIVE_FILE" | grep -q '/plugin.py$'; then
-        die "Downloaded archive does not contain plugin.py."
-    fi
-
-    echo "Archive validation successful."
+# Both the receiver and the isolated test use the same installation transaction.
+die() {
+    echo "Installation stopped: $*" >&2
+    exit 1
 }
 
-###############################################################################
-# Extraction
-###############################################################################
-
-extract_archive()
-{
-    echo
-    echo "Extracting archive..."
-
-    rm -rf "$EXTRACT_DIR"
-
-    mkdir -p "$EXTRACT_DIR" || \
-        die "Could not create extraction directory."
-
-    tar -xzf "$ARCHIVE_FILE" -C "$EXTRACT_DIR" || \
-        die "Could not extract downloaded archive."
-
-    SOURCE_PATH=""
-
-    for DIR in "$EXTRACT_DIR"/*; do
-
-        if [ -f "$DIR/plugin.py" ]; then
-            SOURCE_PATH="$DIR"
-            break
-        fi
-
-        if [ -f "$DIR/Plugins/Extensions/${PLUGIN_NAME}/plugin.py" ]; then
-            SOURCE_PATH="$DIR/Plugins/Extensions/${PLUGIN_NAME}"
-            break
-        fi
-
-        if [ -f "$DIR/usr/lib/enigma2/python/Plugins/Extensions/${PLUGIN_NAME}/plugin.py" ]; then
-            SOURCE_PATH="$DIR/usr/lib/enigma2/python/Plugins/Extensions/${PLUGIN_NAME}"
-            break
-        fi
-
-        if [ -f "$DIR/usr/lib64/enigma2/python/Plugins/Extensions/${PLUGIN_NAME}/plugin.py" ]; then
-            SOURCE_PATH="$DIR/usr/lib64/enigma2/python/Plugins/Extensions/${PLUGIN_NAME}"
-            break
-        fi
-
+PY_MAJOR=
+LOCAL_FILE=
+LOCAL_SHA=
+TEST_ROOT=
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --python-major) [ "$#" -ge 2 ] || die "Missing Python major"
+            case "$2" in 2|3) PY_MAJOR=$2 ;; *) die "Expected Python 2 or 3" ;; esac
+            shift 2 ;;
+        --local) [ "$#" -ge 3 ] && [ -f "$2" ] && [ -n "$3" ] || die "Expected archive and SHA256"
+            LOCAL_FILE=$2; LOCAL_SHA=$3; shift 3 ;;
+        --test-root) [ "$#" -ge 2 ] && [ -n "$2" ] || die "Missing test root"
+            TEST_ROOT=$2; FINISH_DELAY=0; shift 2 ;;
+        *) die "Unknown argument $1" ;;
+    esac
+done
+if [ -n "$TEST_ROOT" ]; then
+    [ -n "$LOCAL_FILE" ] && [ -n "$PY_MAJOR" ] || die "Tests require a local archive and explicit Python major"
+else
+    [ "$(id -u)" = 0 ] || die "Root required on the receiver"
+    for proc in /proc/[0-9]*/comm; do
+        [ -r "$proc" ] && [ "$(cat "$proc" 2>/dev/null)" = enigma2 ] || continue
+        maps=$(dirname "$proc")/maps
+        for major in 2 3; do
+            if grep -q "libpython$major\." "$maps" 2>/dev/null; then
+                [ -z "$PY_MAJOR" ] || [ "$major" = "$PY_MAJOR" ] || die "Enigma2 Python mismatch"
+                PY_MAJOR=$major
+            fi
+        done
     done
-
-    [ -n "$SOURCE_PATH" ] || \
-        die "Could not locate plugin source directory."
-
-    echo
-    echo "Source:"
-    echo "$SOURCE_PATH"
-}
-
-###############################################################################
-# Repository-only files
-###############################################################################
-
-remove_repository_files()
-{
-    echo
-    echo "Removing repository-only files..."
-
-    rm -f \
-        "$SOURCE_PATH/README.md" \
-        "$SOURCE_PATH/README" \
-        "$SOURCE_PATH/installer.sh" \
-        "$SOURCE_PATH/version.txt"
-
-    rm -f \
-        "$SOURCE_PATH/speedy_TheWeather-banner.png" \
-        "$SOURCE_PATH/speedy_TheWeather-banner.svg" || \
-        die "Could not remove the README banners."
-
-    find "$SOURCE_PATH" \
-        -type f \
-        \( \
-            -name "*backgrounds_auto.zip" \
-        \) \
-        -delete \
-        2>/dev/null || true
-
-    rm -rf \
-        "$SOURCE_PATH/converter" \
-        "$SOURCE_PATH/renderer"
-
-    echo "Repository-only files removed."
-}
-
-###############################################################################
-# Source validation
-###############################################################################
-
-validate_webcam_files()
-{
-    local ROOT="$1"
-    local FILE
-    for FILE in webcams.py webcams.json; do
-        if [ ! -s "$ROOT/$FILE" ]; then
-            echo "Missing or empty webcam file: $FILE"
-            return 1
-        fi
-    done
-    if [ ! -d "$ROOT/webcam_flags" ] || ! find "$ROOT/webcam_flags" -type f -name '*.png' | grep -q .; then
-        echo "Missing webcam flags (PNG)."
-        return 1
+fi
+PYTHON_BIN=
+for exe in python3 python2.7 python2 python; do
+    command_exists "$exe" || continue
+    major=$("$exe" -E -s -B -S -c 'import sys; print(sys.version_info[0] if sys.version_info[:2] == (2,7) or sys.version_info[0] == 3 else 0)' 2>/dev/null) || continue
+    case "$major" in 2|3) ;; *) continue ;; esac
+    [ -z "$PY_MAJOR" ] || [ "$major" = "$PY_MAJOR" ] || continue
+    if [ -n "$PYTHON_BIN" ] && [ "$major" != "$chosen" ]; then
+        die "Ambiguous interpreter. Specify --python-major matching Enigma2."
     fi
-    if [ -n "$PYTHON_BIN" ]; then
-        "$PYTHON_BIN" -c 'import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d,list) and d and all(isinstance(x,dict) and all(x.get(k) for k in ("country","name","url")) for x in d)' "$ROOT/webcams.json" || return 1
+    if [ -z "$PYTHON_BIN" ]; then PYTHON_BIN=$exe; chosen=$major; fi
+done
+[ -n "$PYTHON_BIN" ] || die "Matching Python 2.7 or 3 unavailable"
+umask 077
+TMP_DIR=$(mktemp -d /tmp/speedy_TheWeather.XXXXXXXX) || die "Private workspace unavailable"
+trap 'rm -rf "$TMP_DIR"' EXIT
+trap 'exit 1' HUP INT TERM
+if [ -n "$LOCAL_FILE" ]; then
+    case "$LOCAL_FILE" in /*) ARCHIVE_FILE=$LOCAL_FILE ;; *) ARCHIVE_FILE=$PWD/$LOCAL_FILE ;; esac
+else
+    ARCHIVE_FILE="$TMP_DIR/source.tar.gz"
+    if command_exists curl; then DOWNLOAD_TOOL=curl
+    elif command_exists wget; then
+        DOWNLOAD_TOOL=wget
+        # Avoid redirects with wget. Use GitHub's HTTPS archive host directly.
+        DOWNLOAD_URL="https://codeload.github.com/${REPO_OWNER}/${REPO_NAME}/tar.gz/refs/heads/${BRANCH}"
+    else die "No HTTPS downloader available"
     fi
-    return 0
-}
-
-validate_source()
-{
-    local FILE
-    echo
-    echo "Validating plugin source..."
-
-    [ -f "$SOURCE_PATH/plugin.py" ] || \
-        die "plugin.py is missing from source."
-
-    if [ -f "$SOURCE_PATH/installer.sh" ]; then
-        die "Repository installer.sh was not removed."
-    fi
-
-    if [ -f "$SOURCE_PATH/version.txt" ]; then
-        die "Repository version.txt was not removed."
-    fi
-
-    if [ -d "$SOURCE_PATH/converter" ]; then
-        die "Repository converter directory was not removed."
-    fi
-
-    if [ -d "$SOURCE_PATH/renderer" ]; then
-        die "Repository renderer directory was not removed."
-    fi
-
-    for FILE in satellite_sources.py satellite_view.py; do
-        [ -s "$SOURCE_PATH/$FILE" ] || die "Missing or empty satellite file: $FILE"
-    done
-
-    validate_webcam_files "$SOURCE_PATH" || die "Invalid or incomplete webcam source files."
-
-    echo "Source validation successful."
-}
-
-###############################################################################
-# Config backup
-###############################################################################
-
-backup_config()
-{
-    echo
-    echo "Backing up configuration..."
-
-    rm -rf "$CONFIG_BACKUP"
-
-    if [ -d "$CONFIG_DIR" ]; then
-        cp -a "$CONFIG_DIR" "$CONFIG_BACKUP" || \
-            die "Could not backup configuration."
-
-        echo "Configuration backup created."
-    else
-        echo "No existing configuration found."
-    fi
-}
-
-###############################################################################
-# Plugin backup
-###############################################################################
-
-backup_plugin()
-{
-    echo
-    echo "Backing up existing plugin..."
-
-    rm -rf "$PLUGIN_BACKUP"
-
-    if [ -d "$PLUGINPATH" ]; then
-        cp -a "$PLUGINPATH" "$PLUGIN_BACKUP" || \
-            die "Could not backup existing plugin."
-
-        echo "Plugin backup created."
-    else
-        echo "No existing plugin installation found."
-    fi
-}
-
-###############################################################################
-# Automatic backgrounds backup
-###############################################################################
-
-backup_auto_backgrounds()
-{
-    echo
-    echo "Backing up automatic backgrounds..."
-
-    rm -rf "$AUTO_BACKGROUNDS_BACKUP"
-
-    if [ -d "$AUTO_BACKGROUNDS_DIR" ]; then
-        cp -a "$AUTO_BACKGROUNDS_DIR" "$AUTO_BACKGROUNDS_BACKUP" || \
-            die "Could not backup automatic backgrounds."
-
-        echo "Automatic backgrounds backup created."
-    else
-        echo "No existing automatic backgrounds found."
-    fi
-}
-
-###############################################################################
-# Restore config
-###############################################################################
-
-restore_config()
-{
-    echo
-    echo "Restoring configuration..."
-
-    if [ -d "$CONFIG_BACKUP" ]; then
-
-        rm -rf "$CONFIG_DIR"
-
-        cp -a "$CONFIG_BACKUP" "$CONFIG_DIR" || \
-            die "Could not restore configuration."
-
-        echo "Configuration restored."
-
-    else
-
-        echo "No configuration backup found."
-
-    fi
-}
-
-###############################################################################
-# Restore automatic backgrounds
-###############################################################################
-
-restore_auto_backgrounds()
-{
-    echo
-    echo "Restoring automatic backgrounds..."
-
-    if [ -d "$AUTO_BACKGROUNDS_BACKUP" ]; then
-
-        mkdir -p "$(dirname "$AUTO_BACKGROUNDS_DIR")"
-
-        rm -rf "$AUTO_BACKGROUNDS_DIR"
-
-        cp -a "$AUTO_BACKGROUNDS_BACKUP" "$AUTO_BACKGROUNDS_DIR" || \
-            { restore_plugin; die "Could not restore automatic backgrounds."; }
-
-        echo "Automatic backgrounds restored."
-
-    else
-
-        echo "No automatic backgrounds backup found."
-
-    fi
-}
-
-###############################################################################
-# Restore previous plugin
-###############################################################################
-
-restore_plugin()
-{
-    echo
-    echo "Rolling back plugin installation..."
-
-    rm -rf "$PLUGINPATH"
-
-    if [ -d "$PLUGIN_BACKUP" ]; then
-
-        mkdir -p "$(dirname "$PLUGINPATH")"
-
-        cp -a "$PLUGIN_BACKUP" "$PLUGINPATH" || \
-            die "Could not restore previous plugin."
-
-        echo "Previous plugin restored."
-
-    else
-
-        echo "No previous plugin installation existed."
-
-    fi
-}
-
-###############################################################################
-# Install
-###############################################################################
-
-install_plugin()
-{
-    echo
-    echo "Installing plugin..."
-
-    mkdir -p "$(dirname "$PLUGINPATH")" || \
-        die "Could not create plugin base directory."
-
-    rm -rf "$PLUGINPATH"
-
-    if ! cp -a "$SOURCE_PATH" "$PLUGINPATH"; then
-
-        echo
-        echo "Plugin installation failed."
-
-        restore_plugin
-        restore_config
-        restore_auto_backgrounds
-
-        die "Could not copy plugin files."
-    fi
-
-    echo "Plugin installed."
-}
-
-###############################################################################
-# Installation validation
-###############################################################################
-
-validate_installation()
-{
-    echo
-    echo "Validating installed plugin..."
-
-    [ -d "$PLUGINPATH" ] || {
-
-        restore_plugin
-        restore_config
-        restore_auto_backgrounds
-
-        die "Installed plugin directory does not exist."
-    }
-
-    [ -f "$PLUGINPATH/plugin.py" ] || {
-
-        restore_plugin
-        restore_config
-        restore_auto_backgrounds
-
-        die "Installed plugin.py is missing."
-    }
-
-    if [ -f "$PLUGINPATH/installer.sh" ]; then
-
-        restore_plugin
-        restore_config
-        restore_auto_backgrounds
-
-        die "installer.sh was accidentally installed."
-    fi
-
-    if [ -f "$PLUGINPATH/version.txt" ]; then
-
-        restore_plugin
-        restore_config
-        restore_auto_backgrounds
-
-        die "version.txt was accidentally installed."
-    fi
-
-    if [ -d "$PLUGINPATH/converter" ]; then
-
-        restore_plugin
-        restore_config
-        restore_auto_backgrounds
-
-        die "converter directory was accidentally installed."
-    fi
-
-    if [ -d "$PLUGINPATH/renderer" ]; then
-
-        restore_plugin
-        restore_config
-        restore_auto_backgrounds
-
-        die "renderer directory was accidentally installed."
-    fi
-
-    if ! validate_webcam_files "$PLUGINPATH"; then
-        restore_plugin
-        restore_config
-        restore_auto_backgrounds
-        die "Invalid or incomplete installed webcam files."
-    fi
-
-    echo "Installation validation successful."
-}
-
-###############################################################################
-# Cleanup backups
-###############################################################################
-
-cleanup_backups()
-{
-    echo
-    echo "Cleaning up backups..."
-
-    rm -rf "$CONFIG_BACKUP"
-    rm -rf "$PLUGIN_BACKUP"
-    rm -rf "$AUTO_BACKGROUNDS_BACKUP"
-
-    echo "Backups cleaned."
-}
-
-###############################################################################
-# Main
-###############################################################################
-
-main()
-{
-    show_header
-
-    show_info
-
-    detect_system
-
-    if ! find_download_tool; then
-        die "Neither curl nor wget is available and could not be installed."
-    fi
-
-    echo
-    echo "Using download tool: ${DOWNLOAD_TOOL}"
-
-    if ! download_archive; then
-        die "Could not download the GitHub archive."
-    fi
-
-    validate_archive
-
-    extract_archive
-
-    remove_repository_files
-
-    validate_source
-
-    backup_config
-
-    backup_plugin
-
-    backup_auto_backgrounds
-
-    install_plugin
-
-    validate_installation
-
-    # Configuration is outside the plugin directory and remains untouched.
-    restore_auto_backgrounds
-
-    cleanup_backups
-
-    cleanup_temp
-
-    finish_success
-
-    return 0
-}
-
-###############################################################################
-# Run
-###############################################################################
-
-main "$?"
-
-INSTALL_RESULT=$?
-
-exit "$INSTALL_RESULT"
-
+    download_archive || die "Archive download failed"
+fi
+cd "$TMP_DIR" || die "Cannot open workspace"
+CONFIG_DIR=/etc/enigma2/$PLUGIN_NAME
+PLUGINPATH=$("$PYTHON_BIN" -E -s -B - "$ARCHIVE_FILE" "$LOCAL_SHA" "$TEST_ROOT" "$PLUGIN_NAME" "$VERSION" <<'PYTHON'
+from __future__ import print_function
+import glob, hashlib, json, os, re, shutil, signal, stat, sys, tarfile, tempfile
+from os.path import dirname, isdir, isfile, islink, join, lexists, realpath
+
+archive, expected, root, name, version = sys.argv[1:]
+# SHA256 of sorted UTF-8 "relative-path sha256" lines for this release.
+runtime_sha = "088ed5b66de8b661489f6955b5c20346cd0cddfab379a1996e29a68ffe0ed289"
+scripts = ("__init__.py", "plugin.py", "satellite_sources.py", "satellite_view.py", "webcams.py", "source_links.py", "source_cache.py")
+assets = ("Images", "Images_extra", "backgrounds", "webcam_flags", "locale")
+languages = "ar cs de el en fi fr hu it nl pl ru sk ua zh".split()
+
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for chunk in iter(lambda: stream.read(262144), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def walk_error(error):
+    raise error
+
+def inventory(folder):
+    result = {}
+    if not lexists(folder):
+        return result
+    require(not islink(folder) and isdir(folder), "Invalid Weather directory")
+    for base, dirs, files in os.walk(folder, onerror=walk_error):
+        for item in dirs + files:
+            path = join(base, item)
+            mode = os.lstat(path).st_mode
+            require(stat.S_ISREG(mode) or stat.S_ISDIR(mode), "Link or special file in Weather tree")
+            result[os.path.relpath(path, folder)] = sha(path) if stat.S_ISREG(mode) else None
+    return result
+
+def personal_data():
+    config = join(root, "etc/enigma2", name)
+    fav = join(root, "etc/enigma2/speedy_weather_webcams.json")
+    settings = join(root, "etc/enigma2/settings")
+    for path in (fav, settings):
+        require(not lexists(path) or (not islink(path) and isfile(path)), "Unsafe settings path")
+    rows = []
+    if isfile(settings):
+        with open(settings, "rb") as f:
+            rows = [r for r in f if r.lower().startswith(b"config.plugins.speedy_theweather.")]
+    return inventory(config), sha(fav) if isfile(fav) else None, rows
+
+def guard():
+    for path in targets:
+        require(not islink(path), "Weather plugin symlink")
+        for marker in (".managed-ipk", ".managed-deb"):
+            require(not lexists(join(path, marker)), "Package-managed Weather installation")
+    for db in ("var/lib/opkg", "usr/lib/opkg", "usr/lib64/opkg", "var/lib/dpkg"):
+        folder = join(root, db)
+        status = join(folder, "status")
+        if isfile(status):
+            with open(status, "rb") as f:
+                for row in f:
+                    if row.startswith(b"Package:"):
+                        require(row.split(b":", 1)[1].strip() != b"enigma2-plugin-extensions-speedy-theweather",
+                                "Weather package registered")
+                    if row.startswith((b"Conflicts:", b"Breaks:", b"Provides:", b"Replaces:")):
+                        names = re.findall(br"(?:^|[,|])\s*([a-zA-Z0-9+_.-]+)", row.split(b":", 1)[1])
+                        require(b"enigma2-plugin-extensions-speedy-theweather" not in names, "Weather package conflict")
+        for listing in glob.glob(join(folder, "info/*.list")):
+            require(os.path.basename(listing) != "enigma2-plugin-extensions-speedy-theweather.list",
+                    "Unresolved Weather package ownership")
+            with open(listing, "rb") as f:
+                for line in f:
+                    if b"speedy_TheWeather" in line:
+                        item = os.path.normpath(b"/" + line.split(b"\t")[0].strip().lstrip(b"/"))
+                        require(not any(item == p or item.startswith(p + b"/") for p in owned),
+                                "Weather path owned by a package")
+    for path in targets:
+        parent = dirname(dirname(dirname(dirname(path))))
+        require(not glob.glob(join(parent, ".weather-*")), "Unresolved Weather migration directory")
+
+def unpack(folder):
+    # Never extract arbitrary tar paths, symlinks, metadata or repository tools.
+    with tarfile.open(archive, "r:gz", encoding="utf-8") as tar:
+        entries = tar.getmembers()
+        folders = set(x.name.split("/")[0] for x in entries)
+        require(len(folders) == 1, "Expected a single repository root")
+        top = folders.pop()
+        if not expected:
+            require(top == name + "-master", "Wrong GitHub repository root")
+            versions = [m for m in entries if m.name == top + "/version.txt"]
+            require(len(versions) == 1 and versions[0].isfile() and 0 < versions[0].size <= 64,
+                    "Missing or ambiguous GitHub version")
+            stream = tar.extractfile(versions[0])
+            try:
+                require(stream.read().strip() == version.encode("ascii"), "GitHub version mismatch")
+            finally:
+                stream.close()
+        require(top not in ("", ".", ".."), "Unsafe repository root")
+        options = [top] + [join(top, p, name) for p in (
+            "Plugins/Extensions", "usr/lib/enigma2/python/Plugins/Extensions",
+            "usr/lib64/enigma2/python/Plugins/Extensions")]
+        bases = [p + "/" for p in options if any(x.name == p + "/plugin.py" for x in entries)]
+        require(len(bases) == 1, "No unique Weather source")
+        prefix = bases[0]
+        manifest = {}
+        total = 0
+        for member in entries:
+            if not member.name.startswith(prefix):
+                continue
+            rel = member.name[len(prefix):]
+            if not rel:
+                continue
+            require(not any(p in ("", ".", "..") for p in rel.split("/")), "Unsafe archive path")
+            if member.isdir():
+                continue
+            if rel not in scripts + ("webcams.json", "webcam_status.json") and rel.split("/")[0] not in assets:
+                continue
+            require(member.isfile() and rel not in manifest, "Nonregular or duplicate runtime file")
+            if rel.endswith("backgrounds_auto.zip"):
+                continue
+            total += member.size
+            require(0 <= member.size <= 32*1024**2 and total <= 100*1024**2, "Unexpected archive size")
+            path = join(folder, rel)
+            if not isdir(dirname(path)):
+                os.makedirs(dirname(path))
+            stream = tar.extractfile(member)
+            try:
+                with open(path, "wb") as out:
+                    shutil.copyfileobj(stream, out)
+            finally:
+                stream.close()
+            os.chmod(path, 0o644)
+            manifest[rel] = sha(path)
+    h = hashlib.sha256()
+    for rel in sorted(manifest):
+        line = "%s %s\n" % (rel, manifest[rel])
+        h.update(line if isinstance(line, bytes) else line.encode("utf-8"))
+    require(h.hexdigest() == runtime_sha, "Weather runtime SHA256 mismatch")
+    for script in scripts:
+        with open(join(folder, script), "rb") as f:
+            source = f.read()
+        compile(source, script, "exec", 0, True)
+        if script in ("__init__.py", "plugin.py"):
+            require(('__version__ = "' + version + '"').encode("ascii") in source, "Version mismatch")
+    for lang in languages:
+        for suffix in (".mo", ".po"):
+            require(join("locale", lang, "LC_MESSAGES", name + suffix) in manifest, "Incomplete translations")
+    with open(join(folder, "webcams.json"), "rb") as f:
+        cams = json.load(f)
+    require(isinstance(cams, list) and cams and all(isinstance(c, dict) and all(c.get(k) for k in ("country", "name", "url")) for c in cams), "Invalid webcams")
+    with open(join(folder, "webcam_status.json"), "rb") as f:
+        rules = json.load(f)
+    require(manifest["webcams.json"] == rules["catalog_sha256"], "Unexpected camera catalog")
+    flags = rules["enabled"]
+    keys = set(hashlib.sha256(c["url"].encode("utf-8")).hexdigest() for c in cams)
+    require(len(cams) == len(keys) == 6965 and keys == set(flags), "Missing camera decisions")
+    require(all(v is True for v in flags.values()),
+            "Unexpected camera decisions")
+    for base, dirs, files in os.walk(folder):
+        os.chmod(base, 0o755)
+
+def merge_backgrounds(old, new):
+    if not isdir(old):
+        return
+    for base, dirs, files in os.walk(old, onerror=walk_error):
+        dest = join(new, os.path.relpath(base, old))
+        if not isdir(dest):
+            os.makedirs(dest, 0o755)
+        for filename in files:
+            target = join(dest, filename)
+            require(not isdir(target), "Background filename conflicts with directory")
+            shutil.copy2(join(base, filename), target)
+    saved, combined = inventory(old), inventory(new)
+    require(all(key in combined and combined[key] == value for key, value in saved.items()), "Background mismatch")
+
+if root:
+    require(root.startswith("/tmp/") and realpath(root) == root and
+            isfile(join(root, ".weather-installer-test")) and expected, "Unsafe test root")
+else:
+    root = "/"
+if expected:
+    require(sha(archive) == expected, "Local archive SHA256 mismatch")
+else:
+    # GitHub regenerates the branch tarball. Pin the extracted runtime below,
+    # independent of compression, commit metadata and repository-only files.
+    # Read through the gzip trailer, which tarfile can otherwise leave unread.
+    import gzip
+    require(0 < os.path.getsize(archive) <= 192*1024**2, "Unexpected GitHub download size")
+    total = 0
+    with gzip.open(archive, "rb") as stream:
+        for chunk in iter(lambda: stream.read(262144), b""):
+            total += len(chunk)
+            require(total <= 256*1024**2, "Oversized GitHub archive")
+common = "email.utils ast calendar codecs collections contextlib datetime functools gettext math ssl struct threading time traceback xml.etree.ElementTree xml.sax.saxutils zipfile zlib"
+network = ("Queue cookielib urllib urllib2 urlparse" if sys.version_info[0] == 2 else
+           "queue http.cookiejar urllib.error urllib.parse urllib.request")
+for module in (common + " " + network).split():
+    __import__(module)
+owned = [("/usr/" + lib + "/enigma2/python/Plugins/Extensions/" + name).encode("ascii")
+         for lib in ("lib", "lib64")]
+targets = [join(root, "usr", lib, "enigma2/python/Plugins/Extensions", name) for lib in ("lib", "lib64")]
+existing = [p for p in targets if lexists(p)]
+require(len(set(realpath(p) for p in existing)) <= 1, "Multiple Weather installations")
+possible = existing or [p for p in targets if isdir(dirname(p))]
+require(possible, "Missing Enigma2 Extensions directory")
+target = possible[0]
+parent = dirname(dirname(dirname(dirname(target))))
+if root != "/":
+    require(realpath(target).startswith(root + "/") and realpath(parent).startswith(root + "/"), "Test root escape")
+require(not existing or isfile(join(target, "plugin.py")), "Unclear Weather installation")
+require(os.stat(parent).st_dev == os.stat(dirname(target)).st_dev, "Different filesystems")
+guard()
+lock = join(parent, ".speedy_TheWeather.installing")
+os.mkdir(lock, 0o700)
+stage = join(lock, "new")
+previous = join(lock, "previous")
+try:
+    before = inventory(target)
+    personal = personal_data()
+    fs = os.statvfs(parent)
+    old_size = sum(os.stat(join(target, k)).st_size for k in before if k.startswith("backgrounds/") and before[k])
+    require(fs.f_bavail * fs.f_frsize >= 96*1024**2 + old_size, "Insufficient free space")
+    os.mkdir(stage)
+    unpack(stage)
+    merge_backgrounds(join(target, "backgrounds"), join(stage, "backgrounds"))
+    ready = inventory(stage)
+    guard()
+    require(before == inventory(target) and personal == personal_data(), "Weather data changed during preparation")
+    require(bool(existing) == lexists(target), "Weather path changed")
+    # Do not let a terminal hangup interrupt the short rename / rollback window.
+    for sig in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):
+        signal.signal(sig, signal.SIG_IGN)
+    if existing:
+        backup = tempfile.mkdtemp(prefix=".speedy_TheWeather.previous-", dir=parent)
+        os.rename(target, previous)
+    try:
+        os.rename(stage, target)
+        require(inventory(target) == ready and personal == personal_data(), "Final data comparison failed")
+        if existing:
+            os.rename(previous, join(backup, "manual"))
+    except BaseException:
+        if lexists(target) and not lexists(stage):
+            os.rename(target, stage)
+        if lexists(previous):
+            os.rename(previous, target)
+        if existing and isdir(backup) and not os.listdir(backup):
+            os.rmdir(backup)
+        raise
+    if existing:
+        print("Previous Weather tree:", backup, file=sys.stderr)
+finally:
+    if isdir(stage):
+        shutil.rmtree(stage)
+    if not os.listdir(lock):
+        os.rmdir(lock)
+    else:
+        print("Preserved recovery directory:", lock, file=sys.stderr)
+print(target)
+PYTHON
+) || die "Weather files or installation state could not be verified"
+show_header
+show_info
+finish_success
+exit 0

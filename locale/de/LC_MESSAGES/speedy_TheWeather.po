@@ -2029,3 +2029,9 @@ msgstr "Video"
 
 msgid "Photo"
 msgstr "Foto"
+
+msgid "Weather codes and units converted"
+msgstr "Wettercodes und Einheiten umgerechnet"
+
+msgid "Region selection and scaling"
+msgstr "Bildausschnitt und Skalierung"

@@ -2017,3 +2017,9 @@ msgstr "视频"
 
 msgid "Photo"
 msgstr "照片"
+
+msgid "Weather codes and units converted"
+msgstr "已转换天气代码和单位"
+
+msgid "Region selection and scaling"
+msgstr "区域选择和缩放"

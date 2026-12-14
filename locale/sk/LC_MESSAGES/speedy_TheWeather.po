@@ -2000,3 +2000,9 @@ msgstr "Video"
 
 msgid "Photo"
 msgstr "Fotografia"
+
+msgid "Weather codes and units converted"
+msgstr "Prevod kódov počasia a jednotiek"
+
+msgid "Region selection and scaling"
+msgstr "Výrez a zmena mierky"

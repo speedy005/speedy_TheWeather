@@ -2017,3 +2017,9 @@ msgstr "Videó"
 
 msgid "Photo"
 msgstr "Fénykép"
+
+msgid "Weather codes and units converted"
+msgstr "Időjárási kódok és mértékegységek átváltva"
+
+msgid "Region selection and scaling"
+msgstr "Kivágás és méretezés"

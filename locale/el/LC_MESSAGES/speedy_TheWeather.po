@@ -1988,3 +1988,9 @@ msgstr "Βίντεο"
 
 msgid "Photo"
 msgstr "Φωτογραφία"
+
+msgid "Weather codes and units converted"
+msgstr "Μετατροπή κωδικών καιρού και μονάδων"
+
+msgid "Region selection and scaling"
+msgstr "Περικοπή και κλιμάκωση"

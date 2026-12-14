@@ -1,5 +1,7 @@
+# -*- coding: utf-8 -*-
+from __future__ import absolute_import, division, print_function
 #-----------------------------------------------------------------------------
-# v.2.4.1
+# v.2.4.2
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -68,7 +70,8 @@ from Components.ActionMap import ActionMap, HelpableActionMap
 from Tools.Directories import resolveFilename, SCOPE_CONFIG, SCOPE_PLUGINS
 from enigma import eListboxPythonMultiContent, loadPNG, gFont, RT_HALIGN_LEFT, RT_HALIGN_RIGHT, RT_HALIGN_CENTER
 from Components.ConfigList import ConfigListScreen
-from . import _, language_code
+from . import source_cache, source_links
+from . import _, language_code, package_format, native_json, download_update
 
 _weatherFetchTime = None
 
@@ -523,7 +526,10 @@ def _refresh_localized_choices():
 
     def refresh(element, choices):
         value = element.value
-        element.setChoices(choices, default=element.default)
+        try:
+            element.setChoices(choices, default=element.default)
+        except TypeError:
+            element.setChoices(choices, element.default)
         if element.value != value:
             element.value = value
 
@@ -1466,7 +1472,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.4.1"
+__version__ = "2.4.2"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1538,7 +1544,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.4.1'
+version = '2.4.2'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -1681,6 +1687,8 @@ _updateStartTimerConn = None
 # Einziger Timer für die Queue-Verarbeitung
 _updatePollTimer = None
 _updatePollTimerConn = None
+_updateRestartTimer = None
+_updateRestartTimerConn = None
 
 # Gemeinsame Update-Queue
 _updateQueue = queue.Queue()
@@ -1728,9 +1736,12 @@ def ensureAutoBackgrounds():
     print("[speedy_TheWeather] AUTO BG CHECK")
     print("==================================================")
 
-    zipFile = AUTO_BG_ZIP_FILE
-
+    zipFile = None
     try:
+        # Keep prior archives intact on short reads and interrupted transfers.
+        fd, zipFile = tempfile.mkstemp(prefix="speedy-bg-", suffix=".zip",
+                                      dir=os.path.dirname(AUTO_BG_ZIP_FILE))
+        os.close(fd)
         # ====================================================
         # Verzeichnisse erstellen
         # ====================================================
@@ -1805,25 +1816,6 @@ def ensureAutoBackgrounds():
         )
 
         # ====================================================
-        # DOWNLOAD IMMER AUSFÜHREN
-        # Vorhandene AUTO- und EXTRA-Bilder aktualisieren.
-        # ====================================================
-
-        # ====================================================
-        # Alte ZIP löschen
-        # ====================================================
-
-        try:
-            if os.path.exists(zipFile):
-                os.remove(zipFile)
-        except Exception as e:
-            print(
-                "[speedy_TheWeather] "
-                "Alte ZIP konnte nicht gelöscht werden: %s"
-                % e
-            )
-
-        # ====================================================
         # DOWNLOAD
         # ====================================================
 
@@ -1868,12 +1860,6 @@ def ensureAutoBackgrounds():
                 except ImportError:
                     from urllib.request import urlopen
 
-                try:
-                    if os.path.exists(zipFile):
-                        os.remove(zipFile)
-                except Exception:
-                    pass
-
                 print("[speedy_TheWeather] Download-Fallback via urllib")
                 response = urlopen(AUTO_BG_ZIP_URL, timeout=30)
                 try:
@@ -1883,6 +1869,9 @@ def ensureAutoBackgrounds():
                             if not chunk:
                                 break
                             output.write(chunk)
+                    length = response.headers.get("Content-Length")
+                    if length is not None and int(length) != os.path.getsize(zipFile):
+                        raise IOError("Incomplete background download")
                 finally:
                     response.close()
 
@@ -1957,6 +1946,12 @@ def ensureAutoBackgrounds():
         try:
 
             members = zf.namelist()
+            if zf.testzip() is not None:
+                raise IOError("Corrupt background archive")
+            if not all("auto/" + name in members or "backgrounds/auto/" + name in members
+                       or os.path.isfile(os.path.join(AUTO_BG_DIR, name))
+                       for name in requiredAutoBackgrounds):
+                raise IOError("Incomplete background archive")
 
             print(
                 "[speedy_TheWeather] "
@@ -2245,39 +2240,6 @@ def ensureAutoBackgrounds():
             )
 
         # ====================================================
-        # ZIP löschen
-        # ====================================================
-
-        try:
-
-            if os.path.exists(
-                zipFile
-            ):
-                os.remove(
-                    zipFile
-                )
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "ZIP konnte nicht gelöscht werden: %s"
-                % e
-            )
-
-        print(
-            "=================================================="
-        )
-
-        print(
-            "[speedy_TheWeather] "
-            "AUTO BACKGROUNDS ERFOLGREICH INSTALLIERT"
-        )
-
-        print(
-            "=================================================="
-        )
-
         return True
 
     except Exception as e:
@@ -2289,6 +2251,12 @@ def ensureAutoBackgrounds():
         )
 
         return False
+    finally:
+        if zipFile:
+            try:
+                os.unlink(zipFile)
+            except OSError:
+                pass
 
 def findAutoBgFile(category):
     """Return the first valid background for *category*, with a small path cache."""
@@ -2319,7 +2287,7 @@ def findAutoBgFile(category):
                 if os.path.isfile(path) and os.path.getsize(path) > 0:
                     _AUTO_BG_FILE_CACHE[category] = path
                     return path
-            except OSError:
+            except (IOError, OSError):
                 continue
     return None
 
@@ -2977,237 +2945,20 @@ def _update_is_newer(remote_version):
 # ============================================================================
 
 def _update_download(url, destination, timeout=None):
-    """
-    Download für das Update-System über wget.
-    Gibt True bei Erfolg und False bei Fehler zurück.
-    """
-
-    if timeout is None:
-        timeout = UPDATE_DOWNLOAD_TIMEOUT
-
+    path = None
     try:
-
-        print(
-            "[speedy_TheWeather] "
-            "UPDATE DOWNLOAD START"
-        )
-
-        print(
-            "[speedy_TheWeather] "
-            "URL: %s"
-            % url
-        )
-
-        print(
-            "[speedy_TheWeather] "
-            "DEST: %s"
-            % destination
-        )
-
-        # --------------------------------------------------------
-        # WGET SUCHEN
-        # --------------------------------------------------------
-
-        wgetPath = "/usr/bin/wget"
-
-        if not os.path.exists(wgetPath):
-
-            print(
-                "[speedy_TheWeather] "
-                "ERROR: wget not found: %s"
-                % wgetPath
-            )
-
-            if os.path.exists("/bin/wget"):
-
-                wgetPath = "/bin/wget"
-
-                print(
-                    "[speedy_TheWeather] "
-                    "Using fallback wget: %s"
-                    % wgetPath
-                )
-
-            else:
-
-                print(
-                    "[speedy_TheWeather] "
-                    "ERROR: /bin/wget also not found"
-                )
-
-                return False
-
-        # --------------------------------------------------------
-        # ALTE DATEI ENTFERNEN
-        # --------------------------------------------------------
-
-        try:
-
-            if os.path.exists(destination):
-
-                os.remove(destination)
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "WARNING: could not remove old file: %s"
-                % e
-            )
-
-        # --------------------------------------------------------
-        # WGET COMMAND
-        #
-        # WICHTIG:
-        # KEIN -q!
-        #
-        # Dadurch sehen wir bei einem Fehler die tatsächliche
-        # wget-Meldung im Enigma2-Log.
-        # --------------------------------------------------------
-
-        command = [
-            wgetPath,
-            "--no-check-certificate",
-            "--timeout=%d" % int(timeout),
-            "--tries=2",
-            "--user-agent=speedy_TheWeather-Updater/1.0",
-            "-O", destination,
-            url,
-        ]
-
-        print("[speedy_TheWeather] WGET DOWNLOAD")
-
-        # --------------------------------------------------------
-        # DOWNLOAD
-        # --------------------------------------------------------
-
-        result = subprocess.call(command)
-
-        print(
-            "[speedy_TheWeather] "
-            "WGET RETURN CODE: %s"
-            % result
-        )
-
-        # --------------------------------------------------------
-        # DOWNLOAD FEHLER
-        # --------------------------------------------------------
-
-        if result != 0:
-
-            print(
-                "[speedy_TheWeather] "
-                "ERROR: wget failed "
-                "with return code %s"
-                % result
-            )
-
-            try:
-
-                if os.path.exists(destination):
-
-                    os.remove(destination)
-
-            except Exception:
-                pass
-
-            return False
-
-        # --------------------------------------------------------
-        # DATEI EXISTIERT?
-        # --------------------------------------------------------
-
-        if not os.path.exists(
-            destination
-        ):
-
-            print(
-                "[speedy_TheWeather] "
-                "ERROR: downloaded file "
-                "does not exist"
-            )
-
-            return False
-
-        # --------------------------------------------------------
-        # DATEIGRÖSSE
-        # --------------------------------------------------------
-
-        try:
-
-            fileSize = os.path.getsize(
-                destination
-            )
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "ERROR: cannot read file size: %s"
-                % e
-            )
-
-            return False
-
-        print(
-            "[speedy_TheWeather] "
-            "DOWNLOADED SIZE: %d bytes"
-            % fileSize
-        )
-
-        # --------------------------------------------------------
-        # LEERE DATEI
-        # --------------------------------------------------------
-
-        if fileSize <= 0:
-
-            print(
-                "[speedy_TheWeather] "
-                "ERROR: downloaded file is empty"
-            )
-
-            try:
-
-                os.remove(destination)
-
-            except Exception:
-                pass
-
-            return False
-
-        # --------------------------------------------------------
-        # ERFOLG
-        # --------------------------------------------------------
-
-        print(
-            "[speedy_TheWeather] "
-            "UPDATE DOWNLOAD SUCCESS"
-        )
-
+        data = download_update(url, timeout or UPDATE_DOWNLOAD_TIMEOUT)
+        with tempfile.NamedTemporaryFile(dir=os.path.dirname(destination), delete=False) as stream:
+            path = stream.name
+            stream.write(data)
+        os.rename(path, destination)
         return True
-
-    except Exception as e:
-
-        print(
-            "[speedy_TheWeather] "
-            "UPDATE DOWNLOAD EXCEPTION: %s"
-            % e
-        )
-
-        try:
-
-            if os.path.exists(destination):
-
-                os.remove(destination)
-
-        except Exception:
-            pass
-
+    except Exception as error:
+        print("[speedy_TheWeather] Update download:", error)
+        if path and os.path.exists(path):
+            os.unlink(path)
         return False
 
-# ============================================================================
-# EXTRACT PLUGIN VERSION
-# ============================================================================
 
 def _update_extract_plugin_version(source):
 
@@ -3256,7 +3007,7 @@ def _update_extract_plugin_version(source):
                 # ------------------------------------------------
 
                 if (
-                    isinstance(
+                    hasattr(ast, "Constant") and isinstance(
                         value,
                         ast.Constant
                     )
@@ -3738,6 +3489,11 @@ def _update_check_worker():
 
     global _updateWorkerStarted
 
+    if package_format():
+        _updateWorkerStarted = False
+        _updateQueue.put(("error", _("Update check failed.")))
+        return
+
     plugin_path = None
     installer_path = None
 
@@ -3977,15 +3733,8 @@ def _update_check_worker():
 
         try:
 
-            with open(
-                plugin_path,
-                "r",
-                encoding="utf-8"
-            ) as source_file:
-
-                remote_source = (
-                    source_file.read()
-                )
+            with open(plugin_path, "rb") as source_file:
+                remote_source = source_file.read()
 
         except Exception as e:
 
@@ -4375,15 +4124,8 @@ def _update_check_worker():
 
                 try:
 
-                    with open(
-                        installer_path,
-                        "r",
-                        encoding="utf-8"
-                    ) as installer_file:
-
-                        installer_source = (
-                            installer_file.read()
-                        )
+                    with open(installer_path, "rb") as installer_file:
+                        installer_source = installer_file.read()
 
                     debug(
                         "installer.sh read successfully."
@@ -5362,6 +5104,10 @@ def _update_install():
 
         return
 
+    if package_format():
+        _updateQueue.put(("install_error", None))
+        return
+
     if not _updateInfo:
 
         print(
@@ -5595,10 +5341,12 @@ def _update_install():
 
         with open(
             UPDATE_INSTALLER_PATH,
-            "r"
+            "rb"
         ) as installerFile:
-
-            installerContent = installerFile.read()
+            installerContent = installerFile.read().decode("utf-8")
+        selected = _updateInfo.get("version")
+        if not selected or _update_extract_installer_info(installerContent)["version"] != selected:
+            raise ValueError("Installer version changed since update check")
 
         _update_install_log(
             "Installer read test: OK"
@@ -5651,11 +5399,11 @@ def _update_install():
 
         os.chmod(
             UPDATE_INSTALLER_PATH,
-            0o755
+            0o700
         )
 
         _update_install_log(
-            "chmod 0755: OK"
+            "chmod 0700: OK"
         )
 
     except Exception as e:
@@ -5683,17 +5431,17 @@ def _update_install():
         return
 
     # ------------------------------------------------------------------------
-    # BASH PRÜFEN
+    # SHELL PRÜFEN
     # ------------------------------------------------------------------------
 
-    bashPath = "/bin/bash"
+    shellPath = "/bin/sh"
 
     if not os.path.isfile(
-        bashPath
+        shellPath
     ):
 
         _update_install_log(
-            "INSTALLATION ABORTED: /bin/bash not found."
+            "INSTALLATION ABORTED: /bin/sh not found."
         )
 
         _updateInstallInProgress = False
@@ -5714,12 +5462,12 @@ def _update_install():
         return
 
     if not os.access(
-        bashPath,
+        shellPath,
         os.X_OK
     ):
 
         _update_install_log(
-            "INSTALLATION ABORTED: /bin/bash is not executable."
+            "INSTALLATION ABORTED: /bin/sh is not executable."
         )
 
         _updateInstallInProgress = False
@@ -5740,7 +5488,7 @@ def _update_install():
         return
 
     _update_install_log(
-        "/bin/bash: OK"
+        "/bin/sh: OK"
     )
 
     # ------------------------------------------------------------------------
@@ -5810,7 +5558,7 @@ def _update_install():
     cmd = (
         "export LANG=C; "
         "export LC_ALL=C; "
-        "/bin/bash \"%s\"; "
+        "/bin/sh \"%s\" --python-major %d; "
         "status=$?; "
         "if [ \"$status\" -eq 0 ]; then "
         "/bin/touch \"%s\"; "
@@ -5818,6 +5566,7 @@ def _update_install():
         "exit \"$status\""
         % (
             UPDATE_INSTALLER_PATH,
+            sys.version_info[0],
             UPDATE_SUCCESS_FILE
         )
     )
@@ -5847,7 +5596,7 @@ def _update_install():
                 cmd
             ],
             finishedCallback=update_finished,
-            closeOnSuccess=True
+            **({"closeOnSuccess": True} if PY3 else {})
         )
 
         _update_install_log(
@@ -5897,7 +5646,7 @@ def update_finished():
 
     global _updateConsole
     global _updateInstallInProgress
-    global _updateRestartTimer
+    global _updateRestartTimer, _updateRestartTimerConn
 
 
     # ------------------------------------------------------------------------
@@ -5931,7 +5680,7 @@ def update_finished():
 
         try:
 
-            if os.path.exists(
+            if not package_format() and os.path.exists(
                 UPDATE_INSTALLER_PATH
             ):
 
@@ -5992,6 +5741,7 @@ def update_finished():
                     pass
 
                 _updateRestartTimer = None
+                _updateRestartTimerConn = None
 
         except Exception:
 
@@ -6007,7 +5757,7 @@ def update_finished():
 
             def show_restart_message():
 
-                global _updateRestartTimer
+                global _updateRestartTimer, _updateRestartTimerConn
 
                 try:
 
@@ -6020,6 +5770,7 @@ def update_finished():
                     pass
 
                 _updateRestartTimer = None
+                _updateRestartTimerConn = None
 
                 try:
 
@@ -6033,7 +5784,7 @@ def update_finished():
                         % e
                     )
 
-            safeTimerCallback(
+            _updateRestartTimerConn = safeTimerCallback(
                 _updateRestartTimer,
                 show_restart_message
             )
@@ -6055,6 +5806,7 @@ def update_finished():
             )
 
             _updateRestartTimer = None
+            _updateRestartTimerConn = None
 
             try:
 
@@ -6322,7 +6074,7 @@ def _getConfiguredCanvasSize(desktop=None):
         "hd": (1280, 720), "fhd": (1920, 1080), "wqhd": (2560, 1440)
     }.get(mode, (actual_w, actual_h))
     factor = min(1.0, actual_w / requested_w, actual_h / requested_h)
-    return max(1, round(requested_w * factor)), max(1, round(requested_h * factor))
+    return _pixelSize(requested_w, factor), _pixelSize(requested_h, factor)
 
 
 def _canvasScale(canvas, base_width=1920):
@@ -6335,7 +6087,7 @@ def _legacyWidth(canvas):
 
 
 def _pixelSize(value, factor):
-    return max(1, round(value * factor))
+    return max(1, int(round(value * factor)))
 
 
 def _nativeScreen(skin, desktop):
@@ -6384,6 +6136,36 @@ def _sevenDayLargeLayout(screen, skin):
     return skin
 
 
+def _setSource(screen, key, data):
+    text = source_links.credit(data)
+    screen._credits[key] = text
+    screen[key].setText(text + " · INFO" if text else "")
+
+
+def _withSources(screen, skin, name, base):
+    if name == 'RadarScreen':
+        source_links.bind(screen, _, lambda: source_links.RADAR)
+        return skin
+    if name not in ('sevendays', 'fourteen', 'twolocations', 'localcityscreen', 'CitySuggestListScreen'):
+        return skin
+    if name == 'twolocations':
+        fields = [('loc1Source', 260, 440), ('loc2Source', 1000, 440)]
+    else:
+        screen._credits = {}
+        fields = [('dataSource', base // 4, base // 2)]
+        screen['dataSource'] = Label('')
+        data = weatherData if name in ('sevendays','fourteen') else {'provider': 'Buienradar'}
+        _setSource(screen, 'dataSource', data)
+    source_links.bind(screen, _, lambda: source_links.weather_links(screen._credits.values()))
+    for key, x, width in fields:
+        tag = ('<widget name="%s" position="%d,3" size="%d,%d" zPosition="8" '
+               'font="Regular;%d" halign="center" valign="center" noWrap="1" '
+               'foregroundColor="#00ffffff" backgroundColor="#00151515" transparent="0"/>')
+        skin = skin.replace('</screen>', tag % (key, x, width, 30 if base == 1920 else 22,
+                                               19 if base == 1920 else 14) + '</screen>')
+    return skin
+
+
 def _preparePluginSkin(screen, base_width=None):
     """Prepare inline XML and expose the same scale for runtime widgets."""
     import re
@@ -6394,11 +6176,22 @@ def _preparePluginSkin(screen, base_width=None):
     factor = _canvasScale(canvas, base)
     skin = screen.skin
     name = type(screen).__name__
+    umbra_config = False
+    if 'name="config"' in skin:
+        # Prefer the loaded skin over a pending selection in the skin chooser.
+        try:
+            from skin import currentPrimarySkin
+        except ImportError:
+            currentPrimarySkin = None
+        primary = getattr(getattr(config, "skin", None), "primary_skin", None)
+        active = currentPrimarySkin or getattr(primary, "value", "")
+        umbra_config = "umbra" in (active or "").lower().split("/")
     if name == "sevendays" and base == 1920 and factor > 1:
         skin = _sevenDayLargeLayout(screen, skin)
+    skin = _withSources(screen, skin, name, base)
 
     def geometry(value):
-        if value and re.fullmatch(r"-?\d+\s*,\s*-?\d+", value):
+        if value and re.match(r"-?\d+\s*,\s*-?\d+\Z", value):
             return tuple(map(int, value.split(",")))
         return None
 
@@ -6407,36 +6200,43 @@ def _preparePluginSkin(screen, base_width=None):
 
     def scaled_tag(match):
         tag = match.group(0)
+        if umbra_config and name == "sunMoonTimesColorSetup" and 'name="key_' in tag:
+            # Long translated captions must fit the same 240px slots as in Setup.
+            tag = tag.replace('font="Regular;25"', 'font="Regular;20"')
         for attr in ("position", "size", "shadowOffset", "textOffset"):
             tag = re.sub(
                 r'(\b' + attr + r'=")(-?\d+\s*,\s*-?\d+)(")',
-                lambda m: m[1] + scaled_pair(geometry(m[2])) + m[3],
+                lambda m: m.group(1) + scaled_pair(geometry(m.group(2))) + m.group(3),
                 tag,
             )
         tag = re.sub(r'(\bfont="[^";]+;\s*)(\d+)(")',
-                     lambda m: m[1] + str(_pixelSize(int(m[2]), factor)) + m[3], tag)
+                     lambda m: m.group(1) + str(_pixelSize(int(m.group(2)), factor)) + m.group(3), tag)
+        if umbra_config and 'name="config"' in tag and 'valueFont=' not in tag:
+            # OpenATV paints values with a separate font. Copy the scaled font once.
+            tag = re.sub(r'\bfont="([^";]+);\s*(\d+)"',
+                         r'font="\1;\2" valueFont="\1;\2"', tag, count=1)
         tag = re.sub(r'(\b(?:itemHeight|scrollbarWidth|borderWidth|cornerRadius)=")(\d+)(")',
-                     lambda m: m[1] + str(max(0, round(int(m[2]) * factor))) + m[3], tag)
+                     lambda m: m.group(1) + str(max(0, int(round(int(m.group(2)) * factor)))) + m.group(3), tag)
         return tag
 
     skin = re.sub(r'<(?:screen|widget|ePixmap|eLabel)\b[^>]*>', scaled_tag, skin)
     root = re.search(r'<screen\b[^>]*>', skin)
     if not root:
         return
-    root_tag = root[0]
+    root_tag = root.group(0)
     root_size = re.search(r'\bsize="([^"]+)"', root_tag)
-    panel = geometry(root_size[1]) if root_size else None
+    panel = geometry(root_size.group(1)) if root_size else None
     if not panel:
         return
     if name == "speedy_TheWeatherSetup" or panel == tuple(round(v * factor) for v in (base, base * 9 / 16)):
         skin = skin.replace(root_tag, re.sub(r'\bposition="[^"]+"', 'position="center,center"', root_tag), 1)
 
     def fit_widget(match):
-        tag = match[0]
+        tag = match.group(0)
         pos = re.search(r'\bposition="([^"]+)"', tag)
         size = re.search(r'\bsize="([^"]+)"', tag)
-        bounds = geometry(pos[1]) if pos else None
-        dimensions = geometry(size[1]) if size else None
+        bounds = geometry(pos.group(1)) if pos else None
+        dimensions = geometry(size.group(1)) if size else None
         if bounds and dimensions:
             x, y = bounds
             width, height = dimensions
@@ -6455,7 +6255,7 @@ def _preparePluginSkin(screen, base_width=None):
             tag = re.sub(r'\s+selectionPixmap="[^"]+"', '', tag)
             component = re.search(r'\bname="([^"]+)"', tag)
             if ('pixmap=' in tag or 'render="Pixmap"' in tag or
-                    component and isinstance(screen.get(component[1]), Pixmap)):
+                    component and isinstance(screen.get(component.group(1)), Pixmap)):
                 if ' scale=' not in tag:
                     tag = re.sub(r'(/?>)$', r' scale="1"\1', tag)
         return tag
@@ -6479,6 +6279,7 @@ OVERLAY_CFG = CFG_DIR + "/speedy_TheWeather_overlay.cfg"
 # Asynchroner Plugin-Start: kein Wetter-HTTP im Enigma2-Hauptthread.
 _startupWeatherQueue = queue.Queue()
 _startupWeatherTimer = None
+_startupWeatherTimerConn = None
 _startupWeatherRunning = False
 
 def _readOverlayConfig():
@@ -6494,7 +6295,7 @@ _overlay_z_set = False
 def _overlayGeometry():
     desktop = _desktopSize()
     factor = _canvasScale(_getConfiguredCanvasSize(desktop))
-    return (desktop[0],) + tuple(_pixelSize(value, factor) for value in (150, 56, 34, 15))
+    return (desktop[0],) + tuple(_pixelSize(value, factor) for value in (252, 76, 34, 15))
 
 
 def _overlayCheckVisibility():
@@ -6510,7 +6311,11 @@ def _overlayCheckVisibility():
                     _overlayScreen.instance.move(ePoint(cur_w - ov_w - margin, 0))
                     _overlayScreen.instance.resize(eSize(ov_w, ov_h))
                     label = _overlayScreen["overlay_temp"].instance
-                    label.resize(eSize(ov_w, ov_h))
+                    label.resize(eSize(ov_w, ov_h * 2 // 3))
+                    src = _overlayScreen["overlay_credit"].instance
+                    src.move(ePoint(0, ov_h * 2 // 3))
+                    src.resize(eSize(ov_w, ov_h - ov_h * 2 // 3))
+                    src.setFont(gFont("Regular", font // 2))
                     label.setFont(gFont("Regular", font))
                     _overlay_last_geometry = (cur_w, ov_w, ov_h, font, margin)
                 except Exception:
@@ -6581,8 +6386,9 @@ def _updateOverlayFromWeatherData():
             temp = hours[0].get("temperature")
 
         if temp is not None:
+            _overlayScreen["overlay_credit"].setText(source_links.credit(weatherData))
             _overlayScreen["overlay_temp"].setText(
-                "%s\xb0C" % int(round(float(temp)))
+                "%s°C" % int(round(float(temp)))
             )
 
     except Exception as e:
@@ -6595,11 +6401,12 @@ citynamedisplay = ""
 # Gemeinsame logische Arbeitsflaeche fuer die Layout-Auswahl.
 
 HTTP_TIMEOUT = 15
-HTTP_USER_AGENT = 'speedy_TheWeather-Enigma2Plugin/4.0'
+HTTP_USER_AGENT = source_cache.AGENT
 HTTP_HEADERS = {
     'User-Agent': HTTP_USER_AGENT,
     'Accept': 'application/json,text/plain,*/*'
 }
+_responseTTL = threading.local()
 _weatherCache = {}
 _weatherCacheLock = threading.RLock()
 _WEATHER_CACHE_TTL = 5 * 60
@@ -6609,8 +6416,6 @@ _WEATHER_CACHE_MAX = 12
 # often have limited RAM/flash compared with a desktop system.
 _ICON_CACHE = OrderedDict()
 _ICON_CACHE_MAX = 96
-_TILE_CACHE_TTL = 30 * 60
-_TILE_CACHE_LOCK = threading.RLock()
 _TILE_CACHE_DIR = "/tmp/speedy_TheWeather/cache"
 # Low-End defaults are intentionally conservative. The actual worker count,
 # frame count and decode pacing are selected per receiver in RadarScreen.
@@ -6632,28 +6437,12 @@ _RADAR_LOW_ANIM_MS = 2100
 _RADAR_NORMAL_ANIM_MS = 1500
 _RADAR_POLL_INTERVAL_MS = 350
 
-def _cache_file_for_url(url):
-    import hashlib
-    digest = hashlib.md5(safeStr(url).encode("utf-8")).hexdigest()
-    return os.path.join(_TILE_CACHE_DIR, digest + ".png")
-
-def _ensure_cache_dir():
-    try:
-        if not os.path.isdir(_TILE_CACHE_DIR):
-            os.makedirs(_TILE_CACHE_DIR)
-    except OSError:
-        pass
-
 def _load_cached_png(path):
-    """Load one valid cached PNG. Never decode an expired cache entry."""
+    """HTTP freshness is checked on retrieval, independently of frame rendering."""
     if not path:
         return None
     try:
-        stat = os.stat(path)
-        if (
-            stat.st_size <= 0
-            or time.time() - stat.st_mtime > _TILE_CACHE_TTL
-        ):
+        if os.path.getsize(path) <= 0:
             return None
         return loadPNG(path)
     except Exception:
@@ -6668,7 +6457,7 @@ def _load_icon_cached(path):
             try:
                 _ICON_CACHE.move_to_end(path)
             except AttributeError:
-                pass
+                _ICON_CACHE[path] = _ICON_CACHE.pop(path)
             return cached
         pix = loadPNG(path)
         if pix is not None:
@@ -6682,30 +6471,23 @@ def _load_icon_cached(path):
     except Exception:
         return None
 
-def _http_get(url, timeout=HTTP_TIMEOUT, headers=None):
-    req_headers = dict(HTTP_HEADERS)
-    if headers:
-        req_headers.update(headers)
-    req = Request(url, data=None, headers=req_headers)
-    response = None
-    try:
-        response = urlopen(req, timeout=timeout)
-        return response.read()
-    finally:
-        if response is not None:
-            try:
-                response.close()
-            except Exception:
-                pass
-
 def _http_json(url, timeout=HTTP_TIMEOUT, headers=None):
+    def fetch():
+        req = Request(url, headers=dict(HTTP_HEADERS, **(headers or {})))
+        res = source_cache.request(urlopen, req, timeout)
+        try:
+            data = native_json(json.loads(res.read().decode('utf-8')))
+            return data, source_cache.headers(res)
+        finally:
+            res.close()
     try:
-        raw = _http_get(url, timeout, headers)
-        if not raw:
-            return None
-        if PY3 and isinstance(raw, bytes):
-            raw = raw.decode('utf-8', 'replace')
-        return json.loads(raw)
+        if url.startswith('https://location.buienradar.nl/'):
+            return source_cache.memory(url, fetch, 60, 12, lambda d: isinstance(d, list), 'search')
+        if url.startswith('https://api.rainviewer.com/'):
+            return source_cache.memory(url, fetch, 300, 1, lambda d: bool(d['radar']['past']), 'radar')
+        data, h = fetch()
+        _responseTTL.value = min(_WEATHER_CACHE_TTL, source_cache.lifetime(h, _WEATHER_CACHE_TTL))
+        return data
     except (HTTPError, URLError, ValueError, IOError, OSError) as e:
         print('[speedy_TheWeather] HTTP/JSON error:', e)
     except Exception as e:
@@ -6716,13 +6498,15 @@ def _weather_cache_get(key):
     now = time.time()
     with _weatherCacheLock:
         item = _weatherCache.get(key)
-        if item and now - item[0] < _WEATHER_CACHE_TTL:
+        if item and now < item[0]:
             return item[1]
     return None
 
 def _weather_cache_put(key, data):
     with _weatherCacheLock:
-        _weatherCache[key] = (time.time(), data)
+        if _responseTTL.value <= 0:
+            return
+        _weatherCache[key] = (time.time() + _responseTTL.value, data)
         if len(_weatherCache) > _WEATHER_CACHE_MAX:
             oldest = min(_weatherCache.items(), key=lambda item: item[1][0])[0]
             _weatherCache.pop(oldest, None)
@@ -6778,11 +6562,18 @@ def _get_weather_by_city_id(city_id, coords=None, city_name=None):
     except (TypeError, ValueError):
         return None
     key = 'id:%s' % city_id
+    with source_cache.lock(key):
+        return _weather_for_key(key, city_id, coords, city_name)
+
+def _weather_for_key(key, city_id, coords, city_name):
+    _responseTTL.value = _WEATHER_CACHE_TTL
     cached = _weather_cache_get(key)
     if cached is not None:
         return cached
     data = _http_json('https://api.buienradar.nl/data/forecast/1.1/all/%s' % city_id)
-    if not isinstance(data, dict) or not data.get('days'):
+    if isinstance(data, dict) and data.get('days'):
+        data['provider'] = 'Buienradar'
+    else:
         try:
             lat, lon = coords or (None, None)
             if (lat is None or lon is None) and city_name:
@@ -7486,7 +7277,8 @@ class sevendays(Screen):
                 self.bgPictureLoaded
             )
 
-            self.loadBackground()
+            self.onLayoutFinish.append(self.loadBackground)
+            self.onClose.append(self._releaseSevenDayPictures)
 
             # Hintergrund und Wetterdaten während SevenDay aktuell halten.
             # 15 Minuten: regelmäßig neu laden, ohne unnötig oft die API anzufragen.
@@ -7518,7 +7310,7 @@ class sevendays(Screen):
 
         defaults = {
             "dayhour3": "00h",
-            "daytemp3": "--\xb0C",
+            "daytemp3": "--°C",
             "sunpercent3": "--%",
             "daypercent3": "--%",
             "hrdayper3": "--%",
@@ -7832,7 +7624,8 @@ class sevendays(Screen):
             location = lockaaleStad
             if location:
                 # Wetterabruf aktualisiert weatherData; Overlay bleibt unangetastet.
-                getLocWeer(location, update_overlay=False)
+                if getLocWeer(location, update_overlay=False):
+                    _setSource(self, "dataSource", weatherData)
         except Exception as e:
             print("[speedy_TheWeather] SevenDay Hintergrund-Wetterupdate: %s" % e)
 
@@ -7865,6 +7658,11 @@ class sevendays(Screen):
         ):
 
             return "na"
+
+    def _windIconPath(self, direction):
+        if direction not in ("N", "NO", "O", "ZO", "Z", "ZW", "W", "NW"):
+            return ""
+        return self._path(icoonpath, "windhd", direction + ".png")
 
     def _icon(self, day):
 
@@ -8262,14 +8060,14 @@ class sevendays(Screen):
         return (
             '<widget name="{0}" position="{1}" size="{2}" '
             '{3}zPosition="{4}" alphatest="blend" '
-            'pixmap="{5}"/>'
+            '{5}/>'
         ).format(
             name,
             pos,
             size,
             'scale="1" ' if scale else '',
             z,
-            path
+            'pixmap="{}"'.format(path) if path else ''
         )
 
     def _eicon_xml(
@@ -8584,20 +8382,17 @@ class sevendays(Screen):
         # WINDRICHTUNGS-ICON
         # ============================================================
 
-        if not hd:
-
-            xml += self._icon_xml(
-                "bigDirIcon1{}".format(day),
-                "778,234",
-                "28,28",
-                "{}/{}/windhd/{}.png".format(
-                    base,
-                    path,
-                    wind
-                ),
-                True,
-                1
-            )
+        # The 1920 reference layout is also scaled to WQHD. All seven
+        # widgets share one slot, with only the selected day visible.
+        wind_path = self._windIconPath(wind)
+        xml += self._icon_xml(
+            "bigDirIcon1{}".format(day),
+            "810,150" if hd else "778,234",
+            "36,36" if hd else "28,28",
+            wind_path,
+            True,
+            1
+        )
 
         # ============================================================
         # KLEINES WETTERICON
@@ -9343,6 +9138,8 @@ class sevendays(Screen):
 
         base = self.WEATHER_PATH
         pack = SHARED_PACK
+        wind_path = self._windIconPath(winddir_top)
+        wind_attr = 'pixmap="{}"'.format(wind_path) if wind_path else ''
 
         if hd:
 
@@ -9366,7 +9163,7 @@ class sevendays(Screen):
                     size="36,36"
                     zPosition="4"
                     alphatest="blend"
-                    pixmap="{base}/{path}/windhd/{winddir}.png"/>
+                    {wind_attr}/>
 
                 <widget name="weatheralertbg1"
                     position="1295,240"
@@ -9400,7 +9197,7 @@ class sevendays(Screen):
                 base=base,
                 pack=pack,
                 path=icoonpath,
-                winddir=winddir_top,
+                wind_attr=wind_attr,
 
                 city=self._label_xml(
                     "city1",
@@ -9465,7 +9262,7 @@ class sevendays(Screen):
                 size="28,28"
                 zPosition="4"
                 alphatest="blend"
-                pixmap="{base}/{path}/windhd/{winddir}.png"/>
+                {wind_attr}/>
 
             <widget name="weatheralertbg1"
                 position="877,162"
@@ -9499,7 +9296,7 @@ class sevendays(Screen):
             base=base,
             pack=pack,
             path=icoonpath,
-            winddir=winddir_top,
+            wind_attr=wind_attr,
 
             city=self._label_xml(
                 "city1",
@@ -9979,7 +9776,7 @@ class sevendays(Screen):
 
             try:
 
-                info2 = "{:.0f}\xb0".format(
+                info2 = "{:.0f}°".format(
                     float(mintemp)
                 )
 
@@ -9990,7 +9787,7 @@ class sevendays(Screen):
 
                 info2 = (
                     safeStr(mintemp)
-                    + "\xb0"
+                    + "°"
                 )
 
         # ============================================================
@@ -10001,7 +9798,7 @@ class sevendays(Screen):
 
             try:
 
-                info3 = "{:.0f}\xb0".format(
+                info3 = "{:.0f}°".format(
                     float(maxtemp)
                 )
 
@@ -10012,7 +9809,7 @@ class sevendays(Screen):
 
                 info3 = (
                     safeStr(maxtemp)
-                    + "\xb0"
+                    + "°"
                 )
 
         # ============================================================
@@ -10184,7 +9981,8 @@ class sevendays(Screen):
                 self.bgPictureLoaded
             )
 
-            self.loadBackground()
+            self.onLayoutFinish.append(self.loadBackground)
+            self.onClose.append(self._releaseSevenDayPictures)
 
         except Exception as e:
 
@@ -10203,7 +10001,7 @@ class sevendays(Screen):
 
         defaults = {
             "dayhour3": "00h",
-            "daytemp3": "--\xb0C",
+            "daytemp3": "--°C",
             "sunpercent3": "--%",
             "daypercent3": "--%",
             "hrdayper3": "--%",
@@ -10617,6 +10415,18 @@ class sevendays(Screen):
     # TIMER STOPPEN
     # ================================================================
 
+    def _releaseSevenDayPictures(self):
+        loader = self.picload
+        self.picload = None
+        if loader is not None and hasattr(loader.PictureData, "get"):
+            try:
+                loader.PictureData.get().remove(self.bgPictureLoaded)
+            except (ValueError, AttributeError):
+                pass
+        self._picload_conn = None
+        if hasattr(self, "alertFixTimer"):
+            self.alertFixTimer.stop()
+
     def _stopCurrentHourTimer(self):
 
         try:
@@ -10738,13 +10548,7 @@ class sevendays(Screen):
                 "bigWeerIcon10"
             ]
 
-            if widget.instance is not None:
-
-                widget.instance.setPixmap(
-                    _load_icon_cached(
-                        iconpath
-                    )
-                )
+            _setWeatherIcon(widget, iconpath)
 
         except Exception as e:
 
@@ -10789,6 +10593,8 @@ class sevendays(Screen):
         self["yellowdot"].startMoving()
 
         global weatherData
+        if hasattr(self, "_credits"):
+            _setSource(self, "dataSource", weatherData)
 
         dataDagen = weatherData["days"]
 
@@ -10854,7 +10660,7 @@ class sevendays(Screen):
                             "feeltemperature"
                         ]
                     )
-                    + "\xb0C"
+                    + "°C"
                 )
 
                 self[
@@ -11254,15 +11060,7 @@ class sevendays(Screen):
                         + ".png"
                     )
 
-                    self[
-                        "dayIcon"
-                        + str(self.selected)
-                        + str(perUurUpdate)
-                    ].instance.setPixmap(
-                        _load_icon_cached(
-                            iconpath
-                        )
-                    )
+                    _setWeatherIcon(self["dayIcon{}{}".format(self.selected, perUurUpdate)], iconpath)
 
                 except Exception:
                     pass
@@ -11299,7 +11097,7 @@ class sevendays(Screen):
                                     "temperature"
                                 ]
                             )
-                            + "\xb0C"
+                            + "°C"
                         )
                     )
 
@@ -11399,7 +11197,7 @@ class sevendays(Screen):
                                         "temperature"
                                     ]
                                 )
-                                + "\xb0C"
+                                + "°C"
                             )
                         )
 
@@ -11693,20 +11491,19 @@ class sevendays(Screen):
 
             widget = self["bgpic"].instance
             if widget is None:
-                base = _legacyWidth(self._speedy_canvas)
-                scale = _canvasScale(self._speedy_canvas, base)
-                width, height = round(base * scale), round(base * 9 / 16 * scale)
-            else:
-                size = widget.size()
-                width, height = size.width(), size.height()
+                return
+            size = widget.size()
+            width, height = size.width(), size.height()
+            if width <= 0 or height <= 0:
+                return
             self.picload.setPara([width, height, 1, 1, False, 1, "#ff000000"])
 
-            result = self.picload.startDecode(bgfile)
-            if result in (0, None):
-                self._decodedBackground = bgfile
+            self._decodedBackground = bgfile
+            if self.picload.startDecode(bgfile) not in (0, None):
+                self._decodedBackground = None
 
         except Exception as e:
-
+            self._decodedBackground = None
             print(
                 "[speedy_TheWeather] "
                 "loadBackground Fehler: %s"
@@ -11736,26 +11533,18 @@ class sevendays(Screen):
             or self["bgpic"] is None
             or self["bgpic"].instance is None
         ):
+            self._decodedBackground = None
             return
 
         try:
 
-            ptr = self.picload.getData()
-
-            if ptr is not None:
-
-                self[
-                    "bgpic"
-                ].instance.setPixmap(
-                    ptr
-                )
-
-                self[
-                    "bgpic"
-                ].show()
+            if _setDecodedPixmap(self["bgpic"], self.picload):
+                self["bgpic"].show()
+            else:
+                self._decodedBackground = None
 
         except Exception as e:
-
+            self._decodedBackground = None
             print(
                 "[speedy_TheWeather] "
                 "bgPictureLoaded Fehler:",
@@ -12278,10 +12067,10 @@ def _scaledCityKeyRows(rows, scale_x, scale_y):
                 scaled.append(None)
                 continue
             kind, x, y, width, height = entry[:5]
-            left, top = round(x * scale_x), round(y * scale_y)
+            left, top = int(round(x * scale_x)), int(round(y * scale_y))
             item = list(entry)
-            item[1:5] = [left, top, max(1, round((x + width) * scale_x) - left),
-                         max(1, round((y + height) * scale_y) - top)]
+            item[1:5] = [left, top, max(1, int(round((x + width) * scale_x)) - left),
+                         max(1, int(round((y + height) * scale_y)) - top)]
             if kind in pixmaps:
                 item[8] = (item[8] or 0) | BT_SCALE
             scaled.append(tuple(item))
@@ -12330,7 +12119,7 @@ def _cityKeyboardSkin(screen, desktop):
     board.setList = set_scaled_list
     screen._city_keyboard_metrics = row_height, key_font, font_scale
 
-    def label(name, y, height, size, color="#00ffff00", *, x=edge, width=content_width):
+    def label(name, y, height, size, color="#00ffff00", x=edge, width=content_width):
         binding = ('source="%s" render="Label"' if isinstance(screen[name], StaticText)
                    else 'name="%s"') % name
         return ('<widget %s position="%d,%d" size="%d,%d" font="Regular;%d" '
@@ -12359,8 +12148,27 @@ def _cityKeyboardSkin(screen, desktop):
 
 class CitySearchKeyBoard(VirtualKeyBoard):
     def __init__(self, session, title=_("City / Location"), text=""):
+        title += " · www.buienradar.nl · INFO"
         VirtualKeyBoard.__init__(self, session, title=title, text=text)
-        self.skinName = ["CitySearchKeyBoard"]
+        source_links.bind(self, _, lambda: [source_links.BR])
+        # Only replace the native keyboard layout when its row API is available.
+        try:
+            from skin import fonts
+            from enigma import BT_SCALE
+            custom = (hasattr(fonts, "get") and
+                      isinstance(getattr(self, "keyList", None), (tuple, list)) and
+                      isinstance(getattr(self, "width", None), (int, float)) and
+                      isinstance(getattr(self, "height", None), (int, float)) and
+                      hasattr(self["list"], "setList") and hasattr(self["list"], "l") and
+                      all(hasattr(eListboxPythonMultiContent, name) for name in
+                          ("TYPE_PIXMAP", "TYPE_PIXMAP_ALPHATEST", "TYPE_PIXMAP_ALPHABLEND")))
+        except (ImportError, KeyError, AttributeError):
+            custom = False
+        self._native_city_title = None if custom else title
+        if custom:
+            self.skinName = ["CitySearchKeyBoard"]
+        else:
+            self.skinName = ["VirtualKeyBoard"]
         for wname in ("prompt", "locale", "key_red", "key_green", "key_yellow", "key_blue"):
             try:
                 self[wname]
@@ -12375,9 +12183,10 @@ class CitySearchKeyBoard(VirtualKeyBoard):
         self._suggestTimerConn = safeTimerCallback(self.suggestTimer, self.checkTextChanged)
         self.suggestTimer.start(400, False)
 
-        self.skin = _cityKeyboardSkin(self, _desktopSize())
-        # Enigma2 executes non-method layout hooks as compiled skin applets.
-        self.onLayoutFinish.insert(0, self._apply_city_keyboard_metrics)
+        if custom:
+            self.skin = _cityKeyboardSkin(self, _desktopSize())
+            # Enigma2 executes non-method layout hooks as compiled skin applets.
+            self.onLayoutFinish.insert(0, self._apply_city_keyboard_metrics)
 
     def _apply_city_keyboard_metrics(self):
         from enigma import gFont
@@ -12392,9 +12201,6 @@ class CitySearchKeyBoard(VirtualKeyBoard):
             family, size = fonts.get("VirtualKeyboardIcons", ("enigma2icons", key_font[1]))
             content.setFont(2, gFont(family, _pixelSize(size, font_scale)))
 
-    def processSelect(self):
-        VirtualKeyBoard.processSelect(self)
-
     def checkTextChanged(self):
         current = self["text"].getText()
         if current != self.lastCheckedText:
@@ -12403,6 +12209,8 @@ class CitySearchKeyBoard(VirtualKeyBoard):
                 self.updateSuggestions(current)
             else:
                 self["suggestions"].setText("")
+                if self._native_city_title is not None:
+                    self.setTitle(self._native_city_title)
                 self.searchResults = []
 
     def close(self, *args):
@@ -12418,14 +12226,8 @@ class CitySearchKeyBoard(VirtualKeyBoard):
 
     def updateSuggestions(self, searchterm):
         try:
-            headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.77 Safari/537.36'}
-            cookie_jar = cookielib.CookieJar()
-            opener = urllib2.build_opener(urllib2.HTTPCookieProcessor(cookie_jar))
-            urllib2.install_opener(opener)
-            req = urllib2.Request("https://location.buienradar.nl/1.1/location/search?query=" + searchterm.replace(" ", "%20"), data=None, headers=headers)
-            handler = urllib2.urlopen(req, timeout=8)
-            antw = handler.read()
-            self.searchResults = json.loads(antw)
+            url = "https://location.buienradar.nl/1.1/location/search?query=" + quote_plus(safeStr(searchterm))
+            self.searchResults = _http_json(url, timeout=8) or []
         except Exception as e:
             print("[speedy_TheWeather] updateSuggestions fout:", e)
             self.searchResults = []
@@ -12435,6 +12237,8 @@ class CitySearchKeyBoard(VirtualKeyBoard):
         if not PY3 and isinstance(text, unicode):
             text = text.encode("utf-8")
         self["suggestions"].setText(text)
+        if self._native_city_title is not None:
+            self.setTitle(" / ".join(names) or self._native_city_title)
 
 class localcityscreen(Screen):
     def __init__(self, session):
@@ -12870,7 +12674,11 @@ class localcityscreen(Screen):
 
 # 2. Der Setup-Bildschirm (macht die Optionen im Menü sichtbar)
 
-from Components.config import ConfigNothing
+try:
+    from Components.config import ConfigNothing
+except ImportError:
+    def ConfigNothing():
+        return ConfigSelection(choices=[("", "")], default="")
 from Screens.MessageBox import MessageBox
 
 
@@ -13382,10 +13190,7 @@ class _SolarLunarInfoScreen(Screen):
     def _backgroundLoaded(self, picInfo=None):
 
         try:
-            ptr = self.picload.getData() if self.picload else None
-
-            if ptr is not None and self["bgpic"].instance:
-                self["bgpic"].instance.setPixmap(ptr)
+            if _setDecodedPixmap(self["bgpic"], self.picload):
                 self["bgpic"].show()
 
         except Exception as e:
@@ -13434,13 +13239,7 @@ class _SolarLunarInfoScreen(Screen):
     def _phaseImageLoaded(self, picInfo=None):
 
         try:
-            ptr = (
-                self.phasePicload.getData()
-                if self.phasePicload else None
-            )
-
-            if ptr is not None and self["phasepic"].instance:
-                self["phasepic"].instance.setPixmap(ptr)
+            if _setDecodedPixmap(self["phasepic"], self.phasePicload):
                 self["phasepic"].show()
 
         except Exception as e:
@@ -13490,10 +13289,7 @@ class _SolarLunarInfoScreen(Screen):
         try:
             widget = self["extraPic%d" % index]
 
-            ptr = loader.getData()
-
-            if ptr is not None and widget.instance:
-                widget.instance.setPixmap(ptr)
+            if _setDecodedPixmap(widget, loader):
                 widget.show()
 
         except Exception as e:
@@ -13633,7 +13429,7 @@ class speedy_SunTimesScreen(_SolarLunarInfoScreen):
             try:
                 if os.path.isfile(path) and os.path.getsize(path) > 0:
                     sun_tiles.append((path,))
-            except OSError:
+            except (IOError, OSError):
                 pass
 
         lines = [
@@ -13688,7 +13484,7 @@ def _find_moon_phase_image(fraction):
             if os.path.isfile(path) and os.path.getsize(path) > 0:
                 print("[speedy_TheWeather] Moon phase image found: %s" % path)
                 return path
-        except OSError:
+        except (IOError, OSError):
             pass
 
     print(
@@ -13748,6 +13544,15 @@ class speedy_MoonTimesScreen(_SolarLunarInfoScreen):
             moon_asset, phase_image,
             skin_type="lunar"
         )
+
+
+def _initConfigList(screen, session):
+    try:
+        ConfigListScreen.__init__(screen, screen.list, session=session)
+    except TypeError as error:
+        if "session" not in str(error):
+            raise
+        ConfigListScreen.__init__(screen, screen.list)
 
 
 class speedy_TheWeatherSetup(ConfigListScreen, Screen):
@@ -14130,11 +13935,7 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
         # ====================================================
 
 
-        ConfigListScreen.__init__(
-            self,
-            self.list,
-            session=session
-        )
+        _initConfigList(self, session)
 
         # SPEEDY_SETUP_INFO_PATCH
         settings = config.plugins.speedy_TheWeather
@@ -14684,11 +14485,7 @@ class sevendayColorSetup(ConfigListScreen, Screen):
             )
 
 
-        ConfigListScreen.__init__(
-            self,
-            self.list,
-            session=session
-        )
+        _initConfigList(self, session)
 
         self["actions"] = ActionMap(
             [
@@ -14819,7 +14616,7 @@ class twolocationsColorSetup(ConfigListScreen, Screen):
             self.list.append(getConfigListEntry(_(label) + ":", getattr(config.plugins.speedy_TheWeather, "twoloc_loc2_color_" + name)))
 
 
-        ConfigListScreen.__init__(self, self.list, session=session)
+        _initConfigList(self, session)
 
         self["actions"] = ActionMap(
             ["SetupActions", "ColorActions"],
@@ -14995,11 +14792,7 @@ class sunMoonTimesColorSetup(ConfigListScreen, Screen):
             )
 
 
-        ConfigListScreen.__init__(
-            self,
-            self.list,
-            session=session
-        )
+        _initConfigList(self, session)
 
         self["actions"] = ActionMap(
             ["SetupActions", "ColorActions"],
@@ -15417,6 +15210,9 @@ class twolocations(Screen):
             lambda: RemoveScreen(self)
         )
 
+        self._credits = {}
+        self["loc1Source"] = Label("")
+        self["loc2Source"] = Label("")
         self.compareCity = ""
 
         if os.path.exists(
@@ -16270,7 +16066,7 @@ class twolocations(Screen):
         naam,
         prefix
     ):
-
+        _setSource(self, prefix + "Source", data)
         try:
 
             dag = data[
@@ -16395,7 +16191,7 @@ class twolocations(Screen):
                 "temperature" in current_hour
             ):
 
-                curtemp = "%.1f\xb0C" % float(
+                curtemp = "%.1f°C" % float(
                     current_hour[
                         "temperature"
                     ]
@@ -16403,7 +16199,7 @@ class twolocations(Screen):
 
             else:
 
-                curtemp = "%.0f\xb0C" % float(
+                curtemp = "%.0f°C" % float(
                     dag[
                         "maxtemperature"
                     ]
@@ -16424,7 +16220,7 @@ class twolocations(Screen):
 
         try:
 
-            mintemp = "%.0f\xb0 / %.0f\xb0" % (
+            mintemp = "%.0f° / %.0f°" % (
                 float(
                     dag[
                         "mintemperature"
@@ -16516,7 +16312,7 @@ class twolocations(Screen):
             self._setText(
                 prefix + "feel",
                 _("Feels Like: ") +
-                "%.1f\xb0C" % float(
+                "%.1f°C" % float(
                     feeltemp
                 )
             )
@@ -17176,6 +16972,7 @@ class twolocations(Screen):
     # =============================================================
 
     def fillLoc2(self, city):
+        _setSource(self, "loc2Source", None)
 
         self._setText(
             "statusmsg",
@@ -17449,9 +17246,7 @@ class BackgroundPickerScreen(Screen):
 
     def previewLoaded(self, picInfo=None):
         try:
-            ptr = self.picload.getData()
-            if ptr is not None:
-                self["preview"].instance.setPixmap(ptr)
+            if _setDecodedPixmap(self["preview"], self.picload):
                 self["preview"].show()
         except Exception as e:
             print("BackgroundPicker previewLoaded fout:", e)
@@ -17517,6 +17312,37 @@ def ClosePlugin():
             None
     del screens[:]
 
+def _setDecodedPixmap(widget, loader):
+    """Keep the owning SWIG object alive until the native assignment returns."""
+    instance = getattr(widget, "instance", None)
+    if instance is None or loader is None:
+        return False
+    owner = loader.getData()
+    if not owner:
+        return False
+    try:
+        # OpenATV accepts the ePtr directly, as in 2.4.1.
+        instance.setPixmap(owner)
+    except TypeError:
+        # Some bindings only accept gPixmap*. This view borrows from owner.
+        if not hasattr(owner, "__deref__"):
+            raise
+        view = owner.__deref__()
+        if not view:
+            return False
+        instance.setPixmap(view)
+    return True
+
+
+def _setWeatherIcon(widget, path):
+    instance = getattr(widget, "instance", None)
+    if instance is None:
+        return
+    pixmap = _load_icon_cached(path)
+    if pixmap:
+        instance.setPixmap(pixmap)
+
+
 def safeSignalConnect(sig, func):
     if hasattr(sig, "get"):
         try:
@@ -17554,28 +17380,19 @@ def latlon_to_tile(lat, lon, zoom):
     return xtile, ytile
 
 def fetchRadarTest(lat, lon, zoom=7, outdir="/tmp"):
-    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.77 Safari/537.36'}
-    xtile, ytile = latlon_to_tile(lat, lon, zoom)
-    print("[speedy_TheWeather] tile x=%s y=%s z=%s" % (xtile, ytile, zoom))
+    import shutil
+    zoom = min(7, max(0, int(zoom)))
+    x, y = latlon_to_tile(lat, lon, zoom)
+    meta = _http_json("https://api.rainviewer.com/public/weather-maps.json", timeout=10)
+    latest = meta["radar"]["past"][-1]["path"]
+    for file_name, url in [
+            ("basemap_test.png", "https://tile.openstreetmap.org/%s/%s/%s.png" % (zoom,x,y)),
+            ("radar_test.png", "https://tilecache.rainviewer.com%s/256/%s/%s/%s/2/1_1.png" % (latest,zoom,x,y))]:
+        dest = os.path.join(outdir, file_name)
+        path = source_cache.tile(url, dest, _TILE_CACHE_DIR, urlopen)
+        if path != dest:
+            shutil.copyfile(path, dest)
 
-    req = urllib2.Request("https://api.rainviewer.com/public/weather-maps.json", data=None, headers=headers)
-    handler = urllib2.urlopen(req, timeout=10)
-    meta = json.loads(handler.read())
-    lastFrame = meta["radar"]["past"][-1]["path"]
-
-    osmUrl = "https://tile.openstreetmap.org/%s/%s/%s.png" % (zoom, xtile, ytile)
-    req = urllib2.Request(osmUrl, data=None, headers=headers)
-    handler = urllib2.urlopen(req, timeout=10)
-    with open(outdir + "/basemap_test.png", "wb") as f:
-        f.write(handler.read())
-
-    radarUrl = "https://tilecache.rainviewer.com%s/256/%s/%s/%s/2/1_1.png" % (lastFrame, zoom, xtile, ytile)
-    req = urllib2.Request(radarUrl, data=None, headers=headers)
-    handler = urllib2.urlopen(req, timeout=10)
-    with open(outdir + "/radar_test.png", "wb") as f:
-        f.write(handler.read())
-
-    print("[speedy_TheWeather] basemap_test.png en radar_test.png weggeschreven naar %s" % outdir)
 
 def safeTimerCallback(timer, func):
     if hasattr(timer, "callback"):
@@ -17625,7 +17442,7 @@ def _poll_startup_weather():
 
 def main(session, **kwargs):
     global icoonpath, backgroundpath, _restartInProgress
-    global SavedLokaleWeer, _startupWeatherTimer, _startupWeatherRunning
+    global SavedLokaleWeer, _startupWeatherTimer, _startupWeatherTimerConn, _startupWeatherRunning
     global _overlaySession
 
     # Die Session muss vor dem Start der automatischen Update-Prüfung
@@ -17641,7 +17458,7 @@ def main(session, **kwargs):
     try:
         if not os.path.exists(CFG_DIR):
             os.makedirs(CFG_DIR)
-    except OSError:
+    except (IOError, OSError):
         pass
 
     # Konfiguration lesen: lokale Dateioperationen sind sehr kurz und blockieren
@@ -17653,7 +17470,7 @@ def main(session, **kwargs):
         try:
             with open(locdirsave) as f:
                 SavedLokaleWeer = [line.rstrip() for line in f if line.rstrip()]
-        except OSError:
+        except (IOError, OSError):
             pass
 
     locdirsave = CFG_DIR + "/iconpack.cfg"
@@ -17663,7 +17480,7 @@ def main(session, **kwargs):
                 value = f.read().strip()
                 if value:
                     icoonpath = value
-        except OSError:
+        except (IOError, OSError):
             pass
 
     locdirsave = CFG_DIR + "/speedy_TheWeather_bg.cfg"
@@ -17673,7 +17490,7 @@ def main(session, **kwargs):
                 value = f.read().strip()
                 if value and os.path.exists(value):
                     backgroundpath = value
-        except OSError:
+        except (IOError, OSError):
             pass
 
     location = None
@@ -17685,7 +17502,7 @@ def main(session, **kwargs):
                     value = line.rstrip()
                     if value:
                         location = value
-        except OSError:
+        except (IOError, OSError):
             pass
 
     if not location:
@@ -17699,7 +17516,7 @@ def main(session, **kwargs):
 
     if _startupWeatherTimer is None:
         _startupWeatherTimer = eTimer()
-        safeTimerCallback(_startupWeatherTimer, _poll_startup_weather)
+        _startupWeatherTimerConn = safeTimerCallback(_startupWeatherTimer, _poll_startup_weather)
 
     try:
         _startupWeatherTimer.start(100, True)
@@ -17721,10 +17538,13 @@ class TempOverlay(Screen):
         cur_w, ov_w, ov_h, font, margin = _overlayGeometry()
         skin = """<screen name="TempOverlay" position="%d,0" size="%d,%d" flags="wfNoBorder" backgroundColor="transparent">
         <widget name="overlay_temp" position="0,0" size="%d,%d" valign="center" halign="center" zPosition="1" font="Regular;%d" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
-        </screen>""" % (cur_w - ov_w - margin, ov_w, ov_h, ov_w, ov_h, font)
+        <widget name="overlay_credit" position="0,%d" size="%d,%d" valign="center" halign="center" font="Regular;%d" foregroundColor="#00ffffff" backgroundColor="#00151515"/>
+        </screen>""" % (cur_w - ov_w - margin, ov_w, ov_h, ov_w, ov_h * 2 // 3, font,
+                        ov_h * 2 // 3, ov_w, ov_h - ov_h * 2 // 3, font // 2)
         Screen.__init__(self, session)
         self.skin = _nativeScreen(skin, _desktopSize())
         self["overlay_temp"] = Label("")
+        self["overlay_credit"] = Label("")
         self.refreshTimer = eTimer()
         self._refreshTimerConn = safeTimerCallback(self.refreshTimer, self.refresh)
         self.refresh()
@@ -18135,12 +17955,18 @@ class RadarScreen(Screen):
                      Attribution
                      ================================================= -->
 
+                <widget name="mapCredit" position="900,920" size="900,42" font="Regular;20"
+                    zPosition="5" halign="center" valign="center" transparent="0" noWrap="1"
+                    foregroundColor="#00ffffff" backgroundColor="#00151515"/>
                 <widget
                     name="attribution"
-                    position="10,990"
-                    size="600,25"
-                    font="Regular;16"
-                    transparent="1"
+                    position="30,800"
+                    size="720,96"
+                    font="Regular;20"
+                    zPosition="5"
+                    halign="center"
+                    valign="center"
+                    transparent="0"
                     foregroundColor="#00ffff00"
                     backgroundColor="#00202020"/>
 
@@ -18397,12 +18223,18 @@ class RadarScreen(Screen):
                      Attribution
                      ================================================= -->
 
+                <widget name="mapCredit" position="590,623" size="635,24" font="Regular;14"
+                    zPosition="5" halign="center" valign="center" transparent="0" noWrap="1"
+                    foregroundColor="#00ffffff" backgroundColor="#00151515"/>
                 <widget
                     name="attribution"
-                    position="10,620"
-                    size="400,22"
-                    font="Regular;14"
-                    transparent="1"
+                    position="40,512"
+                    size="510,75"
+                    font="Regular;15"
+                    zPosition="5"
+                    halign="center"
+                    valign="center"
+                    transparent="0"
                     foregroundColor="#00ffff00"
                     backgroundColor="#00202020"/>
 
@@ -18512,9 +18344,8 @@ class RadarScreen(Screen):
             self.location_name
         )
 
-        self["attribution"] = Label(
-            _("Weather data by RainViewer")
-        )
+        self["mapCredit"] = Label("© OpenStreetMap contributors · https://www.openstreetmap.org/copyright · INFO")
+        self["attribution"] = Label(_("Weather data by RainViewer") + "\nhttps://www.rainviewer.com · INFO")
 
         # WICHTIG:
         # Hier KEIN "Radar unavailable" setzen.
@@ -18662,7 +18493,7 @@ class RadarScreen(Screen):
                 os.makedirs(
                     self.tmpDir
                 )
-            except OSError:
+            except (IOError, OSError):
                 pass
 
         # =========================================================
@@ -18789,7 +18620,7 @@ class RadarScreen(Screen):
             names = os.listdir(
                 self.tmpDir
             )
-        except OSError:
+        except (IOError, OSError):
             return
 
         for name in names:
@@ -18814,7 +18645,7 @@ class RadarScreen(Screen):
                     )
                 )
 
-            except OSError:
+            except (IOError, OSError):
                 pass
 
     def cleanupAll(self):
@@ -18909,67 +18740,8 @@ class RadarScreen(Screen):
     # DOWNLOAD
     # =============================================================
 
-    def _download_file(
-        self,
-        url,
-        path
-    ):
-        """Download directly into the shared tile cache, atomically."""
-        _ensure_cache_dir()
-        cache_path = _cache_file_for_url(url)
-
-        with _TILE_CACHE_LOCK:
-            try:
-                stat = os.stat(cache_path)
-                if (
-                    stat.st_size > 0
-                    and time.time() - stat.st_mtime <= _TILE_CACHE_TTL
-                ):
-                    return cache_path
-            except OSError:
-                pass
-
-        req = Request(
-            url,
-            data=None,
-            headers={
-                "User-Agent": "speedy_TheWeather/4.0",
-                "Accept": "image/png,image/*,*/*"
-            }
-        )
-
-        response = None
-        tmp_path = cache_path + ".part.%s" % threading.current_thread().ident
-
-        try:
-            response = urlopen(req, timeout=12)
-            with open(tmp_path, "wb") as f:
-                while True:
-                    chunk = response.read(64 * 1024)
-                    if not chunk:
-                        break
-                    f.write(chunk)
-
-            if not os.path.exists(tmp_path) or os.path.getsize(tmp_path) <= 0:
-                raise IOError("empty response")
-
-            try:
-                os.replace(tmp_path, cache_path)
-            except AttributeError:
-                os.rename(tmp_path, cache_path)
-
-            return cache_path
-        finally:
-            if response is not None:
-                try:
-                    response.close()
-                except Exception:
-                    pass
-            try:
-                if os.path.exists(tmp_path):
-                    os.remove(tmp_path)
-            except OSError:
-                pass
+    def _download_file(self, url, path):
+        return source_cache.tile(url, path, _TILE_CACHE_DIR, urlopen)
 
     # =============================================================
     # DOWNLOAD JOBS
@@ -19225,11 +18997,7 @@ class RadarScreen(Screen):
 
             meta = _http_json(
                 "https://api.rainviewer.com/public/weather-maps.json",
-                timeout=12,
-                headers={
-                    "User-Agent":
-                        "speedy_TheWeather/4.0"
-                }
+                timeout=12
             )
 
             if not meta:

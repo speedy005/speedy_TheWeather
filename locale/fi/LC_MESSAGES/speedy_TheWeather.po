@@ -2017,3 +2017,9 @@ msgstr "Video"
 
 msgid "Photo"
 msgstr "Kuva"
+
+msgid "Weather codes and units converted"
+msgstr "Sääkoodit ja yksiköt muunnettu"
+
+msgid "Region selection and scaling"
+msgstr "Rajaus ja skaalaus"

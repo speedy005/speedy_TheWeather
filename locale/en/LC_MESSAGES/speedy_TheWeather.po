@@ -1318,3 +1318,9 @@ msgstr "Sat"
 
 msgid "Su"
 msgstr "Sun"
+
+msgid "Weather codes and units converted"
+msgstr "Weather codes and units converted"
+
+msgid "Region selection and scaling"
+msgstr "Region selection and scaling"

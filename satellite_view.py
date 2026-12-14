@@ -1,7 +1,13 @@
+# -*- coding: utf-8 -*-
 """Enigma2 satellite viewer for the Speedy weather settings."""
 
+from __future__ import absolute_import, division, print_function
+
 from functools import partial
-from queue import Empty, Queue
+try:
+    from queue import Empty, Queue
+except ImportError:
+    from Queue import Empty, Queue
 from threading import Event, Thread
 from xml.etree.ElementTree import ParseError
 
@@ -13,7 +19,8 @@ from Components.config import config, configfile
 from Screens.Screen import Screen
 from enigma import ePoint, eSize, eTimer, loadPNG
 
-from .satellite_sources import FrameCache, MODES, REGIONS, SatelliteError, get_frames, provider
+from . import source_links
+from .satellite_sources import EUMET, FrameCache, MODES, REGIONS, SatelliteError, get_frames, provider
 
 
 BACKGROUND = "#00151e2a"
@@ -49,11 +56,11 @@ class SatelliteChoice(Screen):
         self.choices = choices
         self.index = next((i for i, choice in enumerate(choices) if choice[1] == current), 0)
         scale = min(canvas[0] / 1920, canvas[1] / 1080)
-        px = lambda n: max(1, round(n * scale))
+        px = lambda n: max(1, int(round(n * scale)))
         width, height = px(1180), px(192 + 64 * len(choices))
         self.skin = ('<screen name="SpeedySatelliteChoice" resolution="%d,%d" position="center,center" '
                      'size="%d,%d" flags="wfNoBorder" backgroundColor="%s">'
-                     % (*_desktop_dimensions(desktop), width, height, BACKGROUND))
+                     % (_desktop_dimensions(desktop) + (width, height, BACKGROUND)))
         self["title"] = Label(tr(title))
         self["red"] = Label(tr("Back"))
         self["green"] = Label(tr("Select"))
@@ -63,8 +70,8 @@ class SatelliteChoice(Screen):
             geometry = (px(28), px(84 + 64 * i), width - 2 * px(28), px(56), px(29))
             self[normal] = Label(caption)
             self[selected] = Label(caption)
-            self.skin += skin_label(normal, *geometry, TEXT)
-            self.skin += skin_label(selected, *geometry, TITLE, SELECTION)
+            self.skin += skin_label(normal, *(geometry + (TEXT,)))
+            self.skin += skin_label(selected, *(geometry + (TITLE, SELECTION)))
         self.skin += skin_label("red", 0, height - px(66), width // 2, px(50), px(25), RED)
         self.skin += skin_label("green", width // 2, height - px(66), width // 2, px(50), px(25), GREEN)
         self.skin += "</screen>"
@@ -114,7 +121,7 @@ class SatelliteScreen(Screen):
         self.rendered_current_request = False
         width, height = canvas
         scale = min(width / 1920, height / 1080)
-        px = lambda n: max(1, round(n * scale))
+        px = lambda n: max(1, int(round(n * scale)))
         self.view = self._image_rect(width, height, px(120), px(94))
         self.full_view = self._image_rect(width, height, px(46), px(43))
         self.loading_view = self._image_rect(width, height, px(120), px(154))
@@ -123,7 +130,7 @@ class SatelliteScreen(Screen):
         self.percent_y = px(120)
         self.progress_x = (width - px(600)) // 2
         self.widgets = ("title", "status", "red", "green", "yellow", "blue")
-        for name in (*self.widgets, "details"):
+        for name in self.widgets + ("details",):
             self[name] = Label("")
         self["image"] = Pixmap()
         self["progress"] = ProgressBar()
@@ -134,7 +141,7 @@ class SatelliteScreen(Screen):
         self.skin = (
             '<screen name="SpeedySatelliteScreen" resolution="%d,%d" position="center,center" '
             'size="%d,%d" flags="wfNoBorder" backgroundColor="#00151e2a">'
-            % (*self.desktop_dimensions, width, height)
+            % (self.desktop_dimensions + (width, height))
         )
         self.skin += '<widget name="image" position="%d,%d" size="%d,%d" scale="1" />' % self.loading_view
 
@@ -152,7 +159,7 @@ class SatelliteScreen(Screen):
             % (self.progress_x, self.progress_y, px(600), px(18), GREEN)
         )
         self.skin += label("percent", 0, self.percent_y, width, px(30), 22, TEXT)
-        self.skin += label("details", 0, self.detail_y, width, px(42), 25, TEXT)
+        self.skin += label("details", 0, self.detail_y, width, px(42), 19, TEXT)
         colors = (RED, GREEN, YELLOW, BLUE)
         for index, name in enumerate(self.widgets[2:]):
             self.skin += label(name, width * index // 4, height - px(67), width // 4, px(56), 25, colors[index])
@@ -164,6 +171,7 @@ class SatelliteScreen(Screen):
             "up": lambda: self.change_zoom(1), "down": lambda: self.change_zoom(-1),
             "left": lambda: self.step(-1), "right": lambda: self.step(1),
         }, -2)
+        source_links.bind(self, self.tr, self.sources)
         self.poll = eTimer()
         self.animation = eTimer()
         self.auto = eTimer()
@@ -178,12 +186,13 @@ class SatelliteScreen(Screen):
     @staticmethod
     def _image_rect(width, height, footer, header):
         area_h = max(1, height - footer - header)
-        w = min(width, round(area_h * 16 / 9))
-        h = min(area_h, round(w * 9 / 16))
+        w = min(width, int(round(area_h * 16 / 9)))
+        h = min(area_h, int(round(w * 9 / 16)))
         return (width - w) // 2, header + (area_h - h) // 2, w, h
 
     def start(self):
-        self["image"].instance.setScale(1)
+        if hasattr(self["image"].instance, "setScale"):
+            self["image"].instance.setScale(1)
         self.update_loading_layout()
         self.refresh()
         self.update_auto()
@@ -230,13 +239,15 @@ class SatelliteScreen(Screen):
 
             try:
                 cache = FrameCache("/tmp/speedy_TheWeather-satellite")
-                get_frames(*key, cache, cancelled, emit, progress)
-            except (OSError, ValueError, SatelliteError, ParseError) as error:
+                get_frames(key[0], key[1], key[2], cache, cancelled, emit, progress)
+            except (IOError, OSError, ValueError, SatelliteError, ParseError) as error:
                 print("[speedy_TheWeather] Satellite: %s" % error)
             finally:
                 self.queue.put((token, "done", None))
 
-        Thread(target=worker, daemon=True).start()
+        thread = Thread(target=worker)
+        thread.daemon = True
+        thread.start()
         self.poll.start(120, False)
 
     def collect(self):
@@ -257,7 +268,7 @@ class SatelliteScreen(Screen):
                 if self.cancel.is_set():
                     continue
                 if key != self.active_key:
-                    self.frames.clear()
+                    del self.frames[:]
                     self.index = 0
                     self.active_key = key
                 follow_latest = not self.playing and self.index == len(self.frames) - 1
@@ -281,6 +292,17 @@ class SatelliteScreen(Screen):
                 else:
                     self["status"].setText(self.tr("Satellite images unavailable; last image retained"))
 
+    def sources(self):
+        if not self.active_key:
+            return []
+        region, mode, zoom = self.active_key
+        endpoint, layer, box, credit = provider(region, mode)
+        site = source_links.EUM if endpoint == EUMET else source_links.GIBS
+        items = [site, (layer, site[1]), (self.tr("Region selection and scaling") + " (%d×)" % zoom, site[1])]
+        if endpoint == EUMET:
+            items.append(source_links.CC)
+        return items
+
     def show_frame(self):
         if not self.frames:
             return
@@ -297,8 +319,8 @@ class SatelliteScreen(Screen):
             self.current_pixmap = pixmap
             self["image"].instance.setPixmap(pixmap)
         region, mode, zoom = self.active_key
-        self["details"].setText("%s · %s · %s · %s · %d× · %s %d/%d" % (
-            self.tr(region), self.tr(mode), stamp.strftime("%Y-%m-%d %H:%M UTC"), credit, zoom,
+        self["details"].setText("%s · INFO · %s · %s · %s · %d× · %s %d/%d" % (
+            credit, self.tr(region), self.tr(mode), stamp.strftime("%Y-%m-%d %H:%M UTC"), zoom,
             self.tr("Frame"), self.index + 1, len(self.frames)))
         return True
 

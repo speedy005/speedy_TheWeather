@@ -2140,3 +2140,9 @@ msgstr "Видео"
 
 msgid "Photo"
 msgstr "Фото"
+
+msgid "Weather codes and units converted"
+msgstr "Коды погоды и единицы преобразованы"
+
+msgid "Region selection and scaling"
+msgstr "Выбор области и масштабирование"

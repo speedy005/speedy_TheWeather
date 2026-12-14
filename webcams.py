@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 # speedy005 - weather webcam module
-from __future__ import absolute_import
+from __future__ import absolute_import, division
 import os, json, tempfile, threading, time
+import hashlib
+from . import source_links, source_cache
 try:
     from urllib.request import urlopen, Request
     from queue import Queue, Empty
@@ -12,8 +14,8 @@ from Screens.Screen import Screen
 from Screens.MessageBox import MessageBox
 from Components.MenuList import MenuList
 from Components.MultiContent import MultiContentEntryText
-from . import language_code
-from .plugin import VERSION, _canvasScale, _desktopSize, _getConfiguredCanvasSize, _nativeScreen, _LIST_TEXT_FLAGS
+from . import language_code, native_json
+from .plugin import VERSION, _setDecodedPixmap, _canvasScale, _desktopSize, _getConfiguredCanvasSize, _nativeScreen, _LIST_TEXT_FLAGS
 from Components.ActionMap import ActionMap
 from Components.Label import Label
 from Components.Pixmap import Pixmap
@@ -502,7 +504,7 @@ class WebcamPreferences(object):
         self.favorites = []
         self.interval = 60
         try:
-            with open(self.path) as f: data = json.load(f)
+            with open(self.path) as f: data = native_json(json.load(f))
             self.favorites = [x for x in data.get('favorites', []) if isinstance(x, type(u'')) or isinstance(x, str)]
             if data.get('interval') in (15, 30, 60): self.interval = data['interval']
         except Exception: pass
@@ -605,12 +607,42 @@ class WebcamSelection(Screen):
         if index is not None and 0 <= index < len(self.entries):
             callback(self.entries[index][1])
 
+def _unique_status(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError('Duplicate camera status')
+    return result
+
+
+def _active_cameras(folder):
+    """Validate the catalog before resolving the complete selection and favorites."""
+    try:
+        with open(os.path.join(folder, 'webcams.json'), 'rb') as f:
+            data = f.read()
+        with open(os.path.join(folder, 'webcam_status.json'), 'rb') as f:
+            status = json.load(f, object_pairs_hook=_unique_status)
+        if status['catalog_sha256'] != hashlib.sha256(data).hexdigest():
+            raise ValueError('Catalog changed')
+        decisions = status['enabled']
+        if not isinstance(decisions, dict):
+            raise ValueError('Missing camera decisions')
+        result = []
+        for cam in json.loads(data):
+            key = hashlib.sha256(cam['url'].encode('utf-8')).hexdigest()
+            if decisions.get(key) is True:
+                result.append(cam)
+        return native_json(result)
+    except (IOError, OSError, KeyError, TypeError, ValueError, AttributeError) as error:
+        print('[speedy_TheWeather] Webcam catalog unavailable: %s' % error)
+        return []
+
+
 class WebcamCountries(WebcamSelection):
     def __init__(self, session, tr):
         self.tr = tr
         self.prefs = WebcamPreferences()
-        with open(os.path.join(os.path.dirname(__file__), 'webcams.json')) as f:
-            self.cams = json.load(f)
+        self.cams = _active_cameras(os.path.dirname(__file__))
+        self.available = set(cam['url'] for cam in self.cams)
         names = countries(tr)
         entries = [(names.get(c,c),c) for c in sorted(set(x['country'] for x in self.cams))]
         WebcamSelection.__init__(self, session, tr('Select country'), entries, self.select_country, show_flags=True, extra_actions={'green': self.show_favorites, 'blue': self.choose_interval}, help_items=[('green', tr('Favorites')), ('blue', tr('Refresh interval'))])
@@ -619,9 +651,13 @@ class WebcamCountries(WebcamSelection):
         self.open_cams([x for x in self.cams if x['country']==country])
 
     def show_favorites(self):
-        cams = [x for x in self.cams if x['url'] in self.prefs.favorites]
+        favorites = set(self.prefs.favorites)
+        cams = [x for x in self.cams if x['url'] in favorites]
         if not cams:
-            self.session.open(MessageBox, self.tr('No favorites yet'), type=MessageBox.TYPE_INFO)
+            msg = self.tr('No favorites yet')
+            if self.prefs.favorites:
+                msg = '%s (0/%d) - %s' % (self.tr('Favorites'), len(self.prefs.favorites), self.tr('Webcam unavailable'))
+            self.session.open(MessageBox, msg, type=MessageBox.TYPE_INFO)
             return
         self.open_cams(cams)
 
@@ -629,10 +665,12 @@ class WebcamCountries(WebcamSelection):
         self.session.open(WebcamSelection, self.tr('Select webcam'), [(x['name'] + (' [%s]' % self.tr({'hls': 'Live', 'mp4': 'Video'}.get(x.get('type'), 'Photo'))), x) for x in cams], lambda cam: self.open_camera(cam, cams))
 
     def open_camera(self, cam, cams):
+        if cam['url'] not in self.available:
+            return
         if cam.get("type") in ("hls", "mp4"):
             self.session.open(WebcamLiveViewer, cam, self.tr, self.prefs)
         else:
-            self.session.open(WebcamViewer, cam, self.tr, self.prefs, [x for x in cams if x.get("type") not in ("hls", "mp4")])
+            self.session.open(WebcamViewer, cam, self.tr, self.prefs, [x for x in cams if x['url'] in self.available and x.get("type") not in ("hls", "mp4")])
 
     def choose_interval(self):
         self.session.open(WebcamSelection, self.tr('Refresh interval'), [(str(x)+' s',x) for x in (15,30,60)], self.set_interval)
@@ -644,6 +682,22 @@ class WebcamCountries(WebcamSelection):
         except Exception:
             self.prefs.interval = old
             self.session.open(MessageBox, self.tr('Cannot save webcam settings'), type=MessageBox.TYPE_ERROR)
+
+def _toggle_favorite(self):
+    old = list(self.prefs.favorites)
+    url = self.cam['url']
+    if url in old:
+        self.prefs.favorites.remove(url)
+        msg = 'Favorite removed'
+    else:
+        self.prefs.favorites.append(url)
+        msg = 'Favorite added'
+    try: self.prefs.save()
+    except Exception:
+        self.prefs.favorites = old
+        msg = 'Cannot save webcam settings'
+    self['status'].setText(self.tr(msg))
+
 
 class WebcamViewer(Screen):
     def __init__(self, session, cam, tr, prefs, cams):
@@ -669,9 +723,9 @@ class WebcamViewer(Screen):
                          margin,top+ih+line,w-2*margin,line,max(16,int(30*scale)), color_footer(help_items, margin, top+ih+2*line, w-2*margin, line, max(14,int(24*scale))))
         Screen.__init__(self,session)
         self.skin = _nativeScreen(self.skin, desktop)
-        self['picture']=Pixmap(); self['heading']=Label(cam['name']); self['status']=Label(''); self['source']=Label(tr('Source')+': '+cam['source'])
+        self['picture']=Pixmap(); self['heading']=Label(cam['name']); self['status']=Label(''); self['source']=Label(self.caption())
         for color, label in help_items: self['key_'+color] = Label(label)
-        self['actions']=ActionMap(['OkCancelActions','ColorActions'], {'cancel':self.close,'red':self.toggle_favorite,'ok':self.fetch,'green':self.fetch,'yellow':self.toggle_slideshow,'blue':self.choose_interval},-2)
+        self['actions']=ActionMap(['OkCancelActions','ColorActions'], {'cancel':self.close,'red':self.toggle_favorite,'ok':self.open_source,'green':self.fetch,'yellow':self.toggle_slideshow,'blue':self.choose_interval},-2)
         self.q=Queue(); self.closed=False; self.busy=False; self.path=None; self.loader=ePicLoad(); self.conn=None
         try: self.loader.PictureData.get().append(self.decoded)
         except AttributeError: self.conn=self.loader.PictureData.connect(self.decoded)
@@ -679,20 +733,32 @@ class WebcamViewer(Screen):
         try: self.timer.callback.append(self.poll)
         except AttributeError: self.timerconn=self.timer.timeout.connect(self.poll)
         self.next=0; self.onLayoutFinish.append(self.start); self.onClose.append(self.cleanup)
+    def caption(self):
+        page = source_links.photo_page(self.cam['url'])
+        return self.tr('Source') + ': ' + ('OK > ' + page[8:] if page else self.cam['source'])
+
+    def open_source(self):
+        page = source_links.photo_page(self.cam['url'])
+        if not page:
+            return self.fetch()
+        self.timer.stop()
+        if not source_links.visit(self.session, page, self.resume):
+            # Keep the camera and its controls available on images without Browser.
+            try:
+                self.session.openWithCallback(self.resume, MessageBox,
+                                              self.tr('Source') + '\n' + page,
+                                              type=MessageBox.TYPE_INFO)
+            except Exception:
+                self['status'].setText(page)
+                self.resume()
+
+    def resume(self, *args):
+        if not self.closed:
+            self.next = time.time() + self.prefs.interval
+            self.timer.start(500, False)
+
     def toggle_favorite(self):
-        old = list(self.prefs.favorites)
-        url = self.cam['url']
-        if url in old:
-            self.prefs.favorites.remove(url)
-            msg = 'Favorite removed'
-        else:
-            self.prefs.favorites.append(url)
-            msg = 'Favorite added'
-        try: self.prefs.save()
-        except Exception:
-            self.prefs.favorites = old
-            msg = 'Cannot save webcam settings'
-        self['status'].setText(self.tr(msg))
+        _toggle_favorite(self)
     def toggle_slideshow(self):
         self.slideshow = not self.slideshow
         self.next = time.time()+self.prefs.interval
@@ -711,7 +777,7 @@ class WebcamViewer(Screen):
         if self.slideshow and len(self.cams)>1:
             self.cam = self.cams[(self.cams.index(self.cam)+1)%len(self.cams)]
             self['heading'].setText(self.cam['name'])
-            self['source'].setText(self.tr('Source')+': '+self.cam['source'])
+            self['source'].setText(self.caption())
             self['picture'].hide()
         self.fetch()
     def start(self):
@@ -722,10 +788,7 @@ class WebcamViewer(Screen):
         t=threading.Thread(target=self.worker); t.daemon=True; t.start()
     def worker(self):
         try:
-            response=urlopen(Request(self.cam['url'],headers={'User-Agent':'speedy_TheWeather/%s' % VERSION}),timeout=12)
-            try: data=response.read(2*1024*1024+1)
-            finally: response.close()
-            if len(data)>2*1024*1024 or not data.startswith(b'\xff\xd8'): raise ValueError('JPEG')
+            data = source_cache.photo(self.cam['url'], self.prefs.interval, urlopen)
             self.q.put(data)
         except Exception: self.q.put(None)
     def poll(self):
@@ -752,9 +815,10 @@ class WebcamViewer(Screen):
         self['status'].setText(self.tr('Webcam unavailable'))
     def decoded(self,*args):
         if self.closed: return
-        ptr=self.loader.getData()
-        if ptr is None: self.failed(); return
-        self['picture'].instance.setPixmap(ptr); self['picture'].show(); self.remove(); self.busy=False; self.next=time.time()+self.prefs.interval
+        if not _setDecodedPixmap(self['picture'], self.loader):
+            self.failed()
+            return
+        self['picture'].show(); self.remove(); self.busy=False; self.next=time.time()+self.prefs.interval
         self['status'].setText(self.tr('Last updated')+': '+time.strftime('%H:%M:%S'))
     def cleanup(self):
         self.closed=True; self.timer.stop(); self.remove()
@@ -778,7 +842,10 @@ class WebcamLiveViewer(Screen):
         self.cam, self.tr, self.prefs = cam, tr, prefs
         self.previous = session.nav.getCurrentlyPlayingServiceReference()
         self.stream_ref = None
-        self['heading'] = Label(cam['name']+(' [%s] - ' % tr('Video' if cam.get('type') == 'mp4' else 'Live'))+tr('Source')+': '+cam['source'])
+        credit = cam['source']
+        if credit == 'Statens vegvesen (NLOD)':
+            credit += ' - data.norge.no/nlod'
+        self['heading'] = Label(tr('Source')+': '+credit+' - '+cam['name']+(' [%s]' % tr('Video' if cam.get('type') == 'mp4' else 'Live')))
         self['status'] = Label('')
         self['key_red'] = Label(tr('Favorite'))
         self['key_green'] = Label(tr('Refresh'))
@@ -793,7 +860,13 @@ class WebcamLiveViewer(Screen):
             restarting = self.stream_ref is not None
             self.stream_ref = ref
             # OpenATV ignores a repeated service reference unless restart is explicit.
-            result = self.session.nav.playService(ref, forceRestart=restarting)
+            try:
+                result = self.session.nav.playService(ref, forceRestart=restarting)
+            except TypeError:
+                # Older Navigation bindings have no forceRestart keyword.
+                if restarting:
+                    self.session.nav.stopService()
+                result = self.session.nav.playService(ref)
             self['status'].setText(self.tr('Video requested' if self.cam.get('type') == 'mp4' else 'Live stream requested') if not result else self.tr('Webcam unavailable'))
         except Exception:
             self['status'].setText(self.tr('Webcam unavailable'))
@@ -806,4 +879,4 @@ class WebcamLiveViewer(Screen):
             except Exception as exc:
                 print('[speedy webcam] restore: %s' % exc)
     def toggle_favorite(self):
-        WebcamViewer.toggle_favorite(self)
+        _toggle_favorite(self)

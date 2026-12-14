@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: UTF-8 -*-
 # Copyright (c) @speedy2026
+from __future__ import absolute_import, print_function
 
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 from Components.Language import language
@@ -15,8 +16,14 @@ from os import makedirs, rmdir, walk, remove
 import gettext
 import codecs
 import shutil
-import urllib.request
+from contextlib import closing
+try:
+    from urllib.request import Request, urlopen
+except ImportError:
+    from urllib2 import Request, urlopen
 import subprocess
+import sys
+import tempfile
 import os
 
 
@@ -24,7 +31,7 @@ import os
 # VERSION / AUTHOR
 # ============================================================================
 
-__version__ = "2.4.1"
+__version__ = "2.4.2"
 VERSION = __version__
 
 _AUTHOR_ = "by speedy005 - 2026"
@@ -40,6 +47,27 @@ TEMP_DIR = "/tmp/speedy_TheWeather"
 SYSTEM_DIR = "/etc/enigma2/speedy_TheWeather"
 
 PLUGIN_PATH = dirname(__file__)
+
+
+def package_format():
+    """Only packages ship a marker. A broken marker must never enable a file update."""
+    for kind in ("deb", "ipk"):
+        if os.path.lexists(join(PLUGIN_PATH, ".managed-" + kind)):
+            return kind
+    return None
+
+
+def native_json(value):
+    """Enigma2 on Python 2 expects UTF-8 bytes for labels, URLs and filenames."""
+    if str is type(u""):
+        return value
+    if isinstance(value, type(u"")):
+        return value.encode("utf-8")
+    if isinstance(value, list):
+        return [native_json(item) for item in value]
+    if isinstance(value, dict):
+        return dict((native_json(k), native_json(v)) for k, v in value.items())
+    return value
 
 
 # ============================================================================
@@ -142,266 +170,48 @@ def askRestartGui(session):
 # UPDATE
 # ============================================================================
 
+def download_update(url, timeout=30):
+    """Use the interpreter's verified HTTPS client on both image families."""
+    if not url.startswith("https://raw.githubusercontent.com/speedy005/speedy_TheWeather/"):
+        raise ValueError("Unexpected update origin")
+    request = Request(url, headers={"User-Agent": "speedy_TheWeather/" + VERSION})
+    with closing(urlopen(request, timeout=timeout)) as response:
+        if not response.geturl().startswith("https://raw.githubusercontent.com/speedy005/speedy_TheWeather/"):
+            raise ValueError("Unexpected update redirect")
+        data = response.read(4194305)
+        length = response.headers.get("Content-Length")
+        if length is not None and int(length) != len(data):
+            raise IOError("Incomplete update download")
+    if not data or len(data) > 4194304:
+        raise ValueError("Invalid update download")
+    return data
+
+
 def update_plugin(session=None):
-    """
-    Download and execute the latest speedy_TheWeather installer.
-
-    The installer runs completely first.
-
-    When the installer exits with code 0:
-        -> remove temporary installer
-        -> show restart confirmation in Enigma2
-
-    When the installer fails:
-        -> no restart dialog
-        -> return False
-    """
-
+    """Run only the repository installer and ask about restarting after success."""
+    if package_format():
+        return False
+    path = None
     try:
-
-        print("=" * 60)
-        print("[UPDATE] speedy_TheWeather")
-        print("[UPDATE] Repository:", GITHUB_REPOSITORY)
-        print("[UPDATE] Branch:", GITHUB_BRANCH)
-        print("[UPDATE] Downloading installer...")
-        print("=" * 60)
-
-
-        # --------------------------------------------------------------------
-        # DOWNLOAD INSTALLER
-        # --------------------------------------------------------------------
-
-        request = urllib.request.Request(
-            UPDATE_INSTALLER_URL,
-            headers={
-                "User-Agent": "speedy_TheWeather/1.1.1"
-            }
-        )
-
-
-        with urllib.request.urlopen(
-            request,
-            timeout=30
-        ) as response:
-
-            installer_data = response.read()
-
-
-        if not installer_data:
-
-            print(
-                "[UPDATE] ERROR: Empty installer"
-            )
-
+        from . import plugin
+        data = download_update(UPDATE_INSTALLER_URL)
+        version = plugin._update_extract_installer_info(data.decode("utf-8"))["version"]
+        if not version or not plugin._update_is_newer(version):
             return False
-
-
-        # --------------------------------------------------------------------
-        # CREATE TEMP DIRECTORY
-        # --------------------------------------------------------------------
-
-        if not exists(TEMP_DIR):
-
-            makedirs(
-                TEMP_DIR
-            )
-
-
-        # --------------------------------------------------------------------
-        # SAVE INSTALLER
-        # --------------------------------------------------------------------
-
-        with open(
-            UPDATE_INSTALLER_PATH,
-            "wb"
-        ) as installer_file:
-
-            installer_file.write(
-                installer_data
-            )
-
-
-        print(
-            "[UPDATE] Installer downloaded:",
-            UPDATE_INSTALLER_PATH
-        )
-
-
-        # --------------------------------------------------------------------
-        # MAKE INSTALLER EXECUTABLE
-        # --------------------------------------------------------------------
-
-        try:
-
-            os.chmod(
-                UPDATE_INSTALLER_PATH,
-                0o755
-            )
-
-        except Exception as e:
-
-            print(
-                "[UPDATE] chmod failed:",
-                e
-            )
-
-
-        # --------------------------------------------------------------------
-        # START INSTALLER
-        # --------------------------------------------------------------------
-
-        print(
-            "[UPDATE] Starting installer..."
-        )
-
-        print(
-            "[UPDATE] Waiting for installer to finish..."
-        )
-
-
-        result = subprocess.call(
-            [
-                "/bin/sh",
-                UPDATE_INSTALLER_PATH
-            ]
-        )
-
-
-        # --------------------------------------------------------------------
-        # INSTALLER SUCCESS
-        # --------------------------------------------------------------------
-
-        if result == 0:
-
-            print(
-                "[UPDATE] Installer finished successfully."
-            )
-
-            print(
-                "[UPDATE] Update completed successfully."
-            )
-
-
-            # ----------------------------------------------------------------
-            # REMOVE DOWNLOADED INSTALLER
-            # ----------------------------------------------------------------
-
-            try:
-
-                remove(
-                    UPDATE_INSTALLER_PATH
-                )
-
-                print(
-                    "[UPDATE] Temporary installer removed."
-                )
-
-            except Exception as e:
-
-                print(
-                    "[UPDATE] Could not remove temporary installer:",
-                    e
-                )
-
-
-            # ----------------------------------------------------------------
-            # ASK FOR GUI RESTART
-            #
-            # IMPORTANT:
-            # The installer is already completely finished here.
-            # The MessageBox comes from the running plugin.
-            # ----------------------------------------------------------------
-
-            if session is not None:
-
-                print(
-                    "[UPDATE] Asking user for GUI restart..."
-                )
-
-                askRestartGui(
-                    session
-                )
-
-            else:
-
-                print(
-                    "[UPDATE] No session supplied."
-                )
-
-                print(
-                    "[UPDATE] Cannot display restart dialog."
-                )
-
-
-            return True
-
-
-        # --------------------------------------------------------------------
-        # INSTALLER FAILED
-        # --------------------------------------------------------------------
-
-        print(
-            "[UPDATE] Installer exited with code:",
-            result
-        )
-
-
-        # --------------------------------------------------------------------
-        # REMOVE FAILED INSTALLER
-        # --------------------------------------------------------------------
-
-        try:
-
-            if exists(
-                UPDATE_INSTALLER_PATH
-            ):
-
-                remove(
-                    UPDATE_INSTALLER_PATH
-                )
-
-        except Exception as e:
-
-            print(
-                "[UPDATE] Could not remove failed installer:",
-                e
-            )
-
-
+        with tempfile.NamedTemporaryFile(prefix=".weather-", suffix=".sh", delete=False) as stream:
+            path = stream.name
+            stream.write(data)
+        if subprocess.call(["/bin/sh", path, "--python-major", str(sys.version_info[0])]) != 0:
+            return False
+    except Exception as error:
+        print("[UPDATE] Installer failed:", error)
         return False
-
-
-    except Exception as e:
-
-        print(
-            "[UPDATE] ERROR:",
-            e
-        )
-
-
-        # --------------------------------------------------------------------
-        # CLEANUP AFTER ERROR
-        # --------------------------------------------------------------------
-
-        try:
-
-            if exists(
-                UPDATE_INSTALLER_PATH
-            ):
-
-                remove(
-                    UPDATE_INSTALLER_PATH
-                )
-
-        except Exception as cleanup_error:
-
-            print(
-                "[UPDATE] Cleanup error:",
-                cleanup_error
-            )
-
-
-        return False
+    finally:
+        if path and os.path.exists(path):
+            os.unlink(path)
+    if session is not None:
+        askRestartGui(session)
+    return True
 
 
 # ============================================================================
@@ -452,7 +262,11 @@ def _(text):
         _catalogs[code] = gettext.translation(
             PluginLanguageDomain, PluginLanguagePath, languages=[code, "en"], fallback=True
         )
-    return _catalogs[code].gettext(text)
+    catalog = _catalogs[code]
+    if hasattr(catalog, "ugettext"):
+        key = text.decode("utf-8") if isinstance(text, bytes) else text
+        return catalog.ugettext(key).encode("utf-8")
+    return catalog.gettext(text)
 
 
 # ============================================================================
@@ -460,11 +274,7 @@ def _(text):
 # ============================================================================
 
 HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/134.0.0.0 Safari/537.36"
-    ),
+    "User-Agent": "speedy_TheWeather/" + VERSION,
     "Accept": (
         "text/html,application/xhtml+xml,"
         "application/xml;q=0.9,*/*;q=0.8"
@@ -478,11 +288,10 @@ HEADERS = {
 
 OSM_HEADERS = {
     "User-Agent": (
-        "speedy_TheWeather/1.1.1 "
+        "speedy_TheWeather/2.4.2 "
         "(Enigma2; OpenStreetMap; non-commercial; "
         "+https://github.com/speedy005/speedy_TheWeather)"
     ),
-    "Referer": "https://www.foreca.com",
     "Accept": (
         "image/webp,image/png,image/*;q=0.8"
     ),

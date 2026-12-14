@@ -2016,3 +2016,9 @@ msgstr "Video"
 
 msgid "Photo"
 msgstr "Foto"
+
+msgid "Weather codes and units converted"
+msgstr "Codici meteo e unità convertiti"
+
+msgid "Region selection and scaling"
+msgstr "Ritaglio e ridimensionamento"
