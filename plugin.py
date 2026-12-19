@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import absolute_import, division, print_function
 #-----------------------------------------------------------------------------
-# v.2.4.3
+# v.2.4.4
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -20,7 +20,6 @@ import datetime
 import threading
 import tempfile
 import subprocess
-import ast
 from collections import deque, OrderedDict
 try:
     from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -1472,7 +1471,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.4.3"
+__version__ = "2.4.4"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1544,7 +1543,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.4.3'
+version = '2.4.4'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -1571,8 +1570,6 @@ UPDATE_INSTALLER_URL = (
     "https://raw.githubusercontent.com/"
     "speedy005/speedy_TheWeather/master/installer.sh"
 )
-
-UPDATE_DOWNLOAD_TIMEOUT = 30
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS - DOWNLOAD
@@ -2845,2023 +2842,143 @@ def getAutoWeatherBackground():
     return defaultBg
 
 # ============================================================================
-# VERSION COMPARISON
+# UPDATE CHECK
 # ============================================================================
 
-def _version_tuple(value):
-    """
-    Versionsnummer robust vergleichen.
-
-    Beispiele:
-        5.6  <  5.10
-        1.4.3 < 1.4.4
-    """
-
-    try:
-
-        parts = (
-            safeStr(value)
-            .strip()
-            .lstrip("v")
-            .split(".")
-        )
-
-        result = []
-
-        for part in parts:
-
-            number = ""
-
-            for char in part:
-
-                if char.isdigit():
-
-                    number += char
-
-                else:
-
-                    break
-
-            result.append(
-                int(number)
-                if number
-                else 0
+def _update_inspect(mode, source, argument):
+    """Run the parser outside Enigma2's GIL, even on single-core receivers."""
+    runtime = "%d.%d" % sys.version_info[:2]
+    helper = os.path.join(os.path.dirname(os.path.abspath(__file__)), "update_check.py")
+    # Embedded Python can report the Enigma2 binary as sys.executable.
+    seen = set()
+    for folder in (os.path.join(sys.prefix, "bin"), "/usr/bin", "/bin"):
+        for name in ("python" + runtime, "python%d" % sys.version_info[0], "python"):
+            exe = os.path.join(folder, name)
+            real = os.path.realpath(exe)
+            if real in seen or not os.access(exe, os.X_OK):
+                continue
+            seen.add(real)
+            proc = subprocess.Popen(
+                [exe, "-E", "-s", "-B", "-S", helper, runtime, mode, argument],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                close_fds=True
             )
+            output, error = proc.communicate(source)
+            if proc.returncode == 2:
+                continue
+            if proc.returncode:
+                raise ValueError("Update validation failed: %r" % error[-200:])
+            return native_json(json.loads(output.decode("ascii")))
+    raise RuntimeError("No matching Python %s for the update check" % runtime)
 
-        return (
-            tuple(result)
-            if result
-            else (0,)
-        )
 
-    except Exception:
-
-        return (0,)
-
-# ============================================================================
-# CHECK REMOTE VERSION
-# ============================================================================
-
-def _update_is_newer(remote_version):
-
+def _update_check_worker(locale_code):
+    """Produce one terminal result. Only the GUI owns state, timers and gettext."""
     try:
-
-        current_version = VERSION
-
-    except Exception:
-
-        try:
-
-            current_version = __version__
-
-        except Exception:
-
-            current_version = "0.0.0"
-
-    try:
-
-        return (
-            _version_tuple(
-                remote_version
-            )
-            >
-            _version_tuple(
-                current_version
-            )
-        )
-
-    except Exception as e:
-
-        print(
-            "[speedy_TheWeather] "
-            "Version comparison failed: %s"
-            % e
-        )
-
-        return False
-
-# ============================================================================
-# UPDATE DOWNLOAD
-# ============================================================================
-
-def _update_download(url, destination, timeout=None):
-    path = None
-    try:
-        data = download_update(url, timeout or UPDATE_DOWNLOAD_TIMEOUT)
-        with tempfile.NamedTemporaryFile(dir=os.path.dirname(destination), delete=False) as stream:
-            path = stream.name
-            stream.write(data)
-        os.rename(path, destination)
-        return True
+        if package_format():
+            raise RuntimeError("Package-managed installation")
+        source = download_update(UPDATE_PLUGIN_URL, UPDATE_CHECK_TIMEOUT)
+        remote, newer = _update_inspect("plugin", source, VERSION)
+        if newer:
+            installer = download_update(UPDATE_INSTALLER_URL, UPDATE_CHECK_TIMEOUT)
+            selected, changes = _update_inspect("installer", installer, locale_code)
+            if selected != remote:
+                raise ValueError("Plugin and installer versions differ")
+            # Keep the exact verified bytes until the user accepts or cancels.
+            result = ("available", dict(version=remote, changes=changes,
+                                        installer_version=selected, installer=installer))
+        else:
+            result = ("current", VERSION)
+    except ValueError as error:
+        print("[speedy_TheWeather] Invalid update:", error)
+        result = ("error", "Update information is incomplete.")
     except Exception as error:
-        print("[speedy_TheWeather] Update download:", error)
-        if path and os.path.exists(path):
-            os.unlink(path)
-        return False
+        print("[speedy_TheWeather] Update check failed:", error)
+        result = ("error", "Update check failed.")
+    _updateQueue.put(result)
 
-
-def _update_extract_plugin_version(source):
-
-    """
-    Liest __version__, version oder VERSION aus plugin.py,
-    ohne den Remote-Code auszuführen.
-    """
-
-    try:
-
-        tree = ast.parse(
-            source,
-            filename="plugin.py"
-        )
-
-        for node in tree.body:
-
-            if not isinstance(
-                node,
-                ast.Assign
-            ):
-
-                continue
-
-            for target in node.targets:
-
-                if not isinstance(
-                    target,
-                    ast.Name
-                ):
-
-                    continue
-
-                if target.id not in (
-                    "__version__",
-                    "version",
-                    "VERSION"
-                ):
-
-                    continue
-
-                value = node.value
-
-                # ------------------------------------------------
-                # Python 3
-                # ------------------------------------------------
-
-                if (
-                    hasattr(ast, "Constant") and isinstance(
-                        value,
-                        ast.Constant
-                    )
-                    and
-                    isinstance(
-                        value.value,
-                        str
-                    )
-                ):
-
-                    return value.value.strip()
-
-                # ------------------------------------------------
-                # Older Python / Enigma2
-                # ------------------------------------------------
-
-                if (
-                    hasattr(
-                        ast,
-                        "Str"
-                    )
-                    and
-                    isinstance(
-                        value,
-                        ast.Str
-                    )
-                ):
-
-                    return value.s.strip()
-
-    except Exception as e:
-
-        print(
-            "[speedy_TheWeather] "
-            "Could not read GitHub plugin version: %s"
-            % e
-        )
-
-    return ""
-
-# ============================================================================
-# EXTRACT INSTALLER INFORMATION
-# ============================================================================
-
-def _update_extract_installer_info(source, language=None):
-    """
-    Liest Version und mehrsprachige Changelogs aus installer.sh.
-
-    Unterstützte Sprachen:
-        EN, DE, AR, CS, EL, FI, FR, HU, IT, NL, PL, RU, SK, UA, ZH
-
-    Unterstützte Formate:
-
-        VERSION="2.1.0"
-
-        changelog_EN='
-        • Change one.
-        • Change two.
-        '
-
-        changelog_DE='
-        • Änderung eins.
-        • Änderung zwei.
-        '
-
-    Zusätzlich weiterhin altes Format:
-
-        changelog='v2.1.0 EN: ... | DE: ...'
-
-    Parameter:
-        language:
-            Optional gewünschte Sprache, z.B. "DE", "EN", "EL".
-            Wenn keine Sprache angegeben wird:
-                DE -> EN -> erste vorhandene Sprache
-    """
-
-    result = {
-        "version": "",
-        "changelog": "",
-        "changelog_EN": "",
-        "changelog_DE": "",
-        "changelog_AR": "",
-        "changelog_CS": "",
-        "changelog_EL": "",
-        "changelog_FI": "",
-        "changelog_FR": "",
-        "changelog_HU": "",
-        "changelog_IT": "",
-        "changelog_NL": "",
-        "changelog_PL": "",
-        "changelog_RU": "",
-        "changelog_SK": "",
-        "changelog_UA": "",
-        "changelog_ZH": ""
-    }
-
-    try:
-        import re
-
-        # ---------------------------------------------------------
-        # SOURCE ABSICHERN
-        # ---------------------------------------------------------
-        if source is None:
-            source = ""
-
-        if not isinstance(source, str):
-            try:
-                source = source.decode("utf-8", "replace")
-            except Exception:
-                source = safeStr(source)
-
-        # ---------------------------------------------------------
-        # VERSION
-        # ---------------------------------------------------------
-        match = re.search(
-            r'^\s*VERSION\s*=\s*["\']([^"\']+)["\']',
-            source,
-            re.MULTILINE
-        )
-
-        if match:
-            result["version"] = match.group(1).strip()
-
-        # ---------------------------------------------------------
-        # UNTERSTÜTZTE SPRACHEN
-        # ---------------------------------------------------------
-        languages = (
-            "EN",
-            "DE",
-            "AR",
-            "CS",
-            "EL",
-            "FI",
-            "FR",
-            "HU",
-            "IT",
-            "NL",
-            "PL",
-            "RU",
-            "SK",
-            "UA",
-            "ZH"
-        )
-
-        # ---------------------------------------------------------
-        # MULTI LANGUAGE CHANGELOGS
-        #
-        # Unterstützt:
-        #
-        # changelog_EN='...'
-        #
-        # sowie:
-        #
-        # changelog_EN="..."
-        #
-        # Multiline wird ebenfalls unterstützt.
-        # ---------------------------------------------------------
-        for lang in languages:
-
-            key = "changelog_" + lang
-
-            pattern = (
-                r"^\s*" +
-                re.escape(key) +
-                r"\s*=\s*(?P<quote>['\"])(?P<text>[\s\S]*?)(?P=quote)"
-            )
-
-            match = re.search(
-                pattern,
-                source,
-                re.MULTILINE
-            )
-
-            if match:
-                value = match.group("text")
-
-                if value:
-                    value = value.strip()
-
-                result[key] = value
-
-        # ---------------------------------------------------------
-        # LEGACY CHANGELOG
-        #
-        # Nur verwenden, wenn kein moderner mehrsprachiger
-        # Changelog gefunden wurde.
-        # ---------------------------------------------------------
-        if not any(
-            result["changelog_" + lang]
-            for lang in languages
-        ):
-
-            pattern = (
-                r"^\s*changelog\s*=\s*"
-                r"(?P<quote>['\"])(?P<text>[\s\S]*?)(?P=quote)"
-            )
-
-            match = re.search(
-                pattern,
-                source,
-                re.MULTILINE
-            )
-
-            if match:
-                legacy = match.group("text").strip()
-
-                # -------------------------------------------------
-                # LEGACY EN
-                # -------------------------------------------------
-                match_en = re.search(
-                    r"(?:^|\s)EN:\s*(.*?)(?=\s*\|\s*DE:|$)",
-                    legacy,
-                    re.IGNORECASE | re.DOTALL
-                )
-
-                if match_en:
-                    result["changelog_EN"] = (
-                        match_en.group(1).strip()
-                    )
-
-                # -------------------------------------------------
-                # LEGACY DE
-                # -------------------------------------------------
-                match_de = re.search(
-                    r"(?:^|\s)DE:\s*(.*)$",
-                    legacy,
-                    re.IGNORECASE | re.DOTALL
-                )
-
-                if match_de:
-                    result["changelog_DE"] = (
-                        match_de.group(1).strip()
-                    )
-
-                # -------------------------------------------------
-                # FALLBACK
-                # -------------------------------------------------
-                if (
-                    not result["changelog_EN"]
-                    and not result["changelog_DE"]
-                ):
-                    result["changelog"] = legacy
-
-        # ---------------------------------------------------------
-        # GEWÜNSCHTE SPRACHE BESTIMMEN
-        # ---------------------------------------------------------
-        selected_language = ""
-
-        if language:
-            try:
-                selected_language = safeStr(
-                    language
-                ).strip().upper()
-            except Exception:
-                selected_language = ""
-
-        # ---------------------------------------------------------
-        # GEWÜNSCHTE SPRACHE
-        # ---------------------------------------------------------
-        if selected_language in languages:
-
-            selected_key = (
-                "changelog_" +
-                selected_language
-            )
-
-            if result[selected_key]:
-                result["changelog"] = (
-                    result[selected_key]
-                )
-
-        # ---------------------------------------------------------
-        # STANDARD:
-        # DE -> EN -> erste vorhandene Sprache
-        # ---------------------------------------------------------
-        if not result["changelog"]:
-
-            if result["changelog_DE"]:
-                result["changelog"] = (
-                    result["changelog_DE"]
-                )
-
-            elif result["changelog_EN"]:
-                result["changelog"] = (
-                    result["changelog_EN"]
-                )
-
-            else:
-                # Erste vorhandene Sprache als Fallback
-                for lang in languages:
-
-                    value = result[
-                        "changelog_" + lang
-                    ]
-
-                    if value:
-                        result["changelog"] = value
-                        break
-
-        # ---------------------------------------------------------
-        # SPRACHEN-METADATEN
-        # ---------------------------------------------------------
-        result["changelog_languages"] = []
-
-        for lang in languages:
-
-            if result["changelog_" + lang]:
-                result["changelog_languages"].append(lang)
-
-    except Exception as e:
-
-        print(
-            "[speedy_TheWeather] "
-            "Could not read installer information: %s"
-            % e
-        )
-
-    return result
-
-def _update_changes_text(changes):
-    """
-    Formatiert Changelog-Daten für die Anzeige.
-
-    Unterstützt:
-        - Liste / Tuple
-        - mehrzeilige Strings
-        - Bulletpoints mit •
-        - Bulletpoints mit -
-        - Bulletpoints mit *
-        - Fortsetzungszeilen
-
-    Unicode-Sprachen wie:
-        Deutsch
-        Ελληνικά
-        Русский
-        العربية
-        中文
-        Українська
-    werden unverändert unterstützt.
-    """
-
-    import re
-
-    # ---------------------------------------------------------
-    # LIST / TUPLE
-    # ---------------------------------------------------------
-    if isinstance(changes, (list, tuple)):
-
-        items = []
-
-        for item in changes:
-
-            text = safeStr(item).strip()
-
-            if not text:
-                continue
-
-            text = re.sub(
-                r"^\s*(?:•|-|\*)\s*",
-                "",
-                text
-            ).strip()
-
-            if text:
-                items.append(
-                    "- " + _(text)
-                )
-
-        if items:
-            return "\n".join(items)
-
-        return _("No changes available.")
-
-    # ---------------------------------------------------------
-    # STRING
-    # ---------------------------------------------------------
-    text = safeStr(changes).strip()
-
-    if not text:
-        return _("No changes available.")
-
-    lines = text.splitlines()
-
-    items = []
-    current = ""
-
-    for line in lines:
-
-        line = line.strip()
-
-        if not line:
-            continue
-
-        # -----------------------------------------------------
-        # NEUER BULLETPOINT
-        # -----------------------------------------------------
-        if re.match(
-            r"^\s*(?:•|-|\*)\s+",
-            line
-        ):
-
-            if current:
-                items.append(current)
-
-            current = re.sub(
-                r"^\s*(?:•|-|\*)\s*",
-                "",
-                line
-            ).strip()
-
-        else:
-
-            # -------------------------------------------------
-            # FORTSETZUNGSZEILE
-            # -------------------------------------------------
-            if current:
-                current += " " + line
-
-            else:
-                current = line
-
-    # ---------------------------------------------------------
-    # LETZTEN EINTRAG ÜBERNEHMEN
-    # ---------------------------------------------------------
-    if current:
-        items.append(current)
-
-    # ---------------------------------------------------------
-    # FORMATIERT AUSGEBEN
-    # ---------------------------------------------------------
-    if items:
-
-        return "\n".join(
-            "- " + _(item)
-            for item in items
-            if item.strip()
-        )
-
-    # ---------------------------------------------------------
-    # NORMALER EINZEILIGER TEXT
-    # ---------------------------------------------------------
-    return _(text)
-
-# ============================================================================
-# UPDATE CHECK WORKER
-# ============================================================================
-UPDATE_DEBUG_LOG = "/tmp/speedy_update_debug.log"
-
-def _update_debug(message):
-
-    try:
-
-        with open(
-            UPDATE_DEBUG_LOG,
-            "a"
-        ) as debug_file:
-
-            debug_file.write(
-                "%s\n"
-                % message
-            )
-
-    except Exception:
-
-        pass
-
-    try:
-
-        print(
-            "[speedy_TheWeather] %s"
-            % message
-        )
-
-    except Exception:
-
-        pass
-
-def _update_check_worker():
-
-    global _updateWorkerStarted
-
-    if package_format():
-        _updateWorkerStarted = False
-        _updateQueue.put(("error", _("Update check failed.")))
-        return
-
-    plugin_path = None
-    installer_path = None
-
-    debug_log = "/tmp/speedy_update_debug.log"
-
-    def debug(message):
-
-        try:
-
-            with open(
-                debug_log,
-                "a"
-            ) as debug_file:
-
-                debug_file.write(
-                    "%s\n"
-                    % message
-                )
-
-        except Exception:
-
-            pass
-
-        try:
-
-            print(
-                "[speedy_TheWeather] %s"
-                % message
-            )
-
-        except Exception:
-
-            pass
-
-    try:
-
-        # ------------------------------------------------------------
-        # START
-        # ------------------------------------------------------------
-
-        try:
-
-            with open(
-                debug_log,
-                "w"
-            ) as debug_file:
-
-                debug_file.write(
-                    "speedy_TheWeather UPDATE DEBUG\n"
-                )
-
-        except Exception:
-
-            pass
-
-        debug(
-            "=================================================="
-        )
-
-        debug(
-            "UPDATE CHECK START"
-        )
-
-        debug(
-            "Plugin URL: %s"
-            % UPDATE_PLUGIN_URL
-        )
-
-        debug(
-            "Installer URL: %s"
-            % UPDATE_INSTALLER_URL
-        )
-
-        # ------------------------------------------------------------
-        # CURRENT VERSION
-        # ------------------------------------------------------------
-
-        try:
-
-            current_version = VERSION
-
-        except Exception:
-
-            try:
-
-                current_version = __version__
-
-            except Exception:
-
-                current_version = "0.0.0"
-
-        debug(
-            "Installed VERSION: %s"
-            % current_version
-        )
-
-        # ------------------------------------------------------------
-        # TEMP PLUGIN FILE
-        # ------------------------------------------------------------
-
-        try:
-
-            fd, plugin_path = tempfile.mkstemp(
-                prefix=".speedy_TheWeather_remote_",
-                suffix=".py",
-                dir="/tmp"
-            )
-
-            os.close(fd)
-
-        except Exception as e:
-
-            debug(
-                "ERROR creating temporary plugin file: %s"
-                % e
-            )
-
-            _updateQueue.put(
-                (
-                    "error",
-                    _(
-                        "Update check failed."
-                    )
-                )
-            )
-
-            return
-
-        debug(
-            "Temporary plugin file: %s"
-            % plugin_path
-        )
-
-        # ------------------------------------------------------------
-        # DOWNLOAD REMOTE PLUGIN
-        # ------------------------------------------------------------
-
-        debug(
-            "Downloading remote plugin.py..."
-        )
-
-        download_result = _update_download(
-            UPDATE_PLUGIN_URL,
-            plugin_path,
-            timeout=UPDATE_CHECK_TIMEOUT
-        )
-
-        debug(
-            "plugin.py download result: %s"
-            % download_result
-        )
-
-        if not download_result:
-
-            debug(
-                "ERROR: Could not download remote plugin.py."
-            )
-
-            _updateQueue.put(
-                (
-                    "error",
-                    _(
-                        "Update check failed."
-                    )
-                )
-            )
-
-            return
-
-        # ------------------------------------------------------------
-        # VERIFY FILE
-        # ------------------------------------------------------------
-
-        if not os.path.exists(
-            plugin_path
-        ):
-
-            debug(
-                "ERROR: Downloaded plugin.py does not exist."
-            )
-
-            _updateQueue.put(
-                (
-                    "error",
-                    _(
-                        "Update information is incomplete."
-                    )
-                )
-            )
-
-            return
-
-        try:
-
-            plugin_size = os.path.getsize(
-                plugin_path
-            )
-
-        except Exception as e:
-
-            plugin_size = 0
-
-            debug(
-                "ERROR: Could not get plugin.py size: %s"
-                % e
-            )
-
-        debug(
-            "Downloaded plugin.py size: %d bytes"
-            % plugin_size
-        )
-
-        if plugin_size <= 0:
-
-            debug(
-                "ERROR: Downloaded plugin.py is empty."
-            )
-
-            _updateQueue.put(
-                (
-                    "error",
-                    _(
-                        "Update information is incomplete."
-                    )
-                )
-            )
-
-            return
-
-        # ------------------------------------------------------------
-        # READ REMOTE SOURCE
-        # ------------------------------------------------------------
-
-        debug(
-            "Reading remote plugin.py..."
-        )
-
-        try:
-
-            with open(plugin_path, "rb") as source_file:
-                remote_source = source_file.read()
-
-        except Exception as e:
-
-            debug(
-                "ERROR reading remote plugin.py: %s"
-                % e
-            )
-
-            _updateQueue.put(
-                (
-                    "error",
-                    _(
-                        "Update information is incomplete."
-                    )
-                )
-            )
-
-            return
-
-        debug(
-            "Remote plugin.py read successfully."
-        )
-
-        debug(
-            "Remote plugin.py characters: %d"
-            % len(remote_source)
-        )
-
-        # ------------------------------------------------------------
-        # PYTHON SYNTAX CHECK
-        # ------------------------------------------------------------
-
-        debug(
-            "Checking remote plugin.py syntax..."
-        )
-
-        try:
-
-            ast.parse(
-                remote_source,
-                filename="plugin.py"
-            )
-
-        except SyntaxError as e:
-
-            debug(
-                "=================================================="
-            )
-
-            debug(
-                "REMOTE PLUGIN PYTHON SYNTAX ERROR"
-            )
-
-            debug(
-                "Message: %s"
-                % getattr(
-                    e,
-                    "msg",
-                    str(e)
-                )
-            )
-
-            debug(
-                "Line: %s"
-                % getattr(
-                    e,
-                    "lineno",
-                    "?"
-                )
-            )
-
-            debug(
-                "Column: %s"
-                % getattr(
-                    e,
-                    "offset",
-                    "?"
-                )
-            )
-
-            debug(
-                "End line: %s"
-                % getattr(
-                    e,
-                    "end_lineno",
-                    "?"
-                )
-            )
-
-            debug(
-                "End column: %s"
-                % getattr(
-                    e,
-                    "end_offset",
-                    "?"
-                )
-            )
-
-            debug(
-                "Source line: %s"
-                % safeStr(
-                    getattr(
-                        e,
-                        "text",
-                        ""
-                    )
-                ).rstrip()
-            )
-
-            debug(
-                "Full SyntaxError: %s"
-                % safeStr(e)
-            )
-
-            debug(
-                "=================================================="
-            )
-
-            try:
-
-                error_message = _("Update information is incomplete.")
-
-                _updateQueue.put(
-                    (
-                        "error",
-                        error_message
-                    )
-                )
-
-            except Exception as queue_error:
-
-                debug(
-                    "Could not queue syntax error: %s"
-                    % queue_error
-                )
-
-            return
-
-        except Exception as e:
-
-            debug(
-                "REMOTE PLUGIN VALIDATION EXCEPTION"
-            )
-
-            debug(
-                "Exception type: %s"
-                % type(e).__name__
-            )
-
-            debug(
-                "Exception: %s"
-                % safeStr(e)
-            )
-
-            try:
-
-                import traceback
-
-                debug(
-                    traceback.format_exc()
-                )
-
-            except Exception:
-
-                pass
-
-            try:
-
-                _updateQueue.put(
-                    (
-                        "error",
-                        _(
-                            "Update information is incomplete."
-                        )
-                    )
-                )
-
-            except Exception:
-
-                pass
-
-            return
-
-        debug(
-            "Remote plugin.py syntax is valid."
-        )
-
-        # ------------------------------------------------------------
-        # EXTRACT REMOTE VERSION
-        # ------------------------------------------------------------
-
-        debug(
-            "Extracting remote version..."
-        )
-
-        try:
-
-            remote_version = (
-                _update_extract_plugin_version(
-                    remote_source
-                )
-            )
-
-        except Exception as e:
-
-            debug(
-                "ERROR extracting remote version: %s"
-                % e
-            )
-
-            _updateQueue.put(
-                (
-                    "error",
-                    _(
-                        "Update information is incomplete."
-                    )
-                )
-            )
-
-            return
-
-        if not remote_version:
-
-            debug(
-                "ERROR: Remote version could not be detected."
-            )
-
-            _updateQueue.put(
-                (
-                    "error",
-                    _(
-                        "Update information is incomplete."
-                    )
-                )
-            )
-
-            return
-
-        debug(
-            "Remote VERSION: %s"
-            % remote_version
-        )
-
-        # ------------------------------------------------------------
-        # VERSION COMPARISON
-        # ------------------------------------------------------------
-
-        debug(
-            "Comparing versions..."
-        )
-
-        try:
-
-            is_newer = _update_is_newer(
-                remote_version
-            )
-
-        except Exception as e:
-
-            debug(
-                "ERROR during version comparison: %s"
-                % e
-            )
-
-            _updateQueue.put(
-                (
-                    "error",
-                    _(
-                        "Update check failed."
-                    )
-                )
-            )
-
-            return
-
-        debug(
-            "VERSION CHECK: installed=%s remote=%s newer=%s"
-            % (
-                current_version,
-                remote_version,
-                is_newer
-            )
-        )
-
-        # ------------------------------------------------------------
-        # NO UPDATE
-        # ------------------------------------------------------------
-
-        if not is_newer:
-
-            debug(
-                "Plugin is already up to date."
-            )
-
-            _updateQueue.put(
-                (
-                    "current",
-                    {
-                        "version": current_version
-                    }
-                )
-            )
-
-            return
-
-        # ------------------------------------------------------------
-        # UPDATE AVAILABLE
-        # ------------------------------------------------------------
-
-        debug(
-            "=================================================="
-        )
-
-        debug(
-            "NEW UPDATE AVAILABLE"
-        )
-
-        debug(
-            "Installed: %s"
-            % current_version
-        )
-
-        debug(
-            "Remote: %s"
-            % remote_version
-        )
-
-        debug(
-            "=================================================="
-        )
-
-        # ------------------------------------------------------------
-        # TEMP INSTALLER FILE
-        # ------------------------------------------------------------
-
-        try:
-
-            fd, installer_path = tempfile.mkstemp(
-                prefix=".speedy_TheWeather_installer_info_",
-                suffix=".sh",
-                dir="/tmp"
-            )
-
-            os.close(fd)
-
-        except Exception as e:
-
-            debug(
-                "ERROR creating temporary installer file: %s"
-                % e
-            )
-
-            installer_path = None
-
-        installer_info = {
-            "version": "",
-            "changelog": ""
-        }
-
-        # ------------------------------------------------------------
-        # DOWNLOAD INSTALLER
-        # ------------------------------------------------------------
-
-        if installer_path:
-
-            debug(
-                "Temporary installer file: %s"
-                % installer_path
-            )
-
-            debug(
-                "Downloading installer.sh..."
-            )
-
-            installer_download_result = _update_download(
-                UPDATE_INSTALLER_URL,
-                installer_path,
-                timeout=UPDATE_CHECK_TIMEOUT
-            )
-
-            debug(
-                "installer.sh download result: %s"
-                % installer_download_result
-            )
-
-            if installer_download_result:
-
-                try:
-
-                    with open(installer_path, "rb") as installer_file:
-                        installer_source = installer_file.read()
-
-                    debug(
-                        "installer.sh read successfully."
-                    )
-
-                    debug(
-                        "installer.sh characters: %d"
-                        % len(installer_source)
-                    )
-
-                    try:
-
-                        locale_code = language_code()
-                        installer_info = (
-                            _update_extract_installer_info(
-                                installer_source,
-                                language=locale_code.upper()
-                            )
-                        )
-
-                    except Exception as e:
-
-                        debug(
-                            "ERROR extracting installer information: %s"
-                            % e
-                        )
-
-                        installer_info = {
-                            "version": "",
-                            "changelog": ""
-                        }
-
-                    debug(
-                        "Installer version: %s"
-                        % installer_info.get(
-                            "version",
-                            ""
-                        )
-                    )
-
-                    debug(
-                        "Changelog detected: %s"
-                        % bool(
-                            installer_info.get(
-                                "changelog",
-                                ""
-                            )
-                        )
-                    )
-
-                except Exception as e:
-
-                    debug(
-                        "Could not read installer information: %s"
-                        % e
-                    )
-
-            else:
-
-                debug(
-                    "WARNING: Could not download installer.sh."
-                )
-
-                debug(
-                    "Continuing without installer information."
-                )
-
-        else:
-
-            debug(
-                "WARNING: Could not create installer info file."
-            )
-
-            debug(
-                "Continuing without installer information."
-            )
-
-        # ------------------------------------------------------------
-        # CHANGELOG
-        # ------------------------------------------------------------
-
-        changes = installer_info.get(
-            "changelog",
-            ""
-        )
-
-        if not changes:
-
-            changes = _(
-                "No changes available."
-            )
-
-        # ------------------------------------------------------------
-        # QUEUE UPDATE INFORMATION
-        # ------------------------------------------------------------
-
-        debug(
-            "QUEUE PUT: available / %s"
-            % remote_version
-        )
-
-        try:
-
-            _updateQueue.put(
-                (
-                    "available",
-                    {
-                        "version":
-                            remote_version,
-
-                        "changes":
-                            changes,
-
-                        "installer_version":
-                            installer_info.get(
-                                "version",
-                                ""
-                            )
-                    }
-                )
-            )
-
-            debug(
-                "Update information successfully sent to GUI queue."
-            )
-
-        except Exception as e:
-
-            debug(
-                "Could not put update information into queue: %s"
-                % e
-            )
-
-    except Exception as e:
-
-        debug(
-            "=================================================="
-        )
-
-        debug(
-            "UPDATE CHECK WORKER EXCEPTION"
-        )
-
-        debug(
-            "Exception type: %s"
-            % type(e).__name__
-        )
-
-        debug(
-            "Exception: %s"
-            % safeStr(e)
-        )
-
-        try:
-
-            import traceback
-
-            debug(
-                traceback.format_exc()
-            )
-
-        except Exception:
-
-            pass
-
-        debug(
-            "=================================================="
-        )
-
-        try:
-
-            _updateQueue.put(
-                (
-                    "error",
-                    _(
-                        "Update check failed."
-                    )
-                )
-            )
-
-        except Exception:
-
-            pass
-
-    finally:
-
-        # ------------------------------------------------------------
-        # CLEAN TEMP FILES
-        # ------------------------------------------------------------
-
-        for path in (
-            plugin_path,
-            installer_path
-        ):
-
-            if (
-                path
-                and
-                os.path.exists(
-                    path
-                )
-            ):
-
-                try:
-
-                    os.unlink(
-                        path
-                    )
-
-                    debug(
-                        "Removed temporary file: %s"
-                        % path
-                    )
-
-                except Exception as e:
-
-                    debug(
-                        "Could not remove temporary file %s: %s"
-                        % (
-                            path,
-                            e
-                        )
-                    )
-
-        # ------------------------------------------------------------
-        # ALLOW NEXT UPDATE CHECK
-        # ------------------------------------------------------------
-
-        _updateWorkerStarted = False
-
-        debug(
-            "UPDATE CHECK FINISHED"
-        )
-
-        debug(
-            "=================================================="
-        )
-
-# ============================================================================
-# UPDATE POLL
-# ============================================================================
 
 def _update_poll():
-
-    global _updatePollTimer
-    global _updateInfo
-    global _updateInstallInProgress
-
+    global _updateWorkerStarted, _updateInfo
     try:
+        kind, payload = _updateQueue.get_nowait()
+    except queue.Empty:
+        if _updateWorkerStarted or _updateInstallInProgress:
+            _updatePollTimer.start(150, True)
+        return
+
+    # Release the guard here, never in the worker just before GUI delivery.
+    _updateWorkerStarted = False
+    try:
+        if kind == "available" and _overlaySession is not None:
+            _updateInfo = payload
+            _update_show_message(payload)
+        elif kind == "current":
+            if (_overlaySession is not None and
+                    config.plugins.speedy_TheWeather.showCurrentVersionMessage.value):
+                _overlaySession.open(MessageBox,
+                    _("You are already using the latest version (%s).") % payload,
+                    MessageBox.TYPE_INFO)
+        elif kind == "error" and _overlaySession is not None:
+            _overlaySession.open(MessageBox, _(payload), MessageBox.TYPE_ERROR)
+        elif kind == "prepared":
+            _update_open_console()
+        elif kind == "install_error":
+            _update_install_error()
+    except Exception as error:
+        print("[speedy_TheWeather] Update result:", error)
+        _updateInfo = None
+        if kind == "prepared":
+            _update_install_error()
 
-        while True:
-
-            try:
-
-                result = _updateQueue.get_nowait()
-
-            except Exception:
-
-                break
-
-            # --------------------------------------------------------------
-            # QUEUE RESULT AUSPACKEN
-            # --------------------------------------------------------------
-
-            try:
-
-                resultType, payload = result
-
-            except Exception:
-
-                print(
-                    "[speedy_TheWeather] "
-                    "UPDATE QUEUE: invalid result: %s"
-                    % str(result)
-                )
-
-                continue
-
-            print(
-                "[speedy_TheWeather] "
-                "UPDATE QUEUE RESULT: %s"
-                % str(resultType)
-            )
-
-            # ==============================================================
-            # UPDATE AVAILABLE
-            # ==============================================================
-
-            if resultType == "available":
-
-                try:
-
-                    if not isinstance(
-                        payload,
-                        dict
-                    ):
-
-                        print(
-                            "[speedy_TheWeather] "
-                            "UPDATE QUEUE: invalid available payload"
-                        )
-
-                        continue
-
-                    remoteVersion = safeStr(
-                        payload.get(
-                            "version",
-                            ""
-                        )
-                    )
-
-                    changes = safeStr(
-                        payload.get(
-                            "changes",
-                            ""
-                        )
-                    )
-
-                    installerVersion = safeStr(
-                        payload.get(
-                            "installer_version",
-                            ""
-                        )
-                    )
-
-                    print(
-                        "[speedy_TheWeather] "
-                        "UPDATE AVAILABLE: %s"
-                        % remoteVersion
-                    )
-
-                    _updateInfo = {
-                        "version":
-                            remoteVersion,
-
-                        "changes":
-                            changes,
-
-                        "installer_version":
-                            installerVersion
-                    }
-
-                    # ------------------------------------------------------
-                    # UPDATE NUR ANZEIGEN, WENN KEINE INSTALLATION LÄUFT
-                    # ------------------------------------------------------
-
-                    if not _updateInstallInProgress:
-
-                        try:
-
-                            _update_show_message(
-                                _updateInfo
-                            )
-
-                        except Exception as e:
-
-                            print(
-                                "[speedy_TheWeather] "
-                                "Could not show update message: %s"
-                                % e
-                            )
-
-                    else:
-
-                        print(
-                            "[speedy_TheWeather] "
-                            "UPDATE AVAILABLE ignored because "
-                            "installation is already running"
-                        )
-
-                except Exception as e:
-
-                    print(
-                        "[speedy_TheWeather] "
-                        "ERROR handling update available: %s"
-                        % e
-                    )
-
-                    try:
-
-                        import traceback
-
-                        print(
-                            traceback.format_exc()
-                        )
-
-                    except Exception:
-
-                        pass
-
-            # ==============================================================
-            # CURRENT / NO UPDATE
-            # ==============================================================
-
-            elif resultType == "current":
-
-                try:
-
-                    if isinstance(
-                        payload,
-                        dict
-                    ):
-
-                        currentVersion = safeStr(
-                            payload.get(
-                                "version",
-                                ""
-                            )
-                        )
-
-                    else:
-
-                        currentVersion = safeStr(
-                            payload
-                        )
-
-                    print(
-                        "[speedy_TheWeather] "
-                        "UPDATE CHECK: already current (%s)"
-                        % currentVersion
-                    )
-
-                    if (
-                        config.plugins.speedy_TheWeather.showCurrentVersionMessage.value
-                        and currentVersion
-                        and _overlaySession is not None
-                    ):
-
-                        try:
-
-                            _overlaySession.open(
-                                MessageBox,
-                                _(
-                                    "You are already using the latest "
-                                    "version (%s)."
-                                ) % currentVersion,
-                                MessageBox.TYPE_INFO
-                            )
-
-                        except Exception as e:
-
-                            print(
-                                "[speedy_TheWeather] "
-                                "Could not show current-version "
-                                "message: %s"
-                                % e
-                            )
-
-                except Exception as e:
-
-                    print(
-                        "[speedy_TheWeather] "
-                        "ERROR handling current update state: %s"
-                        % e
-                    )
-
-                    try:
-
-                        import traceback
-
-                        print(
-                            traceback.format_exc()
-                        )
-
-                    except Exception:
-
-                        pass
-
-            # ==============================================================
-            # UPDATE CHECK ERROR
-            # ==============================================================
-
-            elif resultType == "error":
-
-                try:
-
-                    errorMessage = safeStr(
-                        payload
-                    )
-
-                    if not errorMessage:
-
-                        errorMessage = _(
-                            "Update check failed."
-                        )
-
-                    print(
-                        "[speedy_TheWeather] "
-                        "UPDATE CHECK ERROR: %s"
-                        % errorMessage
-                    )
-
-                    if _overlaySession is not None:
-
-                        try:
-
-                            _overlaySession.open(
-                                MessageBox,
-                                errorMessage,
-                                MessageBox.TYPE_ERROR
-                            )
-
-                        except Exception as e:
-
-                            print(
-                                "[speedy_TheWeather] "
-                                "Could not show update error: %s"
-                                % e
-                            )
-
-                except Exception as e:
-
-                    print(
-                        "[speedy_TheWeather] "
-                        "ERROR handling update error: %s"
-                        % e
-                    )
-
-            # ==============================================================
-            # INSTALLING
-            # ==============================================================
-
-            elif resultType == "installing":
-
-                print(
-                    "[speedy_TheWeather] "
-                    "UPDATE INSTALLATION STARTED"
-                )
-
-                try:
-
-                    _update_show_installing()
-
-                except Exception as e:
-
-                    print(
-                        "[speedy_TheWeather] "
-                        "Could not show installing message: %s"
-                        % e
-                    )
-
-            # ==============================================================
-            # INSTALLED
-            # ==============================================================
-
-            elif resultType == "installed":
-
-                print(
-                    "[speedy_TheWeather] "
-                    "UPDATE INSTALLATION FINISHED"
-                )
-
-                try:
-
-                    _update_install_finished()
-
-                except Exception as e:
-
-                    print(
-                        "[speedy_TheWeather] "
-                        "ERROR handling installed state: %s"
-                        % e
-                    )
-
-            # ==============================================================
-            # INSTALL ERROR
-            # ==============================================================
-
-            elif resultType == "install_error":
-
-                print(
-                    "[speedy_TheWeather] "
-                    "UPDATE INSTALLATION FAILED"
-                )
-
-                try:
-
-                    _update_install_error()
-
-                except Exception as e:
-
-                    print(
-                        "[speedy_TheWeather] "
-                        "ERROR handling install error: %s"
-                        % e
-                    )
-
-            # ==============================================================
-            # UNKNOWN MESSAGE
-            # ==============================================================
-
-            else:
-
-                print(
-                    "[speedy_TheWeather] "
-                    "UPDATE QUEUE: unknown message type: %s"
-                    % str(resultType)
-                )
-
-    except Exception as e:
-
-        print(
-            "[speedy_TheWeather] "
-            "UPDATE POLL EXCEPTION: %s"
-            % e
-        )
-
-        try:
-
-            import traceback
-
-            print(
-                traceback.format_exc()
-            )
-
-        except Exception:
-
-            pass
-
-    finally:
-
-        # ------------------------------------------------------------------
-        # POLLER IMMER WEITERLAUFEN LASSEN
-        # ------------------------------------------------------------------
-
-        try:
-
-            if _updatePollTimer is not None:
-
-                _updatePollTimer.start(
-                    500,
-                    True
-                )
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "UPDATE POLL TIMER ERROR: %s"
-                % e
-            )
-
-# ============================================================================
-# START UPDATE WORKER
-# ============================================================================
 
 def _update_begin_worker(manual=False):
-    global _updatePollTimer, _updatePollTimerConn
-    global _updateWorkerStarted
-
-    # Let the existing poller deliver any running or queued result.
-    if _updateWorkerStarted or not _updateQueue.empty():
-        return
-
+    global _updatePollTimer, _updatePollTimerConn, _updateWorkerStarted
+    global _updateCheckStarted, _updateStartTimer, _updateStartTimerConn
+    if (_updateWorkerStarted or _updateInstallInProgress or _updateInfo is not None
+            or not _updateQueue.empty()):
+        return False
+    if not manual and _updateStartTimer is None:
+        return False
     try:
+        # A manual check also satisfies the delayed check for this session.
+        if _updateStartTimer is not None:
+            _updateStartTimer.stop()
+            _updateStartTimer = _updateStartTimerConn = None
         if _updatePollTimer is None:
-            poll_timer = eTimer()
-            _updatePollTimerConn = safeTimerCallback(poll_timer, _update_poll)
-            _updatePollTimer = poll_timer
-
-        _updatePollTimer.start(500, True)
+            timer = eTimer()
+            _updatePollTimerConn = safeTimerCallback(timer, _update_poll)
+            _updatePollTimer = timer
         _updateWorkerStarted = True
-        thread = threading.Thread(
-            target=_update_check_worker, name="speedy_TheWeather_UpdateCheck"
-        )
+        _updatePollTimer.start(150, True)
+        thread = threading.Thread(target=_update_check_worker, args=(language_code(),),
+                                  name="speedy_TheWeather_UpdateCheck")
         thread.daemon = True
         thread.start()
+        _updateCheckStarted = True
+        return True
     except Exception as error:
-        _updateWorkerStarted = False
-        print("[speedy_TheWeather] Could not start update worker: %s" % error)
+        _updateCheckStarted = _updateWorkerStarted = False
+        print("[speedy_TheWeather] Could not start update worker:", error)
         if manual and _overlaySession is not None:
             _overlaySession.open(MessageBox, _("Update check failed."), MessageBox.TYPE_ERROR)
+        return False
 
-# ============================================================================
-# START UPDATE CHECK
-# ============================================================================
 
 def _update_start_check():
-
-    global _updateStartTimer, _updateStartTimerConn
-    global _updateCheckStarted
-
-    # ----------------------------------------------------
-    # Bereits geplant?
-    # ----------------------------------------------------
-
-    if _updateCheckStarted:
-
-        print(
-            "[speedy_TheWeather] "
-            "Update check already scheduled."
-        )
-
+    global _updateStartTimer, _updateStartTimerConn, _updateCheckStarted
+    if _updateCheckStarted or package_format():
         return
-
-    # ----------------------------------------------------
-    # Automatischen Update-Check verzögert starten
-    # ----------------------------------------------------
-
     try:
-
         _updateStartTimer = eTimer()
-
-        _updateStartTimerConn = safeTimerCallback(
-            _updateStartTimer,
-            _update_begin_worker
-        )
-
-        _updateStartTimer.start(
-            UPDATE_CHECK_DELAY_MS,
-            True
-        )
-
+        _updateStartTimerConn = safeTimerCallback(_updateStartTimer, _update_begin_worker)
+        _updateStartTimer.start(UPDATE_CHECK_DELAY_MS, True)
         _updateCheckStarted = True
+    except Exception as error:
+        _updateStartTimer = _updateStartTimerConn = None
+        print("[speedy_TheWeather] Could not schedule update:", error)
 
-        print(
-            "[speedy_TheWeather] "
-            "Update check scheduled in %s ms."
-            % UPDATE_CHECK_DELAY_MS
-        )
 
-    except Exception as e:
-
-        _updateStartTimer = None
-        _updateStartTimerConn = None
-        _updateCheckStarted = False
-
-        print(
-            "[speedy_TheWeather] "
-            "Could not start update timer: %s"
-            % e
-        )
-
-# ============================================================================
-# UPDATE AVAILABLE MESSAGE
-# ============================================================================
 # ============================================================================
 # FULLSCREEN UPDATE INFO
 # ============================================================================
@@ -4954,91 +3071,23 @@ class UpdateAvailableScreen(Screen):
         self["updateInfo"].pageDown()
 
 def _update_show_message(info):
-
-    remote_version = safeStr(
-        info.get(
-            "version",
-            ""
-        )
-    ).strip()
-
-    changes = safeStr(
-        info.get(
-            "changes",
-            ""
-        )
-    ).strip()
-
-    installer_version = safeStr(
-        info.get(
-            "installer_version",
-            ""
-        )
-    ).strip()
-
-    if not changes:
-        changes = _("No changes available.")
-
-    try:
-        installed_version = VERSION
-    except Exception:
-        installed_version = __version__
-
-    print(
-        "[speedy_TheWeather] "
-        "Update version: %s"
-        % remote_version
+    changes = info["changes"].strip() or _("No changes available.")
+    _overlaySession.openWithCallback(
+        _update_install_callback, UpdateAvailableScreen, _("TheWeather update"),
+        _("Changes:") + "\n" + changes + "\n\n" + _("Do you want to install the update?"),
+        VERSION, info["version"], info["installer_version"]
     )
 
-    print(
-        "[speedy_TheWeather] "
-        "Installer version: %s"
-        % installer_version
-    )
-
-    print(
-        "[speedy_TheWeather] "
-        "Update changes: %s"
-        % changes
-    )
-
-    try:
-
-        if _overlaySession is not None:
-
-            _overlaySession.openWithCallback(
-                _update_install_callback,
-                UpdateAvailableScreen,
-                _("TheWeather update"),
-                _("Changes:") + "\n" + changes + "\n\n" + _("Do you want to install the update?"),
-                installed_version,
-                remote_version,
-                installer_version
-            )
-
-        else:
-
-            print(
-                "[speedy_TheWeather] "
-                "No overlay session available."
-            )
-
-    except Exception as e:
-
-        print(
-            "[speedy_TheWeather] "
-            "Could not show update dialog: %s"
-            % e
-        )
-
-# ============================================================================
-# UPDATE INSTALL CONFIRMATION
-# ============================================================================
 
 def _update_install_callback(answer):
-
+    global _updateInfo
+    if _updateInstallInProgress:
+        return
     if answer:
         _update_install()
+    else:
+        _updateInfo = None
+
 
 # ============================================================================
 # UPDATE INSTALLING MESSAGE
@@ -5091,470 +3140,56 @@ def _update_install_log(message):
 # ============================================================================
 
 def _update_install():
-
     global _updateInstallInProgress
-    global _updateConsole
-
-    if _updateInstallInProgress:
-
-        print(
-            "[speedy_TheWeather] "
-            "Update installation already running."
-        )
-
+    if _updateInstallInProgress or not _updateInfo:
         return
-
-    if package_format():
-        _updateQueue.put(("install_error", None))
-        return
-
-    if not _updateInfo:
-
-        print(
-            "[speedy_TheWeather] "
-            "No update information available."
-        )
-
-        return
-
     _updateInstallInProgress = True
-    _updateConsole = None
-    installLog = _UPDATE_INSTALL_LOG
-
-
-    # ------------------------------------------------------------------------
-    # LOG-FUNKTION
-    # ------------------------------------------------------------------------
-
-    # ------------------------------------------------------------------------
-    # LOG NEU STARTEN
-    # ------------------------------------------------------------------------
-
     try:
+        _updatePollTimer.start(150, True)
+        thread = threading.Thread(target=_update_prepare_installer, args=(_updateInfo,),
+                                  name="speedy_TheWeather_PrepareInstaller")
+        thread.daemon = True
+        thread.start()
+    except Exception as error:
+        _update_install_log("Could not start installer preparation: %s" % error)
+        _update_install_error()
 
-        with open(
-            installLog,
-            "w"
-        ) as logFile:
 
-            logFile.write(
-                "speedy_TheWeather UPDATE INSTALL DEBUG\n"
-            )
-
-            logFile.write(
-                "========================================\n"
-            )
-
-    except Exception:
-
-        pass
-
-    _update_install_log(
-        "UPDATE INSTALL START"
-    )
-
-    _update_install_log(
-        "Installer URL: %s"
-        % UPDATE_INSTALLER_URL
-    )
-
-    _update_install_log(
-        "Installer path: %s"
-        % UPDATE_INSTALLER_PATH
-    )
-
-    # ------------------------------------------------------------------------
-    # ALTES SUCCESS-MARKER ENTFERNEN
-    # ------------------------------------------------------------------------
-
+def _update_prepare_installer(info):
+    path = None
     try:
+        if package_format() or not info["version"] or info["version"] != info["installer_version"]:
+            raise ValueError("Invalid installer selection")
+        if not info["installer"] or not os.access("/bin/sh", os.X_OK):
+            raise ValueError("Missing installer or shell")
+        if os.path.lexists(UPDATE_SUCCESS_FILE):
+            os.unlink(UPDATE_SUCCESS_FILE)
+        with tempfile.NamedTemporaryFile(dir=os.path.dirname(UPDATE_INSTALLER_PATH),
+                                         delete=False) as stream:
+            path = stream.name
+            stream.write(info["installer"])
+        os.chmod(path, 0o700)
+        os.rename(path, UPDATE_INSTALLER_PATH)
+        path = None
+        result = ("prepared", None)
+    except Exception as error:
+        _update_install_log("Installer preparation failed: %s" % error)
+        result = ("install_error", None)
+    finally:
+        if path:
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
+    _updateQueue.put(result)
 
-        if os.path.exists(
-            UPDATE_SUCCESS_FILE
-        ):
 
-            os.unlink(
-                UPDATE_SUCCESS_FILE
-            )
-
-            _update_install_log(
-                "Old success marker removed."
-            )
-
-    except Exception as e:
-
-        _update_install_log(
-            "Could not remove old success marker: %s"
-            % e
-        )
-
-    # ------------------------------------------------------------------------
-    # ALTEN INSTALLER ENTFERNEN
-    # ------------------------------------------------------------------------
-
-    try:
-
-        if os.path.exists(
-            UPDATE_INSTALLER_PATH
-        ):
-
-            os.unlink(
-                UPDATE_INSTALLER_PATH
-            )
-
-            _update_install_log(
-                "Old installer removed."
-            )
-
-    except Exception as e:
-
-        _update_install_log(
-            "Could not remove old installer: %s"
-            % e
-        )
-
-    # ------------------------------------------------------------------------
-    # INSTALLER HERUNTERLADEN
-    # ------------------------------------------------------------------------
-
-    _update_install_log(
-        "Downloading installer..."
-    )
-
-    try:
-
-        downloadResult = _update_download(
-            UPDATE_INSTALLER_URL,
-            UPDATE_INSTALLER_PATH,
-            timeout=UPDATE_DOWNLOAD_TIMEOUT
-        )
-
-    except Exception as e:
-
-        _update_install_log(
-            "Installer download exception: %s"
-            % e
-        )
-
-        downloadResult = False
-
-    _update_install_log(
-        "Installer download result: %s"
-        % downloadResult
-    )
-
-    if not downloadResult:
-
-        _update_install_log(
-            "INSTALLATION ABORTED: installer download failed."
-        )
-
-        _updateInstallInProgress = False
-
-        try:
-
-            _updateQueue.put(
-                (
-                    "install_error",
-                    None
-                )
-            )
-
-        except Exception:
-
-            pass
-
+def _update_open_console():
+    global _updateConsole
+    if package_format() or _overlaySession is None:
+        _update_install_error()
         return
-
-    # ------------------------------------------------------------------------
-    # INSTALLER DATEI PRÜFEN
-    # ------------------------------------------------------------------------
-
-    if not os.path.isfile(
-        UPDATE_INSTALLER_PATH
-    ):
-
-        _update_install_log(
-            "INSTALLATION ABORTED: installer file does not exist."
-        )
-
-        _updateInstallInProgress = False
-
-        try:
-
-            _updateQueue.put(
-                (
-                    "install_error",
-                    None
-                )
-            )
-
-        except Exception:
-
-            pass
-
-        return
-
-    try:
-
-        installerSize = os.path.getsize(
-            UPDATE_INSTALLER_PATH
-        )
-
-    except Exception:
-
-        installerSize = 0
-
-    _update_install_log(
-        "Installer size: %d bytes"
-        % installerSize
-    )
-
-    if installerSize <= 0:
-
-        _update_install_log(
-            "INSTALLATION ABORTED: installer file is empty."
-        )
-
-        _updateInstallInProgress = False
-
-        try:
-
-            _updateQueue.put(
-                (
-                    "install_error",
-                    None
-                )
-            )
-
-        except Exception:
-
-            pass
-
-        return
-
-    # ------------------------------------------------------------------------
-    # INSTALLER LESEN / PRÜFEN
-    # ------------------------------------------------------------------------
-
-    try:
-
-        with open(
-            UPDATE_INSTALLER_PATH,
-            "rb"
-        ) as installerFile:
-            installerContent = installerFile.read().decode("utf-8")
-        selected = _updateInfo.get("version")
-        if not selected or _update_extract_installer_info(installerContent)["version"] != selected:
-            raise ValueError("Installer version changed since update check")
-
-        _update_install_log(
-            "Installer read test: OK"
-        )
-
-        try:
-
-            firstLines = installerContent.splitlines()
-
-            for line in firstLines[:10]:
-
-                _update_install_log(
-                    "INSTALLER: %s"
-                    % line
-                )
-
-        except Exception:
-
-            pass
-
-    except Exception as e:
-
-        _update_install_log(
-            "INSTALLATION ABORTED: could not read installer: %s"
-            % e
-        )
-
-        _updateInstallInProgress = False
-
-        try:
-
-            _updateQueue.put(
-                (
-                    "install_error",
-                    None
-                )
-            )
-
-        except Exception:
-
-            pass
-
-        return
-
-    # ------------------------------------------------------------------------
-    # CHMOD
-    # ------------------------------------------------------------------------
-
-    try:
-
-        os.chmod(
-            UPDATE_INSTALLER_PATH,
-            0o700
-        )
-
-        _update_install_log(
-            "chmod 0700: OK"
-        )
-
-    except Exception as e:
-
-        _update_install_log(
-            "INSTALLATION ABORTED: chmod failed: %s"
-            % e
-        )
-
-        _updateInstallInProgress = False
-
-        try:
-
-            _updateQueue.put(
-                (
-                    "install_error",
-                    None
-                )
-            )
-
-        except Exception:
-
-            pass
-
-        return
-
-    # ------------------------------------------------------------------------
-    # SHELL PRÜFEN
-    # ------------------------------------------------------------------------
-
-    shellPath = "/bin/sh"
-
-    if not os.path.isfile(
-        shellPath
-    ):
-
-        _update_install_log(
-            "INSTALLATION ABORTED: /bin/sh not found."
-        )
-
-        _updateInstallInProgress = False
-
-        try:
-
-            _updateQueue.put(
-                (
-                    "install_error",
-                    None
-                )
-            )
-
-        except Exception:
-
-            pass
-
-        return
-
-    if not os.access(
-        shellPath,
-        os.X_OK
-    ):
-
-        _update_install_log(
-            "INSTALLATION ABORTED: /bin/sh is not executable."
-        )
-
-        _updateInstallInProgress = False
-
-        try:
-
-            _updateQueue.put(
-                (
-                    "install_error",
-                    None
-                )
-            )
-
-        except Exception:
-
-            pass
-
-        return
-
-    _update_install_log(
-        "/bin/sh: OK"
-    )
-
-    # ------------------------------------------------------------------------
-    # ENIGMA2 SESSION PRÜFEN
-    # ------------------------------------------------------------------------
-
-    if _overlaySession is None:
-
-        _update_install_log(
-            "INSTALLATION ABORTED: no active Enigma2 session."
-        )
-
-        _updateInstallInProgress = False
-
-        try:
-
-            _updateQueue.put(
-                (
-                    "install_error",
-                    None
-                )
-            )
-
-        except Exception:
-
-            pass
-
-        return
-
-    _update_install_log(
-        "Enigma2 session: OK"
-    )
-
-    # ------------------------------------------------------------------------
-    # INSTALLING STATUS AN QUEUE
-    # ------------------------------------------------------------------------
-
-    try:
-
-        _updateQueue.put(
-            (
-                "installing",
-                None
-            )
-        )
-
-    except Exception as e:
-
-        _update_install_log(
-            "Could not queue installing message: %s"
-            % e
-        )
-
-    # ------------------------------------------------------------------------
-    # INSTALLER COMMAND
-    #
-    # KEIN tee
-    # KEINE Umleitung der Installer-Ausgabe in die Logdatei
-    #
-    # Die komplette stdout/stderr-Ausgabe geht direkt an die
-    # Enigma2 Console und ist dadurch live sichtbar.
-    #
-    # Der Success-Marker wird ausschließlich erzeugt, wenn
-    # der Installer mit Exit-Code 0 beendet wurde.
-    # ------------------------------------------------------------------------
-
+    _updateInfo.pop("installer", None)
     cmd = (
         "export LANG=C; "
         "export LC_ALL=C; "
@@ -5587,60 +3222,12 @@ def _update_install():
     # ENIGMA2 CONSOLE ÖFFNEN
     # ------------------------------------------------------------------------
 
-    try:
+    _updateConsole = _overlaySession.open(
+        Console, _("Updating..."), cmdlist=[cmd], finishedCallback=update_finished,
+        **({"closeOnSuccess": True} if PY3 else {})
+    )
+    _update_show_installing()
 
-        _updateConsole = _overlaySession.open(
-            Console,
-            _("Updating..."),
-            cmdlist=[
-                cmd
-            ],
-            finishedCallback=update_finished,
-            **({"closeOnSuccess": True} if PY3 else {})
-        )
-
-        _update_install_log(
-            "Enigma2 Console opened successfully."
-        )
-
-    except Exception as e:
-
-        _updateConsole = None
-        _updateInstallInProgress = False
-
-        _update_install_log(
-            "INSTALL EXCEPTION: %s"
-            % e
-        )
-
-        try:
-
-            import traceback
-
-            _update_install_log(
-                traceback.format_exc()
-            )
-
-        except Exception:
-
-            pass
-
-        try:
-
-            _updateQueue.put(
-                (
-                    "install_error",
-                    None
-                )
-            )
-
-        except Exception:
-
-            pass
-
-# ============================================================================
-# UPDATE FINISHED
-# ============================================================================
 
 def update_finished():
 
@@ -5868,29 +3455,8 @@ def update_finished():
     # FEHLER NUR EINMAL AN QUEUE SENDEN
     # ------------------------------------------------------------------------
 
-    try:
+    _update_install_error()
 
-        _updateQueue.put(
-            (
-                "install_error",
-                None
-            )
-        )
-
-        _update_install_log(
-            "Install error queued."
-        )
-
-    except Exception as e:
-
-        _update_install_log(
-            "Could not queue install error: %s"
-            % e
-        )
-
-# ============================================================================
-# SUCCESSFUL UPDATE
-# ============================================================================
 
 def _update_install_finished():
 
@@ -13682,8 +11248,6 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
 
         self.session = session
 
-        self._updateCheckTimer = None
-
         self.setTitle(
             _("speedy_TheWeather Settings")
         )
@@ -14363,22 +11927,6 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
 
         self.close()
 
-    # ========================================================
-    # CLEANUP
-    # ========================================================
-
-
-    def __del__(self):
-
-        try:
-
-            if _updatePollTimer is not None:
-
-                _updatePollTimer.stop()
-
-        except Exception:
-
-            pass
 
 def _weatherColorSetupSkin(name):
     """Use one centered reference layout for both weather palette dialogs."""
@@ -20171,12 +17719,16 @@ def Plugins(
     **kwargs
 ):
 
+    icon = os.path.join(os.path.abspath(path or os.path.dirname(__file__)), "Images", "weerinfo.png")
+    if not os.path.isfile(icon):
+        icon = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Images", "weerinfo.png")
+
     return [
 
         PluginDescriptor(
             name="speedy_TheWeather",
             description=_("Weather information"),
-            icon="Images/weerinfo.png",
+            icon=icon if os.path.isfile(icon) else None,
             where=[
                 PluginDescriptor.WHERE_EXTENSIONSMENU,
                 PluginDescriptor.WHERE_PLUGINMENU

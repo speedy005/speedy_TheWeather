@@ -21,9 +21,6 @@ try:
     from urllib.request import Request, urlopen
 except ImportError:
     from urllib2 import Request, urlopen
-import subprocess
-import sys
-import tempfile
 import os
 
 
@@ -31,7 +28,7 @@ import os
 # VERSION / AUTHOR
 # ============================================================================
 
-__version__ = "2.4.3"
+__version__ = "2.4.4"
 VERSION = __version__
 
 _AUTHOR_ = "by speedy005 - 2026"
@@ -188,30 +185,15 @@ def download_update(url, timeout=30):
 
 
 def update_plugin(session=None):
-    """Run only the repository installer and ask about restarting after success."""
+    """Route GUI requests through the same asynchronous check and confirmation."""
     if package_format():
         return False
-    path = None
-    try:
-        from . import plugin
-        data = download_update(UPDATE_INSTALLER_URL)
-        version = plugin._update_extract_installer_info(data.decode("utf-8"))["version"]
-        if not version or not plugin._update_is_newer(version):
-            return False
-        with tempfile.NamedTemporaryFile(prefix=".weather-", suffix=".sh", delete=False) as stream:
-            path = stream.name
-            stream.write(data)
-        if subprocess.call(["/bin/sh", path, "--python-major", str(sys.version_info[0])]) != 0:
-            return False
-    except Exception as error:
-        print("[UPDATE] Installer failed:", error)
-        return False
-    finally:
-        if path and os.path.exists(path):
-            os.unlink(path)
+    from . import plugin
     if session is not None:
-        askRestartGui(session)
-    return True
+        plugin._overlaySession = session
+    if plugin._overlaySession is None:
+        return False
+    return plugin._update_begin_worker(manual=True)
 
 
 # ============================================================================
@@ -288,7 +270,7 @@ HEADERS = {
 
 OSM_HEADERS = {
     "User-Agent": (
-        "speedy_TheWeather/2.4.3 "
+        "speedy_TheWeather/2.4.4 "
         "(Enigma2; OpenStreetMap; non-commercial; "
         "+https://github.com/speedy005/speedy_TheWeather)"
     ),
