@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import absolute_import, division, print_function
 #-----------------------------------------------------------------------------
-# v.2.4.4
+# v.2.4.5
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -1471,7 +1471,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.4.4"
+__version__ = "2.4.5"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1543,7 +1543,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.4.4'
+version = '2.4.5'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -5802,7 +5802,6 @@ class sevendays(Screen):
     ):
 
         icon = self._icon(data)
-        wind = self._wind(data)
 
         hours = data.get(
             "hours",
@@ -5942,22 +5941,6 @@ class sevendays(Screen):
                 icon
             ),
             cfg["bigscale"]
-        )
-
-        # ============================================================
-        # WINDRICHTUNGS-ICON
-        # ============================================================
-
-        # The 1920 reference layout is also scaled to WQHD. All seven
-        # widgets share one slot, with only the selected day visible.
-        wind_path = self._windIconPath(wind)
-        xml += self._icon_xml(
-            "bigDirIcon1{}".format(day),
-            "810,150" if hd else "778,234",
-            "36,36" if hd else "28,28",
-            wind_path,
-            True,
-            1
         )
 
         # ============================================================
@@ -6231,10 +6214,6 @@ class sevendays(Screen):
 
         self._pixmap(
             "bigWeerIcon1{}".format(day)
-        )
-
-        self._pixmap(
-            "bigDirIcon1{}".format(day)
         )
 
         self._label(
@@ -7229,10 +7208,6 @@ class sevendays(Screen):
                     "bigWeerIcon1{}".format(day)
                 ].hide()
 
-                self[
-                    "bigDirIcon1{}".format(day)
-                ].hide()
-
             except Exception:
 
                 pass
@@ -7247,10 +7222,6 @@ class sevendays(Screen):
 
             self[
                 "bigWeerIcon1{}".format(day)
-            ].show()
-
-            self[
-                "bigDirIcon1{}".format(day)
             ].show()
 
         except Exception:
@@ -8461,16 +8432,6 @@ class sevendays(Screen):
             except Exception:
                 pass
 
-            try:
-
-                self[
-                    "bigDirIcon1"
-                    + str(day)
-                ].hide()
-
-            except Exception:
-                pass
-
         # ============================================================
         # AUSGEWÄHLTES ICON
         # ============================================================
@@ -8486,16 +8447,6 @@ class sevendays(Screen):
             pass
 
         self._updateCurrentBigIcon()
-
-        try:
-
-            self[
-                "bigDirIcon1"
-                + str(self.selected)
-            ].show()
-
-        except Exception:
-            pass
 
         # ============================================================
         # STUNDEN
