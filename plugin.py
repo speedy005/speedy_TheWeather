@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import absolute_import, division, print_function
 #-----------------------------------------------------------------------------
-# v.2.4.5
+# v.2.4.6
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -321,28 +321,41 @@ _COLOR_CHOICE_KEYS = [
 	# 20 WEITERE COOLE FARBEN
 	# =========================
 
-	("##00ff1493", "Cyber Pink"),
-	("##00b026ff", "Galaxy Purple"),
-	("##005c00ff", "Cosmic Violet"),
-	("##0000d9ff", "Deep Electric Blue"),
-	("##0000f5ff", "Laser Blue"),
-	("##0000ffc0", "Holographic Cyan"),
-	("##00ff00c0", "Neon Cyan"),
-	("##00b0ff40", "Toxic Mint"),
-	("##0020ff80", "Acid Green"),
-	("##00c0ff20", "Lime Neon"),
-	("##00ff6000", "Solar Orange"),
-	("##00ff2060", "Sunset Pink"),
-	("##00ff4060", "Hot Coral"),
-	("##00ff80e0", "Bubblegum"),
-	("##00e060e0", "Candy Purple"),
-	("##00a020e0", "Electric Violet"),
-	("##0040e0a0", "Emerald Glow"),
-	("##00e0a040", "Golden Amber"),
-	("##00c080ff", "Mystic Lavender"),
-	("##0040ffff", "Arctic Blue"),
+	("#00ff1493", "Cyber Pink"),
+	("#00b026ff", "Galaxy Purple"),
+	("#005c00ff", "Cosmic Violet"),
+	("#0000d9ff", "Deep Electric Blue"),
+	("#0000f5ff", "Laser Blue"),
+	("#0000ffc0", "Holographic Cyan"),
+	("#00ff00c0", "Neon Cyan"),
+	("#00b0ff40", "Toxic Mint"),
+	("#0020ff80", "Acid Green"),
+	("#00c0ff20", "Lime Neon"),
+	("#00ff6000", "Solar Orange"),
+	("#00ff2060", "Sunset Pink"),
+	("#00ff4060", "Hot Coral"),
+	("#00ff80e0", "Bubblegum"),
+	("#00e060e0", "Candy Purple"),
+	("#00a020e0", "Electric Violet"),
+	("#0040e0a0", "Emerald Glow"),
+	("#00e0a040", "Golden Amber"),
+	("#00c080ff", "Mystic Lavender"),
+	("#0040ffff", "Arctic Blue"),
 ]
 SEVENDAY_COLOR_CHOICES = _translated_choices(_COLOR_CHOICE_KEYS)
+
+
+class _WeatherColorSelection(ConfigSelection):
+    def load(self):
+        # ConfigSelection validates against its choices during load. Repair
+        # saved 2.4.5 keys before an unknown key falls back to another color.
+        value = self.saved_value
+        if value and value.startswith("##"):
+            fixed = value[1:].lower()
+            if any(key == fixed for key, label in _COLOR_CHOICE_KEYS):
+                self.saved_value = fixed
+        ConfigSelection.load(self)
+
 
 _SEVENDAY_COLOR_DEFAULTS = {
     "city": "#0000ff00",
@@ -386,7 +399,7 @@ for _sd_color_name, _sd_color_default in _SEVENDAY_COLOR_DEFAULTS.items():
     setattr(
         config.plugins.speedy_TheWeather,
         "sevenday_color_" + _sd_color_name,
-        ConfigSelection(
+        _WeatherColorSelection(
             default=_sd_color_default,
             choices=SEVENDAY_COLOR_CHOICES
         )
@@ -397,7 +410,7 @@ for _tl_location in ("loc1", "loc2"):
         setattr(
             config.plugins.speedy_TheWeather,
             "twoloc_%s_color_%s" % (_tl_location, _tl_color_name),
-            ConfigSelection(
+            _WeatherColorSelection(
                 default=_tl_color_default,
                 choices=SEVENDAY_COLOR_CHOICES
             )
@@ -408,7 +421,7 @@ for _tl_color_name, _tl_color_default in _TWOLocations_LEGACY_COLOR_DEFAULTS.ite
     setattr(
         config.plugins.speedy_TheWeather,
         "twoloc_color_" + _tl_color_name,
-        ConfigSelection(
+        _WeatherColorSelection(
             default=_tl_color_default,
             choices=SEVENDAY_COLOR_CHOICES
         )
@@ -1471,7 +1484,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.4.5"
+__version__ = "2.4.6"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1543,7 +1556,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.4.5'
+version = '2.4.6'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -3721,7 +3734,8 @@ def _withSources(screen, skin, name, base):
         fields = [('dataSource', base // 4, base // 2)]
         screen['dataSource'] = Label('')
         data = weatherData if name in ('sevendays','fourteen') else {'provider': 'Buienradar'}
-        _setSource(screen, 'dataSource', data)
+        if name != 'sevendays':
+            _setSource(screen, 'dataSource', data)
     source_links.bind(screen, _, lambda: source_links.weather_links(screen._credits.values()))
     for key, x, width in fields:
         tag = ('<widget name="%s" position="%d,3" size="%d,%d" zPosition="8" '
@@ -4635,7 +4649,32 @@ def checkInternet():
         print('[speedy_TheWeather] connectivity check failed:', e)
         return False
 
-class sevendays(Screen):
+class _WeatherView(Screen):
+    """Only paint live widgets between layout completion and close."""
+    def __init__(self, session):
+        Screen.__init__(self, session)
+        self._speedy_canvas = _getConfiguredCanvasSize()
+        self._weatherReady = False
+        self._weatherClosing = False
+        self.onClose.append(self._weatherClosed)
+        AddNewScreen(self)
+
+    def close(self, *args):
+        if getattr(self, "_weatherClosing", True):
+            return
+        # Enigma2 may defer close on a covered dialog until its next exec.
+        if getattr(self, "execing", True):
+            self._weatherClosing = True
+        self._weatherReady = False
+        Screen.close(self, *args)
+
+    def _weatherClosed(self):
+        self._weatherReady = False
+        self._weatherClosing = True
+        RemoveScreen(self)
+
+
+class sevendays(_WeatherView):
 
     # ================================================================
     # TEXTFARBEN
@@ -4684,442 +4723,6 @@ class sevendays(Screen):
         "/usr/lib/enigma2/python/Plugins/Extensions/"
         "speedy_TheWeather"
     )
-
-    # ================================================================
-    # INITIALISIERUNG
-    # ================================================================
-
-    def __init__(self, session):
-
-
-        Screen.__init__(
-            self,
-            session
-        )
-        self._speedy_canvas = _getConfiguredCanvasSize()
-
-        AddNewScreen(self)
-
-        self.onClose.append(
-            lambda: RemoveScreen(self)
-        )
-
-        global weatherData
-
-        data = weatherData.get(
-            "days",
-            []
-        )
-
-        self.selected = 0
-        self.hourStep = 1
-
-        # ============================================================
-        # OBERER WINDPFEIL
-        # ============================================================
-
-        winddir_top = (
-            self._wind(data[0])
-            if data
-            else "na"
-        )
-
-        # ============================================================
-        # TEMPERATURBILD
-        # ============================================================
-
-        tempicon = self._temp_picture(
-            data
-        )
-
-        # ============================================================
-        # FARBEN
-        # ============================================================
-
-        try:
-
-            self._loadSevenDayColors()
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "_loadSevenDayColors Fehler:",
-                repr(e)
-            )
-
-        # ============================================================
-        # SKIN
-        # ============================================================
-
-        self.skin = self._build_skin(
-            data,
-            winddir_top,
-            tempicon
-        )
-
-        # ============================================================
-        # DATUMSFORMAT
-        # ============================================================
-
-        try:
-
-            date_format = getDateFormat()
-
-            for old in (
-                "Format:%a %d/%m/%y",
-                "Format:%a %d.%m",
-                "Format:%a %d.%m.%y"
-            ):
-
-                self.skin = self.skin.replace(
-                    old,
-                    date_format
-                )
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "date format replacement failed:",
-                repr(e)
-            )
-
-        # ============================================================
-        # ALLGEMEINE WIDGETS
-        # ============================================================
-
-        self["city1"] = StaticText()
-
-        self["city1"].text = str(
-            citynamedisplay
-        )
-
-        for name in (
-            "bigtemp1",
-            "bigweathertype1",
-            "GevoelsTemp1",
-            "winddir1"
-        ):
-
-            self[name] = StaticText()
-
-        for name in (
-            "winddiricon1",
-            "weatheralertbg1",
-            "weatheralerticon1"
-        ):
-
-            self[name] = Pixmap()
-
-        self["weatheralert1"] = Label("")
-        
-        
-        # Letzte erfolgreiche Wetteraktualisierung
-        self["updateTime"] = Label("")
-        self.updateWeatherTime()
-
-        self.updateTimeTimer = eTimer()
-        self._updateTimeTimer_conn = safeTimerCallback(
-            self.updateTimeTimer,
-            self.updateWeatherTime
-        )
-        self.updateTimeTimer.start(10000, False)
-        self.onClose.append(self._stopUpdateTimeTimer)
-
-        self["yellowdot"] = MovingPixmap()
-        self["bgpic"] = Pixmap()
-
-        # ============================================================
-        # HINTERGRUND
-        # ============================================================
-
-        try:
-
-            self.picload = ePicLoad()
-
-            self._picload_conn = safeSignalConnect(
-                self.picload.PictureData,
-                self.bgPictureLoaded
-            )
-
-            self.onLayoutFinish.append(self.loadBackground)
-            self.onClose.append(self._releaseSevenDayPictures)
-
-            # Hintergrund und Wetterdaten während SevenDay aktuell halten.
-            # 15 Minuten: regelmäßig neu laden, ohne unnötig oft die API anzufragen.
-            self.backgroundRefreshTimer = eTimer()
-            self._backgroundRefreshTimer_conn = safeTimerCallback(
-                self.backgroundRefreshTimer,
-                self.refreshWeatherBackground
-            )
-            self.backgroundRefreshTimer.start(int(config.plugins.speedy_TheWeather.refreshInterval.value) * 60 * 1000, True)
-            self.backgroundPhaseTimer = eTimer()
-            self._backgroundPhaseTimer_conn = safeTimerCallback(self.backgroundPhaseTimer, self.loadBackground)
-            self.backgroundPhaseTimer.start(60000, False)
-            self.onClose.append(self._stopBackgroundRefreshTimer)
-
-        except Exception as e:
-
-            print(
-                "speedy_TheWeather: "
-                "ePicLoad niet beschikbaar, "
-                "standard Hintergrund:",
-                repr(e)
-            )
-
-            self.picload = None
-
-        # ============================================================
-        # STUNDEN-WIDGETS
-        # ============================================================
-
-        defaults = {
-            "dayhour3": "00h",
-            "daytemp3": "--°C",
-            "sunpercent3": "--%",
-            "daypercent3": "--%",
-            "hrdayper3": "--%",
-            "dayspeed3": "--Km/h"
-        }
-
-        for hour in range(8):
-
-            for prefix, value in defaults.items():
-
-                self._label(
-                    "{}{}".format(
-                        prefix,
-                        hour
-                    ),
-                    value
-                )
-
-        # ============================================================
-        # 7 TAGE
-        # ============================================================
-
-        for day in range(7):
-
-            self._set_day(
-                day,
-                self._day(
-                    data,
-                    day
-                )
-            )
-
-        # ============================================================
-        # SONNE
-        # ============================================================
-
-        sunrise = "--"
-        sunset = "--"
-
-        try:
-
-            sunrise, sunset = self._sun(
-                data
-            )
-
-            if not sunrise or sunrise == "na":
-                sunrise = "--"
-
-            if not sunset or sunset == "na":
-                sunset = "--"
-
-            print(
-                "[speedy_TheWeather] "
-                "SONNE: sunrise=%s sunset=%s"
-                % (
-                    sunrise,
-                    sunset
-                )
-            )
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "SONNE FEHLER:",
-                repr(e)
-            )
-
-            sunrise = "--"
-            sunset = "--"
-
-        # ============================================================
-        # MOND
-        # ============================================================
-
-        moonrise = "--"
-        moonset = "--"
-
-        try:
-
-            moonrise, moonset = self._moon(
-                data
-            )
-
-            if not moonrise or moonrise == "na":
-                moonrise = "--"
-
-            if not moonset or moonset == "na":
-                moonset = "--"
-
-            print(
-                "[speedy_TheWeather] "
-                "MOND: moonrise=%s moonset=%s"
-                % (
-                    moonrise,
-                    moonset
-                )
-            )
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "MOND FEHLER:",
-                repr(e)
-            )
-
-            moonrise = "--"
-            moonset = "--"
-
-        # ============================================================
-        # SONNE / MOND ANZEIGE
-        # ============================================================
-
-        try:
-
-            self["sunriselab"].text = str(
-                sunrise
-            )
-
-            self["sunsetlab"].text = str(
-                sunset
-            )
-
-            self["sunsep"].text = "-"
-
-            self["moonriselab"].text = str(
-                moonrise
-            )
-
-            self["moonsetlab"].text = str(
-                moonset
-            )
-
-            self["moonsep"].text = "-"
-
-            print(
-                "[speedy_TheWeather] "
-                "SONNE/MOND Anzeige: "
-                "Sonne=%s - %s | Mond=%s - %s"
-                % (
-                    sunrise,
-                    sunset,
-                    moonrise,
-                    moonset
-                )
-            )
-
-        except Exception as e:
-
-            print(
-                "[speedy_TheWeather] "
-                "SONNE/MOND WIDGET FEHLER:",
-                repr(e)
-            )
-
-        # ============================================================
-        # FARBTASTEN
-        # ============================================================
-
-        self["key_red"] = StaticText(
-            _("Back")
-        )
-
-        self["key_green"] = StaticText(
-            _("Hours")
-        )
-
-        self["key_yellow"] = StaticText(
-            _("Radar")
-        )
-
-        self["key_blue"] = StaticText(
-            _("Compare Two Locations")
-        )
-
-        # ============================================================
-        # ACTIONMAP
-        # ============================================================
-
-        self["myActionMap"] = ActionMap(
-            [
-                "SetupActions",
-                "MenuActions",
-                "ColorActions"
-            ],
-            {
-                "menu": self.KeyMenu,
-                "left": self.left,
-                "right": self.right,
-                "cancel": self.cancel,
-                "red": self.cancel,
-                "ok": self.fourteendays,
-                "green": self.toggleHourStep,
-                "yellow": self.openRadar,
-                "blue": self.openTwoLocations
-            },
-            -1
-        )
-
-        # ============================================================
-        # STARTANZEIGE
-        # ============================================================
-
-        _preparePluginSkin(self)
-        self.updateFrameselect()
-
-        # ============================================================
-        # ALERT TIMER
-        # ============================================================
-
-        self.alertFixTimer = eTimer()
-
-        self._alertFixTimer_conn = safeTimerCallback(
-            self.alertFixTimer,
-            self.updateFrameselect
-        )
-
-        self.alertFixTimer.start(
-            200,
-            True
-        )
-
-        # ============================================================
-        # AKTUELLES GROSSES WETTERICON
-        # ============================================================
-
-        self.currentHourTimer = eTimer()
-
-        self._currentHourTimer_conn = safeTimerCallback(
-            self.currentHourTimer,
-            self._updateCurrentBigIcon
-        )
-
-        self.currentHourTimer.start(
-            60000,
-            False
-        )
-
-        self.onClose.append(
-            self._stopCurrentHourTimer
-        )
-
 
     # ================================================================
     # ALLGEMEIN
@@ -5184,6 +4787,8 @@ class sevendays(Screen):
 
     def refreshWeatherBackground(self):
         """Refresh weather data and reselect the SevenDay background."""
+        if not getattr(self, "_weatherReady", False):
+            return
         global lockaaleStad
 
         try:
@@ -7202,31 +6807,7 @@ class sevendays(Screen):
 
                     pass
 
-            try:
-
-                self[
-                    "bigWeerIcon1{}".format(day)
-                ].hide()
-
-            except Exception:
-
-                pass
-
             return
-
-        # ============================================================
-        # ICONS EINBLENDEN
-        # ============================================================
-
-        try:
-
-            self[
-                "bigWeerIcon1{}".format(day)
-            ].show()
-
-        except Exception:
-
-            pass
 
         # ============================================================
         # DATUM
@@ -7384,17 +6965,7 @@ class sevendays(Screen):
     def __init__(self, session):
 
 
-        Screen.__init__(
-            self,
-            session
-        )
-        self._speedy_canvas = _getConfiguredCanvasSize()
-
-        AddNewScreen(self)
-
-        self.onClose.append(
-            lambda: RemoveScreen(self)
-        )
+        _WeatherView.__init__(self, session)
 
         global weatherData
 
@@ -7498,7 +7069,6 @@ class sevendays(Screen):
         self["weatheralert1"] = Label("")
 
         self["updateTime"] = Label("")
-        self.updateWeatherTime()
 
         self["yellowdot"] = MovingPixmap()
 
@@ -7509,28 +7079,10 @@ class sevendays(Screen):
         # HINTERGRUND
         # ============================================================
 
-        try:
-
-            self.picload = ePicLoad()
-
-            self._picload_conn = safeSignalConnect(
-                self.picload.PictureData,
-                self.bgPictureLoaded
-            )
-
-            self.onLayoutFinish.append(self.loadBackground)
-            self.onClose.append(self._releaseSevenDayPictures)
-
-        except Exception as e:
-
-            print(
-                "speedy_TheWeather: "
-                "ePicLoad niet beschikbaar, "
-                "standard Hintergrund:",
-                repr(e)
-            )
-
-            self.picload = None
+        self.picload = None
+        self._picload_conn = None
+        self._legacyDecode = False
+        self.onClose.append(self._releaseSevenDayPictures)
 
         # ============================================================
         # STUNDEN
@@ -7778,48 +7330,19 @@ class sevendays(Screen):
         # ============================================================
 
         _preparePluginSkin(self)
+        self.onLayoutFinish.append(self._startForecast)
+
+    def _startForecast(self):
+        if getattr(self, "_weatherClosing", True) or self._weatherReady:
+            return
+        self._weatherReady = True
+        self.updateWeatherTime()
         self.updateFrameselect()
-
-        # ============================================================
-        # TIMER - ALERT
-        # ============================================================
-
-        self.alertFixTimer = eTimer()
-
-        self._alertFixTimer_conn = safeTimerCallback(
-            self.alertFixTimer,
-            self.updateFrameselect
-        )
-
-        self.alertFixTimer.start(
-            200,
-            True
-        )
-
-        # ============================================================
-        # TIMER - AKTUELLES GROSSES WETTERICON
-        # ============================================================
-
+        self.loadBackground()
         self.currentHourTimer = eTimer()
-
         self._currentHourTimer_conn = safeTimerCallback(
-            self.currentHourTimer,
-            self._updateCurrentBigIcon
-        )
-
-        self.currentHourTimer.start(
-            60000,
-            False
-        )
-
-        # ============================================================
-        # TIMER BEIM SCHLIESSEN STOPPEN
-        # ============================================================
-
-        self.onClose.append(
-            self._stopCurrentHourTimer
-        )
-
+            self.currentHourTimer, self._updateCurrentBigIcon)
+        self.currentHourTimer.start(60000, False)
 
     # ================================================================
     # FARBEN LADEN
@@ -7953,30 +7476,25 @@ class sevendays(Screen):
     # ================================================================
 
     def _releaseSevenDayPictures(self):
-        loader = self.picload
-        self.picload = None
-        if loader is not None and hasattr(loader.PictureData, "get"):
-            try:
-                loader.PictureData.get().remove(self.bgPictureLoaded)
-            except (ValueError, AttributeError):
-                pass
+        self._weatherReady = False
+        timer = getattr(self, "currentHourTimer", None)
+        if timer is not None:
+            timer.stop()
+            callbacks = getattr(timer, "callback", None)
+            if callbacks is None:
+                callbacks = timer.timeout
+            _disconnectWeatherCallback(callbacks, self._updateCurrentBigIcon,
+                                       self._currentHourTimer_conn)
+            self._currentHourTimer_conn = None
+            self.currentHourTimer = None
+        marker = self.get("yellowdot")
+        if hasattr(marker, "clearPath"):
+            marker.clearPath()
+        if self.picload is not None and self._legacyDecode:
+            _disconnectWeatherCallback(self.picload.PictureData, self.bgPictureLoaded,
+                                       self._picload_conn)
         self._picload_conn = None
-        if hasattr(self, "alertFixTimer"):
-            self.alertFixTimer.stop()
-
-    def _stopCurrentHourTimer(self):
-
-        try:
-
-            if hasattr(
-                self,
-                "currentHourTimer"
-            ):
-
-                self.currentHourTimer.stop()
-
-        except Exception:
-            pass
+        self.picload = None
 
     # ================================================================
     # AKTUELLE STUNDE
@@ -8055,6 +7573,8 @@ class sevendays(Screen):
     # ================================================================
 
     def _updateCurrentBigIcon(self):
+        if not getattr(self, "_weatherReady", False):
+            return
 
         try:
 
@@ -8100,6 +7620,8 @@ class sevendays(Screen):
     # ================================================================
 
     def updateFrameselect(self):
+        if not getattr(self, "_weatherReady", False):
+            return
 
         if self.selected < 0:
             self.selected = 6
@@ -8866,13 +8388,7 @@ class sevendays(Screen):
         global backgroundAutoWeather
         global currentWeatherBackground
 
-        if (
-            not hasattr(
-                self,
-                'picload'
-            )
-            or self.picload is None
-        ):
+        if not getattr(self, "_weatherReady", False):
             return
 
         bg_folder = (
@@ -9013,9 +8529,26 @@ class sevendays(Screen):
             width, height = size.width(), size.height()
             if width <= 0 or height <= 0:
                 return
+            if self.picload is None:
+                self.picload = ePicLoad()
             self.picload.setPara([width, height, 1, 1, False, 1, "#ff000000"])
-
             self._decodedBackground = bgfile
+            # One local image. OpenATV can decode it without a worker or
+            # PictureData callback surviving the screen transition.
+            if not self._legacyDecode:
+                try:
+                    result = self.picload.startDecode(bgfile, 0, 0, False)
+                except TypeError:
+                    # Older bindings only expose the asynchronous overload.
+                    self._legacyDecode = True
+                    self._picload_conn = safeSignalConnect(
+                        self.picload.PictureData, self.bgPictureLoaded)
+                else:
+                    if result in (0, None):
+                        self.bgPictureLoaded()
+                    else:
+                        self._decodedBackground = None
+                    return
             if self.picload.startDecode(bgfile) not in (0, None):
                 self._decodedBackground = None
 
@@ -9036,13 +8569,9 @@ class sevendays(Screen):
             picInfo=None
     ):
 
-        if (
-            not hasattr(
-                self,
-                'picload'
-            )
-            or self.picload is None
-        ):
+        if not getattr(self, "_weatherReady", False):
+            return
+        if self.picload is None:
             return
 
         if (
@@ -9131,6 +8660,8 @@ class sevendays(Screen):
     # ================================================================
 
     def openTwoLocations(self):
+        if not getattr(self, "_weatherReady", False):
+            return
 
         self.session.open(
             twolocations
@@ -12666,13 +12197,11 @@ class CityPickerScreen(Screen):
         else:
             self["list"].l.setItemHeight(max(1, int(round(42 * factor))))
             self["list"].l.setFont(0, gFont("Regular", max(1, int(round(33 * factor)))))
-        self["list"].show()
         self["2elocation"] = Label(_("Choose 2nd location:"))
         self["key_red"] = Label(_("Exit"))
         self["actions"] = ActionMap(["WizardActions", "MenuActions"], {
             "ok": self.selecteer,
             "back": self.annuleer,
-            "cancel": self.annuleer,
         }, -1)
         self["ColorActions"] = HelpableActionMap(self, "ColorActions", {
             "red": self.annuleer,
@@ -12690,24 +12219,14 @@ class CityPickerScreen(Screen):
     def annuleer(self):
         self.close(None)
 
-class twolocations(Screen):
+class twolocations(_WeatherView):
 
     COMPARE_CFG = CFG_DIR + "/speedy_TheWeather_compare.cfg"
 
     def __init__(self, session):
 
 
-        Screen.__init__(
-            self,
-            session
-        )
-        self._speedy_canvas = _getConfiguredCanvasSize()
-
-        AddNewScreen(self)
-
-        self.onClose.append(
-            lambda: RemoveScreen(self)
-        )
+        _WeatherView.__init__(self, session)
 
         self._credits = {}
         self["loc1Source"] = Label("")
@@ -13202,8 +12721,7 @@ class twolocations(Screen):
                 "MenuActions"
             ],
             {
-                "back": self.exit,
-                "cancel": self.exit
+                "back": self.exit
             },
             -1
         )
@@ -13231,74 +12749,21 @@ class twolocations(Screen):
             _("Compare Locations")
         )
 
-        # =========================================================
-        # Farben anwenden, sobald das Layout fertig ist
-        # =========================================================
-
-        self.onLayoutFinish.append(
-            self._applyWeatherColors
-        )
-
-        # =========================================================
-        # Daten laden
-        # =========================================================
-
-        self.fillLoc1()
-
-        if self.compareCity:
-
-            self.fillLoc2(
-                self.compareCity
-            )
-
-        else:
-
-            self._setText(
-                "loc2name",
-                _("No 2nd location")
-            )
-
-            self._setText(
-                "statusmsg",
-                _("Press YELLOW to choose a 2nd location.")
-            )
-
-        # =========================================================
-        # Icon Timer
-        # =========================================================
-
-        self.iconFixTimer = eTimer()
-
-        self._iconFixTimer_conn = safeTimerCallback(
-            self.iconFixTimer,
-            self.reloadIcons
-        )
-
-        self.iconFixTimer.start(
-            300,
-            True
-        )
-
         _preparePluginSkin(self, 1920)
+        self.onLayoutFinish.append(self._startLocations)
 
-    # =============================================================
-    # Konfigurierbare Farben
-    # =============================================================
-
-    def _applyWeatherColors(self):
-
-        print(
-            "[speedy_TheWeather] "
-            "Two Locations Farben anwenden"
-        )
-
-        self._setWeatherColors(
-            "loc1"
-        )
-
-        self._setWeatherColors(
-            "loc2"
-        )
+    def _startLocations(self):
+        if getattr(self, "_weatherClosing", True) or self._weatherReady:
+            return
+        self._weatherReady = True
+        self.fillLoc1()
+        if self.compareCity:
+            self.fillLoc2(self.compareCity)
+        else:
+            self._setText("loc2name", _("No 2nd location"))
+            self._setText("statusmsg", _("Press YELLOW to choose a 2nd location."))
+        self._setWeatherColors("loc1")
+        self._setWeatherColors("loc2")
 
     # =============================================================
     # Farbwert in Enigma2-gRGB umwandeln
@@ -13342,7 +12807,7 @@ class twolocations(Screen):
 
         # #AARRGGBB / #RRGGBB
         if lower.startswith("#"):
-            value = lower[1:]
+            value = lower.lstrip("#")
 
         # 0xAARRGGBB / 0xRRGGBB
         elif lower.startswith("0x"):
@@ -13368,6 +12833,8 @@ class twolocations(Screen):
     # =============================================================
 
     def _setWeatherColors(self, prefix):
+        if not getattr(self, "_weatherReady", False):
+            return
 
         # prefix entspricht dem Widget-Präfix (loc1 / loc2).
         # Dadurch bekommt jeder Standort ausschließlich seine eigene Palette.
@@ -13451,6 +12918,8 @@ class twolocations(Screen):
     # =============================================================
 
     def _setText(self, key, value):
+        if not getattr(self, "_weatherReady", False):
+            return
 
         try:
 
@@ -13565,6 +13034,8 @@ class twolocations(Screen):
         naam,
         prefix
     ):
+        if not getattr(self, "_weatherReady", False):
+            return
         _setSource(self, prefix + "Source", data)
         try:
 
@@ -14421,27 +13892,12 @@ class twolocations(Screen):
             )
 
     # =============================================================
-    # Icons / Wetter neu laden
-    # =============================================================
-
-    def reloadIcons(self):
-
-        self.fillLoc1()
-
-        if self.compareCity:
-
-            self.fillLoc2(
-                self.compareCity
-            )
-
-        # Farben nach dem Reload erneut anwenden
-        self._applyWeatherColors()
-
-    # =============================================================
     # Ort 1
     # =============================================================
 
     def fillLoc1(self):
+        if not getattr(self, "_weatherReady", False):
+            return
 
         global weatherData
         global citynamedisplay
@@ -14471,6 +13927,8 @@ class twolocations(Screen):
     # =============================================================
 
     def fillLoc2(self, city):
+        if not getattr(self, "_weatherReady", False):
+            return
         _setSource(self, "loc2Source", None)
 
         self._setText(
@@ -14480,9 +13938,7 @@ class twolocations(Screen):
 
         try:
 
-            data, naam = getLocWeerFor(
-                city
-            )
+            data, naam = getLocWeerFor(city) or (None, None)
 
             if data and naam:
 
@@ -14495,11 +13951,6 @@ class twolocations(Screen):
                 self._setText(
                     "statusmsg",
                     ""
-                )
-
-                # Farbe nach dem Laden von Ort 2 erneut setzen
-                self._setWeatherColors(
-                    "loc2"
                 )
 
             else:
@@ -14539,6 +13990,8 @@ class twolocations(Screen):
     # =============================================================
 
     def changeCompareCity(self):
+        if not getattr(self, "_weatherReady", False):
+            return
 
         global SavedLokaleWeer
 
@@ -14569,6 +14022,8 @@ class twolocations(Screen):
         self,
         stadcode=None
     ):
+        if not getattr(self, "_weatherReady", False):
+            return
 
         if not stadcode:
             return
@@ -14798,10 +14253,11 @@ def AddNewScreen(screen):
     screens.append(screen)
 
 def RemoveScreen(screen):
-    try:
-        screens.remove(screen)
-    except ValueError:
-        pass
+    # Screen is a dict. Equal widget contents do not imply identity.
+    for index, candidate in enumerate(screens):
+        if candidate is screen:
+            del screens[index]
+            break
 
 def ClosePlugin():
     for screen in list(screens):
@@ -14840,6 +14296,21 @@ def _setWeatherIcon(widget, path):
     pixmap = _load_icon_cached(path)
     if pixmap:
         instance.setPixmap(pixmap)
+
+
+def _disconnectWeatherCallback(signal, callback, connection):
+    """Undo list, get().append and connect registrations across images."""
+    try:
+        if hasattr(connection, "disconnect"):
+            connection.disconnect()
+        elif hasattr(signal, "get"):
+            signal.get().remove(callback)
+        elif hasattr(signal, "remove"):
+            signal.remove(callback)
+        elif hasattr(signal, "disconnect"):
+            signal.disconnect(connection if connection is not None else callback)
+    except (ValueError, AttributeError, TypeError, RuntimeError) as error:
+        print("[speedy_TheWeather] disconnect: %s" % error)
 
 
 def safeSignalConnect(sig, func):
