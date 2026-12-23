@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import absolute_import, division, print_function
 #-----------------------------------------------------------------------------
-# v.2.4.6
+# v.2.4.7
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -1484,7 +1484,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.4.6"
+__version__ = "2.4.7"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1556,7 +1556,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.4.6'
+version = '2.4.7'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -4552,12 +4552,12 @@ def format_windspeed(kmh):
         pass
     return "%.1f km/h" % value
 
-def windspeed_with_beaufort(kmh):
+def windspeed_with_beaufort(kmh, separator=" "):
     bft = kmh_to_beaufort(kmh)
     speed = format_windspeed(kmh)
     if bft is None:
         return speed
-    return "%s (Bft %s)" % (speed, bft)
+    return "%s%s(Bft %s)" % (speed, separator, bft)
 
 def localWeatherAlert(dayData):
 
@@ -8827,7 +8827,7 @@ class fourteen(Screen):
                 closedrainbar = int(round(rainamount/3)*3)
                 dayinfoblok += """
                     <widget render="Label" source="regenval""" + str(day) + """" position=\"""" + str((134 + (118 * day)) + 0) + """,600" size="118,54" valign="center" halign="center" zPosition="20" font="Regular;25" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
-                    <widget render="Label" source="windspeed""" + str(day) + """" position=\"""" + str((134 + (118 * day)) + 0) + """,435" size="118,54" valign="center" halign="center" zPosition="20" font="Regular;25" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
+                    <widget noWrap="1" name="windspeed""" + str(day) + """" position=\"""" + str((134 + (118 * day)) + 0) + """,430" size="118,69" valign="center" halign="center" zPosition="20" font="Regular;25" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
                     <widget render="Label" source="regenvalunit""" + str(day) + """" position=\"""" + str((134 + (118 * day)) + 0) + """,600" size="118,54" valign="center" halign="center" zPosition="20" font="Regular;30" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
                     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/lines/rain_""" + str(closedrainbar) + """.png" position=\"""" + str((128 + (118 * day)) + 45) + """,""" + str((602) - closedrainbar) + """\" size="60,""" + str(closedrainbar) + """\" zPosition="12" transparent="0" alphatest="blend"/>
                     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/lines/rainstond.png" position=\"""" + str((110 + (118 * day)) + 45) + """,""" + str((600)) + """\" size="80,10" zPosition="15" transparent="0" alphatest="blend"/>
@@ -8868,8 +8868,7 @@ class fourteen(Screen):
                     rainamount = 100
                 yposline = yposline+maxheightshift
 
-                self["windspeed" + str(day)] = StaticText()
-                self["windspeed" + str(day)].text = windspeed_with_beaufort(dagenbefore["windspeed"])
+                self["windspeed" + str(day)] = Label(windspeed_with_beaufort(dagenbefore["windspeed"], "\n"))
                 self["regenval" + str(day)] = StaticText()
                 self["regenval" + str(day)].text = str(dagenbefore["precipitationmm"]) + " mm"
                 self["regenvalunit" + str(day)] = StaticText()
@@ -8937,6 +8936,7 @@ class fourteen(Screen):
                 if yposline < maxheightshift:
                     maxheightshift = yposline
             maxheightshift = 467 - maxheightshift
+            wind_bottom = 326
 
             maxlowertemp = 0
             maxlowertempmover = 0
@@ -8956,6 +8956,8 @@ class fourteen(Screen):
                     rainamount = 10
                 if rainamount > 100:
                     rainamount = 100
+                # Keep the HD wind row above the tallest rain bar, with a 2 px gap.
+                wind_bottom = min(wind_bottom, 403 - int(round(rainamount / 3) * 3))
                 yposline = yposline+maxheightshift
 
                 tempdiffcold = 0
@@ -8970,6 +8972,7 @@ class fourteen(Screen):
                 thatdaymin = (yposlinecold + 10) + lineheightcold + 36  # take 40 if hight of the linetempmin-label is too low (SD)
                 if thatdaymin > maxlowertemp:
                     maxlowertemp = thatdaymin
+            wind_y = max(270, wind_bottom - 48)  # arrow ends at y=268
             if maxlowertemp > (_legacyWidth(self._speedy_canvas) * 9 // 16):
                 maxlowertempmover = maxlowertemp- (_legacyWidth(self._speedy_canvas) * 9 // 16)
 
@@ -9019,7 +9022,7 @@ class fourteen(Screen):
                 closedrainbar = int(round(rainamount/3)*3)
                 dayinfoblok += """
                     <widget render="Label" source="regenval""" + str(day) + """" position=\"""" + str((87 + (79 * day)) + 0) + """,400" size="79,36" valign="center" halign="center" zPosition="20" font="Regular;17" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
-                    <widget render="Label" source="windspeed""" + str(day) + """" position=\"""" + str((87 + (79 * day)) + 0) + """,278" size="79,48" valign="center" halign="center" zPosition="20" font="Regular;16" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
+                    <widget noWrap="1" name="windspeed""" + str(day) + """" position=\"""" + str((87 + (79 * day)) + 0) + """,""" + str(wind_y) + """" size="79,""" + str(wind_bottom - wind_y) + """" valign="center" halign="center" zPosition="20" font="Regular;16" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
                     <widget render="Label" source="regenvalunit""" + str(day) + """" position=\"""" + str((87 + (79 * day)) + 0) + """,400" size="79,36" valign="center" halign="center" zPosition="20" font="Regular;20" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
                     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/linessd/rain_""" + str(closedrainbar) + """.png" position=\"""" + str((80 + (79 * day)) + 30) + """,""" + str((405) - closedrainbar) + """\" size="40,""" + str(closedrainbar) + """\" zPosition="12" transparent="0" alphatest="blend"/>
                     <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/speedy_TheWeather/""" + SHARED_PACK + """/linessd/rainstond.png" position=\"""" + str((64 + (79 * day)) + 30) + """,""" + str((400)) + """\" size="67,7" zPosition="15" transparent="0" alphatest="blend"/>
@@ -9059,8 +9062,7 @@ class fourteen(Screen):
                     rainamount = 100
                 yposline = yposline+maxheightshift
 
-                self["windspeed" + str(day)] = StaticText()
-                self["windspeed" + str(day)].text = windspeed_with_beaufort(dagenbefore["windspeed"])
+                self["windspeed" + str(day)] = Label(windspeed_with_beaufort(dagenbefore["windspeed"], "\n"))
                 self["regenval" + str(day)] = StaticText()
                 self["regenval" + str(day)].text = str(dagenbefore["precipitationmm"]) + " mm"
                 self["regenvalunit" + str(day)] = StaticText()
@@ -9091,6 +9093,26 @@ class fourteen(Screen):
         self["myActionMap"] = ActionMap(["SetupActions"], {"ok": self.dayseven, "cancel": self.cancel, "red": self.exit}, -1)
 
         _preparePluginSkin(self)
+        self._windDays = len(dataDagen)
+        self.onLayoutFinish.append(self._fitForecastWind)
+
+    def _fitForecastWind(self):
+        # Measure the actual Regular font after skin scaling. Leave fitting labels untouched.
+        points = 25 if _legacyWidth(self._speedy_canvas) == 1920 else 16
+        maximum = _pixelSize(points, self._speedy_layout_factor)
+        for day in range(self._windDays):
+            label = self["windspeed" + str(day)].instance
+            if label is None:
+                continue
+            try:
+                box = label.size()
+                for size in range(maximum, 8, -1):
+                    text = label.calculateSize()
+                    if text.width() <= box.width() - 4 and text.height() <= box.height() - 4:
+                        break
+                    label.setFont(gFont("Regular", size - 1))
+            except (AttributeError, RuntimeError, TypeError) as error:
+                print("[speedy_TheWeather] forecast wind font: %s" % error)
 
     def dayseven(self):
         self.close()
