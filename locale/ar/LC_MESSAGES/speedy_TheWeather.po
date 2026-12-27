@@ -2023,3 +2023,9 @@ msgstr "تحويل رموز الطقس والوحدات"
 
 msgid "Region selection and scaling"
 msgstr "تحديد المنطقة وتغيير حجم الصورة"
+
+msgid "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+msgstr "يعرض تأكيدًا إذا لم يجد الفحص إصدارًا أحدث. تظهر إشعارات التحديثات والأخطاء دائمًا."
+
+msgid "Opens satellite images for the selected region and product."
+msgstr "يفتح صور الأقمار الصناعية للمنطقة والمنتج المحددين."

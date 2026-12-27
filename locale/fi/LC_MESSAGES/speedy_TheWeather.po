@@ -2023,3 +2023,9 @@ msgstr "Sääkoodit ja yksiköt muunnettu"
 
 msgid "Region selection and scaling"
 msgstr "Rajaus ja skaalaus"
+
+msgid "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+msgstr "Vahvistaa, ettei tarkistuksessa löytynyt uudempaa versiota. Päivityksistä ja virheistä ilmoitetaan aina."
+
+msgid "Opens satellite images for the selected region and product."
+msgstr "Avaa valitun alueen ja tuotteen satelliittikuvat."

@@ -2023,3 +2023,9 @@ msgstr "Időjárási kódok és mértékegységek átváltva"
 
 msgid "Region selection and scaling"
 msgstr "Kivágás és méretezés"
+
+msgid "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+msgstr "Jelzi, ha az ellenőrzés nem talált újabb verziót. A frissítésekről és hibákról mindig értesít."
+
+msgid "Opens satellite images for the selected region and product."
+msgstr "Megnyitja a kiválasztott régió és termék műholdképeit."

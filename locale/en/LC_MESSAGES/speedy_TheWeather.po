@@ -1324,3 +1324,9 @@ msgstr "Weather codes and units converted"
 
 msgid "Region selection and scaling"
 msgstr "Region selection and scaling"
+
+msgid "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+msgstr "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+
+msgid "Opens satellite images for the selected region and product."
+msgstr "Opens satellite images for the selected region and product."

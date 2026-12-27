@@ -2023,3 +2023,9 @@ msgstr "Weercodes en eenheden omgerekend"
 
 msgid "Region selection and scaling"
 msgstr "Uitsnede en schaal"
+
+msgid "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+msgstr "Bevestigt dat er geen nieuwere versie is gevonden. Updates en fouten worden altijd gemeld."
+
+msgid "Opens satellite images for the selected region and product."
+msgstr "Opent satellietbeelden voor de gekozen regio en het gekozen product."

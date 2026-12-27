@@ -2023,3 +2023,9 @@ msgstr "Przeliczono kody pogody i jednostki"
 
 msgid "Region selection and scaling"
 msgstr "Kadrowanie i skalowanie"
+
+msgid "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+msgstr "Potwierdza, że nie znaleziono nowszej wersji. Powiadomienia o aktualizacjach i błędach są zawsze wyświetlane."
+
+msgid "Opens satellite images for the selected region and product."
+msgstr "Otwiera zdjęcia satelitarne dla wybranego regionu i produktu."

@@ -2146,3 +2146,9 @@ msgstr "Коды погоды и единицы преобразованы"
 
 msgid "Region selection and scaling"
 msgstr "Выбор области и масштабирование"
+
+msgid "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+msgstr "Подтверждает, что более новой версии нет. Уведомления об обновлениях и ошибках отображаются всегда."
+
+msgid "Opens satellite images for the selected region and product."
+msgstr "Открывает спутниковые снимки для выбранного региона и продукта."

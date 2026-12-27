@@ -2023,3 +2023,9 @@ msgstr "已转换天气代码和单位"
 
 msgid "Region selection and scaling"
 msgstr "区域选择和缩放"
+
+msgid "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+msgstr "检查后若未发现新版本，则显示确认消息。始终提示可用更新和错误。"
+
+msgid "Opens satellite images for the selected region and product."
+msgstr "打开所选区域和产品的卫星图像。"

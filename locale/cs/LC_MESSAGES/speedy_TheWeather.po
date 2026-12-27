@@ -2006,3 +2006,9 @@ msgstr "Převod kódů počasí a jednotek"
 
 msgid "Region selection and scaling"
 msgstr "Výřez a změna velikosti"
+
+msgid "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+msgstr "Potvrdí, že při kontrole nebyla nalezena novější verze. Aktualizace a chyby se hlásí vždy."
+
+msgid "Opens satellite images for the selected region and product."
+msgstr "Otevře satelitní snímky pro vybranou oblast a produkt."

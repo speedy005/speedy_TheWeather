@@ -2022,3 +2022,9 @@ msgstr "Codici meteo e unità convertiti"
 
 msgid "Region selection and scaling"
 msgstr "Ritaglio e ridimensionamento"
+
+msgid "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+msgstr "Conferma se la verifica non trova versioni più recenti. Aggiornamenti ed errori vengono sempre segnalati."
+
+msgid "Opens satellite images for the selected region and product."
+msgstr "Apre le immagini satellitari per la regione e il prodotto selezionati."

@@ -1994,3 +1994,9 @@ msgstr "Μετατροπή κωδικών καιρού και μονάδων"
 
 msgid "Region selection and scaling"
 msgstr "Περικοπή και κλιμάκωση"
+
+msgid "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+msgstr "Επιβεβαιώνει ότι δεν βρέθηκε νεότερη έκδοση. Οι ενημερώσεις και τα σφάλματα αναφέρονται πάντα."
+
+msgid "Opens satellite images for the selected region and product."
+msgstr "Ανοίγει δορυφορικές εικόνες για την επιλεγμένη περιοχή και το επιλεγμένο προϊόν."

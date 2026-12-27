@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import absolute_import, division, print_function
 #-----------------------------------------------------------------------------
-# v.2.4.7
+# v.2.4.8
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -1484,7 +1484,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.4.7"
+__version__ = "2.4.8"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1556,7 +1556,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.4.7'
+version = '2.4.8'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -3715,10 +3715,28 @@ def _sevenDayLargeLayout(screen, skin):
     return skin
 
 
+def _sourceCaption(text):
+    return text + "   ‡   INFO" if text else ""
+
+
+def _sourceWidget(key, center, top, scale):
+    # Keep a compact, symmetric label even on skins without rounded corners.
+    half = _pixelSize(204, scale)
+    height = _pixelSize(30, scale)
+    return ('<widget name="%s" position="%d,%d" size="%d,%d" zPosition="8" '
+            'font="Regular;%d" halign="center" valign="center" noWrap="1" '
+            'foregroundColor="#00BDEBFF" backgroundColor="#00102338" transparent="0"/>'
+            % (key, center - half, top, 2 * half, height, _pixelSize(19, scale)))
+
+
 def _setSource(screen, key, data):
     text = source_links.credit(data)
     screen._credits[key] = text
-    screen[key].setText(text + " · INFO" if text else "")
+    screen[key].setText(_sourceCaption(text))
+    if text:
+        screen[key].show()
+    else:
+        screen[key].hide()
 
 
 def _withSources(screen, skin, name, base):
@@ -3728,21 +3746,18 @@ def _withSources(screen, skin, name, base):
     if name not in ('sevendays', 'fourteen', 'twolocations', 'localcityscreen', 'CitySuggestListScreen'):
         return skin
     if name == 'twolocations':
-        fields = [('loc1Source', 260, 440), ('loc2Source', 1000, 440)]
+        fields = [('loc1Source', base // 4), ('loc2Source', 3 * base // 4)]
     else:
         screen._credits = {}
-        fields = [('dataSource', base // 4, base // 2)]
+        fields = [('dataSource', base // 2)]
         screen['dataSource'] = Label('')
         data = weatherData if name in ('sevendays','fourteen') else {'provider': 'Buienradar'}
         if name != 'sevendays':
             _setSource(screen, 'dataSource', data)
     source_links.bind(screen, _, lambda: source_links.weather_links(screen._credits.values()))
-    for key, x, width in fields:
-        tag = ('<widget name="%s" position="%d,3" size="%d,%d" zPosition="8" '
-               'font="Regular;%d" halign="center" valign="center" noWrap="1" '
-               'foregroundColor="#00ffffff" backgroundColor="#00151515" transparent="0"/>')
-        skin = skin.replace('</screen>', tag % (key, x, width, 30 if base == 1920 else 22,
-                                               19 if base == 1920 else 14) + '</screen>')
+    for key, center in fields:
+        tag = _sourceWidget(key, center, 2, base / 1920.0)
+        skin = skin.replace('</screen>', tag + '</screen>')
     return skin
 
 
@@ -9200,7 +9215,8 @@ def _cityKeyboardSkin(screen, desktop):
     parts = ['<screen name="CitySearchKeyBoard" position="center,center" size="%d,%d" '
              'flags="wfNoBorder" backgroundColor="#00202020" title=%s>'
              % (panel_width, panel_height, quoteattr(_("City / Location")))]
-    parts.extend((label("prompt", 10, 52, 28), label("text", 67, 59, 38)))
+    parts.append(_sourceWidget("dataSource", panel_width // 2, _pixelSize(3, scale), scale))
+    parts.extend((label("prompt", 34, 33, 24), label("text", 67, 59, 38)))
     parts.append('<widget name="list" position="%d,%d" size="%d,%d" transparent="1" />'
                  % ((panel_width - board_width) // 2, _pixelSize(138, scale),
                     board_width, row_height * max_rows))
@@ -9218,7 +9234,7 @@ def _cityKeyboardSkin(screen, desktop):
 
 class CitySearchKeyBoard(VirtualKeyBoard):
     def __init__(self, session, title=_("City / Location"), text=""):
-        title += " · www.buienradar.nl · INFO"
+        caption = _sourceCaption(source_links.credit({"provider": "Buienradar"}))
         VirtualKeyBoard.__init__(self, session, title=title, text=text)
         source_links.bind(self, _, lambda: [source_links.BR])
         # Only replace the native keyboard layout when its row API is available.
@@ -9234,11 +9250,12 @@ class CitySearchKeyBoard(VirtualKeyBoard):
                           ("TYPE_PIXMAP", "TYPE_PIXMAP_ALPHATEST", "TYPE_PIXMAP_ALPHABLEND")))
         except (ImportError, KeyError, AttributeError):
             custom = False
-        self._native_city_title = None if custom else title
+        self._native_city_title = None if custom else title + "   " + caption
         if custom:
             self.skinName = ["CitySearchKeyBoard"]
         else:
             self.skinName = ["VirtualKeyBoard"]
+            self.setTitle(self._native_city_title)
         for wname in ("prompt", "locale", "key_red", "key_green", "key_yellow", "key_blue"):
             try:
                 self[wname]
@@ -9254,6 +9271,7 @@ class CitySearchKeyBoard(VirtualKeyBoard):
         self.suggestTimer.start(400, False)
 
         if custom:
+            self["dataSource"] = Label(caption)
             self.skin = _cityKeyboardSkin(self, _desktopSize())
             # Enigma2 executes non-method layout hooks as compiled skin applets.
             self.onLayoutFinish.insert(0, self._apply_city_keyboard_metrics)
@@ -9308,7 +9326,7 @@ class CitySearchKeyBoard(VirtualKeyBoard):
             text = text.encode("utf-8")
         self["suggestions"].setText(text)
         if self._native_city_title is not None:
-            self.setTitle(" / ".join(names) or self._native_city_title)
+            self.setTitle(self._native_city_title + ("   " + " / ".join(names) if names else ""))
 
 class localcityscreen(Screen):
     def __init__(self, session):
@@ -10645,7 +10663,7 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
         position="10,465"
         size="1060,80"
         font="Regular;21"
-        foregroundColor="#FF4DA6FF"
+        foregroundColor="#008DDCFF"
         backgroundColor="#202020"
         transparent="0"
         halign="left"
@@ -11027,7 +11045,8 @@ class speedy_TheWeatherSetup(ConfigListScreen, Screen):
             (id(self.twolocationsColorEntry), "Öffnet die Farbeinstellungen für zwei Standorte."),
             (id(self.updateEntry), "Sucht nach einer neuen Version von Speedy TheWeather."),
             (id(self.liveWebcamsEntry), "Open international live weather cams."),
-            (id(self.satelliteImagesEntry), "Satellite images"),
+            (id(self.satelliteImagesEntry), "Opens satellite images for the selected region and product."),
+            (id(settings.showCurrentVersionMessage), "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."),
             (id(self.sunMoonColorsEntry), "Öffnet die gemeinsamen Farbeinstellungen für Sonnen- und Mondzeiten."),
         ))
 
@@ -14530,7 +14549,7 @@ class TempOverlay(Screen):
         cur_w, ov_w, ov_h, font, margin = _overlayGeometry()
         skin = """<screen name="TempOverlay" position="%d,0" size="%d,%d" flags="wfNoBorder" backgroundColor="transparent">
         <widget name="overlay_temp" position="0,0" size="%d,%d" valign="center" halign="center" zPosition="1" font="Regular;%d" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
-        <widget name="overlay_credit" position="0,%d" size="%d,%d" valign="center" halign="center" font="Regular;%d" foregroundColor="#00ffffff" backgroundColor="#00151515"/>
+        <widget name="overlay_credit" position="0,%d" size="%d,%d" valign="center" halign="center" font="Regular;%d" foregroundColor="#00BDEBFF" backgroundColor="#00102338"/>
         </screen>""" % (cur_w - ov_w - margin, ov_w, ov_h, ov_w, ov_h * 2 // 3, font,
                         ov_h * 2 // 3, ov_w, ov_h - ov_h * 2 // 3, font // 2)
         Screen.__init__(self, session)

@@ -2006,3 +2006,9 @@ msgstr "Codes météo et unités convertis"
 
 msgid "Region selection and scaling"
 msgstr "Recadrage et mise à l’échelle"
+
+msgid "Shows a confirmation when an update check finds no newer version. Updates and errors are always reported."
+msgstr "Confirme qu’aucune version plus récente n’a été trouvée. Les mises à jour et les erreurs sont toujours signalées."
+
+msgid "Opens satellite images for the selected region and product."
+msgstr "Ouvre les images satellite de la région et du produit sélectionnés."
