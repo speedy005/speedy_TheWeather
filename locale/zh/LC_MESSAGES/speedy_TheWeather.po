@@ -2029,3 +2029,12 @@ msgstr "检查后若未发现新版本，则显示确认消息。始终提示可
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "打开所选区域和产品的卫星图像。"
+
+msgid "Gradzeichen"
+msgstr "度数符号"
+
+msgid "C (Celsius)"
+msgstr "C（摄氏）"
+
+msgid "Trendpfeil"
+msgstr "趋势箭头"

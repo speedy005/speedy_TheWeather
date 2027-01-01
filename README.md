@@ -1,6 +1,10 @@
 ![speedy_TheWeather - Weather Without Limits](speedy_TheWeather-banner.png)
 
-# 🌤️ speedy_TheWeather v2.4.0
+# 🌤️ speedy_TheWeather v2.4.9
+
+### 2.4.9 – Entwicklung
+
+Unter Speedy Wettereinstellungen → SevenDay → Farben einstellen lassen sich aktuelle Temperatur, Gradzeichen, C und Trendpfeil einzeln anpassen. Der Pfeil rechts vom C vergleicht die ersten beiden gerundeten Stundenwerte. Bei Gleichstand oder fehlendem Vergleich bleibt der Platz frei. Quellenangaben erscheinen ohne eigenen Hintergrund.
 
 ### 🛰️ Satellite Weather Edition
 
@@ -684,7 +688,9 @@ Alle Rechte vorbehalten.
 
 # 🌍 English
 
-## speedy_TheWeather v2.4.0
+## speedy_TheWeather v2.4.9
+
+SevenDay color settings now include individual colors for the current temperature, degree sign, C and trend arrow. Source labels have transparent backgrounds.
 
 ### 🛰️ Satellite Weather Edition
 

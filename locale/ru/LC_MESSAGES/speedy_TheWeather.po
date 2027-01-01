@@ -2152,3 +2152,12 @@ msgstr "Подтверждает, что более новой версии не
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "Открывает спутниковые снимки для выбранного региона и продукта."
+
+msgid "Gradzeichen"
+msgstr "Знак градуса"
+
+msgid "C (Celsius)"
+msgstr "C (Цельсий)"
+
+msgid "Trendpfeil"
+msgstr "Стрелка тренда"

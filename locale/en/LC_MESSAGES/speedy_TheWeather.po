@@ -1330,3 +1330,12 @@ msgstr "Shows a confirmation when an update check finds no newer version. Update
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "Opens satellite images for the selected region and product."
+
+msgid "Gradzeichen"
+msgstr "Degree sign"
+
+msgid "C (Celsius)"
+msgstr "C (Celsius)"
+
+msgid "Trendpfeil"
+msgstr "Trend arrow"

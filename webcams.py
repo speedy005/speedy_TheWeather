@@ -717,7 +717,7 @@ class WebcamViewer(Screen):
                      '<widget name="picture" position="%d,%d" size="%d,%d"/>'
                      '<widget name="heading" position="%d,0" size="%d,%d" font="Bold;%d" backgroundColor="#00000000" foregroundColor="#00ffffff" transparent="0" valign="center"/>'
                      '<widget name="status" position="%d,%d" size="%d,%d" font="Bold;%d" backgroundColor="#00000000" foregroundColor="#00ffffff" transparent="0" valign="center"/>'
-                     '<widget name="source" position="%d,%d" size="%d,%d" font="Bold;%d" backgroundColor="#00000000" foregroundColor="#00ffffff" transparent="0" valign="center"/>%s</screen>') % (
+                     '<widget name="source" position="%d,%d" size="%d,%d" font="Bold;%d" foregroundColor="#00ffffff" transparent="1" valign="center"/>%s</screen>') % (
                          w,h,(w-iw)//2,top,iw,ih,margin,w-2*margin,top,max(24,int(48*scale)),
                          margin,top+ih,w-2*margin,line,max(18,int(34*scale)),
                          margin,top+ih+line,w-2*margin,line,max(16,int(30*scale)), color_footer(help_items, margin, top+ih+2*line, w-2*margin, line, max(14,int(24*scale))))
@@ -835,7 +835,7 @@ class WebcamLiveViewer(Screen):
         font = max(14, int(24*scale))
         height = max(90, int(120*scale))
         self.skin = ('<screen name="SpeedyWebcamLive" position="center,%d" size="%d,%d" flags="wfNoBorder" backgroundColor="#000000">'
-                     '<widget name="heading" position="20,0" size="%d,%d" font="Bold;%d"/>'
+                     '<widget name="heading" transparent="1" position="20,0" size="%d,%d" font="Bold;%d"/>'
                      '<widget name="status" position="20,%d" size="%d,%d" font="Bold;%d"/>%s</screen>') % (desktop[1]-height,w,height,w-40,height//3,font,height//3,w-40,height//3,font,color_footer([('red',tr('Favorite')),('green',tr('Refresh'))],20,2*height//3,w-40,height//3,font))
         Screen.__init__(self, session)
         self.skin = _nativeScreen(self.skin, desktop)

@@ -2029,3 +2029,12 @@ msgstr "يعرض تأكيدًا إذا لم يجد الفحص إصدارًا أ�
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "يفتح صور الأقمار الصناعية للمنطقة والمنتج المحددين."
+
+msgid "Gradzeichen"
+msgstr "علامة الدرجة"
+
+msgid "C (Celsius)"
+msgstr "C (مئوية)"
+
+msgid "Trendpfeil"
+msgstr "سهم الاتجاه"

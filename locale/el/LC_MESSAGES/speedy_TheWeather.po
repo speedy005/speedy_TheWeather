@@ -2000,3 +2000,12 @@ msgstr "Επιβεβαιώνει ότι δεν βρέθηκε νεότερη έ�
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "Ανοίγει δορυφορικές εικόνες για την επιλεγμένη περιοχή και το επιλεγμένο προϊόν."
+
+msgid "Gradzeichen"
+msgstr "Σύμβολο μοίρας"
+
+msgid "C (Celsius)"
+msgstr "C (Κελσίου)"
+
+msgid "Trendpfeil"
+msgstr "Βέλος τάσης"

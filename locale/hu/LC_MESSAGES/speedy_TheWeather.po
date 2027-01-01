@@ -2029,3 +2029,12 @@ msgstr "Jelzi, ha az ellenőrzés nem talált újabb verziót. A frissítésekr�
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "Megnyitja a kiválasztott régió és termék műholdképeit."
+
+msgid "Gradzeichen"
+msgstr "Fokjel"
+
+msgid "C (Celsius)"
+msgstr "C (Celsius)"
+
+msgid "Trendpfeil"
+msgstr "Trendnyíl"

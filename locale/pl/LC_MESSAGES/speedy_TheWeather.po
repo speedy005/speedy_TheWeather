@@ -2029,3 +2029,12 @@ msgstr "Potwierdza, że nie znaleziono nowszej wersji. Powiadomienia o aktualiza
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "Otwiera zdjęcia satelitarne dla wybranego regionu i produktu."
+
+msgid "Gradzeichen"
+msgstr "Znak stopnia"
+
+msgid "C (Celsius)"
+msgstr "C (Celsjusz)"
+
+msgid "Trendpfeil"
+msgstr "Strzałka trendu"

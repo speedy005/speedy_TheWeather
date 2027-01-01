@@ -2012,3 +2012,12 @@ msgstr "Potvrdí, že sa pri kontrole nenašla novšia verzia. Aktualizácie a c
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "Otvorí satelitné snímky pre vybranú oblasť a produkt."
+
+msgid "Gradzeichen"
+msgstr "Znak stupňa"
+
+msgid "C (Celsius)"
+msgstr "C (Celzius)"
+
+msgid "Trendpfeil"
+msgstr "Šípka trendu"

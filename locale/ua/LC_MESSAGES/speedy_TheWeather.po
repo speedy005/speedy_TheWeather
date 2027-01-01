@@ -2029,3 +2029,12 @@ msgstr "Підтверджує, що новішої версії не знайд
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "Відкриває супутникові знімки для вибраного регіону й продукту."
+
+msgid "Gradzeichen"
+msgstr "Знак градуса"
+
+msgid "C (Celsius)"
+msgstr "C (Цельсій)"
+
+msgid "Trendpfeil"
+msgstr "Стрілка тенденції"

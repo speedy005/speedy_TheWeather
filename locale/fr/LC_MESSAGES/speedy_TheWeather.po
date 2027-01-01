@@ -2012,3 +2012,12 @@ msgstr "Confirme qu’aucune version plus récente n’a été trouvée. Les mis
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "Ouvre les images satellite de la région et du produit sélectionnés."
+
+msgid "Gradzeichen"
+msgstr "Symbole degré"
+
+msgid "C (Celsius)"
+msgstr "C (Celsius)"
+
+msgid "Trendpfeil"
+msgstr "Flèche de tendance"

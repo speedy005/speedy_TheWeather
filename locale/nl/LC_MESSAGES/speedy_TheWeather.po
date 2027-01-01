@@ -2029,3 +2029,12 @@ msgstr "Bevestigt dat er geen nieuwere versie is gevonden. Updates en fouten wor
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "Opent satellietbeelden voor de gekozen regio en het gekozen product."
+
+msgid "Gradzeichen"
+msgstr "Gradenteken"
+
+msgid "C (Celsius)"
+msgstr "C (Celsius)"
+
+msgid "Trendpfeil"
+msgstr "Trendpijl"

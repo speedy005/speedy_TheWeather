@@ -2029,3 +2029,12 @@ msgstr "Vahvistaa, ettei tarkistuksessa löytynyt uudempaa versiota. Päivityksi
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "Avaa valitun alueen ja tuotteen satelliittikuvat."
+
+msgid "Gradzeichen"
+msgstr "Astemerkki"
+
+msgid "C (Celsius)"
+msgstr "C (Celsius)"
+
+msgid "Trendpfeil"
+msgstr "Suuntanuoli"

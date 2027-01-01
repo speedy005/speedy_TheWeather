@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import absolute_import, division, print_function
 #-----------------------------------------------------------------------------
-# v.2.4.8
+# v.2.4.9
 # Original work by Caught
 # https://www.linuxsat-support.com/thread/163507-theweather-mod-by-speedy005-py-2-3/
 # Copyright © Caught. All rights reserved.
@@ -360,6 +360,9 @@ class _WeatherColorSelection(ConfigSelection):
 _SEVENDAY_COLOR_DEFAULTS = {
     "city": "#0000ff00",
     "bigtemp": "#000000ff",
+    "degree": "#00ffffff",
+    "celsius": "#00ffffff",
+    "trend": "#00ffff00",
     "weathertype": "#00ff0000",
     "feels": "#00ffff00",
     "wind": "#0000ffff",
@@ -1484,7 +1487,7 @@ def getMoonTimesForLocation(date_value, location_entry):
         lon
     )
 
-__version__ = "2.4.8"
+__version__ = "2.4.9"
 VERSION = __version__
 
 def iconToBgCategory(icon):
@@ -1556,7 +1559,7 @@ def iconToBgCategory(icon):
         return "sunny"
     return ""
 
-version = '2.4.8'
+version = '2.4.9'
 
 # ============================================================
 # AUTO WEATHER BACKGROUNDS
@@ -3725,7 +3728,7 @@ def _sourceWidget(key, center, top, scale):
     height = _pixelSize(30, scale)
     return ('<widget name="%s" position="%d,%d" size="%d,%d" zPosition="8" '
             'font="Regular;%d" halign="center" valign="center" noWrap="1" '
-            'foregroundColor="#00BDEBFF" backgroundColor="#00102338" transparent="0"/>'
+            'foregroundColor="#00BDEBFF" transparent="1"/>'
             % (key, center - half, top, 2 * half, height, _pixelSize(19, scale)))
 
 
@@ -4864,54 +4867,39 @@ class sevendays(_WeatherView):
 
             return "na"
 
-    def _temp_picture(self, data):
+    @staticmethod
+    def _temperatureTrend(hours):
+        # Compare the first two available rounded hourly readings.
+        readings = []
+        for hour in hours:
+            try:
+                readings.append(round(float(hour["temperature"])))
+            except (KeyError, TypeError, ValueError, OverflowError):
+                continue
+            if len(readings) == 2:
+                current, following = readings
+                return u"↑" if following > current else u"↓" if following < current else ""
+        return ""
 
-        temps = []
+    def _temperatureWidgets(self, hd):
+        # Adjacent columns on the same centre line, scaled by the skin adapter.
+        x, y, height = (800, 120, 120) if hd else (534, 84, 80)
+        parts = (
+            ("bigtemp1", 306, 96, "right", self.COLOR_BIGTEMP),
+            ("bigdegree1", 54, 96, "center", self.COLOR_DEGREE),
+            ("bigcelsius1", 78, 96, "center", self.COLOR_CELSIUS),
+            ("bigtrend1", 66, 66, "center", self.COLOR_TREND),
+        )
+        widgets = []
+        for name, width, font, align, color in parts:
+            if not hd:
+                width, font = width * 2 // 3, font * 2 // 3
+            widgets.append(self._label_xml(
+                name, "%d,%d" % (x, y), "%d,%d" % (width, height),
+                font, align, color=color, nowrap=True))
+            x += width
+        return "".join(widgets)
 
-        try:
-
-            for day in data:
-
-                for hour in day.get(
-                    "hours",
-                    []
-                ):
-
-                    if hour.get(
-                        "temperature"
-                    ) is not None:
-
-                        temps.append(
-                            round(
-                                float(
-                                    hour[
-                                        "temperature"
-                                    ]
-                                )
-                            )
-                        )
-
-                if len(temps) > 3:
-                    break
-
-        except Exception:
-
-            pass
-
-        if len(temps) < 2:
-            return "tempeven.png"
-
-        if temps[0] > temps[1]:
-            return "tempcold.png"
-
-        if temps[0] < temps[1]:
-            return "temphot.png"
-
-        return "tempeven.png"
-
-    # ================================================================
-    # SONNE
-    # ================================================================
 
     def _sun(self, data):
 
@@ -6373,13 +6361,7 @@ class sevendays(_WeatherView):
                     color=self.COLOR_CITY
                 ),
 
-                temp=self._label_xml(
-                    "bigtemp1",
-                    "870,122",
-                    "353,118",
-                    108,
-                    color=self.COLOR_BIGTEMP
-                ),
+                temp=self._temperatureWidgets(hd),
 
                 type=self._label_xml(
                     "bigweathertype1",
@@ -6472,13 +6454,7 @@ class sevendays(_WeatherView):
                 color=self.COLOR_CITY
             ),
 
-            temp=self._label_xml(
-                "bigtemp1",
-                "565,88",
-                "235,76",
-                72,
-                color=self.COLOR_BIGTEMP
-            ),
+            temp=self._temperatureWidgets(hd),
 
             type=self._label_xml(
                 "bigweathertype1",
@@ -6514,8 +6490,7 @@ class sevendays(_WeatherView):
     def _build_hd_skin(
             self,
             data,
-            winddir_top,
-            tempicon
+            winddir_top
     ):
 
         content = ""
@@ -6566,14 +6541,6 @@ class sevendays(_WeatherView):
 
             {main}
 
-            <ePixmap
-                pixmap="{base}/{path}/windhd/{tempicon}"
-                position="1112,143"
-                size="90,80"
-                zPosition="2"
-                transparent="0"
-                alphatest="blend"/>
-
             {content}
 
             <ePixmap
@@ -6598,7 +6565,6 @@ class sevendays(_WeatherView):
             base=self.WEATHER_PATH,
             pack=SHARED_PACK,
             path=icoonpath,
-            tempicon=tempicon,
             content=content,
 
             clock=self._clock_xml(
@@ -6634,8 +6600,7 @@ class sevendays(_WeatherView):
     def _build_sd_skin(
             self,
             data,
-            winddir_top,
-            tempicon
+            winddir_top
     ):
 
         content = ""
@@ -6690,15 +6655,6 @@ class sevendays(_WeatherView):
 
             {main}
 
-            <ePixmap
-                pixmap="{base}/{path}/windhd/{tempicon}"
-                position="752,99"
-                size="60,53"
-                scale="1"
-                zPosition="2"
-                transparent="0"
-                alphatest="on"/>
-
             {content}
 
             <ePixmap
@@ -6723,7 +6679,6 @@ class sevendays(_WeatherView):
             base=self.WEATHER_PATH,
             pack=SHARED_PACK,
             path=icoonpath,
-            tempicon=tempicon,
             content=content,
 
             clock=self._clock_xml(
@@ -6759,22 +6714,19 @@ class sevendays(_WeatherView):
     def _build_skin(
             self,
             data,
-            winddir_top,
-            tempicon
+            winddir_top
     ):
 
         if _legacyWidth(self._speedy_canvas) == 1920:
 
             return self._build_hd_skin(
                 data,
-                winddir_top,
-                tempicon
+                winddir_top
             )
 
         return self._build_sd_skin(
             data,
-            winddir_top,
-            tempicon
+            winddir_top
         )
 
     # ================================================================
@@ -7003,14 +6955,6 @@ class sevendays(_WeatherView):
         )
 
         # ============================================================
-        # TEMPERATURBILD
-        # ============================================================
-
-        tempicon = self._temp_picture(
-            data
-        )
-
-        # ============================================================
         # FARBEN LADEN
         # ============================================================
 
@@ -7022,8 +6966,7 @@ class sevendays(_WeatherView):
 
         self.skin = self._build_skin(
             data,
-            winddir_top,
-            tempicon
+            winddir_top
         )
 
         # ============================================================
@@ -7064,7 +7007,7 @@ class sevendays(_WeatherView):
         )
 
         for name in (
-            "bigtemp1",
+            "bigtemp1", "bigdegree1", "bigcelsius1", "bigtrend1",
             "bigweathertype1",
             "GevoelsTemp1",
             "winddir1"
@@ -7371,6 +7314,9 @@ class sevendays(_WeatherView):
         ) in (
             ("COLOR_CITY", "city"),
             ("COLOR_BIGTEMP", "bigtemp"),
+            ("COLOR_DEGREE", "degree"),
+            ("COLOR_CELSIUS", "celsius"),
+            ("COLOR_TREND", "trend"),
             ("COLOR_WEATHERTYPE", "weathertype"),
             ("COLOR_FEELS", "feels"),
             ("COLOR_WIND", "wind"),
@@ -7704,7 +7650,8 @@ class sevendays(_WeatherView):
 
             dataPerUur = []
 
-        self["bigtemp1"].setText("")
+        for field in ("bigtemp1", "bigdegree1", "bigcelsius1", "bigtrend1"):
+            self[field].setText("")
         self["bigweathertype1"].setText("")
         self["GevoelsTemp1"].setText("")
         self["winddir1"].setText("")
@@ -7713,16 +7660,11 @@ class sevendays(_WeatherView):
 
             if dataPerUur:
 
-                self["bigtemp1"].setText(
-                    '{:>4}'.format(
-                        str(
-                            "%.1f"
-                            % dataPerUur[0][
-                                "temperature"
-                            ]
-                        )
-                    )
-                )
+                self["bigtemp1"].setText("%.1f" % float(dataPerUur[0]["temperature"]))
+                self["bigdegree1"].setText(u"°")
+                self["bigcelsius1"].setText("C")
+                hours = (hour for day in weatherData.get("days", []) for hour in (day.get("hours") or []))
+                self["bigtrend1"].setText(self._temperatureTrend(hours))
 
                 self[
                     "GevoelsTemp1"
@@ -11491,6 +11433,9 @@ class sevendayColorSetup(ConfigListScreen, Screen):
     _ENTRIES = (
         ("Stadt / Ort", "city"),
         ("Aktuelle Temperatur", "bigtemp"),
+        ("Gradzeichen", "degree"),
+        ("C (Celsius)", "celsius"),
+        ("Trendpfeil", "trend"),
         ("Wetterbeschreibung", "weathertype"),
         ("Gefühlte Temperatur", "feels"),
         ("Windrichtung", "wind"),
@@ -14549,7 +14494,7 @@ class TempOverlay(Screen):
         cur_w, ov_w, ov_h, font, margin = _overlayGeometry()
         skin = """<screen name="TempOverlay" position="%d,0" size="%d,%d" flags="wfNoBorder" backgroundColor="transparent">
         <widget name="overlay_temp" position="0,0" size="%d,%d" valign="center" halign="center" zPosition="1" font="Regular;%d" foregroundColor="#00ffff00" backgroundColor="#00202020" transparent="1" shadowColor="black" shadowOffset="-2,-2"/>
-        <widget name="overlay_credit" position="0,%d" size="%d,%d" valign="center" halign="center" font="Regular;%d" foregroundColor="#00BDEBFF" backgroundColor="#00102338"/>
+        <widget name="overlay_credit" position="0,%d" size="%d,%d" valign="center" halign="center" font="Regular;%d" foregroundColor="#00BDEBFF" transparent="1"/>
         </screen>""" % (cur_w - ov_w - margin, ov_w, ov_h, ov_w, ov_h * 2 // 3, font,
                         ov_h * 2 // 3, ov_w, ov_h - ov_h * 2 // 3, font // 2)
         Screen.__init__(self, session)
@@ -14967,8 +14912,8 @@ class RadarScreen(Screen):
                      ================================================= -->
 
                 <widget name="mapCredit" position="900,920" size="900,42" font="Regular;20"
-                    zPosition="5" halign="center" valign="center" transparent="0" noWrap="1"
-                    foregroundColor="#00ffffff" backgroundColor="#00151515"/>
+                    zPosition="5" halign="center" valign="center" transparent="1" noWrap="1"
+                    foregroundColor="#00ffffff"/>
                 <widget
                     name="attribution"
                     position="30,800"
@@ -14977,9 +14922,8 @@ class RadarScreen(Screen):
                     zPosition="5"
                     halign="center"
                     valign="center"
-                    transparent="0"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"/>
+                    transparent="1"
+                    foregroundColor="#00ffff00"/>
 
                 <!-- =================================================
                      Buttons
@@ -15235,8 +15179,8 @@ class RadarScreen(Screen):
                      ================================================= -->
 
                 <widget name="mapCredit" position="590,623" size="635,24" font="Regular;14"
-                    zPosition="5" halign="center" valign="center" transparent="0" noWrap="1"
-                    foregroundColor="#00ffffff" backgroundColor="#00151515"/>
+                    zPosition="5" halign="center" valign="center" transparent="1" noWrap="1"
+                    foregroundColor="#00ffffff"/>
                 <widget
                     name="attribution"
                     position="40,512"
@@ -15245,9 +15189,8 @@ class RadarScreen(Screen):
                     zPosition="5"
                     halign="center"
                     valign="center"
-                    transparent="0"
-                    foregroundColor="#00ffff00"
-                    backgroundColor="#00202020"/>
+                    transparent="1"
+                    foregroundColor="#00ffff00"/>
 
                 <!-- =================================================
                      Buttons

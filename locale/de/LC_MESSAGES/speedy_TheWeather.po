@@ -2041,3 +2041,12 @@ msgstr "Bestätigt nach der Prüfung, dass die Version aktuell ist. Updates und 
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "Öffnet Satellitenbilder für die gewählte Region und das gewählte Bildprodukt."
+
+msgid "Gradzeichen"
+msgstr "Gradzeichen"
+
+msgid "C (Celsius)"
+msgstr "C (Celsius)"
+
+msgid "Trendpfeil"
+msgstr "Trendpfeil"

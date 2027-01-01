@@ -2028,3 +2028,12 @@ msgstr "Conferma se la verifica non trova versioni più recenti. Aggiornamenti e
 
 msgid "Opens satellite images for the selected region and product."
 msgstr "Apre le immagini satellitari per la regione e il prodotto selezionati."
+
+msgid "Gradzeichen"
+msgstr "Simbolo di grado"
+
+msgid "C (Celsius)"
+msgstr "C (Celsius)"
+
+msgid "Trendpfeil"
+msgstr "Freccia di tendenza"
